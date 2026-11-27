@@ -74,7 +74,7 @@
   "main_monitor_passive": true,
   "editor_side_selected_before_open": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "9b1d60b2f45e598dd1a0bca9161a13ac40a2456cf0708527394777748dab3b45",
+    "Complex_Dual_Oscillator.maxpat": "437237371712f55b9dc4bce234e4a1ac67959814cd2ef08bec6ce247067fb0b1",
     "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
     "expanded_core_v061.gendsp": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
@@ -83,7 +83,7 @@
     "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
     "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
-    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
+    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
     "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c"

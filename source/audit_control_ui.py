@@ -69,6 +69,8 @@ def audit(root: Path):
             labels_checked += 1
     assert named['pulse_rate_note']['maxclass'] == 'comment'
     assert all('pulse_rate_note' not in names for names in pages.values())
+    assert [item for item in named['mode']['items'] if item != ','] == ['Drone', 'Keys / MIDI', 'Pulse']
+    assert all(word in named['mode'].get('hint', '') for word in ['MIDI', 'HOLD', 'HIT'])
 
     # Stable parameter names remain available for old presets and automation;
     # explanatory captions are separate comment objects.
@@ -108,12 +110,13 @@ def audit(root: Path):
         actual = digest((root/name).read_bytes())
         assert actual == expected_hash, f'Unchanged baseline asset differs: {name}'
         checked[name] = actual
-    # Factory recall now explicitly selects Drone. Preserve the frozen legacy
-    # comparison for every other field by projecting only this approved change
-    # and the fifth factory's corresponding label back to the original values.
+    # Each factory declares a usable audition articulation. Preserve the frozen
+    # legacy comparison for every other field by projecting only these approved
+    # mode choices and the fifth factory's label back to the original values.
     assert len(spec['factories']) == 18
-    assert all(factory['values']['mode'] == 0 for factory in spec['factories']), \
-        'Every factory must explicitly recall Drone'
+    expected_modes = [0,0,0,0,2,0,0,2,0,2,0,0,0,0,0,2,0,0]
+    assert [factory['values']['mode'] for factory in spec['factories']] == expected_modes, \
+        'Factory articulation must use the reviewed 14 Drone / 4 Pulse policy without a silent Keys default'
     assert spec['factories'][4]['name'] == '05  FM envelope'
     # Project v0.4 additions back to the original v0.2 sound contract.
     original_keys=spec['v2_parameters']
@@ -138,7 +141,7 @@ def audit(root: Path):
 
     return {
         'status': 'passed',
-        'scope': 'Serialized UI context, original model metadata, shared placement, factory Drone recall and the retained v0.2 sound contract outside that intentional mode/label change; unchanged legacy assets/dependencies.',
+        'scope': 'Serialized UI context, original model metadata, shared placement, per-preset Drone/Pulse articulation and the retained v0.2 sound contract outside the intentional mode/label changes; unchanged legacy assets/dependencies.',
         'native_max_executed': False,
         'native_presentation_rendered': False,
         'direct_context_callbacks': callbacks,
@@ -149,7 +152,10 @@ def audit(root: Path):
         'shared_control_regions': shared_controls,
         'unchanged_from_v020': checked,
         'sound_schema_defaults_factories_hash': state_hash,
-        'factory_recall_mode': 'Drone',
+        'factory_recall_mode': 'Per preset: Drone or Pulse',
+        'pulse_factory_numbers': [5, 8, 10, 16],
+        'drone_factory_count': 14,
+        'keys_factory_count': 0,
         'factory_modes_checked': len(spec['factories']),
         'dependency_hashes_verified': len(dependencies),
         'runtime_verification': 'See source/controller_validation.json for mocked context transitions and preservation of parameter values.',

@@ -1,6 +1,6 @@
 {
   "status": "blocked",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "scope": "Current Expanded DSP stress could not begin execution. Numerical references and native Max checks are reported separately.",
   "reason": "macOS refused to load libclang_rt.ubsan_osx_dynamic.dylib into Python: Sanitizer load violates platform policy.",
   "command": [

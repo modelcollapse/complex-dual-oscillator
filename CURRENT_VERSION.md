@@ -1,8 +1,10 @@
-# Current release — v0.6.2
+# Current release — v0.6.3
 
-[Download the complete 0.6.2 ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.6.2/Complex_Dual_Oscillator_v0_6_2.zip), extract it and open `Complex_Dual_Oscillator.maxpat` from the complete folder. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 hardware.
+[Download the complete 0.6.3 ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.6.3/Complex_Dual_Oscillator_v0_6_3.zip), extract it and open `Complex_Dual_Oscillator.maxpat` from the complete folder. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 hardware.
 
-The instrument opens to Expanded, factory sound 11, with playback stopped and master at −18 dB. All 18 factory sounds recall in Drone. Keys and Pulse remain available manually, and loaded user sounds keep their saved mode. Use one active top-level instrument copy at a time.
+The instrument opens to Expanded, factory sound 11, in Drone with playback stopped and master at −18 dB. Factory recall uses **14 Drone** and **4 Pulse** presets. The Pulse sounds are **05 FM envelope — 2 Hz**, **08 String + resonator — 1.2 Hz**, **10 Percussion pair — 2.2 Hz**, and **16 Scanned string — 0.8 Hz**. The other presets remain in Drone, including 04 Sync and pulse and 09 Speech + ring. See the [full factory-mode table](README.md#starting-sounds).
+
+Drone sustains while PLAY is on. Pulse retriggers at PULSE Hz. Keys/MIDI follows incoming notes or manual HOLD/HIT and remains a manual choice; no factory preset recalls Keys. Loaded user sounds retain their saved mode, including Keys. Use one active top-level instrument copy at a time.
 
 ## Editing and playback
 
@@ -12,10 +14,10 @@ Wave and partial drafts stay with each A/B frame or row during the session. REVE
 
 Initialization, host material restores and recording leave playback stopped. Ordinary local material edits retain the previous playback state; explicit listening actions start only after successful completion. Failed or canceled operations never start playback.
 
-## Recorded verification
+## Screenshots and verification
 
-**25 native Max checks passed**, including drafts, Apply/Listen, Stop/PANIC, both histories, complete large-JSON save/load with fresh WAV sidecar decoding, full source loading and four-frame wavetable import. The fixture used an explicit isolated test namespace and captured guarded output with speakers muted. [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [verification_native_ux.json](verification_native_ux.json) give the exact scope and runtime hashes.
+The [oscillator gallery](media/images/screenshots/OSCILLATOR_TYPES.md) shows the nine Expanded methods plus Coupled and Plaits / Warps in v0.6.3. Earlier editing-workflow screenshots and generated illustrations retain their v0.6.2 labels.
 
-**25 of 26 offline suites passed.** macOS blocked the UBSan runtime before the remaining DSP stress suite could run, so the offline gate remains incomplete. [verification_release.json](verification_release.json) records all suites and [verification_stress_dsp.json](verification_stress_dsp.json) records zero executed instrumented stress cases.
+**32 native Max checks passed** for v0.6.3, including all 18 factory-mode recalls, repeated Pulse gates and nonzero guarded audio from presets 05/08/10/16 without MIDI, manual MIDI/HOLD gates and saved Keys/MIDI recall. **Local macOS offline verification passed 25 of 26 suites**; DSP stress was blocked before execution by the macOS UBSan loader policy. [NATIVE_CHECKS.md](NATIVE_CHECKS.md), [verification_native_ux.json](verification_native_ux.json), [verification_release.json](verification_release.json) and any linked CI run give the exact executed checks, versions and source hashes. Earlier 0.6.2 results establish only their recorded build.
 
-The recorded checks do not establish listening quality, third-party model audio, complete visual quality, real-time CPU stability, ES-8 hardware behavior or concurrent production instances. Earlier fix4/Drone reports and [FIX4_NOTES.md](FIX4_NOTES.md) remain historical evidence for their recorded versions and hashes.
+Captured guarded output with a zero-gain speaker route establishes signal flow within the recorded fixture. Listening quality, third-party model audio, complete visual quality, real-time CPU stability, ES-8 hardware behavior and concurrent production instances require separate evidence. Earlier fix4/Drone reports and [FIX4_NOTES.md](FIX4_NOTES.md) remain historical evidence for their recorded versions and hashes.

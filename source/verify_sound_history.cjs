@@ -29,12 +29,12 @@ check('Queued source-method edits and engine tabs are reversible without editing
     h.c.page(0);h.flush();assert.equal(h.values.engine,0);assert.equal(h.c.soundUndoStack.length,1);
     h.c.undo_sound();h.flush();assert.equal(h.values.engine,2);
 });
-check('Factory and saved-sound commits establish a fresh baseline, retaining all Drone factory defaults',()=>{
+check('Factory and saved-sound commits establish a fresh baseline and retain their own articulation',()=>{
     const h=setup();h.named.x_a_fold.message('float',.6);h.flush();h.c.factory(4);h.flush();
-    assert.equal(h.values.mode,0);assert.equal(h.c.soundUndoStack.length,0);assert.equal(h.c.soundRedoStack.length,0);
+    assert.equal(h.values.mode,2);assert.equal(h.c.soundUndoStack.length,0);assert.equal(h.c.soundRedoStack.length,0);
     h.named.c_index.message('float',.5);h.flush();h.c.undo_sound();h.flush();assert.equal(h.values.c_index,.08);
-    const document=h.document();document.parameters.mode=2;document.parameters.c_index=.33;h.loadDocument(document);h.flush();
-    assert.equal(h.values.mode,2);assert.equal(h.c.soundUndoStack.length,0);h.c.undo_sound();h.flush();assert.equal(h.values.c_index,.33);
+    const document=h.document();document.parameters.mode=1;document.parameters.c_index=.33;h.loadDocument(document);h.flush();
+    assert.equal(h.values.mode,1);assert.equal(h.c.soundUndoStack.length,0);h.c.undo_sound();h.flush();assert.equal(h.values.mode,1);assert.equal(h.values.c_index,.33);
 });
 check('Performed MIDI and material bookkeeping do not create sound Undo entries; manual note edits do',()=>{
     const h=setup();h.c.midi(72,100,1);h.c.midi(72,0,1);h.c.material_param('x_a_spectral_store',3);h.flush();assert.equal(h.c.soundUndoStack.length,0);

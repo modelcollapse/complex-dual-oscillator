@@ -80,7 +80,7 @@ def main():
         ('material and recording stress', ['node', 'source/stress_materials.cjs'], None),
     ]
     start = time.perf_counter()
-    report = {'status': 'running', 'version': '0.6.2',
+    report = {'status': 'running', 'version': '0.6.3',
               'scope': 'Offline numerical references, deterministic Max API mocks and serialized graph audits.',
               'native_max_executed': False, 'native_externals_executed': False,
               'hardware_tested': False, 'realtime_cpu_tested': False,

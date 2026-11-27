@@ -12,8 +12,8 @@ import zipfile
 from verify_all import bundle_check, source_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.6.2'
-STEM = 'Complex_Dual_Oscillator_v0_6_2'
+VERSION = '0.6.3'
+STEM = 'Complex_Dual_Oscillator_v0_6_3'
 
 
 def digest(data):
@@ -45,7 +45,7 @@ def native_evidence():
 def offline_evidence(report, allow_environment_blocked, native):
     suites = report.get('suites', [])
     passed = [suite for suite in suites if suite.get('status') == 'passed' and suite.get('exit_code') == 0]
-    assert report.get('version') == VERSION and len(suites) == 26, 'Expected the complete v0.6.2 26-suite run.'
+    assert report.get('version') == VERSION and len(suites) == 26, 'Expected the complete v0.6.3 26-suite run.'
     if report.get('status') == 'passed':
         assert len(passed) == len(suites), 'A passed gate contains an incomplete suite.'
         return {'status': 'passed', 'passed': len(passed), 'total': len(suites), 'environment_blocked': []}

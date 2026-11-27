@@ -501,7 +501,8 @@ function refreshControlContext() {
     uiHint('plaits_decay_note', decayHelp);
 
     uiBoxActive('pulse_rate', mode === 2);
-    uiLabel('pulse_rate_note', mode === 2 ? 'Pulse clock active' : 'Pulse mode only');
+    uiLabel('pulse_rate_note', mode === 2 ? 'Pulse clock active' : mode === 1 ? 'MIDI / HOLD / HIT' : 'Sustained tone');
+    uiHint('mode', 'Drone sustains continuously. Pulse repeats automatically at Pulse Hz. Keys / MIDI follows played notes or HOLD; HIT auditions one note.');
     uiHint('pulse_rate', mode === 2 ? 'Shared Pulse clock, 0.1–8 Hz, with a 25% high gate.' : 'Inactive outside Pulse mode; the saved clock rate is retained.');
 }
 

@@ -1,3 +1,11 @@
+# Changes in v0.6.3
+
+- Replaced the blanket Drone factory setting with 14 Drone and four Pulse presets. FM envelope recalls 2 Hz; Plaits string + resonator 1.2 Hz; Plaits percussion pair 2.2 Hz; Scanned string 0.8 Hz.
+- Kept 04 Sync and pulse and 09 Speech + ring in Drone. The former's “pulse” refers to its oscillator waveform rather than the automatic trigger clock.
+- Clarified Drone, Pulse and Keys/MIDI guidance. No factory preset recalls Keys; manually selected modes and modes saved in user sounds, including Keys, remain available.
+- Added native screenshots of all nine Expanded methods plus the Coupled and Plaits / Warps engines, with a linked oscillator-type gallery.
+- Added full factory-mode and saved-user-mode regression expectations. Execution counts and status belong to the matching native/offline reports and CI run; earlier 0.6.2 results are not reused for a changed controller.
+
 # Changes in v0.6.2
 
 - Put Apply, Apply & Listen, reflected Play/Stop, Revert and material Undo/Redo beside wave and partial editing, with local operation feedback and inactive controls while work is pending.

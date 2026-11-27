@@ -210,6 +210,9 @@ test('Schema, defaults and all factories contain valid complete sound states', (
     assert.equal(h.values.master, -18);
     assert.equal(h.values.view, 0);
     for (const name of specification.excluded_from_presets) assert(!(name in h.state()), name);
+    const expectedModes = [0,0,0,0,2,0,0,2,0,2,0,0,0,0,0,2,0,0];
+    assert.deepEqual(specification.factories.map(f => f.values.mode), expectedModes,
+        'Only FM envelope, string/resonator, percussion and Scanned string default to Pulse');
     for (let index = 0; index < specification.factories.length; index++) {
         h.values.play = index % 2;
         h.values.master = -23;
@@ -218,8 +221,8 @@ test('Schema, defaults and all factories contain valid complete sound states', (
         h.c.factory(index);
         h.flush();
         assert.deepEqual(h.state(), plain(h.c.factoryValues(index)));
-        assert.equal(specification.factories[index].values.mode, 0, 'Factory data must explicitly request Drone');
-        assert.equal(h.values.mode, 0, `Factory ${index + 1} must recall in Drone`);
+        assert.equal(specification.factories[index].values.mode, expectedModes[index], 'Each factory explicitly declares its articulation');
+        assert.equal(h.values.mode, expectedModes[index], `Factory ${index + 1} must recall its intended articulation`);
         assert.equal(h.values.play, index % 2);
         assert.equal(h.values.master, -23);
         assert.equal(h.values.view, 1);
@@ -229,14 +232,24 @@ test('Schema, defaults and all factories contain valid complete sound states', (
             if (integer) assert(Number.isInteger(value), key);
         }
     }
+    for (const [index, rate] of [[4,2],[7,1.2],[9,2.2],[15,.8]]) {
+        h.c.factory(index);h.flush();assert.equal(h.values.mode,2);assert.equal(h.values.pulse_rate,rate);
+    }
+    assert.equal(h.c.factoryValues(3).c_wave_b,3,'The Sync and pulse sound retains its pulse waveform');
+    assert.equal(h.c.factoryValues(3).mode,0,'A pulse waveform does not imply clocked articulation');
+    assert.equal(h.c.factoryValues(8).a_model,7,'The sustained speech preset still selects Speech');
+    assert.equal(h.c.factoryValues(8).mode,0,'The continuous speech/ring texture remains Drone');
 });
 
-test('Manual Keys/Pulse selection and loaded user sound modes remain available', () => {
+test('Manual Drone/Keys/Pulse selection and loaded user sound modes remain available', () => {
     const h = instrument().initialize();
-    for (const mode of [1, 2]) {
+    for (const mode of [0, 1, 2]) {
         h.c.factory(4); h.flush();
         h.named.mode.message('int', mode); h.flush();
         assert.equal(h.values.mode, mode, 'Manual mode selection must remain available');
+        assert.equal(h.labels.pulse_rate_note, ['Sustained tone','MIDI / HOLD / HIT','Pulse clock active'][mode],
+            'The visible mode hint must explain how to hear the selected articulation');
+        assert.equal(h.named.pulse_rate.attributes.ignoreclick, mode === 2 ? 0 : 1);
         const document = h.document();
         document.parameters.mode = mode;
         document.scene_a.mode = mode;
@@ -489,7 +502,7 @@ test('Fast preset and morph requests use the latest state without leaving output
     h.c.factory(4);
     h.advance(15);
     assert.equal(h.values.c_env_fm, 0.8, 'A newer preset failed to replace a waiting preset');
-    assert.equal(h.values.mode, 0, 'The newer factory must start in Drone');
+    assert.equal(h.values.mode, 2, 'The newer FM-envelope factory must start in Pulse');
     h.c.factory(3);
     assert.equal(h.values.c_sync, 1, 'A preset during settle should commit while already ducked');
     h.advance(25);

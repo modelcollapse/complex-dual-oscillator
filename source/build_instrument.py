@@ -1,4 +1,4 @@
-"""Build the v0.6.0 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
+"""Build the v0.6.3 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
 import json
 from pathlib import Path
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
@@ -60,7 +60,7 @@ def xfade(a, b, weight):
 
 # Common header and performance controls.
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
-p.label('A + B · sound shaping, articulation and measurement · v0.6.2', 24, 51, 610, 20, 12, MUTED)
+p.label('A + B · sound shaping, articulation and measurement · v0.6.3', 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
 play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='STOP')
 hit = p.button('HIT', 934, 22, 80, 'hit_button')
@@ -74,7 +74,8 @@ save = p.button('SAVE SOUND',296,92,100,'save_button')
 load = p.button('LOAD SOUND',408,92,100,'load_button')
 # Engine buttons are the sole visible selector; retain the numeric preset value.
 controls['engine']=p.box('number',ins=1,outs=2,types=['int','bang'],varname='engine',minimum=0,maximum=2,parameter_enable=0)
-menu('mode',['Drone','Keys','Pulse'],528,94,144)
+hint(menu('mode',['Drone','Keys / MIDI','Pulse'],528,94,144),
+     'Drone sustains continuously. Pulse repeats automatically at PULSE HZ. Keys / MIDI uses MIDI notes, HOLD or HIT.')
 number('note',688,94,72)
 gate_button = p.button('HOLD',772,92,88,'gate',toggle=True,on='RELEASE')
 number('pulse_rate',884,94,80)
@@ -252,7 +253,7 @@ spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='sp
                bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
 status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
 p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
-p.label('v0.6.2 · main controls are live · editors retain drafts and material history',24,880,1236,16,10,MUTED)
+p.label('v0.6.3 · main controls are live · editors retain drafts and material history',24,880,1236,16,10,MUTED)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 

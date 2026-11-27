@@ -5,15 +5,15 @@
   "factories": 18,
   "test_groups": 38,
   "source_sha256": {
-    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
-    "instrument_spec.json": "92e25399fd6c18d91f1cb4dc6e85dee0600aee4b3801f0516821bdef795d8094",
-    "source/validate_controller.cjs": "b7e804b293027a8e30d3ef035d9762469ef601951799bb0cc4883ca2ba734687"
+    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
+    "instrument_spec.json": "a2ac1d04f4975574482cdd022a81001ec810a79dbc032b3c8fb24a9d15e91a20",
+    "source/validate_controller.cjs": "ab542855c7ae2856e425d87523d0d663530adb2c98a950ece647901597bbfc51"
   },
   "tests": [
     "Main launch opens Expanded muted while retained factories and sound defaults stay compatible",
     "Latest live edits and MIDI survive the pending preset/model transition without losing other edits",
     "Schema, defaults and all factories contain valid complete sound states",
-    "Manual Keys/Pulse selection and loaded user sound modes remain available",
+    "Manual Drone/Keys/Pulse selection and loaded user sound modes remain available",
     "MIDI applies note, velocity and gate before retrigger; note-off retains release velocity",
     "Last-note stack restores pitch and velocity across MIDI channels without a stuck gate",
     "Repeated notes, unrelated note-offs, invalid MIDI and extreme pitches have bounded behavior",

@@ -1,6 +1,6 @@
 {
   "format": "dual-oscillator/3",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "startup_factory": 10,
   "schema": {
     "mode": [
@@ -1257,7 +1257,7 @@
         "c_msustain": 0,
         "c_mrelease": 350,
         "c_reset": 1,
-        "mode": 0
+        "mode": 2
       }
     },
     {
@@ -1309,7 +1309,7 @@
     {
       "name": "08  Plaits — string + resonator",
       "values": {
-        "mode": 0,
+        "mode": 2,
         "note": 48,
         "a_model": 11,
         "b_model": 12,
@@ -1359,7 +1359,7 @@
     {
       "name": "10  Plaits — percussion pair",
       "values": {
-        "mode": 0,
+        "mode": 2,
         "note": 36,
         "a_model": 13,
         "b_model": 14,
@@ -1446,7 +1446,7 @@
         "x_a_model": 6,
         "x_b_level": 0,
         "pulse_rate": 0.8,
-        "mode": 0
+        "mode": 2
       }
     },
     {

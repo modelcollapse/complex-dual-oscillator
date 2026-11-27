@@ -1,0 +1,204 @@
+{
+  "version": "0.6.3",
+  "date": "2026-11-27",
+  "capture_method": "Native Max window screenshots captured through cua.getScreenshot(), preserving the original JPEG bytes without cropping, resizing or compositing.",
+  "max_version": "9.2.1 (b6a40ee953d)",
+  "scope": "Nine Expanded oscillator methods, Coupled and Plaits / Warps in factory/demo states. The isolated fixture uses a unique bus namespace, muted speaker routes and shortened window titles. Interface controls and runtime scripts otherwise match the delivered version. No personal sounds or recordings are included.",
+  "fixture_instance_prefix": "ghshots063",
+  "playback_state": "The instrument transport was stopped in all eleven captures.",
+  "global_dsp_note": "Global DSP was on during captures 09\u201311. Its state is not asserted as off for this gallery. Displayed scopes, tuner and meters are interface content and do not establish audio behavior or performance.",
+  "image_dimensions_note": "Native window dimensions differ between captures. Every image retains its original dimensions; captures 09\u201311 use a larger native window.",
+  "runtime_sha256": {
+    "Complex_Dual_Oscillator.maxpat": "437237371712f55b9dc4bce234e4a1ac67959814cd2ef08bec6ce247067fb0b1",
+    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
+    "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
+    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
+    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
+    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3"
+  },
+  "runtime_aliases": {
+    "oscillator_presets.js": "Screenshot_Controller.js",
+    "oscillator_materials_v061.js": "Screenshot_Materials.js",
+    "expanded_ui.js": "Screenshot_Editor_UI.js",
+    "performance_ui.js": "Screenshot_Performance_UI.js"
+  },
+  "images": [
+    {
+      "path": "01-classic.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 539175,
+      "sha256": "fc02720164509d4901743abd523660e5a7485d585240c80abeeea008a1ac32c7",
+      "view": {
+        "name": "Classic",
+        "slug": "01-classic",
+        "factory": 11,
+        "engine": 2,
+        "a_model": 0,
+        "b_model": 0,
+        "playing": 0
+      }
+    },
+    {
+      "path": "02-wavetable.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 570995,
+      "sha256": "e32369113bcf13672f36c40533356e46d20f8ad3f89f7c7eaf64ef92ab51f43f",
+      "view": {
+        "name": "Wavetable",
+        "slug": "02-wavetable",
+        "factory": 11,
+        "engine": 2,
+        "a_model": 1,
+        "b_model": 1,
+        "playing": 0
+      }
+    },
+    {
+      "path": "03-additive.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 570324,
+      "sha256": "4747a610105af2f32a1aaffda5b2411e08c497e94ad33d4fc991070022aaaa4d",
+      "view": {
+        "name": "Additive",
+        "slug": "03-additive",
+        "factory": 12,
+        "engine": 2,
+        "a_model": 2,
+        "b_model": 2,
+        "playing": 0
+      }
+    },
+    {
+      "path": "04-ensemble.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 568116,
+      "sha256": "056eb2132ff13ab13440bb47541c83f87c57b934f523a46531fd4535f398a05b",
+      "view": {
+        "name": "Ensemble",
+        "slug": "04-ensemble",
+        "factory": 13,
+        "engine": 2,
+        "a_model": 3,
+        "b_model": 3,
+        "playing": 0
+      }
+    },
+    {
+      "path": "05-phase-distortion.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 560208,
+      "sha256": "ac4cd54a254e6d0c5ddbdf39e55eaa03ff88d0f981ffc8f6d976dd5871500f54",
+      "view": {
+        "name": "Phase distortion",
+        "slug": "05-phase-distortion",
+        "factory": 14,
+        "engine": 2,
+        "a_model": 4,
+        "b_model": 4,
+        "playing": 0
+      }
+    },
+    {
+      "path": "06-wave-terrain.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 578329,
+      "sha256": "c425b0a6376ed74c4eadd60d2f12c39cda941ce7e3c6f8514275da4194cbbd77",
+      "view": {
+        "name": "Wave terrain",
+        "slug": "06-wave-terrain",
+        "factory": 15,
+        "engine": 2,
+        "a_model": 5,
+        "b_model": 5,
+        "playing": 0
+      }
+    },
+    {
+      "path": "07-scanned.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 594587,
+      "sha256": "cd1f1a912bf946caa5c36fbb0d0984967b08100e6f9c7fa6739a35556b48f5d2",
+      "view": {
+        "name": "Scanned",
+        "slug": "07-scanned",
+        "factory": 16,
+        "engine": 2,
+        "a_model": 6,
+        "b_model": 6,
+        "playing": 0
+      }
+    },
+    {
+      "path": "08-spectral.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 599065,
+      "sha256": "b598a486628e31ad6e0f402467b97bb38c8d7306bfa1abea35ec4fad46e13b1c",
+      "view": {
+        "name": "Spectral",
+        "slug": "08-spectral",
+        "factory": 17,
+        "engine": 2,
+        "a_model": 7,
+        "b_model": 7,
+        "playing": 0
+      }
+    },
+    {
+      "path": "09-granular.jpg",
+      "width": 3456,
+      "height": 2168,
+      "bytes": 659947,
+      "sha256": "4509e70e4e6b1558fa330225bc965e58ef5ca2d22df88ac406383a2391c8923a",
+      "view": {
+        "name": "Granular",
+        "slug": "09-granular",
+        "factory": 18,
+        "engine": 2,
+        "a_model": 8,
+        "b_model": 8,
+        "playing": 0
+      }
+    },
+    {
+      "path": "10-coupled.jpg",
+      "width": 3456,
+      "height": 2168,
+      "bytes": 610459,
+      "sha256": "112494c7dcced35208cbc650a887213f537debe669d2cb3deadffe20075e43a4",
+      "view": {
+        "name": "Coupled",
+        "slug": "10-coupled",
+        "factory": 1,
+        "engine": 0,
+        "a_model": 0,
+        "b_model": 1,
+        "playing": 0
+      }
+    },
+    {
+      "path": "11-plaits-warps.jpg",
+      "width": 3456,
+      "height": 2168,
+      "bytes": 605614,
+      "sha256": "f96623a2a845e91877cda8141272f622310f784e4e67beff8ef23760bfd04b0c",
+      "view": {
+        "name": "Plaits / Warps",
+        "slug": "11-plaits-warps",
+        "factory": 8,
+        "engine": 1,
+        "a_model": 11,
+        "b_model": 12,
+        "playing": 0
+      }
+    }
+  ]
+}

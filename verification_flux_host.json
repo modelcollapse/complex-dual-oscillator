@@ -160,11 +160,11 @@
     "nonoverlapping_foreground_objects": 107
   },
   "input_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "9b1d60b2f45e598dd1a0bca9161a13ac40a2456cf0708527394777748dab3b45",
+    "Complex_Dual_Oscillator.maxpat": "437237371712f55b9dc4bce234e4a1ac67959814cd2ef08bec6ce247067fb0b1",
     "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
-    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87"
+    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0"
   },
   "requires_native_verification": [
     "Gen compilation and external initialization",

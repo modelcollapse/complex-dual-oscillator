@@ -40,5 +40,6 @@
       "bytes": 536770,
       "sha256": "9b41541081466fcfcd27540917d4a12bb0ef385f33cb72e61931a8d188f06b84"
     }
-  ]
+  ],
+  "historical_note": "This manifest records the three original v0.6.2 captures and their original runtime hashes. It is retained as historical evidence, not as a binding to the v0.6.3 runtime. Current v0.6.3 oscillator-type images are recorded separately in types/manifest.json."
 }

@@ -11,7 +11,9 @@ python3 -m pip install -r requirements-test.txt
 python3 source/verify_all.py
 ```
 
-The v0.6.2 runner contains 26 suites, validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual run status, commands, durations and hashes of checked source. This document describes coverage, not a claim that the current full gate has passed. The more detailed `verification_*.json` files retain individual assertions and measurements; controller reports are under `source/`.
+The v0.6.3 runner validates bundled dependency hashes and parses the patch JSON; the actual suite count is recorded by each run. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual run status, commands, durations and hashes of checked source. This document describes coverage, not a claim that the current full gate has passed. The more detailed `verification_*.json` files retain individual assertions and measurements; controller reports are under `source/`.
+
+The recorded v0.6.3 native fixture passed **32 checks**. The local macOS offline run passed **25 of 26 suites**, with DSP stress blocked before execution by the UBSan loader policy. These results and their source hashes are recorded separately in `verification_native_ux.json`, `verification_release.json` and `verification_stress_dsp.json`; a linked CI run may have a different platform and result.
 
 ## What the stress tests cover
 
@@ -26,6 +28,7 @@ The v0.6.2 runner contains 26 suites, validates bundled dependency hashes and pa
 | Materials and recording | WAV sidecars, transaction failures, late decoder completion, timeout isolation, full and short recording, repeated stop/PANIC, and completed-task cleanup. |
 | Material UX | Draft retention by A/B frame/partial; selected Revert; 16-step material Undo/Redo; import policy identity; buffer-write rollback; fresh advancing audio for spectrum capture. |
 | Transport UX | Apply preserves prior state; Apply & Listen starts only after successful completion; Stop/PANIC and newer intents defeat stale resume callbacks. Initialization, host restore and recording never resume. |
+| Factory modes | All 18 recalls: 14 Drone; Pulse for 05 at 2 Hz, 08 at 1.2 Hz, 10 at 2.2 Hz and 16 at 0.8 Hz; no factory Keys; saved user modes remain intact. |
 | Numeric sound history | 32-step history, 250 ms drag coalescing, selective field replay, factory/file/scene baselines, and exclusion of performed MIDI and material bookkeeping. |
 | Host and UI | Serialized signal/control routes, parameter contracts, source-specific captions, all 81 Expanded UI combinations, tuner/meter taps and presentation geometry. |
 
@@ -34,6 +37,8 @@ The DSP stress run renders 10,277,392 samples per output channel in 1,595 calls,
 The original coupled core, CV/trigger conditioning, spectral/sample processing and monitor arithmetic also retain their separate numerical checks. The optional historical zero-CV comparison in `verify_core_cv.py` needs a separate v0.2.1 package and is not part of this self-contained gate.
 
 ## Evidence boundaries
+
+For 0.6.3, factory-mode and saved-user-mode results must come from reports matching the new runtime hashes. Earlier 0.6.2 totals are historical after the preset changes. Read the version, hashes, executed checks and actual status in each report; do not infer that a previous native or CI run covers a changed controller.
 
 The numerical tests mechanically translate the delivered GenExpr into a restricted C++ reference. Controller tests run the delivered JavaScript with deterministic Max API mocks. Graph checks read the actual `.maxpat` JSON. None of these launches Max or its Gen compiler.
 
@@ -79,7 +84,7 @@ This verifies that the checked code has not changed, writes `package_manifest.js
 
 Packaging compares the entire current source-hash map with the verified map, including the dependency manifest, parsed build contract and CI workflow. It also rechecks the bundled third-party hashes. Adding, removing or changing a checked source file requires running the gate again.
 
-On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the remaining suites. Packaging normally requires all 26 to pass. The explicit `python3 source/package_release.py --allow-environment-blocked` exception accepts only that single loader block, exactly 25 other passed suites, matching source hashes and current hash-bound native UX evidence. Its manifest says the offline gate is incomplete and that zero UBSan stress cases ran. It cannot authorize packaging another test failure.
+On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the remaining suites. Packaging normally requires every suite to pass. The explicit `python3 source/package_release.py --allow-environment-blocked` exception accepts only that single loader block with all remaining suites passed, matching source hashes and current hash-bound native UX evidence. Its manifest says the offline gate is incomplete and that zero UBSan stress cases ran. It cannot authorize packaging another test failure.
 
 `verification_native_ux.json`, when supplied, binds the native fixture's tested runtime copies to delivered hashes. The manifest imports its precise scope and check count. Captured guarded output with a zero-gain speaker route is evidence of native signal flow, not perceptual listening, plugin-model coverage, hardware validation or visual-layout review. Earlier fix4/drone reports remain historical evidence for their recorded hashes.
 
@@ -87,7 +92,7 @@ On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` 
 
 1. Extract the full package and open `Complex_Dual_Oscillator.maxpat`. Check the Max Console for missing objects and compilation errors.
 2. Select your audio device. Startup is Expanded, the wavetable/sine sound, PLAY off and master at −18 dB. Wait for initialization, then press PLAY.
-3. Try all source methods, their direct editor buttons and the three engine buttons. Confirm visible captions match the selected method and the main tuner/meters respond.
+3. Recall all 18 factory presets and compare with the [factory-mode table](README.md#starting-sounds): 14 Drone, plus Pulse for 05 at 2 Hz, 08 at 1.2 Hz, 10 at 2.2 Hz and 16 at 0.8 Hz. Check that 04 Sync and pulse and 09 Speech + ring stay in Drone. Select Keys/MIDI manually, test notes and HOLD/HIT, save that user sound and reload it; its mode must remain Keys. Then try every source method, direct editor button and engine button, checking the visible captions and main tuner/meters.
 4. Choose Clean coupled pair, set NOTE to 69 and tuner Source A. At A4 reference 440 Hz, check the measured source near 440 Hz/A4 and zero cents.
 5. Make rapid A/B method changes and play MIDI through a preset transition. Confirm the most recent accepted edits and held pitch survive.
 6. Draw a wave and edit a partial. Navigate A/B, frames and rows before applying; confirm drafts survive. Apply from playing and stopped states, then Apply & Listen. Stop or PANIC while updating; confirm playback stays stopped. Compare the edited frame with the reported scan position.

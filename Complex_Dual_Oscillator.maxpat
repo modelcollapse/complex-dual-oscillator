@@ -88,7 +88,7 @@
             610.0,
             20.0
           ],
-          "text": "A + B \u00b7 sound shaping, articulation and measurement \u00b7 v0.6.2",
+          "text": "A + B \u00b7 sound shaping, articulation and measurement \u00b7 v0.6.3",
           "presentation": 1,
           "presentation_rect": [
             24.0,
@@ -807,7 +807,7 @@
           "items": [
             "Drone",
             ",",
-            "Keys",
+            "Keys / MIDI",
             ",",
             "Pulse"
           ],
@@ -843,7 +843,9 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hint": "Drone sustains continuously. Pulse repeats automatically at PULSE HZ. Keys / MIDI uses MIDI notes, HOLD or HIT.",
+          "annotation": "Drone sustains continuously. Pulse repeats automatically at PULSE HZ. Keys / MIDI uses MIDI notes, HOLD or HIT."
         }
       },
       {
@@ -12885,7 +12887,7 @@
             1236.0,
             16.0
           ],
-          "text": "v0.6.2 \u00b7 main controls are live \u00b7 editors retain drafts and material history",
+          "text": "v0.6.3 \u00b7 main controls are live \u00b7 editors retain drafts and material history",
           "presentation": 1,
           "presentation_rect": [
             24.0,

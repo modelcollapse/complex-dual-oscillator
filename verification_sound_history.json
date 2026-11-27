@@ -5,7 +5,7 @@
     "A same-control drag becomes one reversible sound edit after 250 ms",
     "Different controls form separate edits and a new edit clears the redo branch",
     "Queued source-method edits and engine tabs are reversible without editing material banks",
-    "Factory and saved-sound commits establish a fresh baseline, retaining all Drone factory defaults",
+    "Factory and saved-sound commits establish a fresh baseline and retain their own articulation",
     "Performed MIDI and material bookkeeping do not create sound Undo entries; manual note edits do",
     "Performance and material bookkeeping during a drag or pending method change stay outside its delta",
     "Sound Undo cancels pending listening and never invokes material replacement or clears a draft",
@@ -13,8 +13,8 @@
     "History stacks move only after a replay has successfully committed"
   ],
   "source_sha256": {
-    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
-    "source/controller_body.js": "a2054f7b8ca91ff253ccbc55203abfd60af76ed53074d4e25d036b08aa52e45f",
-    "source/verify_sound_history.cjs": "9b2ebf8c02123e4d17b9dfc3d48e2785d66b7e0f66a65c9c756a16f9243d7431"
+    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
+    "source/controller_body.js": "163171601fd57389952907265847c421dfbd49a5f12f9772ac6dacf838570966",
+    "source/verify_sound_history.cjs": "19117fd710601666ed86d24b449c3f6a772434b4cb1fa41c26ef1ea763df786f"
   }
 }

@@ -2,15 +2,19 @@
 
 A Max/MSP instrument with three selectable engines: a coupled oscillator core, two Plaits sources with Warps, and an independently selectable nine-method A/B synthesis section. The Expanded playing controls, shared amplitude envelope, measured tuner and stereo output meters are on the main screen. The FLUX/ES-8 connection is optional.
 
-**Version 0.6.2** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.6.2/Complex_Dual_Oscillator_v0_6_2.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
+**Version 0.6.3** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.6.3/Complex_Dual_Oscillator_v0_6_3.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
-![Expanded A/B playing surface in native Max](media/images/screenshots/01-main-expanded.jpg)
+![Wavetable A/B playing surface in native Max](media/images/screenshots/types/02-wavetable.jpg)
 
-*Native Max screenshot of the Expanded A/B playing surface in a factory/demo state.*
+*Native Max screenshot of the v0.6.3 Wavetable A/B playing surface in a factory/demo state.*
 
 ## Native interface screenshots
+
+The [oscillator type gallery](media/images/screenshots/OSCILLATOR_TYPES.md) contains current v0.6.3 views. The two editing-workflow captures below are retained from v0.6.2; their footer identifies that version.
+
+[**Browse all oscillator types →**](media/images/screenshots/OSCILLATOR_TYPES.md) — native views of all nine Expanded methods, plus the Coupled and Plaits / Warps engines.
 
 ![Wavetable and partial editing in native Max](media/images/screenshots/02-wavetable-editor.jpg)
 
@@ -19,6 +23,15 @@ Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Deskto
 ![Audio and spectral workspace in native Max](media/images/screenshots/03-audio-spectra.jpg)
 
 *Audio/Spectra provides local loading, recording, playback and spectral-capture controls. These captures use factory/demo material. Screenshots show the interface; audio behavior and test limits are documented separately.*
+
+<details>
+<summary>Earlier main-screen capture — v0.6.2</summary>
+
+![Earlier v0.6.2 Expanded playing surface in native Max](media/images/screenshots/01-main-expanded.jpg)
+
+*Retained factory/demo capture from v0.6.2. The current v0.6.3 oscillator views are in the gallery above.*
+
+</details>
 
 <details>
 <summary>Generated layout illustrations</summary>
@@ -37,9 +50,15 @@ These additional views are illustrations generated from the 0.6.2 patch data, wi
 
 [Listen to the nine method examples](media/audio/README.md). Each short clip demonstrates an Expanded method using the delivered Gen equations and original factory material. The clips are offline reference renders with fixed attenuation and fades; they are not recordings from native Max. No reverb, mastering or external sound libraries are used. The example notes include the exact settings, automation and measured levels.
 
-The audio examples and their original source-hash manifest are retained historical DSP reference renders. They do not demonstrate the 0.6.2 editing workflow or constitute current native UX evidence.
+The audio examples and their original source-hash manifest are retained historical DSP reference renders. They do not demonstrate the current editing workflow or constitute current native UX evidence.
 
 Start with [Classic dual FM](media/audio/01_classic_dual_fm.mp3), [Wavetable scan](media/audio/02_wavetable_scan.mp3), or [Granular](media/audio/09_granular_factory_source.mp3). Each clip is eight seconds; the full set covers 72 seconds at 48 kHz stereo, encoded as 256 kbps MP3.
+
+## What changed in 0.6.3
+
+- Factory sounds now recall **14 Drone** and **4 Pulse** modes: FM envelope, string + resonator, percussion pair and scanned string retrigger automatically at their intended rates.
+- Added clear Drone, Pulse and Keys/MIDI guidance while preserving the mode stored in loaded user sounds, including Keys.
+- Added native screenshots of all nine Expanded oscillator methods plus Coupled and Plaits / Warps in the [oscillator type gallery](media/images/screenshots/OSCILLATOR_TYPES.md).
 
 ## What changed in 0.6.2
 
@@ -48,7 +67,7 @@ Start with [Classic dual FM](media/audio/01_classic_dual_fm.mp3), [Wavetable sca
 - Retained unfinished waveform and partial edits by oscillator and frame/row while navigating or changing other material.
 - Added 16-step material Undo/Redo and a separate 32-step numeric sound history, with knob drags grouped into one sound change.
 - Clarified Plaits' built-in wavetable banks, Expanded's editable frames, and the difference between the frame being edited and the audible scan position.
-- Made all 18 factory presets open in Drone while retaining manual Keys/Pulse and the mode saved in user sounds.
+- Made all 18 factory presets open in Drone in 0.6.2. Version 0.6.3 replaces that blanket default with the per-preset modes below while preserving loaded user modes.
 - Fixed large sound JSON truncation and fresh audio loads that retained a one-millisecond staging buffer, including saved WAV sidecar restoration.
 
 The saved sound identifier remains `dual-oscillator/3` for compatibility. The methods are original implementations and credited Mutable Instruments ports; this project does not claim measured emulation of individual Eurorack modules.
@@ -78,7 +97,7 @@ The source editors retain their detailed pages, but opening them no longer requi
 4. The patch opens to **EXPANDED**, with **11 Editable wavetable + sine** selected. Wait for material initialization, then press **PLAY**. It starts muted at −18 dB.
 5. Choose the method on either oscillator card and adjust its controls directly. Tuning and levels are below the playing surface. Click **EDIT WAVES**, **EDIT PARTIALS**, **EDIT VOICES**, **EXCITATION AUDIO**, **AUDIO / CAPTURE** or **LOAD / RECORD** when the selected method needs material editing.
 
-Version 0.6.2 passed **25 native Max checks**, including editing, playback intent, Undo/Redo and fresh audio-file restoration. **25 of 26 offline suites passed**; macOS blocked the UBSan runtime before the remaining DSP stress suite could run. The native fixture captured guarded output with its speaker route muted. Listening quality, third-party model audio, complete visual quality, real-time CPU stability and ES-8 hardware behavior remain outside that evidence. See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [TESTING.md](TESTING.md) for the reports and scope.
+Version 0.6.3 passed **32 native Max checks**, including all 18 factory-mode recalls, repeated Pulse gates and nonzero guarded audio for presets 05/08/10/16 without MIDI, manual MIDI/HOLD gates and saved Keys/MIDI recall. **Local macOS offline verification passed 25 of 26 suites**; macOS blocked the UBSan runtime before DSP stress could execute. The [native report](verification_native_ux.json), [offline report](verification_release.json) and any linked CI run give their exact source hashes and scope. Earlier 0.6.2 results remain historical. Listening quality, real-time CPU stability and ES-8 hardware behavior require separate evidence; screenshots show interface states. See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [TESTING.md](TESTING.md).
 
 ## Check pitch and output level
 
@@ -176,18 +195,38 @@ For granular playback, **Source root MIDI** is the keyboard note that reproduces
 
 ## Starting sounds
 
-All 18 factory presets start in **Drone**. You can select Keys or Pulse afterward; loaded user sounds retain their saved mode. The Expanded starting sounds are:
+Factory recall selects the play mode that suits each sound: **14 Drone presets and 4 Pulse presets**. No factory preset starts in Keys mode. Startup remains **11 Editable wavetable + sine**, in Drone with playback stopped.
 
-11. Editable wavetable + sine
-12. Additive spectrum
-13. Eight-voice ensemble
-14. Phase distortion + FM
-15. Wave terrain
-16. Scanned string
-17. Spectral capture
-18. Recorded grains
+| Play mode | How it plays |
+|---|---|
+| **Drone** | Sustains continuously while PLAY is on. Use it for continuous oscillators, scanning and evolving textures. |
+| **Pulse** | Retriggers automatically at **PULSE Hz** while PLAY is on. The four Pulse presets below recall their own rates. |
+| **Keys / MIDI** | Responds to incoming MIDI notes or the manual HOLD/HIT controls. Select it manually when you want performed articulation. |
 
-These presets are parameter starting points; their listening quality has not been assessed. Factory selection sets controls while retaining your current editable material. It does not silently overwrite your imported waves or recordings.
+Loaded user sounds retain their saved mode, including Keys. Selecting a factory preset recalls that factory's mode; afterward you can choose another mode manually. The word “pulse” in **04 Sync and pulse** describes the oscillator waveform, so that preset stays in Drone. **09 Speech + ring** also stays in Drone.
+
+| Preset | Factory sound | Play mode | Pulse Hz |
+|---|---|---|---|
+| 01 | Clean coupled pair | Drone | — |
+| 02 | Through-zero pair | Drone | — |
+| 03 | Phase and fold | Drone | — |
+| 04 | Sync and pulse | Drone | — |
+| 05 | FM envelope | **Pulse** | **2** |
+| 06 | Slow stereo folds | Drone | — |
+| 07 | Plaits — wavetable motion | Drone | — |
+| 08 | Plaits — string + resonator | **Pulse** | **1.2** |
+| 09 | Plaits — speech + ring | Drone | — |
+| 10 | Plaits — percussion pair | **Pulse** | **2.2** |
+| 11 | Editable wavetable + sine | Drone | — |
+| 12 | Additive spectrum | Drone | — |
+| 13 | Eight-voice ensemble | Drone | — |
+| 14 | Phase distortion + FM | Drone | — |
+| 15 | Wave terrain | Drone | — |
+| 16 | Scanned string | **Pulse** | **0.8** |
+| 17 | Spectral capture | Drone | — |
+| 18 | Recorded grains | Drone | — |
+
+These presets are parameter starting points; their listening quality requires auditioning. Factory selection retains your current editable material and imported waves or recordings.
 
 ## Save sounds and scenes
 
