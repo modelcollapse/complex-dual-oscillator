@@ -36,7 +36,7 @@
       "name": "Native edited waveform reaches guarded audio output",
       "passed": true,
       "details": {
-        "peak": 0.03447805345058441
+        "peak": 0.037052929401397705
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "Native Save Sound writes a complete material document beyond the Max string limit",
       "passed": true,
       "details": {
-        "bytes": 1114953
+        "bytes": 1117724
       }
     },
     {
@@ -168,7 +168,7 @@
         "pulse_hz": 2,
         "gate_edges": 5,
         "high_fraction": 0.23674242424242425,
-        "audio_peak": 0.024096231907606125
+        "audio_peak": 0.0243717972189188
       }
     },
     {
@@ -177,9 +177,9 @@
       "details": {
         "preset": 8,
         "pulse_hz": 1.2,
-        "gate_edges": 3,
-        "high_fraction": 0.23674242424242425,
-        "audio_peak": 0.020694609731435776
+        "gate_edges": 4,
+        "high_fraction": 0.2820943813131313,
+        "audio_peak": 0.025307459756731987
       }
     },
     {
@@ -189,8 +189,8 @@
         "preset": 10,
         "pulse_hz": 2.2,
         "gate_edges": 6,
-        "high_fraction": 0.22805397727272728,
-        "audio_peak": 0.023701103404164314
+        "high_fraction": 0.23604797979797978,
+        "audio_peak": 0.019127683714032173
       }
     },
     {
@@ -200,8 +200,8 @@
         "preset": 16,
         "pulse_hz": 0.8,
         "gate_edges": 3,
-        "high_fraction": 0.24461805555555555,
-        "audio_peak": 0.012886016629636288
+        "high_fraction": 0.2865056818181818,
+        "audio_peak": 0.009596546180546284
       }
     },
     {
@@ -213,10 +213,133 @@
       "name": "Native saved user sound retains Keys MIDI rather than adopting a factory mode",
       "passed": true,
       "details": null
+    },
+    {
+      "name": "Native existing factories keep all eight new routes off",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native Global Motion query reflects authoritative settings without starting playback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native panel accepts multiple destinations and separate signed percentage amounts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native DSP modulation leaves saved base knobs unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native shared LFO waveform 0 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 0,
+        "max_error": 1.8146614777503345e-07
+      }
+    },
+    {
+      "name": "Native shared LFO waveform 1 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 1,
+        "max_error": 1.1920928955078125e-07
+      }
+    },
+    {
+      "name": "Native shared LFO waveform 2 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 2,
+        "max_error": 5.960464477539063e-08
+      }
+    },
+    {
+      "name": "Native shared LFO waveform 3 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 3,
+        "max_error": 5.960464477539063e-08
+      }
+    },
+    {
+      "name": "Native shared LFO waveform 4 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 4,
+        "max_error": 0
+      }
+    },
+    {
+      "name": "Native shared LFO waveform 5 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 5,
+        "max_error": 0
+      }
+    },
+    {
+      "name": "Native tempo sync runs quarter-note cycles at 120 BPM",
+      "passed": true,
+      "details": {
+        "measured_hz": 1.9999999788971734
+      }
+    },
+    {
+      "name": "Native meters reflect actual shared DSP phase and output",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native engine 0 produces guarded audio with simultaneous shared LFO routes",
+      "passed": true,
+      "details": {
+        "engine": 0,
+        "peak": 0.030420145019888878
+      }
+    },
+    {
+      "name": "Native engine 1 produces guarded audio with simultaneous shared LFO routes",
+      "passed": true,
+      "details": {
+        "engine": 1,
+        "peak": 0.02680295519530773
+      }
+    },
+    {
+      "name": "Native engine 2 produces guarded audio with simultaneous shared LFO routes",
+      "passed": true,
+      "details": {
+        "engine": 2,
+        "peak": 0.0392056368291378
+      }
+    },
+    {
+      "name": "Native v4 Save Load preserves the full route matrix and separate amounts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native v3 user sound imports with its saved Keys mode and all new routes disabled",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native starter bank exposes eight distinct editable frames on both sides",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native thumbnail selection preserves unfinished edits and audible base position",
+      "passed": true,
+      "details": null
     }
   ],
-  "live_snapshot": null,
-  "instance_prefix": "uxcheck063r4",
+  "instance_prefix": "uxcheck070r3",
   "isolated": true,
   "window_location": [
     100,
@@ -224,32 +347,80 @@
     1448,
     1101
   ],
-  "started_at": 1795806317372,
-  "step": 16,
-  "finished_at": 1795806351657,
-  "version": "0.6.3",
+  "started_at": 1795808522145,
+  "step": 22,
+  "finished_at": 1795808594181,
+  "version": "0.7.0",
   "date": "2026-11-27",
   "max_version": "9.2.1 (b6a40ee953d)",
-  "scope": "32 native Max checks in an isolated full-host fixture using byte-identical runtime scripts and real button/message routes. Includes the editing/recovery/save/load checks, all 18 factory mode recalls, repeated native Pulse gates and nonzero guarded audio for presets 05/08/10/16 without MIDI, manual MIDI/HOLD gates and saved Keys/MIDI recall. Speaker routes were multiplied by zero; this is not perceptual listening, long-duration CPU/hardware testing, or a multi-instance production claim.",
   "native_ui_rendered": true,
   "speakers_muted": true,
   "native_output_audio_captured": true,
+  "scope": "51 automated native Max checks in an isolated full-host fixture, plus five separately recorded visual UI checks. Runtime scripts and Gen code are byte-identical under unique test filenames. Checks include editing/history/drafts/large save-load, all 18 factory modes, four Pulse voices, Keys/MIDI, multiple shared LFO routes and signed amounts, all six recorded DSP waveforms and phases, 120-BPM quarter-note timing, current/legacy sound imports and nonzero guarded audio from all three engines. Speaker routes were multiplied by zero. This is not perceptual listening, long-duration CPU/hardware testing, DAW tempo synchronization, or a multi-instance production claim.",
+  "instance_isolation_scope": "Test-only prefix uxcheck070r3. Production uses one active top-level instrument at a time.",
+  "initial_and_final_global_dsp_state": "Off; temporary native test/screenshot playback was restored to stopped with global DSP off.",
+  "automatic_checks_passed": 51,
   "source_sha256": {
-    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
-    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
-    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
-    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
-    "expanded_core_v061.gendsp": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350",
-    "expanded_core_v061.genexpr": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c",
-    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
+    "Complex_Dual_Oscillator.maxpat": "8d4f38d26bf5126fcb1c37e03e94721c1acc5d2e4bbc6c871dfee48125cff5ec",
+    "oscillator_presets.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
+    "Expanded_Oscillators_v061.maxpat": "680fca33b758dffdca6dd0e0cc43a428fc3a3796e99534877283e4122ce5159f",
+    "expanded_ui.js": "13e2424aa6e21da9666b16e79bc879b9adea1e32a2256e4df5355bdd3f894151",
+    "oscillator_materials_v061.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
     "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
-    "Complex_Dual_Oscillator.maxpat": "437237371712f55b9dc4bce234e4a1ac67959814cd2ef08bec6ce247067fb0b1"
+    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
+    "complex_voice.maxpat": "7fd86f9e69c64696e910552e1c1f7314388aa1d99487b5d9477dcfea11f317c5",
+    "coupled_core.gendsp": "8092bfbb3418a58b76ae0fc2016c4f996ae3ae23f0dbc55bb70762f627de6833",
+    "coupled_core.genexpr": "8405faddf81410f3c6ef1ca3a3d34ed88fc135dd62236a0ac188d6491b3dd94c",
+    "expanded_core_v061.gendsp": "e35b502f26b55cdd7811ae49d594e3efb056ab1599adf9057771d52e1fe12d90",
+    "expanded_core_v061.genexpr": "77a7c7e494e9cc86684b5dbafb3ee52e3845e5c1f126b3c97dad675c66f64080",
+    "Global_Motion.maxpat": "1c177481b3e2c32368ca1e1b2c835786f25e6bc8074ad472354f0c1a3b1e9002",
+    "global_motion_ui.js": "43860c67989ed33f97090c089303ed6d1ec0fa1ada7129a75d3d6f537ba21a81",
+    "global_motion_meter.js": "9085875f4755e9623f82d2ecf653ac90b50e0d81ee34ecf160454d5a95bdf451",
+    "global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d",
+    "global_lfo.genexpr": "67de86ba9aa367b803840b3f5072fe7b2d431d5dcf6479579bb67174a2d0352e",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+    "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9"
   },
-  "instance_isolation_scope": "Test-only prefix uxcheck063r4; production requires one active top-level instrument copy at a time.",
   "fixture_runtime_sha256": {
-    "Native_063_Controller.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
-    "Native_063_Materials.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
-    "Native_063_Expanded_UI.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
-    "Native_063_Performance_UI.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3"
-  }
+    "Native_070_Controller.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
+    "Native_070_Materials.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
+    "Native_070_Expanded_UI.js": "13e2424aa6e21da9666b16e79bc879b9adea1e32a2256e4df5355bdd3f894151",
+    "Native_070_Performance_UI.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
+    "Native_070_Motion_UI.js": "43860c67989ed33f97090c089303ed6d1ec0fa1ada7129a75d3d6f537ba21a81",
+    "Native_070_meter.js": "9085875f4755e9623f82d2ecf653ac90b50e0d81ee34ecf160454d5a95bdf451",
+    "Native_070_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "Native_070_coupled_core.gendsp": "8092bfbb3418a58b76ae0fc2016c4f996ae3ae23f0dbc55bb70762f627de6833",
+    "Native_070_expanded_core.gendsp": "e35b502f26b55cdd7811ae49d594e3efb056ab1599adf9057771d52e1fe12d90",
+    "Native_070_global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d"
+  },
+  "fixture_main_sha256": "46dbb4df218d3cc82e5bf34517f1c6738d63ba19d432ef0e4a63d1809086bf69",
+  "visual_checks": [
+    {
+      "name": "Clicking a starter thumbnail selects frame 3 and its displayed waveform, with base scan 0.0 and playback stopped",
+      "passed": true,
+      "method": "Observed native CUA click and rendered editor"
+    },
+    {
+      "name": "The always-visible Global Motion button opens the new native workspace",
+      "passed": true,
+      "method": "Observed native CUA click and rendered workspace"
+    },
+    {
+      "name": "Three actual UI routes accept independent +25%, -20%, +10% amounts with LFO 1 and LFO 2 sources and correct active status",
+      "passed": true,
+      "method": "Native menu keyboard selection and number entry; visible accepted values"
+    },
+    {
+      "name": "LFO 2 Triangle and Tempo sync select the quarter-note division at 120 BPM and retain the disabled free Hz value",
+      "passed": true,
+      "method": "Native UI selection and rendered state"
+    },
+    {
+      "name": "Global Motion Play and Stop reflect Playing/Stopped; temporary DSP was turned off and all test windows closed while the user document remained open",
+      "passed": true,
+      "method": "Native UI controls and final window/state observation"
+    }
+  ],
+  "visual_checks_passed": 5
 }

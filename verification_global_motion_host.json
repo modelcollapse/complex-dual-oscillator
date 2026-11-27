@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "scope": "Serialized Max cords, saved schema/catalog, UI proxy and transport routes, actual audio-engine value/phase snapshot meters, stored-base separation and presentation bounds; not native Max or perceptual verification.",
+  "native_max_executed": false,
+  "gen_compiler_executed": false,
+  "patches": [
+    {
+      "file": "Global_Motion.maxpat",
+      "boxes": 128,
+      "connections": 80,
+      "named_objects": 67
+    },
+    {
+      "file": "global_lfo.gendsp",
+      "boxes": 6,
+      "connections": 5,
+      "named_objects": 0
+    }
+  ],
+  "saved_global_parameters": 35,
+  "independent_routes": 8,
+  "continuous_destinations": 132,
+  "shared_audio_lfo_inputs_checked": 2,
+  "rising_edge_control_boundary_checked": true,
+  "signal_only_msp_graph_acyclic": true,
+  "direct_trigger_cycle_regression_rejected": true,
+  "actual_dsp_value_and_phase_meters_checked": 2,
+  "ui_dsp_objects": 0,
+  "no_signal_feedback_into_stored_base_controls": true,
+  "all_ui_parameters_reach_parent": true,
+  "all_visible_foreground_rectangles_nonoverlapping": true,
+  "source_sha256": {
+    "Complex_Dual_Oscillator.maxpat": "8d4f38d26bf5126fcb1c37e03e94721c1acc5d2e4bbc6c871dfee48125cff5ec",
+    "Global_Motion.maxpat": "1c177481b3e2c32368ca1e1b2c835786f25e6bc8074ad472354f0c1a3b1e9002",
+    "global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d",
+    "global_lfo.genexpr": "67de86ba9aa367b803840b3f5072fe7b2d431d5dcf6479579bb67174a2d0352e",
+    "global_motion_ui.js": "43860c67989ed33f97090c089303ed6d1ec0fa1ada7129a75d3d6f537ba21a81",
+    "global_motion_meter.js": "9085875f4755e9623f82d2ecf653ac90b50e0d81ee34ecf160454d5a95bdf451",
+    "source/global_motion_spec.json": "fc318cc06b277a051496f31b77fc65351a69d59aadec3e93b1fcc3432352957c"
+  }
+}

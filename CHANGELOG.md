@@ -1,3 +1,13 @@
+# Changes in v0.7.0
+
+- Added two shared LFOs and eight independently assigned routing rows across 132 musical destinations. Each row chooses its source, target and signed amount, while the saved base controls remain editable.
+- Added six waveforms, Free Hz and saved-BPM Tempo sync with nine divisions, optional note/HIT/Pulse restart, and read-only output/phase meters driven by actual audio snapshots.
+- Added the Global Motion workspace with local authoritative Play/Stop, HIT and Panic, contextual inactive-route explanations and saved settings that survive engine/method changes.
+- Made the eight starter waves on each side visible through waveform thumbnails. The strip reflects current custom banks and unfinished drafts, pages banks of up to 32 frames and selects editing frames without moving the audible scan or discarding drafts.
+- Added `dual-oscillator/4` with 231 numeric parameters, including 35 new shared-modulation settings. Versions 1–3 import with disabled new routes; version 3 still validates all 196 original fields in the current sound and scenes. Factories retain their v0.6.3 articulation and start with global routes Off.
+- Extended sound Undo/Redo, scene capture/morphing and latest-edit handling to shared modulation. Added four new offline suites for global arithmetic, host graph, controller and UI, bringing the release gate to 30 suites.
+- Added current main, Global Motion and thumbnail screenshots. Earlier oscillator-type and editing-workflow captures keep their v0.6.3/v0.6.2 labels. Executed native/offline results belong to their matching source hashes and reports.
+
 # Changes in v0.6.3
 
 - Replaced the blanket Drone factory setting with 14 Drone and four Pulse presets. FM envelope recalls 2 Hz; Plaits string + resonator 1.2 Hz; Plaits percussion pair 2.2 Hz; Scanned string 0.8 Hz.

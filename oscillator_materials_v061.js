@@ -25,6 +25,7 @@ var waveDrafts = {}, partialDrafts = {}, undoStates = [], redoStates = [];
 var HISTORY_LIMIT = 16;
 var shownWaveKey = null, shownPartialKey = null, shownWave = null, shownPartial = null;
 var audioClock = -1, audioClockAt = 0, audioRate = 0;
+var starterFrames = null, starterBankCache = [null,null];
 
 function audio_clock(clock,rate) {
     clock=Number(clock);rate=Number(rate);
@@ -50,6 +51,30 @@ function draftLabels() {
     assets.wave_dirty=waveDirty;assets.partial_dirty=partialDirty;
     outlet(2,'history',undoStates.length,redoStates.length);
     outlet(2,'draft',waveDirty,partialDirty);
+    refreshThumbnails();
+}
+function starterBank(side) {
+    var cached=starterBankCache[selectedSide];
+    if(cached&&cached.frames===side.frames)return cached.matches;
+    var matches=!!starterFrames&&side.frames.length===starterFrames.length;
+    for(var i=0;matches&&i<side.frames.length;i++)matches=sameValues(side.frames[i],starterFrames[i]);
+    starterBankCache[selectedSide]={frames:side.frames,matches:matches};return matches;
+}
+function refreshThumbnails() {
+    if(!material)return;
+    var o=null;try{o=host.patcher.getnamed('wave_bank_thumbnails');}catch(ignored){}
+    if(!o)return;
+    var side=material.sides[selectedSide],count=side.frames.length,pending=false;
+    for(var i=0;i<count;i++)if(own(waveDrafts,selectedSide+':'+i))pending=true;
+    var label=(starterBank(side)?'Starter bank':'Custom bank')+' · '+count+' frame'+(count===1?'':'s')+(pending?' · edits pending':'');
+    o.message('begin_bank',label,count,selectedFrame);
+    for(i=0;i<count;i++){
+        var key=selectedSide+':'+i,dirty=own(waveDrafts,key),wave=dirty?waveDrafts[key].values:side.frames[i];
+        var samples=resampleCycle(wave,64),args=['wave',i,dirty?1:0];
+        for(var j=0;j<samples.length;j++)args.push(samples[j]);
+        o.message.apply(o,args);
+    }
+    o.message('end_bank');
 }
 function storeDraft(kind,key,values) {
     var drafts=kind==='wave'?waveDrafts:partialDrafts;
@@ -352,6 +377,7 @@ function initialAudio(side) {
 function initialState() {
     var sides=[],frames=[],i;
     for(i=0;i<8;i++)frames.push(generatedWave(0,i/7,i/7));
+    starterFrames=clone(frames);
     for(i=0;i<2;i++)sides.push({frames:clone(frames),partials:initialPartials(),spectra:emptySpectrum(),source:initialAudio(i)});
     return {format:FORMAT,cycle_size:N,sides:sides};
 }

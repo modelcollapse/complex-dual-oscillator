@@ -6,6 +6,7 @@ mechanically translates that same file; it does not contain a second DSP model.
 """
 from pathlib import Path
 import json
+import global_motion_codegen as gm
 
 ROOT = Path(__file__).resolve().parents[1]
 PARAMETERS = [
@@ -35,9 +36,10 @@ PARAMETERS = [
 # Input routing is hardware/session state, deliberately outside sound presets.
 RUNTIME_PARAMETERS = [
     ('cv_target1', 0, 16, 0, True), ('cv_target2', 0, 16, 0, True),
-]
+] + gm.route_parameters()
 INPUT_NAMES = ['frequency_hz', 'gate', 'retrigger', 'velocity',
-               'gesture_1_with_depth', 'gesture_2_with_depth']
+               'gesture_1_with_depth', 'gesture_2_with_depth',
+               'global_lfo1', 'global_lfo2']
 TRACES = [
     'phase_a', 'phase_b', 'phase2_a', 'phase2_b', 'inc_a', 'inc_b',
     'freq_a', 'freq_b', 'nominal_a', 'nominal_b', 'effective_index',
@@ -163,7 +165,7 @@ if ({prefix}_state == 1) {{
 
 
 def build_code():
-    chunks = [FUNCTIONS, '\n// Public parameters. The core also clamps values before use.\n']
+    chunks = [FUNCTIONS, gm.FUNCTIONS, '\n// Public parameters. The core also clamps values before use.\n']
     for name, lo, hi, default, discrete in PARAMETERS:
         chunks.append(f'Param {name}({default}, min={lo}, max={hi});\n')
     chunks.append('\n// Runtime CV routing; not part of sound presets.\n')
@@ -196,6 +198,7 @@ def build_code():
             weights.append((name, index))
     for name, default in histories.items():
         chunks.append(f'History {name}({default});\n')
+    chunks.append(gm.route_histories())
     chunks.append(r'''
 // Five millisecond one-pole smoothing for continuous controls and selector
 // crossfades; one millisecond pitch/velocity/gesture smoothing. Time constants are
@@ -203,8 +206,10 @@ def build_code():
 smooth_coefficient = 1 - exp(-1 / (0.005 * samplerate));
 input_coefficient = 1 - exp(-1 / (0.001 * samplerate));
 ''')
+    chunks.append(gm.route_body('smooth_coefficient'))
     for name, lo, hi in smooth:
-        chunks.append(f's_{name} = h_s_{name} + (clamp({name}, {lo}, {hi}) - h_s_{name}) * smooth_coefficient;\n')
+        chunks.append(f'b_{name} = h_s_{name} + (clamp({name}, {lo}, {hi}) - h_s_{name}) * smooth_coefficient;\n')
+        chunks.append(gm.apply_target(name, 'b_'+name, 's_'+name))
     for name, lo, hi, default, discrete in PARAMETERS + RUNTIME_PARAMETERS:
         if discrete:
             chunks.append(f'd_{name} = floor(clamp({name}, {lo}, {hi}) + 0.5);\n')
@@ -435,9 +440,10 @@ h_dc_l = dc_l;
 h_dc_r = dc_r;
 ''')
     for name, lo, hi in smooth:
-        chunks.append(f'h_s_{name} = s_{name};\n')
+        chunks.append(f'h_s_{name} = b_{name};\n')
     for name, index in weights:
         chunks.append(f'h_w_{name}_{index} = w_{name}_{index};\n')
+    chunks.append(gm.route_commits())
     return ''.join(chunks)
 
 
@@ -471,7 +477,7 @@ def write_all():
     code = build_code()
     (ROOT / 'coupled_core.genexpr').write_text(code)
     gen = base_patcher([0.0, 0.0, 1050.0, 700.0], 'dsp.gen')
-    labels = ['base Hz', 'key gate', 'retrigger', 'velocity', 'gesture 1', 'gesture 2']
+    labels = ['base Hz', 'key gate', 'retrigger', 'velocity', 'gesture 1', 'gesture 2', 'shared LFO 1', 'shared LFO 2']
     for i, label in enumerate(labels, 1):
         box(gen, f'in{i}', f'in {i}', 40 + (i - 1) * 155, 40, 60, 0, 1)
         box(gen, f'c-in{i}', label, 40 + (i - 1) * 155, 70, 150, 1, 0, cls='comment')

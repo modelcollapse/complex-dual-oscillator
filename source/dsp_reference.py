@@ -7,8 +7,9 @@ The generated reference uses double precision; Max's internal implementation
 and poly~ resampling must still be checked in native Max on the target OS.
 
 Dependencies: Python 3, numpy, and a C++17 compiler (CXX, c++, or g++).
-Render inputs are N x 6 INTERNAL-rate samples: Hz, gate, trigger, velocity,
-gesture 1, gesture 2. Legacy N x 4 arrays are accepted with zero gestures.
+Render inputs are N x 8 INTERNAL-rate samples: Hz, gate, trigger, velocity,
+gesture 1, gesture 2, shared LFO 1, shared LFO 2. Legacy N x 4 and N x 6
+arrays are accepted with missing gestures/LFO signals set to zero.
 No input/output resampler is hidden in this runner.
 
 Example:
@@ -229,10 +230,10 @@ class Core:
         if not self.handle:
             raise RuntimeError('Core has been closed')
         data = np.ascontiguousarray(inputs, dtype=np.float64)
-        if data.ndim != 2 or data.shape[1] not in (4, len(INPUT_NAMES)):
-            raise ValueError('Inputs must be N x 6 internal-rate samples (Hz, gate, trigger, velocity, gesture 1, gesture 2), or legacy N x 4')
-        if data.shape[1] == 4 and len(INPUT_NAMES) > 4:
-            data = np.pad(data, ((0, 0), (0, len(INPUT_NAMES) - 4)))
+        if data.ndim != 2 or data.shape[1] not in (4, 6, len(INPUT_NAMES)):
+            raise ValueError('Inputs must be N x 8 internal-rate samples, or legacy N x 4/N x 6')
+        if data.shape[1] < len(INPUT_NAMES):
+            data = np.pad(data, ((0, 0), (0, len(INPUT_NAMES) - data.shape[1])))
         if not np.isfinite(data).all():
             raise ValueError('All input samples must be finite')
         outputs = np.empty((len(data), 7), dtype=np.float64)

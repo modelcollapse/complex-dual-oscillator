@@ -41,6 +41,22 @@ def audit(root: Path):
     spec = json.loads((root/'instrument_spec.json').read_text())
     pages = json.loads((root/'parameter_schema.json').read_text())['pages']
     controller = named['controller']
+    motion=json.loads((root/'source/global_motion_spec.json').read_text())
+    assert spec['version']=='0.7.0' and spec['format']=='dual-oscillator/4'
+    assert len(spec['schema'])==231 and len(motion['schema'])==35
+    original=set(spec['v2_parameters'])|set(spec['expanded_parameters'])
+    assert set(spec['schema'])==original|set(motion['schema'])
+    assert original.isdisjoint(motion['schema'])
+    for key,bounds in motion['schema'].items():
+        assert spec['schema'][key]==bounds and spec['defaults'][key]==motion['defaults'][key]
+        assert key in named and not named[key].get('presentation'), f'Global base value belongs to its own visible proxy: {key}'
+    assert motion['route_count']==8
+    for index in range(1,9):
+        assert spec['defaults'][f'gm_route{index}_target']==0
+        assert spec['defaults'][f'gm_route{index}_amount']==0
+    button=named['global_motion_button']
+    assert button['presentation'] and not button.get('hidden',0)
+    assert all('global_motion_button' not in members for members in pages.values()), 'Global Motion must remain available on every engine page'
 
     # A dropdown changing the sound is insufficient: it must also reach the
     # context refresh, or its functional labels/activity will become stale.
@@ -149,6 +165,9 @@ def audit(root: Path):
         'common_context_label': 'pulse_rate_note',
         'plaits_models': len(models),
         'stable_plaits_parameter_names_and_ranges': True,
+        'global_saved_parameter_count':len(motion['schema']),
+        'global_motion_accessible_on_all_engines':True,
+        'global_routes_default_off':True,
         'shared_control_regions': shared_controls,
         'unchanged_from_v020': checked,
         'sound_schema_defaults_factories_hash': state_hash,

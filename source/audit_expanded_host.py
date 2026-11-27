@@ -1,4 +1,4 @@
-"""Check the saved v0.5 host graph, direct UI embedding and expanded layouts."""
+"""Check saved host wiring, shared modulation inputs and Expanded editor layouts."""
 import hashlib,json,re
 from pathlib import Path
 from audit_host import audit_patch, graph_helpers, SignalGraph
@@ -31,14 +31,19 @@ def run():
     assert len(opening)==1 and mg.direct(opening[0],mn['expanded_engine']['id'])
     editor_receive=next(b for b in eg.boxes.values() if b.get('text')=='r #1-expanded-editor-command')
     assert eg.direct(editor_receive['id'],en['expanded_ui']['id'])
-    assert mn['expanded_engine']['numinlets']==4 and mn['expanded_engine']['numoutlets']==6
-    assert en['expanded_gen']['numinlets']==6 and en['expanded_gen']['numoutlets']==6
+    assert mn['expanded_engine']['numinlets']==6 and mn['expanded_engine']['numoutlets']==6
+    assert en['expanded_gen']['numinlets']==8 and en['expanded_gen']['numoutlets']==6
     ex=mn['expanded_engine']['id'];ge=en['expanded_gen']['id']
     core=mn['coupled_engine']['id'];flux=mg.bridge_outputs(mn['flux_bridge']['id'],7)
     assert mg.signal_input(ex)==mg.signal_input(core)
     assert mg.signal_input(ex,1)==(mn['legacy_trigger']['id'],0)
     assert mg.signal_input(ex,2)==flux[4] and mg.signal_input(ex,3)==flux[5]
     for side,inlet in [('a',4),('b',5)]:assert eg.signal_input(ge,inlet)==(en['analysis_selector_'+side]['id'],0)
+    shared_motion=mg.bridge_outputs(mn['global_lfo']['id'],4)
+    for index in range(2):
+        assert mg.signal_input(ex,4+index)==shared_motion[index]
+        inlet=next(b for b in eg.boxes.values() if b['maxclass']=='inlet' and b.get('index')==5+index)
+        assert eg.signal_input(ge,6+index)==(inlet['id'],0)
     spec=json.loads((ROOT/'source/expanded_schema.json').read_text())
     sound=json.loads((ROOT/'instrument_spec.json').read_text())
     gen_code=(ROOT/'expanded_core_v061.genexpr').read_text()
@@ -57,7 +62,14 @@ def run():
         assert en['buffer_'+name]['text'].startswith('buffer~ #1-'+name+' ')
         bindings=[b for b in eg.boxes.values() if b.get('text')=='loadmess '+name+' #1-'+name]
         assert len(bindings)==1 and eg.direct(bindings[0]['id'],ge)
-    assert set(spec['runtime_parameters']).isdisjoint(sound['schema'])
+    motion=json.loads((ROOT/'source/global_motion_spec.json').read_text())
+    route_keys={key for key in motion['schema'] if key.startswith('gm_route')}
+    assert len(route_keys)==24
+    assert set(spec['runtime_parameters'])&set(sound['schema'])==route_keys
+    material_runtime=set(spec['runtime_parameters'])-route_keys
+    assert material_runtime.isdisjoint(sound['schema'])
+    assert all(spec['runtime_parameters'][key][:2]==motion['schema'][key][:2] for key in route_keys)
+    assert spec['inputs']==['frequency_hz','trigger','gesture1','gesture2','audioA','audioB','global_lfo1','global_lfo2']
     assert mn['monitor']['text']=='Monitor #0'
     assert len([b for b in mg.boxes.values() if b.get('text')=='Monitor #0'])==1
     assert mg.signal_input(mn['monitor']['id'],0)==mg.signal_input(mn['audio_out']['id'],0)
@@ -70,6 +82,13 @@ def run():
         clip=mg.signal_input(mn['audio_out']['id'],side)
         assert mg.signal_input(mn['monitor']['id'],2+side)==mg.signal_input(clip[0])
     js=(ROOT/'expanded_ui.js').read_text()
+    thumbs=en['wave_bank_thumbnails']
+    assert thumbs['maxclass']=='jsui' and thumbs['filename']=='wave_bank_thumbnails.js'
+    assert (ROOT/thumbs['filename']).is_file()
+    assert eg.chain(thumbs['id'],['prepend thumbnail_frame'])
+    route=eg.following(thumbs['id'],'prepend thumbnail_frame')
+    assert len(route)==1 and eg.direct(route[0]['id'],en['expanded_ui']['id'])
+    assert thumbs['presentation_rect'][1]+thumbs['presentation_rect'][3]<=en['mat_points']['presentation_rect'][1]
     groups=json.loads(re.search(r'var pageGroups=(\{.*\});\n',js).group(1))
     grouped={n for names in groups.values() for n in names}
     ui=[b['box'] for b in expanded['boxes'] if b['box'].get('presentation')]
@@ -89,12 +108,14 @@ def run():
             for y in visible[i+1:]:
                 assert not rectangle_overlap(x['presentation_rect'],y['presentation_rect']),(page,a,b,x.get('varname',x['id']),y.get('varname',y['id']))
         counts.append(len(visible))
-    return {'status':'passed','scope':'Serialized patch wiring, embedded UI-only performance/monitor panels, ordered direct editor opening, instance-scoped buffers, all parameter routes, passive monitor taps, and 84 companion presentation contexts; not native Max execution.',
+    return {'status':'passed','scope':'Serialized patch wiring, shared audio-rate LFO inputs, embedded UI-only performance/monitor panels, ordered direct editor opening, frame-thumbnail navigation, instance-scoped buffers, all parameter routes, passive monitor taps, and 84 companion presentation contexts; not native Max execution.',
         'patches':patches,'expanded_sound_parameters':len(spec['schema']),'runtime_parameters':len(spec['runtime_parameters']),
         'source_modes':spec['modes'],'independent_source_pairs_checked':81,'presentation_contexts_checked':len(contexts),
         'all_visible_foreground_rectangles_nonoverlapping':True,'monitor_uses_actual_output_and_pre_guard_taps':True,
         'numeric_host_state_matches_expanded_ui':True,'runtime_buffer_sizes_excluded_from_sound_knobs':True,
         'main_expanded_ui_only':True,'main_monitor_passive':True,'editor_side_selected_before_open':True,
-        'source_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files+['expanded_ui.js','oscillator_presets.js','performance_ui.js','monitor_strip.js','monitor.js']}}
+        'shared_lfo_inputs_checked':2,'saved_global_route_parameters':len(route_keys),'material_runtime_values_excluded_from_presets':len(material_runtime),
+        'thumbnail_dependency_and_navigation_checked':True,
+        'source_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files+['expanded_ui.js','wave_bank_thumbnails.js','oscillator_presets.js','performance_ui.js','monitor_strip.js','monitor.js']}}
 if __name__=='__main__':
     result=run();(ROOT/'verification_expanded_host.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

@@ -1,23 +1,23 @@
 {
   "status": "passed",
-  "scope": "Serialized patch wiring, embedded UI-only performance/monitor panels, ordered direct editor opening, instance-scoped buffers, all parameter routes, passive monitor taps, and 84 companion presentation contexts; not native Max execution.",
+  "scope": "Serialized patch wiring, shared audio-rate LFO inputs, embedded UI-only performance/monitor panels, ordered direct editor opening, frame-thumbnail navigation, instance-scoped buffers, all parameter routes, passive monitor taps, and 84 companion presentation contexts; not native Max execution.",
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 1142,
-      "connections": 1472,
-      "named_objects": 304
+      "boxes": 2271,
+      "connections": 3189,
+      "named_objects": 347
     },
     {
       "file": "Expanded_Oscillators_v061.maxpat",
-      "boxes": 559,
-      "connections": 459,
-      "named_objects": 324
+      "boxes": 563,
+      "connections": 463,
+      "named_objects": 325
     },
     {
       "file": "expanded_core_v061.gendsp",
-      "boxes": 13,
-      "connections": 12,
+      "boxes": 15,
+      "connections": 14,
       "named_objects": 0
     },
     {
@@ -52,7 +52,7 @@
     }
   ],
   "expanded_sound_parameters": 125,
-  "runtime_parameters": 9,
+  "runtime_parameters": 33,
   "source_modes": [
     "Classic",
     "Wavetable",
@@ -73,17 +73,22 @@
   "main_expanded_ui_only": true,
   "main_monitor_passive": true,
   "editor_side_selected_before_open": true,
+  "shared_lfo_inputs_checked": 2,
+  "saved_global_route_parameters": 24,
+  "material_runtime_values_excluded_from_presets": 9,
+  "thumbnail_dependency_and_navigation_checked": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "437237371712f55b9dc4bce234e4a1ac67959814cd2ef08bec6ce247067fb0b1",
-    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
-    "expanded_core_v061.gendsp": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350",
+    "Complex_Dual_Oscillator.maxpat": "8d4f38d26bf5126fcb1c37e03e94721c1acc5d2e4bbc6c871dfee48125cff5ec",
+    "Expanded_Oscillators_v061.maxpat": "680fca33b758dffdca6dd0e0cc43a428fc3a3796e99534877283e4122ce5159f",
+    "expanded_core_v061.gendsp": "e35b502f26b55cdd7811ae49d594e3efb056ab1599adf9057771d52e1fe12d90",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
     "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
     "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
     "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
-    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
-    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
+    "expanded_ui.js": "13e2424aa6e21da9666b16e79bc879b9adea1e32a2256e4df5355bdd3f894151",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "oscillator_presets.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
     "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c"

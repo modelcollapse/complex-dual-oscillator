@@ -1,6 +1,6 @@
 {
   "format": "dual-oscillator/materials-verification-1",
-  "source_sha256": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+  "source_sha256": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
   "checks": [
     {
       "name": "FFT roundtrip and spectral rejection execute the delivered math",

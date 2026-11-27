@@ -45,6 +45,42 @@ def sum_inputs(graph, signal):
     return graph.signal_input(signal[0], 0), graph.signal_input(signal[0], 1)
 
 
+def global_delta(graph, signal, target, controls):
+    """Verify the added shared-motion branch without hiding hardware routes."""
+    box = graph.boxes[signal[0]]
+    assert signal[1] == 0 and box.get('text', '').startswith('*~ ')
+    assert float(box['text'].split()[1]) == target['span']
+    normalized = graph.signal_input(box['id'])
+
+    def terms(ref):
+        node = graph.boxes[ref[0]]
+        if ref[1] == 0 and node.get('text') == '+~':
+            return terms(graph.signal_input(node['id'], 0)) + terms(graph.signal_input(node['id'], 1))
+        return [ref]
+
+    routes = []
+    for term in terms(normalized):
+        _, weight = product_inputs(graph, term)
+        matcher, outlet = smooth_source(graph, weight, 10)
+        assert outlet == 0 and matcher.get('text') == '== '+str(target['id'])
+        selected, output = only(incoming(graph, matcher['id']), 'shared route destination')
+        assert output == 0
+        name = selected.get('varname', '')
+        assert re.fullmatch(r'gm_route[1-8]_target', name) and selected['id'] == controls[name]['id']
+        routes.append(name)
+    assert len(routes) == 8 and set(routes) == {f'gm_route{i}_target' for i in range(1, 9)}
+
+
+def global_base(graph, signal, target, controls):
+    """Return the original base ramp after checking bounded additive motion."""
+    box = graph.boxes[signal[0]]
+    assert signal[1] == 0 and box.get('text', '').startswith('clip~ ')
+    assert list(map(float, box['text'].split()[1:])) == [target['low'], target['high']]
+    base, delta = sum_inputs(graph, graph.signal_input(box['id']))
+    global_delta(graph, delta, target, controls)
+    return base
+
+
 def check_window_geometry(patcher, label):
     width, height = patcher['rect'][2:]
     visible = [e['box'] for e in patcher['boxes'] if e['box'].get('presentation')]
@@ -73,6 +109,8 @@ def audit(root: Path):
     contract = json.loads((root/'source/flux_contract.json').read_text())
     dsp_contract = json.loads((root/'source/flux_dsp_contract.json').read_text())
     sound = json.loads((root/'instrument_spec.json').read_text())
+    motion_spec = json.loads((root/'source/global_motion_spec.json').read_text())
+    motion_targets = {target['key']: target for target in motion_spec['targets'] if target['key']}
     controller = (root/'flux_settings.js').read_text()
     main_controller = (root/'oscillator_presets.js').read_text()
     assert (root/'source/flux_controller_body.js').read_text().strip() in controller
@@ -234,15 +272,18 @@ def audit(root: Path):
         assert mg.direct(legacy_trigger['id'], engine['id'], inlet=6)
         assert not any(box.get('text', '').startswith('prepend note') for box, _ in incoming(mg, engine['id']))
     selected_note = mg.signal_input(a['id'], 1)
+    original_selected_note, pitch_motion = sum_inputs(mg, selected_note)
+    assert mg.boxes[pitch_motion[0]].get('text') == 'clip~ -48. 48.'
+    global_delta(mg, mg.signal_input(pitch_motion[0]), motion_targets['pitch'], mn)
     manual_note = only(mg.chain(mn['note']['id'], ['pack 0. 5', 'line~ 48.0']), 'manual semitone ramp')
-    mg.assert_xfade(selected_note, manual_note, cv[0], active)
+    mg.assert_xfade(original_selected_note, manual_note, cv[0], active)
     b_note, b_offsets = sum_inputs(mg, mg.signal_input(b['id'], 1))
     assert b_note == selected_note
     semitones, cents = sum_inputs(mg, b_offsets)
-    source, outlet = smooth_source(mg, semitones, 5)
+    source, outlet = smooth_source(mg, global_base(mg, semitones, motion_targets['interval'], mn), 5)
     assert source['id'] == mn['interval']['id'] and outlet == 0
     assert mg.boxes[cents[0]].get('text') == '*~ 0.01'
-    source, outlet = smooth_source(mg, mg.signal_input(cents[0]), 5)
+    source, outlet = smooth_source(mg, global_base(mg, mg.signal_input(cents[0]), motion_targets['detune'], mn), 5)
     assert source['id'] == mn['detune']['id'] and outlet == 0
 
     # Both independent gesture selectors must reach all six H/T/M inputs, and
@@ -250,7 +291,9 @@ def audit(root: Path):
     map_rows = []
     for name, engine in (('a', a), ('b', b)):
         for target, inlet in enumerate((3, 4, 5)):
-            left_sum, contribution2 = sum_inputs(mg, mg.signal_input(engine['id'], inlet))
+            original_combined, shared_motion = sum_inputs(mg, mg.signal_input(engine['id'], inlet))
+            global_delta(mg, shared_motion, motion_targets[name+'_'+('harmonics', 'timbre', 'morph')[target]], mn)
+            left_sum, contribution2 = sum_inputs(mg, original_combined)
             lfo, contribution1 = sum_inputs(mg, left_sum)
             motion, lfo_weight = product_inputs(mg, lfo)
             lfo_choice, outlet = smooth_source(mg, lfo_weight)
@@ -323,7 +366,8 @@ def audit(root: Path):
     # All editable hardware controls live outside the sound schema and scene
     # representation. Hardware save/load has its own versioned file format.
     assert not set(contract['settings']) & set(sound['schema'])
-    assert len(sound['schema']) == 71 + len(sound['expanded_parameters'])
+    assert len(sound['schema']) == 71 + len(sound['expanded_parameters']) + len(motion_spec['schema'])
+    assert set(motion_spec['schema']) <= set(sound['schema'])
     assert contract['format'] == 'dual-oscillator-flux/1'
     assert not {'cv_target1', 'cv_target2'} & set(sound['core_parameters'])
     embedded_schema = re.search(r'var schema = (\{.*?\});', main_controller)
@@ -348,6 +392,8 @@ def audit(root: Path):
         'cold_pack_inlets_filled_before_hot_inlet': True,
         'plaits_baseline_note_zero_and_semitone_signal_checked': True,
         'plaits_b_interval_and_cents_signal_addition_checked': True,
+        'shared_motion_preserves_original_manual_flux_pitch_and_all_six_gesture_lfo_branches': True,
+        'eight_shared_route_destination_branches_checked_for_each_added_plaits_offset': True,
         'plaits_level_input_disabled_and_timbre_morph_unity_checked': True,
         'plaits_two_gesture_target_maps': map_rows,
         'core_and_legacy_share_selected_trigger': True,
@@ -367,7 +413,7 @@ def audit(root: Path):
         },
         'hardware_window_geometry': geometry,
         'input_sha256': {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-                         for path in paths + [root/'flux_settings.js', root/'oscillator_presets.js']},
+                         for path in paths + [root/'flux_settings.js', root/'oscillator_presets.js', root/'source/global_motion_spec.json']},
         'requires_native_verification': [
             'Gen compilation and external initialization',
             'Max Audio I/O mapping to the physical ES-8 analogue jacks',

@@ -11,9 +11,9 @@ python3 -m pip install -r requirements-test.txt
 python3 source/verify_all.py
 ```
 
-The v0.6.3 runner validates bundled dependency hashes and parses the patch JSON; the actual suite count is recorded by each run. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual run status, commands, durations and hashes of checked source. This document describes coverage, not a claim that the current full gate has passed. The more detailed `verification_*.json` files retain individual assertions and measurements; controller reports are under `source/`.
+The v0.7.0 runner executes 30 suites, validates bundled dependency hashes and parses the patch JSON; each run records its actual executed count. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual run status, commands, durations and hashes of checked source. This document describes coverage, not a claim that the current full gate has passed. The more detailed `verification_*.json` files retain individual assertions and measurements; controller reports are under `source/`.
 
-The recorded v0.6.3 native fixture passed **32 checks**. The local macOS offline run passed **25 of 26 suites**, with DSP stress blocked before execution by the UBSan loader policy. These results and their source hashes are recorded separately in `verification_native_ux.json`, `verification_release.json` and `verification_stress_dsp.json`; a linked CI run may have a different platform and result.
+Version 0.7.0 passed **51 automated native Max checks** with **five separately recorded observed visual checks**. The local macOS offline run passed **29 of 30 suites**; DSP stress was blocked before execution by macOS UBSan policy. `verification_native_ux.json`, `verification_release.json` and `verification_stress_dsp.json` give the actual evidence and matching runtime hashes. Linked CI runs have their own platform and result; earlier v0.6.3 totals cover earlier hashes. The current native JPEGs have a separate `media/images/screenshots/manifest_v070.json` recording their visible states and source bindings.
 
 ## What the stress tests cover
 
@@ -31,6 +31,10 @@ The recorded v0.6.3 native fixture passed **32 checks**. The local macOS offline
 | Factory modes | All 18 recalls: 14 Drone; Pulse for 05 at 2 Hz, 08 at 1.2 Hz, 10 at 2.2 Hz and 16 at 0.8 Hz; no factory Keys; saved user modes remain intact. |
 | Numeric sound history | 32-step history, 250 ms drag coalescing, selective field replay, factory/file/scene baselines, and exclusion of performed MIDI and material bookkeeping. |
 | Host and UI | Serialized signal/control routes, parameter contracts, source-specific captions, all 81 Expanded UI combinations, tuner/meter taps and presentation geometry. |
+| Shared modulation arithmetic | Two shared LFOs, six waveforms, saved-BPM division rates/restart and bounded multi-route sums against the exact delivered Gen source; engine/base-history separation. |
+| Shared modulation host | Actual serialized global source/route graph, Coupled/Expanded signal feeds, Plaits/Warps controls, accepted-state proxy buses and actual output/phase snapshot meters. |
+| Shared modulation controller/UI | Eight independent amounts, /1–/4 imports and strict scene validation, new globals disabled on older imports, Undo/Redo, pending latest edits, silent authoritative queries, context/transport and overlap checks. |
+| Wave thumbnails | Actual bank/draft rendering data, starter/custom detection, A/B and frame selection, larger-bank paging, retained drafts and material history reflection. |
 
 The DSP stress run renders 10,277,392 samples per output channel in 1,595 calls, totaling 137.358185941 seconds at the mixed sample rates. This is simulated audio duration. Its wall-clock duration is not a real-time performance measurement. The reference checks every output and trace sample, then all History/Data cells after each render call. Missing buffers deliberately use guarded reference fallback; those cases do not establish native Gen buffer behavior.
 
@@ -38,19 +42,20 @@ The original coupled core, CV/trigger conditioning, spectral/sample processing a
 
 ## Evidence boundaries
 
-For 0.6.3, factory-mode and saved-user-mode results must come from reports matching the new runtime hashes. Earlier 0.6.2 totals are historical after the preset changes. Read the version, hashes, executed checks and actual status in each report; do not infer that a previous native or CI run covers a changed controller.
+For 0.7.0, shared modulation, sound migration, thumbnails and retained editing/articulation results must come from reports matching the new runtime hashes. Earlier 0.6.3 and 0.6.2 totals are historical after the runtime changes. Read the version, hashes, executed checks and actual status in each report; do not infer that a previous native or CI run covers a changed controller.
 
 The numerical tests mechanically translate the delivered GenExpr into a restricted C++ reference. Controller tests run the delivered JavaScript with deterministic Max API mocks. Graph checks read the actual `.maxpat` JSON. None of these launches Max or its Gen compiler.
 
 Native Max compilation, external loading, platform UI rendering, decoder timing, real-time CPU deadlines, audio underruns, latency, perceptual quality, alias rejection and ES-8/breakout hardware are not established by this gate. Bounded engine output is not a claim that every mix is unclipped; inspect the final meters and guard count while listening.
 
-The UX suites are `node source/verify_material_ux.cjs`, `node source/verify_transport_ux.cjs` and `node source/verify_sound_history.cjs`. Spectrum capture checks an advancing native audio clock and allows a 100 ms settling interval before reading stored magnitudes. This is not a dedicated per-capture Gen acknowledgment; verify stored spectra under real DSP as well as mocks.
+The retained UX suites are `node source/verify_material_ux.cjs`, `node source/verify_transport_ux.cjs` and `node source/verify_sound_history.cjs`. Global additions are `python3 source/verify_global_motion.py`, `python3 source/verify_global_motion_host.py`, `node source/verify_global_motion_ui.cjs` and `node source/verify_global_motion_controller.cjs`. Thumbnail checks are included in the material/UI coverage. Spectrum capture checks an advancing native audio clock and allows a 100 ms settling interval before reading stored magnitudes. This is not a dedicated per-capture Gen acknowledgment; verify stored spectra under real DSP as well as mocks.
 
 ## Rebuild generated files
 
 The generators under `source/` are the authoritative editable sources. Run them from the repository root in this order:
 
 ```bash
+python3 source/build_global_lfo.py
 python3 source/build_core.py
 python3 source/build_flux_controller.py
 python3 source/build_flux.py
@@ -59,6 +64,7 @@ python3 source/build_materials.py
 python3 source/build_controller.py
 python3 source/build_expanded_host.py
 python3 source/build_expanded_performance.py
+python3 source/build_global_motion.py
 python3 source/build_monitor.py
 python3 source/build_instrument.py
 python3 source/verify_all.py
@@ -84,9 +90,9 @@ This verifies that the checked code has not changed, writes `package_manifest.js
 
 Packaging compares the entire current source-hash map with the verified map, including the dependency manifest, parsed build contract and CI workflow. It also rechecks the bundled third-party hashes. Adding, removing or changing a checked source file requires running the gate again.
 
-On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the remaining suites. Packaging normally requires every suite to pass. The explicit `python3 source/package_release.py --allow-environment-blocked` exception accepts only that single loader block with all remaining suites passed, matching source hashes and current hash-bound native UX evidence. Its manifest says the offline gate is incomplete and that zero UBSan stress cases ran. It cannot authorize packaging another test failure.
+On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the remaining suites. Packaging normally requires every suite to pass. The explicit `python3 source/package_release.py --allow-environment-blocked` exception accepts only that single loader block with exactly 29 of the 30 suites passed, matching source hashes and current v0.7.0 hash-bound native UX evidence. Its manifest says the offline gate is incomplete and that zero UBSan stress cases ran. It cannot authorize packaging another test failure.
 
-`verification_native_ux.json`, when supplied, binds the native fixture's tested runtime copies to delivered hashes. The manifest imports its precise scope and check count. Captured guarded output with a zero-gain speaker route is evidence of native signal flow, not perceptual listening, plugin-model coverage, hardware validation or visual-layout review. Earlier fix4/drone reports remain historical evidence for their recorded hashes.
+`verification_native_ux.json`, when supplied, binds the native fixture's tested runtime copies to delivered hashes, including the new Global Motion, LFO and thumbnail runtime files. The manifest imports its precise scope and check count. Captured guarded output with a zero-gain speaker route is evidence of native signal flow, not perceptual listening, plugin-model coverage, hardware validation or visual-layout review. Earlier fix4/drone reports remain historical evidence for their recorded hashes.
 
 ## First native checks
 
@@ -98,6 +104,8 @@ On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` 
 6. Draw a wave and edit a partial. Navigate A/B, frames and rows before applying; confirm drafts survive. Apply from playing and stopped states, then Apply & Listen. Stop or PANIC while updating; confirm playback stays stopped. Compare the edited frame with the reported scan position.
 7. Undo/Redo committed waves, partials, imports, source audio and spectra. Check that Revert affects only the selected draft. Drag a sound knob, then use UNDO SOUND/REDO; confirm one drag is one history entry and performed MIDI is not replayed.
 8. Record a short take; STOP REC and PANIC must leave playback stopped. Capture spectra with audio running, and stop audio during another capture to verify failure without restart. Save applied material and scenes, move the JSON with its WAV sidecars, and reload. Confirm host material restores keep dirty drafts but do not resume playback.
-9. Check CPU/audio stability at the buffer size and sample rate you intend to use. Test optional FLUX/ES-8 calibration only with the actual hardware available.
+9. Open GLOBAL MOTION. Route LFO 1 to two destinations with different amounts, add an LFO 2 route, test saved-BPM divisions/restart, engine/method availability, sound Undo/Redo and save/reload. Confirm moving output/phase bars come from DSP snapshots and base controls stay unchanged.
+10. Click waveform thumbnails across both sides and more than eight frames. Confirm starter/custom captions, draft markers, selected-frame reflection and retained audible Position.
+11. Check CPU/audio stability at the buffer size and sample rate you intend to use. Test optional FLUX/ES-8 calibration only with the actual hardware available.
 
 Report the operating system, Max version, sample rate, vector size, selected methods and a short repeatable sequence with any failure.

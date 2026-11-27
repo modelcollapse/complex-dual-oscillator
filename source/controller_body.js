@@ -313,6 +313,35 @@ function expanded_edit(key, value) {
     } catch (err) { notify('Control update failed: ' + err.message); }
 }
 
+// The shared panel edits parent-owned values. DSP modulation never writes
+// these base controls, so snapshots and Undo contain intentional edits only.
+function global_edit(key, value) {
+    key = String(key);
+    if (key === 'query') { global_query(); return; }
+    if (key.indexOf('gm_') !== 0 || !own(schema, key)) return;
+    try {
+        var next = sanitize(key, Number(value));
+        if (pendingValues && (transitionPhase === 'waiting' || transitionPhase === 'materials')) {
+            pendingValues[key] = next;
+            if (!schema[key][2]) setControl(key, next);
+            return;
+        }
+        if (schema[key][2] && next !== uiValue(key)) {
+            var state = capture(); state[key] = next;
+            queueValues(state, 'Global motion updated.', null, null, soundHistoryPlanned(key));
+        } else setControl(key, next);
+    } catch (err) { notify('Global motion update failed: ' + err.message); }
+}
+
+function global_query() {
+    if (!transportAlive || typeof messnamed !== 'function' || typeof jsarguments === 'undefined') return;
+    var bus = String(jsarguments[1]) + '-global-motion-state';
+    for (var key in schema) if (own(schema, key)) {
+        messnamed(bus, key.indexOf('gm_') === 0 ? 'reflect' : 'context', key, uiValue(key));
+    }
+    transport_query();
+}
+
 function material_param(key, value) {
     key = String(key);
     if (key.indexOf('x_') === 0 && own(schema, key)) {
@@ -999,6 +1028,18 @@ function importVersion2(values) {
     return validate(result);
 }
 
+function importVersion3(values) {
+    if (!values || typeof values !== 'object' || values instanceof Array) throw new Error('Version 3 parameters are required');
+    var result = clone(base);
+    for (var i = 0; i < v3Parameters.length; i++) {
+        var key = v3Parameters[i];
+        if (!own(values, key)) throw new Error('Missing version 3 parameter: ' + key);
+        result[key] = sanitize(key, values[key]);
+    }
+    // Old files and scenes acquire disabled routes, preserving their sound.
+    return validate(result);
+}
+
 function decodePreset(data, filename) {
     if (!data || typeof data !== 'object' || !data.parameters) throw new Error('Choose a Complex Dual Oscillator sound JSON file');
     if (own(data, 'engine_models') && data.engine_models !== 16) throw new Error('This sound expects a different Plaits model set');
@@ -1006,8 +1047,9 @@ function decodePreset(data, filename) {
         return {values:importLegacy(data.parameters), scenes:{a:null,b:null}};
     }
     var old = data.format === 'dual-oscillator/2';
-    if (!old && data.format !== 'dual-oscillator/3') throw new Error('Unsupported sound format');
-    var reader = old ? importVersion2 : validate;
+    var v3 = data.format === 'dual-oscillator/3';
+    if (!old && !v3 && data.format !== 'dual-oscillator/4') throw new Error('Unsupported sound format');
+    var reader = old ? importVersion2 : v3 ? importVersion3 : validate;
     var values = reader(data.parameters);
     if (!old && filename && (data.materials || data.scene_materials_a || data.scene_materials_b)) {
         var gm = materialsManager(true);
@@ -1090,7 +1132,7 @@ function save_to() {
         var material = g ? JSON.parse(g.prepare_save(filename, g.snapshot(), 'sound')) : null;
         var ma = g && sceneMaterialsA ? JSON.parse(g.prepare_save(filename, JSON.stringify(sceneMaterialsA), 'sceneA')) : null;
         var mb = g && sceneMaterialsB ? JSON.parse(g.prepare_save(filename, JSON.stringify(sceneMaterialsB), 'sceneB')) : null;
-        var data = {format:'dual-oscillator/3', version:'0.4', engine_models:16, parameters:numeric,
+        var data = {format:'dual-oscillator/4', version:'0.7.0', engine_models:16, parameters:numeric,
                     scene_a:numericA, scene_b:numericB,
                     materials:material, scene_materials_a:ma, scene_materials_b:mb};
         var content = JSON.stringify(data, null, 2);

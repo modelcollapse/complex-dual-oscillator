@@ -63,17 +63,35 @@ function editor_context(){
  scan_context();
 }
 function engine_context(engine){parentEngine=Math.max(0,Math.min(2,Math.round(Number(engine)||0)));editor_context();}
+function global_wave_motion(side,grid){
+ var targets=waveMotionTargets[side];
+ for(var i=1;i<=8;i++){
+  var target=Math.round(Number(state['gm_route'+i+'_target'])||0),amount=Number(state['gm_route'+i+'_amount'])||0;
+  if(amount&&(grid?(target===targets.row||target===targets.column):target===targets.position))return true;
+ }
+ return false;
+}
 function scan_context(){
  var k=sideKey(editorSide),frame=value('mat_frame',0),count=Math.max(1,value('mat_count',1)),m=Math.round(state['x_'+k+'_model']||0);
+ var grid=Math.round(state['x_'+k+'_navigation']||0)!==0;
  var text='Editing frame '+Math.round(frame)+' · ';
  if(parentEngine!==2)text+='Expanded is inactive';
  else if(m!==1)text+='Source uses '+expandedSpec.modes[m];
- else if(Math.round(state['x_'+k+'_navigation']||0))text+='grid scan';
- else text+='scan '+((Number(state['x_'+k+'_position'])||0)*(count-1)).toFixed(1);
- if(m===1&&Math.round(state['x_'+k+'_lfo_target']||0)===1&&Number(state['x_'+k+'_lfo_depth']))text+=' + motion';
+ else{
+  if(grid)text+='base grid';
+  else text+='base scan '+((Number(state['x_'+k+'_position'])||0)*(count-1)).toFixed(1);
+  var localTarget=Math.round(state['x_'+k+'_lfo_target']||0);
+  if(Number(state['x_'+k+'_lfo_depth'])&&(localTarget===1||(grid&&localTarget===2)))text+=' + local LFO';
+  if(global_wave_motion(k,grid))text+=' + global motion';
+ }
  set('wave_scan_context',text);
 }
 function selection_context(){scan_context();}
+function thumbnail_frame(frame){
+ frame=Number(frame);var count=Math.max(1,value('mat_count',1));
+ if(!isFinite(frame)||Math.floor(frame)!==frame||frame<0||frame>=count)return;
+ try{mat('select_frame',frame);selection_context();}catch(e){status('Frame could not be selected: '+e.message);}
+}
 function editor_side(side){editorSide=sideIndex(side);editor_context();}
 // A navigation command only: choose the material editor and side before the
 // parent opens this window. No source, sound parameter or playback changes.

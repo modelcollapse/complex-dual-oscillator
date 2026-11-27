@@ -51,7 +51,7 @@ def cpp(source):
     fields=[f'double {k}={d};' for k,d,*_ in params+hist]
     fields += [f'Buf {k}{{{n},{c or 1}}};' for k,n,c in data]
     fields += [f'Buf {k}{{0,1}};' for k in bufs]
-    known={'samplerate'}|{f'in{i}' for i in range(1,7)}|{x[0] for x in params+hist+data}|set(bufs)
+    known={'samplerate'}|{f'in{i}' for i in range(1,9)}|{x[0] for x in params+hist+data}|set(bufs)
     locals_='\n'.join('double '+x+'=0;' for x in sorted(assigned(body)-known))
     setters='\n'.join(f'if(!strcmp(k,"{k}")){{{k}=rclamp(v,{lo},{hi});return 1;}}' for k,d,lo,hi in params)
     bufset='\n'.join(f'if(!strcmp(k,"{k}")){{{k}.assign(v,n,c);return 1;}}' for k in bufs)
@@ -83,7 +83,7 @@ double samplerate;
 Engine(double sr):samplerate(sr){{}}
 int set(const char*k,double v){{{setters}return 0;}}
 int buffer(const char*k,const double*v,int n,int c){{{bufset}return 0;}}
-void step(double in1,double in2,double in3,double in4,double in5,double in6,double*o,double*t){{
+void step(double in1,double in2,double in3,double in4,double in5,double in6,double in7,double in8,double*o,double*t){{
 {locals_}
 {rewrite(body)}
 {out}
@@ -98,7 +98,7 @@ int ex_buffer(void*p,const char*k,const double*v,int n,int c){{return static_cas
 const char* ex_hash(){{return "{digest}";}}
 void ex_render(void*p,const double*x,double*y,double*t,int n){{
 auto*e=static_cast<Engine*>(p);
-for(int i=0;i<n;++i)e->step(x[6*i],x[6*i+1],x[6*i+2],x[6*i+3],x[6*i+4],x[6*i+5],y+6*i,t?t+{len(TRACE_NAMES)}*i:nullptr);
+for(int i=0;i<n;++i)e->step(x[8*i],x[8*i+1],x[8*i+2],x[8*i+3],x[8*i+4],x[8*i+5],x[8*i+6],x[8*i+7],y+6*i,t?t+{len(TRACE_NAMES)}*i:nullptr);
 }}
 }}
 '''
@@ -132,7 +132,8 @@ class Expanded:
         if v.ndim==1:v=v[:,None]
         if not self.lib.ex_buffer(self.ptr,name.encode(),v.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),v.shape[0],v.shape[1]):raise KeyError(name)
     def render(self,inputs,traces=False):
-        x=np.ascontiguousarray(inputs,dtype=np.float64);assert x.ndim==2 and x.shape[1]==6
+        x=np.ascontiguousarray(inputs,dtype=np.float64);assert x.ndim==2 and x.shape[1] in (6,8)
+        if x.shape[1]==6:x=np.pad(x,((0,0),(0,2)))
         y=np.empty((len(x),6));t=np.empty((len(x),len(TRACE_NAMES))) if traces else None
         P=ctypes.POINTER(ctypes.c_double)
         self.lib.ex_render(self.ptr,x.ctypes.data_as(P),y.ctypes.data_as(P),t.ctypes.data_as(P) if traces else None,len(x))

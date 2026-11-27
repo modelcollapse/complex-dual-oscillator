@@ -7,20 +7,20 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 1142,
-      "connections": 1472,
-      "named_objects": 304
+      "boxes": 2271,
+      "connections": 3189,
+      "named_objects": 347
     },
     {
       "file": "complex_voice.maxpat",
-      "boxes": 29,
-      "connections": 14,
+      "boxes": 33,
+      "connections": 16,
       "named_objects": 0
     },
     {
       "file": "coupled_core.gendsp",
-      "boxes": 27,
-      "connections": 13,
+      "boxes": 31,
+      "connections": 15,
       "named_objects": 0
     },
     {
@@ -30,35 +30,40 @@
       "named_objects": 0
     }
   ],
-  "core_signal_inputs": 6,
+  "core_signal_inputs": 8,
   "core_signal_outputs": 7,
-  "core_parameters": 45,
+  "core_parameters": 69,
   "documented_oversampling_factor": 4,
   "connected_parameter_routes_checked": true,
   "controller_gate_trigger_velocity_routes_checked": true,
   "manual_cv_signal_selection_topology_checked": true,
   "cv_core_velocity_is_unity": true,
   "cv_gesture_signal_inputs_checked": true,
+  "shared_lfo_audio_inputs_checked": true,
+  "bounded_shared_pitch_after_manual_cv_selection_checked": true,
+  "native_pow_pitch_operator_checked": true,
+  "signal_only_msp_graph_acyclic": true,
   "threshold_before_pulse_edge_checked": true,
   "legacy_pulse_mode_gate_checked": true,
   "legacy_trigger_conditioner_routes_checked": true,
   "presentation_bounds": {
     "width": 1280.0,
     "height": 900.0,
-    "objects_checked": 176
+    "objects_checked": 177
   },
   "initial_page_visibility_checked": true,
+  "core_only_motion_visibility_applied_to_geometry": true,
   "interactive_controls_do_not_overlap": true,
   "interactive_control_counts_by_page": {
-    "0": 52,
-    "1": 39,
+    "0": 53,
+    "1": 40,
     "2": 54,
     "3": 27
   },
   "foreground_ui_rectangles_do_not_overlap": true,
   "foreground_object_counts_by_page": {
-    "0": 88,
-    "1": 72,
+    "0": 89,
+    "1": 73,
     "2": 97,
     "3": 49
   },

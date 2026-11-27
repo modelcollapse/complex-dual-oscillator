@@ -1,7 +1,8 @@
-"""Build the v0.6.3 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
+"""Build the v0.7.0 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
 import json
 from pathlib import Path
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
+from global_motion_host import GlobalMotion
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'instrument_spec.json').read_text())
@@ -60,7 +61,7 @@ def xfade(a, b, weight):
 
 # Common header and performance controls.
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
-p.label('A + B · sound shaping, articulation and measurement · v0.6.3', 24, 51, 610, 20, 12, MUTED)
+p.label('A + B · sound shaping, articulation and measurement · v0.7.0', 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
 play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='STOP')
 hit = p.button('HIT', 934, 22, 80, 'hit_button')
@@ -90,15 +91,19 @@ p.label('No sound changes to undo',240,128,262,18,10,MUTED,varname='sound_histor
 p.label('Stopped',528,128,320,18,11,ACCENT,varname='transport_status')
 
 tabs = [p.button('COUPLED',20,152,130,'tab_core',toggle=True),
-        p.button('CORE MOTION',494,152,152,'tab_motion',toggle=True),
+        p.button('CORE MOTION',832,186,164,'tab_motion',toggle=True),
         p.button('PLAITS / WARPS',162,152,148,'tab_plaits',toggle=True),
         p.button('EXPANDED',322,152,160,'tab_expanded',toggle=True)]
 next(e['box'] for e in p.boxes if e['box']['id']==tabs[1])['hidden']=1
+for field in ['patching_rect','presentation_rect']:
+    next(e['box'] for e in p.boxes if e['box']['id']==tabs[1])[field][3]=24.
+global_button=p.button('GLOBAL MOTION',494,152,152,'global_motion_button')
+hint(global_button,'Two shared LFOs, eight routes, and a separate amount for every destination.')
 cap_a = p.button('STORE SCENE A',700,152,144,'capture_a')
 cap_b = p.button('STORE SCENE B',856,152,144,'capture_b')
 morph = p.dial('scene_morph','Scene A → B',1012,130,0,1,0,1,88,64)
 p.label('Store two sounds.\nMorph between scenes.',1116,150,144,40,11,MUTED)
-p.label('Expanded · editable wave, partial and audio banks',24,186,960,14,10,MUTED,varname='engine_context')
+p.label('Expanded · editable wave, partial and audio banks',24,186,800,14,10,MUTED,varname='engine_context')
 
 # Page 0: oscillator cores and their relationships.
 start = len(p.boxes)
@@ -228,7 +233,7 @@ finish_page(start,3)
 
 # Hidden host values are the authoritative preset state. The companion UI
 # reflects these values without feeding its set messages back into the host.
-for key in SPEC['expanded_parameters']:
+for key in SPEC['expanded_parameters']+SPEC['global_parameters']:
     lo,hi,integer=SPEC['schema'][key]
     controls[key]=p.box('number' if integer else 'flonum',ins=1,outs=2,
         types=['int' if integer else 'float','bang'],varname=key,
@@ -253,12 +258,22 @@ spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='sp
                bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
 status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
 p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
-p.label('v0.6.3 · main controls are live · editors retain drafts and material history',24,880,1236,16,10,MUTED)
+p.label('v0.7.0 · shared modulation · waveform thumbnails · editors retain drafts and history',24,880,1236,16,10,MUTED)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 
 # Controller and the coupled DSP voice.
 ctrl=p.obj('js oscillator_presets.js #0',outs=5,types=['','','','bang','float'],varname='controller')
+gm=GlobalMotion(p,controls)
+global_window=p.obj('Global_Motion #0',ins=1,outs=0,varname='global_motion_window')
+global_open=p.msg('open');global_pcontrol=p.obj('pcontrol')
+p.wire(global_button,global_open);p.wire(global_open,global_pcontrol);p.wire(global_pcontrol,global_window)
+global_state=p.obj('s #0-global-motion-state',outs=0,varname='global_motion_state_send')
+for key in SPEC['schema']:
+    send_to(controls[key],('reflect ' if key.startswith('gm_') else 'context ')+key,global_state)
+gm.meters(global_state)
+global_edits=p.obj('r #0-global-motion-edit',ins=0,varname='global_motion_edit_receive')
+send_to(global_edits,'global_edit',ctrl)
 send_to(play,'play_changed',ctrl)
 accepted_play=p.obj('r #0-transport-output',ins=0,varname='accepted_playback')
 for key in controls:
@@ -280,19 +295,27 @@ flux_stop=p.msg('0'); p.wire(flux_mute,flux_stop); p.wire(flux_stop,play)
 flux_targets=p.obj('r #0-flux-targets',ins=0)
 flux_target_route=p.obj('route cv_target1 cv_target2',outs=3,types=['','',''])
 p.wire(flux_targets,flux_target_route)
-core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=6,outs=7,types=['signal']*7,varname='coupled_engine')
+core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=8,outs=7,types=['signal']*7,varname='coupled_engine')
 core_out=[signal_out(core,i) for i in range(7)]
 core_send=p.obj('s #0-core-params',outs=0)
 for key in SPEC['core_parameters']+['mode','pulse_rate']:
     send_to(controls[key],key,core_send)
+for key in SPEC['global_parameters']:
+    if key.startswith('gm_route'):send_to(controls[key],key,core_send)
+for i in range(2):p.wire(gm.outputs[i],core,di=6+i)
 freq=p.obj('mtof')
 p.wire(controls['note'],freq)
 freq_sig=p.smooth(freq,130.81278265,5)
 cv_hz=p.unary('mtof~',flux_out[0])
 selected_hz=xfade(freq_sig,cv_hz,flux_active)
+global_pitch=p.unary('clip~ -48. 48.',gm.delta('pitch'))
+pitch_factor=p.obj('pow~ 2.',ins=2,types=['signal'],varname='global_pitch_factor')
+p.wire(p.unary('*~ 0.08333333333333333',global_pitch),pitch_factor)
+selected_hz=p.binary('*~',selected_hz,pitch_factor)
 p.wire(selected_hz,core)
 manual_note=p.smooth(controls['note'],48.,5)
 selected_note=xfade(manual_note,flux_out[0],flux_active)
+selected_note=p.binary('+~',selected_note,global_pitch)
 held_gate=p.obj('sig~ 0.',types=['signal'])
 p.wire(ctrl,held_gate,so=2)
 selected_gate=xfade(held_gate,flux_out[2],flux_active)
@@ -362,8 +385,8 @@ for name in ['a','b']:
 # vb.mi.plts~ pitch SIGNAL is a semitone offset, not a voltage. With note 0
 # the absolute MIDI-note signal is the played pitch. B's musical offsets stay.
 p.wire(selected_note,engines['a'],di=1)
-b_interval=p.smooth(controls['interval'],SPEC['defaults']['interval'],5)
-b_cents=p.unary('*~ 0.01',p.smooth(controls['detune'],SPEC['defaults']['detune'],5))
+b_interval=gm.control('interval',SPEC['defaults']['interval'],5)
+b_cents=p.unary('*~ 0.01',gm.control('detune',SPEC['defaults']['detune'],5))
 b_pitch=p.binary('+~',selected_note,p.binary('+~',b_interval,b_cents))
 p.wire(b_pitch,engines['b'],di=1)
 
@@ -385,6 +408,11 @@ p.wire(pulse_on,pulse_mul,di=1)
 trigger=p.obj('gen~ legacy_trigger',ins=2,types=['signal'],varname='legacy_trigger')
 p.wire(selected_trigger,trigger)
 p.wire(pulse_mul,trigger,di=1)
+# Core consumes these LFOs and supplies Pulse gates. Convert its conditioned
+# reset event to a control bang so there is no circular MSP signal dependency.
+global_trigger_edge=p.obj('edge~',outs=2,types=['bang','bang'],varname='global_trigger_edge')
+global_trigger_click=p.obj('click~',types=['signal'],varname='global_trigger_click')
+p.wire(trigger,global_trigger_edge);p.wire(global_trigger_edge,global_trigger_click);p.wire(global_trigger_click,gm.gen)
 for e in engines.values(): p.wire(trigger,e,di=6)
 
 warps=p.obj('vb.mi.wrps~',ins=6,outs=2,types=['signal','signal'],varname='warps')
@@ -392,6 +420,10 @@ for text in ['osc_shape 0','level1 0.6','level2 0.6','easteregg 0','bypass 0']:
     p.wire(p.obj('loadmess '+text),warps)
 for key,message in [('algorithm','algo'),('shape_timbre','timbre'),('drive_a','level1'),('drive_b','level2')]:
     send_to(controls[key],message,warps)
+# Warps algorithm and shape CVs are additive normalized offsets. Its drive
+# inputs use different patched/multiplicative semantics and stay on their pots.
+p.wire(gm.normalized('algorithm'),warps,di=4)
+p.wire(gm.normalized('shape_timbre'),warps,di=5)
 anchor=p.obj('sel 7',outs=2,types=['bang',''])
 p.wire(shape_anchor,anchor)
 p.wire(anchor,controls['algorithm'],so=1)
@@ -415,27 +447,28 @@ for name in ['a','b']:
             p.wire(flux_target_route,match,so=g)
             contributions.append(p.binary('*~',flux_out[4+g],p.smooth(match,0.,10)))
         combined=p.binary('+~',p.binary('+~',contributions[0],contributions[1]),contributions[2])
+        combined=p.binary('+~',combined,gm.delta(name+'_'+['harmonics','timbre','morph'][target]))
         p.wire(combined,engines[name],di=inlet)
 
 sources={}
 for name in ['a','b']:
     main=signal_out(engines[name],0)
     aux=signal_out(engines[name],1)
-    sources[name]=xfade(main,aux,p.smooth(controls[name+'_aux'],0.))
+    sources[name]=xfade(main,aux,gm.control(name+'_aux',0.))
 p.wire(sources['a'],warps)
 p.wire(sources['b'],warps,di=1)
 
-balance=p.smooth(controls['balance'],0.5)
+balance=gm.control('balance',0.5)
 dry_a=p.binary('*~',sources['a'],p.unary('!-~ 1.',balance))
 dry_b=p.binary('*~',sources['b'],balance)
-width=p.smooth(controls['width'],0.55)
+width=gm.control('width',0.55)
 near=p.unary('sqrt~',p.unary('clip~ 0. 1.',p.unary('*~ 0.5',p.unary('+~ 1.',width))))
 far=p.unary('sqrt~',p.unary('clip~ 0. 1.',p.unary('*~ 0.5',p.unary('!-~ 1.',width))))
 dry_l=p.binary('+~',p.binary('*~',dry_a,near),p.binary('*~',dry_b,far))
 dry_r=p.binary('+~',p.binary('*~',dry_a,far),p.binary('*~',dry_b,near))
 dry_l=p.unary('delay~ 128 59',dry_l)
 dry_r=p.unary('delay~ 128 59',dry_r)
-wet=p.smooth(controls['wet'],0.65)
+wet=gm.control('wet',0.65)
 warps_scaled=p.unary('*~ 0.70710678',warps)
 legacy_l=xfade(dry_l,warps_scaled,wet)
 legacy_r=xfade(dry_r,warps_scaled,wet)
@@ -447,11 +480,14 @@ engine_mix=p.smooth(legacy_selected,0.,25)
 mix_l=xfade(core_out[0],legacy_l,engine_mix)
 mix_r=xfade(core_out[1],legacy_r,engine_mix)
 
-expanded=p.obj('Expanded_Oscillators_v061 #0',ins=4,outs=6,types=['signal']*6,varname='expanded_engine')
+expanded=p.obj('Expanded_Oscillators_v061 #0',ins=6,outs=6,types=['signal']*6,varname='expanded_engine')
 expanded_out=[signal_out(expanded,i) for i in range(6)]
 for i,source in enumerate([selected_hz,trigger,flux_out[4],flux_out[5]]): p.wire(source,expanded,di=i)
+for i in range(2):p.wire(gm.outputs[i],expanded,di=4+i)
 expanded_send=p.obj('s #0-expanded-params',outs=0)
 for key in SPEC['expanded_parameters']: send_to(controls[key],key,expanded_send)
+for key in SPEC['global_parameters']:
+    if key.startswith('gm_route'):send_to(controls[key],key,expanded_send)
 expanded_edits=p.obj('r #0-expanded-edit',ins=0); send_to(expanded_edits,'expanded_edit',ctrl)
 expanded_commands=p.obj('r #0-expanded-host-command',ins=0); send_to(expanded_commands,'expanded_command',ctrl)
 material_edits=p.obj('r #0-expanded-ui',ins=0); send_to(material_edits,'material_param',ctrl)
@@ -570,7 +606,7 @@ patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architectu
 (ROOT/'parameter_schema.json').write_text(json.dumps(dict(schema=SPEC['format'],model_count=16,
     controls=list(controls),excluded_from_presets=SPEC['excluded_from_presets'],
     hardware_settings='dual-oscillator-flux/1',
-    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':6,'FLUX_ES8':1},
+    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':8,'FLUX_ES8':1,'Global_Motion':1},
     external_outputs={'vb.mi.plts~':3,'vb.mi.wrps~':2,'poly~ complex_voice':7},
     pages=pages,initial_page=3,startup_factory=SPEC['startup_factory'],
     common_amplitude_controls=['c_attack','c_decay','c_sustain','c_release']),indent=2)+'\n')

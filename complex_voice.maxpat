@@ -240,6 +240,72 @@
       },
       {
         "box": {
+          "id": "in7",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            970.0,
+            85.0,
+            70.0,
+            22.0
+          ],
+          "text": "in~ 7",
+          "outlettype": [
+            "signal"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "c-in7",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            970.0,
+            115.0,
+            150.0,
+            22.0
+          ],
+          "text": "shared LFO 1"
+        }
+      },
+      {
+        "box": {
+          "id": "in8",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            1125.0,
+            85.0,
+            70.0,
+            22.0
+          ],
+          "text": "in~ 8",
+          "outlettype": [
+            "signal"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "c-in8",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1125.0,
+            115.0,
+            150.0,
+            22.0
+          ],
+          "text": "shared LFO 2"
+        }
+      },
+      {
+        "box": {
           "id": "params",
           "maxclass": "newobj",
           "numinlets": 0,
@@ -260,7 +326,7 @@
         "box": {
           "id": "core",
           "maxclass": "newobj",
-          "numinlets": 6,
+          "numinlets": 8,
           "numoutlets": 7,
           "patching_rect": [
             40.0,
@@ -561,6 +627,30 @@
           "destination": [
             "core",
             5
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in7",
+            0
+          ],
+          "destination": [
+            "core",
+            6
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in8",
+            0
+          ],
+          "destination": [
+            "core",
+            7
           ]
         }
       },

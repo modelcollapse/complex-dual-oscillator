@@ -7,6 +7,7 @@ The Gen source is also the input of the offline numerical reference.
 from pathlib import Path
 import json
 import importlib.util
+import global_motion_codegen as gm
 
 ROOT = Path(__file__).resolve().parents[1]
 MODES = ['Classic', 'Wavetable', 'Additive', 'Ensemble', 'Phase distortion',
@@ -103,7 +104,7 @@ def schema():
                     'partialA':[32,4],'partialB':[32,4],
                     'sourceA':[0,1],'sourceB':[0,1],
                     'spectralA':[512,1],'spectralB':[512,1]},
-         'inputs':['frequency_hz','trigger','gesture1','gesture2','audioA','audioB'],
+         'inputs':['frequency_hz','trigger','gesture1','gesture2','audioA','audioB','global_lfo1','global_lfo2'],
          'outputs':['stereo_L','stereo_R','source_A','source_B','carrier_A','carrier_B']}
     out['modulation_map']={
         '0':{'position':'Unused','column':'Unused','shape':'Pulse width (Pulse waveform)'},
@@ -122,6 +123,7 @@ def schema():
         for key in ['schema','defaults','labels','groups','menus','runtime_parameters']:
             out[key].update(ss.get(key,{}))
         out['log_parameters'] += ss.get('log_parameters',[])
+    out['runtime_parameters'].update({key:[lo,hi,default] for key,lo,hi,default,_ in gm.route_parameters()})
     return out
 
 def write_schema():
@@ -338,7 +340,7 @@ def code(spec):
     import re
     sm=sample_module()
     if sm is None: raise RuntimeError('expanded_sample_parts.py is required for spectral/granular sources')
-    chunks=[FUNCTIONS]
+    chunks=[FUNCTIONS,gm.FUNCTIONS]
     for k,(lo,hi,isint) in spec['schema'].items():
         chunks.append(f'Param {k}({spec["defaults"][k]},min={lo},max={hi});\n')
     for k,v in spec['runtime_parameters'].items():
@@ -355,6 +357,7 @@ def code(spec):
     for k,(lo,hi,isint) in spec['schema'].items():
         if not isint: histories['h_s'+k]=spec['defaults'][k]
     for k,v in histories.items(): chunks.append(f'History {k}({v});\n')
+    chunks.append(gm.route_histories())
     chunks.append(sm.declarations())
     chunks.append('''
 controlAlpha=1-exp(-1/(samplerate*.005));
@@ -365,9 +368,11 @@ trigger=triggerHigh && !h_trigger;
 inputA=clamp(ec_safe(in5,100000),-8,8); inputB=clamp(ec_safe(in6,100000),-8,8);
 gesture1=clamp(ec_safe(in3,100000),-1,1); gesture2=clamp(ec_safe(in4,100000),-1,1);
 ''')
+    chunks.append(gm.route_body('controlAlpha'))
     for k,(lo,hi,isint) in spec['schema'].items():
         if not isint:
-            chunks.append(f's{k}=h_s{k}+controlAlpha*(clamp(ec_safe({k},100000000),{lo},{hi})-h_s{k});\n')
+            chunks.append(f'b{k}=h_s{k}+controlAlpha*(clamp(ec_safe({k},100000000),{lo},{hi})-h_s{k});\n')
+            chunks.append(gm.apply_target(k,'b'+k,'s'+k))
     chunks.append('''
 lfoA=ec_phase(h_lfoA+sx_a_lfo_rate/samplerate); lfoB=ec_phase(h_lfoB+sx_b_lfo_rate/samplerate);
 motionA=sin(6.283185307179586*lfoA)*sx_a_lfo_depth;
@@ -464,7 +469,8 @@ h_trigger=triggerHigh;h_init=1;
 h_lastL=preL;h_lastR=preR;h_dcL=ec_safe(dcL,1000);h_dcR=ec_safe(dcR,1000);
 ''')
     for k,(lo,hi,isint) in spec['schema'].items():
-        if not isint: chunks.append(f'h_s{k}=s{k};\n')
+        if not isint: chunks.append(f'h_s{k}=b{k};\n')
+    chunks.append(gm.route_commits())
     return ''.join(chunks)
 
 def build(spec):
@@ -472,8 +478,8 @@ def build(spec):
     src=code(spec)
     (ROOT/'expanded_core_v061.genexpr').write_text(src)
     p=Patch()
-    ins=[p.obj('in '+str(i+1),ins=0,types=[''],rect=[20+i*110,20,70,22]) for i in range(6)]
-    cb=p.box('codebox',[20,80,960,560],ins=6,outs=6,types=['']*6,code=src,fontname='Menlo',fontsize=11)
+    ins=[p.obj('in '+str(i+1),ins=0,types=[''],rect=[20+i*110,20,70,22]) for i in range(8)]
+    cb=p.box('codebox',[20,80,960,560],ins=8,outs=6,types=['']*6,code=src,fontname='Menlo',fontsize=11)
     outs=[p.obj('out '+str(i+1),outs=0,rect=[20+i*110,680,70,22]) for i in range(6)]
     for i,o in enumerate(ins): p.wire(o,cb,di=i)
     for i,o in enumerate(outs):p.wire(cb,o,so=i)

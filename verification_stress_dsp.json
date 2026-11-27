@@ -1,7 +1,7 @@
 {
   "status": "blocked",
-  "version": "0.6.3",
-  "scope": "Current Expanded DSP stress could not begin execution. Numerical references and native Max checks are reported separately.",
+  "version": "0.7.0",
+  "scope": "Current Expanded DSP stress, including its shared LFO route consumers, could not begin execution. Shared LFO and routing numerical checks are recorded separately in verification_global_motion.json; native Max checks are recorded separately.",
   "reason": "macOS refused to load libclang_rt.ubsan_osx_dynamic.dylib into Python: Sanitizer load violates platform policy.",
   "command": [
     "python3",
@@ -10,11 +10,16 @@
   "stress_cases_executed": 0,
   "undefined_behavior_sanitizer_executed": false,
   "source_sha256": {
-    "expanded_core_v061.genexpr": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c",
-    "source/expanded_schema.json": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
-    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
-    "source/verify_expanded_dsp.py": "e7432a54e03547e57702e04a0c99e5c271fab0aa97d79c1c9f176b9f3f5f0911",
-    "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa"
+    "expanded_core_v061.genexpr": "77a7c7e494e9cc86684b5dbafb3ee52e3845e5c1f126b3c97dad675c66f64080",
+    "source/expanded_schema.json": "213d005b2fdb38e4e6143c7d218c2be816ff63795f0670208e93f9ffbb2edd51",
+    "oscillator_materials_v061.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
+    "source/verify_expanded_dsp.py": "a2f937c80a01fc3129d02e8335efab0d1d2a185864d54c9fae248a7e87f2d687",
+    "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa",
+    "source/global_motion_spec.json": "fc318cc06b277a051496f31b77fc65351a69d59aadec3e93b1fcc3432352957c",
+    "source/global_motion_codegen.py": "6422c403c9ae1df11ca5cbdd2b30bc175f1a1d5ecbabbd4eadee67418a75eaeb",
+    "source/build_global_lfo.py": "23b48e84056542474dd14cfe5fd9e8071a30db94fbeaae1a522b5fdb1a0778ce",
+    "global_lfo.genexpr": "67de86ba9aa367b803840b3f5072fe7b2d431d5dcf6479579bb67174a2d0352e",
+    "global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d"
   },
   "gate_report": "verification_release.json",
   "native_max_executed": false

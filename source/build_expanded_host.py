@@ -5,6 +5,9 @@ from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=json.loads((ROOT/'source/expanded_schema.json').read_text())
+MOTION=json.loads((ROOT/'source/global_motion_spec.json').read_text())
+WAVE_MOTION_TARGETS={side:{name:next(target['id'] for target in MOTION['targets']
+    if target['key']=='x_'+side+'_'+name) for name in ['position','row','column']} for side in ['a','b']}
 p=Patch(); groups={}; controls={}
 ui=p.obj('js expanded_ui.js #1',outs=1,varname='expanded_ui')
 materials=p.obj('js oscillator_materials_v061.js #1',outs=3,types=['','',''],varname='materials')
@@ -89,7 +92,7 @@ p.label('These destinations belong to Expanded sources.\nInput calibration, gest
 mark(start,'page1')
 
 start=len(p.boxes)
-p.panel(20,132,790,624);p.panel(828,132,432,624)
+p.panel(20,132,790,704);p.panel(828,132,432,704)
 p.label('WAVETABLE · A',42,148,210,28,18,ACCENT,varname='table_heading')
 side=p.menu('mat_side',['Oscillator A','Oscillator B'],42,188,210);send(side,'select_side',materials);send(side,'editor_side')
 frame=number('mat_frame','Frame (0–31)',276,164,138,0,31,True);send(frame,'select_frame',materials)
@@ -97,32 +100,36 @@ send(frame,'selection_context')
 count=number('mat_count','Frames in bank',438,164,138,1,32,True);send(count,'frame_count',materials)
 button('FRAME ←',600,188,84,'move_selected -1',materials)
 button('FRAME →',696,188,90,'move_selected 1',materials)
-p.label('Applied',42,232,410,22,12,MUTED,varname='wave_edit_status')
-p.label('Editing frame 0',470,232,316,22,11,MUTED,varname='wave_scan_context')
-points=p.box('multislider',[42,264,744,170],ins=1,outs=2,types=['',''],ui=True,varname='mat_points',
+p.label('Applied',42,232,280,22,12,MUTED,varname='wave_edit_status')
+p.label('Editing frame 0',338,232,448,22,11,MUTED,varname='wave_scan_context')
+thumbnails=p.box('jsui',[42,264,744,72],ins=1,outs=1,types=['int'],ui=True,varname='wave_bank_thumbnails',
+    filename='wave_bank_thumbnails.js',parameter_enable=0,
+    hint='Select a waveform thumbnail to edit its frame. The audible Position stays unchanged. A dot marks an unfinished draft. Arrows show the next eight frames.')
+send(thumbnails,'thumbnail_frame')
+points=p.box('multislider',[42,344,744,170],ins=1,outs=2,types=['',''],ui=True,varname='mat_points',
     size=128,settype=1,setminmax=[-1.,1.],setstyle=1,contdata=1,bgcolor=BG,slidercolor=ACCENT,parameter_enable=0)
 send(points,'draft_points',materials)
-button('APPLY',42,446,110,'apply_draw',name='wave_apply')
-button('APPLY & LISTEN',164,446,174,'apply_draw_listen',name='wave_apply_listen')
-button('PLAY',350,446,100,'play_stop',name='wave_play')
-button('UNDO',462,446,78,'undo_material',name='wave_undo')
-button('REDO',552,446,78,'redo_material',name='wave_redo')
-button('REVERT',642,446,100,'revert_wave',name='wave_revert')
-p.label('Apply keeps playback. Apply & Listen starts the current mix.',42,483,744,20,11,MUTED,varname='wave_operation_status')
-button('IMPORT TABLE',42,536,154,'open_table')
-isize=number('mat_import_size','Samples / frame',218,512,164,16,16384,True)
-iframes=number('mat_import_frames','Frames in file',402,512,152,1,32,True)
-p.label('GENERATE WAVES',42,579,170,18,11,ACCENT)
-basis=p.menu('mat_basis',['Fourier','Walsh','Daubechies D4'],42,608,170)
-shape=number('mat_shape','Shape',228,584,100,0,1)
-bright=number('mat_brightness','Brightness',342,584,100,0,1)
-button('REPLACE FRAME',460,608,140,'generate_frame')
-button('REPLACE BANK',614,608,172,'generate_bank')
-p.label('CAPTURE A CYCLE FROM SOURCE AUDIO',42,655,700,18,11,ACCENT)
-cstart=number('mat_capture_start','Start ms',42,677,154,0,10000)
-clen=number('mat_capture_length','Cycle length ms',218,677,154,0.05,10000)
-button('CAPTURE FRAME',394,701,170,'capture_cycle')
-p.label('Drafts stay with each frame. Undo restores committed material.',42,737,735,17,11,MUTED)
+button('APPLY',42,526,110,'apply_draw',name='wave_apply')
+button('APPLY & LISTEN',164,526,174,'apply_draw_listen',name='wave_apply_listen')
+button('PLAY',350,526,100,'play_stop',name='wave_play')
+button('UNDO',462,526,78,'undo_material',name='wave_undo')
+button('REDO',552,526,78,'redo_material',name='wave_redo')
+button('REVERT',642,526,100,'revert_wave',name='wave_revert')
+p.label('Apply keeps playback. Apply & Listen starts the current mix.',42,563,744,20,11,MUTED,varname='wave_operation_status')
+button('IMPORT TABLE',42,616,154,'open_table')
+isize=number('mat_import_size','Samples / frame',218,592,164,16,16384,True)
+iframes=number('mat_import_frames','Frames in file',402,592,152,1,32,True)
+p.label('GENERATE WAVES',42,659,170,18,11,ACCENT)
+basis=p.menu('mat_basis',['Fourier','Walsh','Daubechies D4'],42,688,170)
+shape=number('mat_shape','Shape',228,664,100,0,1)
+bright=number('mat_brightness','Brightness',342,664,100,0,1)
+button('REPLACE FRAME',460,688,140,'generate_frame')
+button('REPLACE BANK',614,688,172,'generate_bank')
+p.label('CAPTURE A CYCLE FROM SOURCE AUDIO',42,735,700,18,11,ACCENT)
+cstart=number('mat_capture_start','Start ms',42,757,154,0,10000)
+clen=number('mat_capture_length','Cycle length ms',218,757,154,0.05,10000)
+button('CAPTURE FRAME',394,781,170,'capture_cycle')
+p.label('Drafts stay with each frame. Undo restores committed material.',42,817,735,17,11,MUTED)
 p.label('PARTIAL / VOICE BANK · A',850,148,385,28,17,ACCENT,varname='partial_heading')
 partial=number('mat_partial','Partial / voice (0–31)',852,188,250,0,31,True);send(partial,'select_partial',materials)
 for i,(key,title,lo,hi) in enumerate([('ratio','Frequency ratio',0.0625,64),('amplitude','Amplitude',0,1),('phase','Phase cycles',0,1),('pan','Pan',-1,1)]):
@@ -172,14 +179,14 @@ for side,x in [('a',20),('b',650)]:
     p.label('Spectral: match Analysis Hz to the source root, capture, then select Stored.\nRecord up to 10 seconds. Undo restores the preceding source or bank.',x+18,716,570,36,11,MUTED)
 mark(start,'page3')
 
-p.label('No material changes to undo',24,769,1220,18,11,MUTED,varname='history_status')
-p.label('Preparing editable material banks…',24,794,1220,30,12,FG,varname='mat_status')
+p.label('No material changes to undo',24,849,1220,18,11,MUTED,varname='history_status')
+p.label('Preparing editable material banks…',24,874,1220,30,12,FG,varname='mat_status')
 
 # DSP, parameter reflection and instance-scoped buffers.
-gen=p.obj('gen~ expanded_core_v061',ins=6,outs=6,types=['signal']*6,varname='expanded_gen')
-for i in range(4):
+gen=p.obj('gen~ expanded_core_v061',ins=8,outs=6,types=['signal']*6,varname='expanded_gen')
+for i in range(6):
     inlet=p.box('inlet',[20+i*80,920,30,30],ins=0,outs=1,types=['signal'],index=i+1)
-    p.wire(inlet,gen,di=i)
+    p.wire(inlet,gen,di=i if i<4 else i+2)
 for i in range(6):
     out=p.box('outlet',[20+i*80,980,30,30],ins=1,outs=0,index=i+1)
     p.wire(gen,out,so=i)
@@ -237,11 +244,11 @@ message(delay,'init',materials);message(delay,'init',ui)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls))
 doc={'fileversion':1,'appversion':{'major':8,'minor':6,'revision':5,'architecture':'x64','modernui':1},
-    'classnamespace':'box','rect':[40.,40.,1280.,830.],'openinpresentation':1,'bgcolor':BG,
+    'classnamespace':'box','rect':[40.,40.,1280.,910.],'openinpresentation':1,'bgcolor':BG,
     'default_fontname':'Arial','default_fontsize':12.,'enablehscroll':0,'enablevscroll':1,
     'boxes':p.boxes,'lines':p.lines,'autosave':0}
 (ROOT/'Expanded_Oscillators_v061.maxpat').write_text(json.dumps({'patcher':doc},indent=2)+'\n')
-header='autowatch=1; inlets=1; outlets=1;\nvar expandedSpec='+json.dumps(SPEC,separators=(',',':'))+';\nvar pageGroups='+json.dumps(groups,separators=(',',':'))+';\n'
+header='autowatch=1; inlets=1; outlets=1;\nvar expandedSpec='+json.dumps(SPEC,separators=(',',':'))+';\nvar waveMotionTargets='+json.dumps(WAVE_MOTION_TARGETS,separators=(',',':'))+';\nvar pageGroups='+json.dumps(groups,separators=(',',':'))+';\n'
 (ROOT/'expanded_ui.js').write_text(header+(ROOT/'source/expanded_ui_body.js').read_text())
 
 countcode='''// Inputs are native record~ sync ramps, not parallel manual flags.

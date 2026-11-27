@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "version": "0.7.0",
+  "scope": "Exact delivered Gen arithmetic mechanically translated to C++; not native Max/Gen, host oversampling, Plaits/Warps or perceptual listening.",
+  "checks": [
+    {
+      "name": "Two independent shared oscillators preserve their rates and finite bipolar/phase bounds across sample rates",
+      "passed": true
+    },
+    {
+      "name": "All nine tempo divisions, including triplets, use the declared beats at 123 BPM",
+      "passed": true
+    },
+    {
+      "name": "All six waveforms match their phase equations; sample and hold changes only on wraps and resets reproducibly",
+      "passed": true
+    },
+    {
+      "name": "Retrigger is a rising-edge option per LFO; held notes advance and sample-and-hold resets to its seeded start",
+      "passed": true
+    },
+    {
+      "name": "Nonfinite trigger inputs cannot contaminate oscillator phases or outputs",
+      "passed": true
+    },
+    {
+      "name": "Coupled consumes the same two shared signals with summed independent signed route amounts and bounded linear/log scales",
+      "passed": true,
+      "details": {
+        "targets_executed": 29
+      }
+    },
+    {
+      "name": "Expanded consumes the same two shared signals with summed independent signed route amounts and bounded linear/log scales",
+      "passed": true,
+      "details": {
+        "targets_executed": 87
+      }
+    },
+    {
+      "name": "One source drives multiple destinations independently; disabling sustained modulation restores unchanged bases without drift",
+      "passed": true
+    },
+    {
+      "name": "All eight route rows work together; large finite LFO inputs clamp before linear/log targets saturate at both safe endpoints",
+      "passed": true
+    },
+    {
+      "name": "Off routes are bit-identically neutral and legacy six-input callers equal explicit zero-LFO inputs in both engines",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "global_lfo.genexpr": "67de86ba9aa367b803840b3f5072fe7b2d431d5dcf6479579bb67174a2d0352e",
+    "global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d",
+    "coupled_core.genexpr": "8405faddf81410f3c6ef1ca3a3d34ed88fc135dd62236a0ac188d6491b3dd94c",
+    "expanded_core_v061.genexpr": "77a7c7e494e9cc86684b5dbafb3ee52e3845e5c1f126b3c97dad675c66f64080",
+    "source/global_motion_spec.json": "fc318cc06b277a051496f31b77fc65351a69d59aadec3e93b1fcc3432352957c",
+    "source/global_motion_codegen.py": "6422c403c9ae1df11ca5cbdd2b30bc175f1a1d5ecbabbd4eadee67418a75eaeb",
+    "source/build_global_lfo.py": "23b48e84056542474dd14cfe5fd9e8071a30db94fbeaae1a522b5fdb1a0778ce",
+    "source/dsp_reference.py": "7f22740281955e7b8c449f45b1a52645c0447f6488dbb6c09aaf7d95c19c310f",
+    "source/verify_expanded_dsp.py": "a2f937c80a01fc3129d02e8335efab0d1d2a185864d54c9fae248a7e87f2d687",
+    "source/verify_global_motion.py": "7c251eb53fc56376cafd3288b2c8fa53da9d3848d0edb770d72c55c1c7532e57"
+  }
+}

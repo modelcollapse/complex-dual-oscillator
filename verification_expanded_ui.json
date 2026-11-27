@@ -1,5 +1,5 @@
 {
-  "scope": "Deterministic mocked Max UI/material callbacks and serialized graph; native record~ and Max UI not executed",
+  "scope": "Deterministic mocked Max UI/material callbacks, paginated thumbnail drawing/input and serialized graph; native record~ and Max UI not executed",
   "checks": [
     {
       "name": "record start requires advancing DSP and rejects a queued previous count",
@@ -74,6 +74,18 @@
       "passed": true
     },
     {
+      "name": "Wave editor marks valid global motion on each side and distinguishes it from the stored base scan",
+      "passed": true
+    },
+    {
+      "name": "Thumbnail selection navigates the existing editor without changing sound, playback or material",
+      "passed": true
+    },
+    {
+      "name": "Thumbnail browser paginates all32frames and rejects invalid data without applying edits",
+      "passed": true
+    },
+    {
       "name": "Editor actions, transport and material history stay together and every draft input reaches its owner",
       "passed": true
     },
@@ -83,8 +95,9 @@
     }
   ],
   "source_sha256": {
-    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
-    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
+    "expanded_ui.js": "13e2424aa6e21da9666b16e79bc879b9adea1e32a2256e4df5355bdd3f894151",
+    "Expanded_Oscillators_v061.maxpat": "680fca33b758dffdca6dd0e0cc43a428fc3a3796e99534877283e4122ce5159f",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
     "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b"
   }
 }

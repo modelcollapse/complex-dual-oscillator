@@ -1,0 +1,1868 @@
+{
+  "version": 1,
+  "instrument_version": "0.7.0",
+  "sound_format": "dual-oscillator/4",
+  "route_count": 8,
+  "waveforms": [
+    "Sine",
+    "Triangle",
+    "Ramp up",
+    "Ramp down",
+    "Square",
+    "Sample & hold"
+  ],
+  "divisions": [
+    {
+      "label": "4 bars",
+      "beats": 16
+    },
+    {
+      "label": "2 bars",
+      "beats": 8
+    },
+    {
+      "label": "1 bar",
+      "beats": 4
+    },
+    {
+      "label": "1/2",
+      "beats": 2
+    },
+    {
+      "label": "1/4",
+      "beats": 1
+    },
+    {
+      "label": "1/8",
+      "beats": 0.5
+    },
+    {
+      "label": "1/16",
+      "beats": 0.25
+    },
+    {
+      "label": "1/8 triplet",
+      "beats": 0.3333333333333333
+    },
+    {
+      "label": "1/16 triplet",
+      "beats": 0.16666666666666666
+    }
+  ],
+  "schema": {
+    "gm_tempo": [
+      20,
+      300,
+      0
+    ],
+    "gm_lfo1_wave": [
+      0,
+      5,
+      1
+    ],
+    "gm_lfo1_rate": [
+      0.01,
+      40,
+      0
+    ],
+    "gm_lfo1_sync": [
+      0,
+      1,
+      1
+    ],
+    "gm_lfo1_division": [
+      0,
+      8,
+      1
+    ],
+    "gm_lfo1_retrigger": [
+      0,
+      1,
+      1
+    ],
+    "gm_lfo2_wave": [
+      0,
+      5,
+      1
+    ],
+    "gm_lfo2_rate": [
+      0.01,
+      40,
+      0
+    ],
+    "gm_lfo2_sync": [
+      0,
+      1,
+      1
+    ],
+    "gm_lfo2_division": [
+      0,
+      8,
+      1
+    ],
+    "gm_lfo2_retrigger": [
+      0,
+      1,
+      1
+    ],
+    "gm_route1_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route1_target": [
+      0,
+      132,
+      1
+    ],
+    "gm_route1_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route2_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route2_target": [
+      0,
+      132,
+      1
+    ],
+    "gm_route2_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route3_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route3_target": [
+      0,
+      132,
+      1
+    ],
+    "gm_route3_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route4_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route4_target": [
+      0,
+      132,
+      1
+    ],
+    "gm_route4_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route5_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route5_target": [
+      0,
+      132,
+      1
+    ],
+    "gm_route5_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route6_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route6_target": [
+      0,
+      132,
+      1
+    ],
+    "gm_route6_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route7_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route7_target": [
+      0,
+      132,
+      1
+    ],
+    "gm_route7_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route8_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route8_target": [
+      0,
+      132,
+      1
+    ],
+    "gm_route8_amount": [
+      -1,
+      1,
+      0
+    ]
+  },
+  "defaults": {
+    "gm_tempo": 120,
+    "gm_lfo1_wave": 0,
+    "gm_lfo1_rate": 0.11,
+    "gm_lfo1_sync": 0,
+    "gm_lfo1_division": 4,
+    "gm_lfo1_retrigger": 0,
+    "gm_lfo2_wave": 0,
+    "gm_lfo2_rate": 0.07,
+    "gm_lfo2_sync": 0,
+    "gm_lfo2_division": 4,
+    "gm_lfo2_retrigger": 0,
+    "gm_route1_source": 1,
+    "gm_route1_target": 0,
+    "gm_route1_amount": 0,
+    "gm_route2_source": 1,
+    "gm_route2_target": 0,
+    "gm_route2_amount": 0,
+    "gm_route3_source": 1,
+    "gm_route3_target": 0,
+    "gm_route3_amount": 0,
+    "gm_route4_source": 1,
+    "gm_route4_target": 0,
+    "gm_route4_amount": 0,
+    "gm_route5_source": 2,
+    "gm_route5_target": 0,
+    "gm_route5_amount": 0,
+    "gm_route6_source": 2,
+    "gm_route6_target": 0,
+    "gm_route6_amount": 0,
+    "gm_route7_source": 2,
+    "gm_route7_target": 0,
+    "gm_route7_amount": 0,
+    "gm_route8_source": 2,
+    "gm_route8_target": 0,
+    "gm_route8_amount": 0
+  },
+  "targets": [
+    {
+      "id": 0,
+      "key": "",
+      "label": "Off",
+      "engine": -1
+    },
+    {
+      "id": 1,
+      "key": "pitch",
+      "label": "Shared · Pitch (100% = 12 st)",
+      "engine": -1,
+      "low": -48,
+      "high": 48,
+      "scale": "linear",
+      "span": 12,
+      "virtual": true
+    },
+    {
+      "id": 2,
+      "key": "c_pw_a",
+      "label": "Coupled · A pulse width",
+      "engine": 0,
+      "low": 0.05,
+      "high": 0.95,
+      "scale": "linear",
+      "span": 0.8999999999999999
+    },
+    {
+      "id": 3,
+      "key": "c_pw_b",
+      "label": "Coupled · B pulse width",
+      "engine": 0,
+      "low": 0.05,
+      "high": 0.95,
+      "scale": "linear",
+      "span": 0.8999999999999999
+    },
+    {
+      "id": 4,
+      "key": "c_fold_a",
+      "label": "Coupled · A fold",
+      "engine": 0,
+      "low": 0.0,
+      "high": 4.0,
+      "scale": "linear",
+      "span": 4.0
+    },
+    {
+      "id": 5,
+      "key": "c_fold_b",
+      "label": "Coupled · B fold",
+      "engine": 0,
+      "low": 0.0,
+      "high": 4.0,
+      "scale": "linear",
+      "span": 4.0
+    },
+    {
+      "id": 6,
+      "key": "c_bias_a",
+      "label": "Coupled · A bias",
+      "engine": 0,
+      "low": -0.8,
+      "high": 0.8,
+      "scale": "linear",
+      "span": 1.6
+    },
+    {
+      "id": 7,
+      "key": "c_bias_b",
+      "label": "Coupled · B bias",
+      "engine": 0,
+      "low": -0.8,
+      "high": 0.8,
+      "scale": "linear",
+      "span": 1.6
+    },
+    {
+      "id": 8,
+      "key": "c_sub_a",
+      "label": "Coupled · A sub mix",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 9,
+      "key": "c_sub_b",
+      "label": "Coupled · B sub mix",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 10,
+      "key": "c_level_a",
+      "label": "Coupled · A level",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 11,
+      "key": "c_level_b",
+      "label": "Coupled · B level",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 12,
+      "key": "c_ratio",
+      "label": "Coupled · B/A ratio",
+      "engine": 0,
+      "low": 0.125,
+      "high": 8.0,
+      "scale": "log",
+      "span": 7.875
+    },
+    {
+      "id": 13,
+      "key": "c_detune",
+      "label": "Coupled · B detune",
+      "engine": 0,
+      "low": -50.0,
+      "high": 50.0,
+      "scale": "linear",
+      "span": 100.0
+    },
+    {
+      "id": 14,
+      "key": "c_fm_ab",
+      "label": "Coupled · FM A → B",
+      "engine": 0,
+      "low": 0.0,
+      "high": 4.0,
+      "scale": "linear",
+      "span": 4.0
+    },
+    {
+      "id": 15,
+      "key": "c_fm_ba",
+      "label": "Coupled · FM B → A",
+      "engine": 0,
+      "low": 0.0,
+      "high": 4.0,
+      "scale": "linear",
+      "span": 4.0
+    },
+    {
+      "id": 16,
+      "key": "c_pm_ab",
+      "label": "Coupled · PM A → B",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 17,
+      "key": "c_pm_ba",
+      "label": "Coupled · PM B → A",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 18,
+      "key": "c_feedback",
+      "label": "Coupled · self PM",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 19,
+      "key": "c_index",
+      "label": "Coupled · FM/PM index",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 20,
+      "key": "c_stereo",
+      "label": "Coupled · stereo fold",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 21,
+      "key": "c_attack",
+      "label": "Shared amp · attack",
+      "engine": -1,
+      "low": 1.0,
+      "high": 2000.0,
+      "scale": "log",
+      "span": 1999.0
+    },
+    {
+      "id": 22,
+      "key": "c_decay",
+      "label": "Shared amp · decay",
+      "engine": -1,
+      "low": 5.0,
+      "high": 5000.0,
+      "scale": "log",
+      "span": 4995.0
+    },
+    {
+      "id": 23,
+      "key": "c_sustain",
+      "label": "Shared amp · sustain",
+      "engine": -1,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 24,
+      "key": "c_release",
+      "label": "Shared amp · release",
+      "engine": -1,
+      "low": 5.0,
+      "high": 8000.0,
+      "scale": "log",
+      "span": 7995.0
+    },
+    {
+      "id": 25,
+      "key": "c_mattack",
+      "label": "Coupled · timbre attack",
+      "engine": 0,
+      "low": 1.0,
+      "high": 2000.0,
+      "scale": "log",
+      "span": 1999.0
+    },
+    {
+      "id": 26,
+      "key": "c_mdecay",
+      "label": "Coupled · timbre decay",
+      "engine": 0,
+      "low": 5.0,
+      "high": 5000.0,
+      "scale": "log",
+      "span": 4995.0
+    },
+    {
+      "id": 27,
+      "key": "c_msustain",
+      "label": "Coupled · timbre sustain",
+      "engine": 0,
+      "low": 0.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 1.0
+    },
+    {
+      "id": 28,
+      "key": "c_mrelease",
+      "label": "Coupled · timbre release",
+      "engine": 0,
+      "low": 5.0,
+      "high": 8000.0,
+      "scale": "log",
+      "span": 7995.0
+    },
+    {
+      "id": 29,
+      "key": "c_env_fm",
+      "label": "Coupled · envelope → index",
+      "engine": 0,
+      "low": -1.0,
+      "high": 1.0,
+      "scale": "linear",
+      "span": 2.0
+    },
+    {
+      "id": 30,
+      "key": "c_env_fold",
+      "label": "Coupled · envelope → fold",
+      "engine": 0,
+      "low": -4.0,
+      "high": 4.0,
+      "scale": "linear",
+      "span": 8.0
+    },
+    {
+      "id": 31,
+      "key": "a_harmonics",
+      "label": "Plaits / Warps · A Harmonics",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 32,
+      "key": "a_timbre",
+      "label": "Plaits / Warps · A Timbre",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 33,
+      "key": "a_morph",
+      "label": "Plaits / Warps · A Morph",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 34,
+      "key": "b_harmonics",
+      "label": "Plaits / Warps · B Harmonics",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 35,
+      "key": "b_timbre",
+      "label": "Plaits / Warps · B Timbre",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 36,
+      "key": "b_morph",
+      "label": "Plaits / Warps · B Morph",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 37,
+      "key": "a_aux",
+      "label": "Plaits / Warps · A OUT/AUX",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 38,
+      "key": "b_aux",
+      "label": "Plaits / Warps · B OUT/AUX",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 39,
+      "key": "interval",
+      "label": "Plaits / Warps · B interval",
+      "engine": 1,
+      "low": -24,
+      "high": 24,
+      "scale": "linear",
+      "span": 48
+    },
+    {
+      "id": 40,
+      "key": "detune",
+      "label": "Plaits / Warps · B cents",
+      "engine": 1,
+      "low": -50,
+      "high": 50,
+      "scale": "linear",
+      "span": 100
+    },
+    {
+      "id": 41,
+      "key": "algorithm",
+      "label": "Plaits / Warps · Warps algorithm",
+      "engine": 1,
+      "low": 0,
+      "high": 8,
+      "scale": "linear",
+      "span": 8
+    },
+    {
+      "id": 42,
+      "key": "shape_timbre",
+      "label": "Plaits / Warps · Warps shape",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 43,
+      "key": "balance",
+      "label": "Plaits / Warps · Dry A/B balance",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 44,
+      "key": "width",
+      "label": "Plaits / Warps · Dry width",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 45,
+      "key": "wet",
+      "label": "Plaits / Warps · Processed mix",
+      "engine": 1,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 46,
+      "key": "x_a_semitones",
+      "label": "Expanded · A Semitones",
+      "engine": 2,
+      "low": -48,
+      "high": 48,
+      "scale": "linear",
+      "span": 96
+    },
+    {
+      "id": 47,
+      "key": "x_a_cents",
+      "label": "Expanded · A Cents",
+      "engine": 2,
+      "low": -100,
+      "high": 100,
+      "scale": "linear",
+      "span": 200
+    },
+    {
+      "id": 48,
+      "key": "x_a_level",
+      "label": "Expanded · A Level",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 49,
+      "key": "x_a_pan",
+      "label": "Expanded · A Pan",
+      "engine": 2,
+      "low": -1,
+      "high": 1,
+      "scale": "linear",
+      "span": 2
+    },
+    {
+      "id": 50,
+      "key": "x_a_fold",
+      "label": "Expanded · A Fold",
+      "engine": 2,
+      "low": 0,
+      "high": 4,
+      "scale": "linear",
+      "span": 4
+    },
+    {
+      "id": 51,
+      "key": "x_a_bias",
+      "label": "Expanded · A Bias",
+      "engine": 2,
+      "low": -0.8,
+      "high": 0.8,
+      "scale": "linear",
+      "span": 1.6
+    },
+    {
+      "id": 52,
+      "key": "x_a_pw",
+      "label": "Expanded · A Pulse width",
+      "engine": 2,
+      "low": 0.02,
+      "high": 0.98,
+      "scale": "linear",
+      "span": 0.96,
+      "models": [
+        0
+      ],
+      "side": "a"
+    },
+    {
+      "id": 53,
+      "key": "x_a_position",
+      "label": "Expanded · A Position",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        1
+      ],
+      "side": "a"
+    },
+    {
+      "id": 54,
+      "key": "x_a_row",
+      "label": "Expanded · A Row",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        1
+      ],
+      "side": "a"
+    },
+    {
+      "id": 55,
+      "key": "x_a_column",
+      "label": "Expanded · A Column",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        1
+      ],
+      "side": "a"
+    },
+    {
+      "id": 56,
+      "key": "x_a_stretch",
+      "label": "Expanded · A Ratio stretch",
+      "engine": 2,
+      "low": 0.25,
+      "high": 3,
+      "scale": "linear",
+      "span": 2.75,
+      "models": [
+        2
+      ],
+      "side": "a"
+    },
+    {
+      "id": 57,
+      "key": "x_a_tilt",
+      "label": "Expanded · A Spectral tilt",
+      "engine": 2,
+      "low": -2,
+      "high": 2,
+      "scale": "linear",
+      "span": 4,
+      "models": [
+        2
+      ],
+      "side": "a"
+    },
+    {
+      "id": 58,
+      "key": "x_a_odd_even",
+      "label": "Expanded · A Odd / even",
+      "engine": 2,
+      "low": -1,
+      "high": 1,
+      "scale": "linear",
+      "span": 2,
+      "models": [
+        2
+      ],
+      "side": "a"
+    },
+    {
+      "id": 59,
+      "key": "x_a_ensemble_detune",
+      "label": "Expanded · A Detune cents",
+      "engine": 2,
+      "low": 0,
+      "high": 100,
+      "scale": "linear",
+      "span": 100,
+      "models": [
+        3
+      ],
+      "side": "a"
+    },
+    {
+      "id": 60,
+      "key": "x_a_ensemble_spread",
+      "label": "Expanded · A Stereo spread",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        3
+      ],
+      "side": "a"
+    },
+    {
+      "id": 61,
+      "key": "x_a_pd_bend",
+      "label": "Expanded · A Phase bend",
+      "engine": 2,
+      "low": -0.95,
+      "high": 0.95,
+      "scale": "linear",
+      "span": 1.9,
+      "models": [
+        4
+      ],
+      "side": "a"
+    },
+    {
+      "id": 62,
+      "key": "x_a_pd_resonance",
+      "label": "Expanded · A Resonance ratio",
+      "engine": 2,
+      "low": 1,
+      "high": 16,
+      "scale": "linear",
+      "span": 15,
+      "models": [
+        4
+      ],
+      "side": "a"
+    },
+    {
+      "id": 63,
+      "key": "x_a_terrain_x",
+      "label": "Expanded · A X offset",
+      "engine": 2,
+      "low": -1,
+      "high": 1,
+      "scale": "linear",
+      "span": 2,
+      "models": [
+        5
+      ],
+      "side": "a"
+    },
+    {
+      "id": 64,
+      "key": "x_a_terrain_y",
+      "label": "Expanded · A Y offset",
+      "engine": 2,
+      "low": -1,
+      "high": 1,
+      "scale": "linear",
+      "span": 2,
+      "models": [
+        5
+      ],
+      "side": "a"
+    },
+    {
+      "id": 65,
+      "key": "x_a_terrain_radius",
+      "label": "Expanded · A Orbit radius",
+      "engine": 2,
+      "low": 0.01,
+      "high": 2,
+      "scale": "linear",
+      "span": 1.99,
+      "models": [
+        5
+      ],
+      "side": "a"
+    },
+    {
+      "id": 66,
+      "key": "x_a_terrain_ratio",
+      "label": "Expanded · A Y / X ratio",
+      "engine": 2,
+      "low": 0.125,
+      "high": 8,
+      "scale": "log",
+      "span": 7.875,
+      "models": [
+        5
+      ],
+      "side": "a"
+    },
+    {
+      "id": 67,
+      "key": "x_a_terrain_warp",
+      "label": "Expanded · A Surface detail",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        5
+      ],
+      "side": "a"
+    },
+    {
+      "id": 68,
+      "key": "x_a_scan_speed",
+      "label": "Expanded · A Motion speed",
+      "engine": 2,
+      "low": 0.1,
+      "high": 8,
+      "scale": "log",
+      "span": 7.9,
+      "models": [
+        6
+      ],
+      "side": "a"
+    },
+    {
+      "id": 69,
+      "key": "x_a_scan_tension",
+      "label": "Expanded · A Spring tension",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "a"
+    },
+    {
+      "id": 70,
+      "key": "x_a_scan_damping",
+      "label": "Expanded · A Damping",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "a"
+    },
+    {
+      "id": 71,
+      "key": "x_a_scan_strike",
+      "label": "Expanded · A Strike position",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "a"
+    },
+    {
+      "id": 72,
+      "key": "x_a_scan_excite",
+      "label": "Expanded · A Strike energy",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "a"
+    },
+    {
+      "id": 73,
+      "key": "x_a_scan_input",
+      "label": "Expanded · A Audio excitation",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "a"
+    },
+    {
+      "id": 74,
+      "key": "x_b_semitones",
+      "label": "Expanded · B Semitones",
+      "engine": 2,
+      "low": -48,
+      "high": 48,
+      "scale": "linear",
+      "span": 96
+    },
+    {
+      "id": 75,
+      "key": "x_b_cents",
+      "label": "Expanded · B Cents",
+      "engine": 2,
+      "low": -100,
+      "high": 100,
+      "scale": "linear",
+      "span": 200
+    },
+    {
+      "id": 76,
+      "key": "x_b_level",
+      "label": "Expanded · B Level",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 77,
+      "key": "x_b_pan",
+      "label": "Expanded · B Pan",
+      "engine": 2,
+      "low": -1,
+      "high": 1,
+      "scale": "linear",
+      "span": 2
+    },
+    {
+      "id": 78,
+      "key": "x_b_fold",
+      "label": "Expanded · B Fold",
+      "engine": 2,
+      "low": 0,
+      "high": 4,
+      "scale": "linear",
+      "span": 4
+    },
+    {
+      "id": 79,
+      "key": "x_b_bias",
+      "label": "Expanded · B Bias",
+      "engine": 2,
+      "low": -0.8,
+      "high": 0.8,
+      "scale": "linear",
+      "span": 1.6
+    },
+    {
+      "id": 80,
+      "key": "x_b_pw",
+      "label": "Expanded · B Pulse width",
+      "engine": 2,
+      "low": 0.02,
+      "high": 0.98,
+      "scale": "linear",
+      "span": 0.96,
+      "models": [
+        0
+      ],
+      "side": "b"
+    },
+    {
+      "id": 81,
+      "key": "x_b_position",
+      "label": "Expanded · B Position",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        1
+      ],
+      "side": "b"
+    },
+    {
+      "id": 82,
+      "key": "x_b_row",
+      "label": "Expanded · B Row",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        1
+      ],
+      "side": "b"
+    },
+    {
+      "id": 83,
+      "key": "x_b_column",
+      "label": "Expanded · B Column",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        1
+      ],
+      "side": "b"
+    },
+    {
+      "id": 84,
+      "key": "x_b_stretch",
+      "label": "Expanded · B Ratio stretch",
+      "engine": 2,
+      "low": 0.25,
+      "high": 3,
+      "scale": "linear",
+      "span": 2.75,
+      "models": [
+        2
+      ],
+      "side": "b"
+    },
+    {
+      "id": 85,
+      "key": "x_b_tilt",
+      "label": "Expanded · B Spectral tilt",
+      "engine": 2,
+      "low": -2,
+      "high": 2,
+      "scale": "linear",
+      "span": 4,
+      "models": [
+        2
+      ],
+      "side": "b"
+    },
+    {
+      "id": 86,
+      "key": "x_b_odd_even",
+      "label": "Expanded · B Odd / even",
+      "engine": 2,
+      "low": -1,
+      "high": 1,
+      "scale": "linear",
+      "span": 2,
+      "models": [
+        2
+      ],
+      "side": "b"
+    },
+    {
+      "id": 87,
+      "key": "x_b_ensemble_detune",
+      "label": "Expanded · B Detune cents",
+      "engine": 2,
+      "low": 0,
+      "high": 100,
+      "scale": "linear",
+      "span": 100,
+      "models": [
+        3
+      ],
+      "side": "b"
+    },
+    {
+      "id": 88,
+      "key": "x_b_ensemble_spread",
+      "label": "Expanded · B Stereo spread",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        3
+      ],
+      "side": "b"
+    },
+    {
+      "id": 89,
+      "key": "x_b_pd_bend",
+      "label": "Expanded · B Phase bend",
+      "engine": 2,
+      "low": -0.95,
+      "high": 0.95,
+      "scale": "linear",
+      "span": 1.9,
+      "models": [
+        4
+      ],
+      "side": "b"
+    },
+    {
+      "id": 90,
+      "key": "x_b_pd_resonance",
+      "label": "Expanded · B Resonance ratio",
+      "engine": 2,
+      "low": 1,
+      "high": 16,
+      "scale": "linear",
+      "span": 15,
+      "models": [
+        4
+      ],
+      "side": "b"
+    },
+    {
+      "id": 91,
+      "key": "x_b_terrain_x",
+      "label": "Expanded · B X offset",
+      "engine": 2,
+      "low": -1,
+      "high": 1,
+      "scale": "linear",
+      "span": 2,
+      "models": [
+        5
+      ],
+      "side": "b"
+    },
+    {
+      "id": 92,
+      "key": "x_b_terrain_y",
+      "label": "Expanded · B Y offset",
+      "engine": 2,
+      "low": -1,
+      "high": 1,
+      "scale": "linear",
+      "span": 2,
+      "models": [
+        5
+      ],
+      "side": "b"
+    },
+    {
+      "id": 93,
+      "key": "x_b_terrain_radius",
+      "label": "Expanded · B Orbit radius",
+      "engine": 2,
+      "low": 0.01,
+      "high": 2,
+      "scale": "linear",
+      "span": 1.99,
+      "models": [
+        5
+      ],
+      "side": "b"
+    },
+    {
+      "id": 94,
+      "key": "x_b_terrain_ratio",
+      "label": "Expanded · B Y / X ratio",
+      "engine": 2,
+      "low": 0.125,
+      "high": 8,
+      "scale": "log",
+      "span": 7.875,
+      "models": [
+        5
+      ],
+      "side": "b"
+    },
+    {
+      "id": 95,
+      "key": "x_b_terrain_warp",
+      "label": "Expanded · B Surface detail",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        5
+      ],
+      "side": "b"
+    },
+    {
+      "id": 96,
+      "key": "x_b_scan_speed",
+      "label": "Expanded · B Motion speed",
+      "engine": 2,
+      "low": 0.1,
+      "high": 8,
+      "scale": "log",
+      "span": 7.9,
+      "models": [
+        6
+      ],
+      "side": "b"
+    },
+    {
+      "id": 97,
+      "key": "x_b_scan_tension",
+      "label": "Expanded · B Spring tension",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "b"
+    },
+    {
+      "id": 98,
+      "key": "x_b_scan_damping",
+      "label": "Expanded · B Damping",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "b"
+    },
+    {
+      "id": 99,
+      "key": "x_b_scan_strike",
+      "label": "Expanded · B Strike position",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "b"
+    },
+    {
+      "id": 100,
+      "key": "x_b_scan_excite",
+      "label": "Expanded · B Strike energy",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "b"
+    },
+    {
+      "id": 101,
+      "key": "x_b_scan_input",
+      "label": "Expanded · B Audio excitation",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        6
+      ],
+      "side": "b"
+    },
+    {
+      "id": 102,
+      "key": "x_ratio",
+      "label": "Expanded · B / A ratio",
+      "engine": 2,
+      "low": 0.125,
+      "high": 8,
+      "scale": "log",
+      "span": 7.875
+    },
+    {
+      "id": 103,
+      "key": "x_fm_ab",
+      "label": "Expanded · FM A → B",
+      "engine": 2,
+      "low": 0,
+      "high": 4,
+      "scale": "linear",
+      "span": 4
+    },
+    {
+      "id": 104,
+      "key": "x_fm_ba",
+      "label": "Expanded · FM B → A",
+      "engine": 2,
+      "low": 0,
+      "high": 4,
+      "scale": "linear",
+      "span": 4
+    },
+    {
+      "id": 105,
+      "key": "x_pm_ab",
+      "label": "Expanded · PM A → B",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 106,
+      "key": "x_pm_ba",
+      "label": "Expanded · PM B → A",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 107,
+      "key": "x_feedback",
+      "label": "Expanded · Self PM",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 108,
+      "key": "x_index",
+      "label": "Expanded · FM / PM index",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1
+    },
+    {
+      "id": 109,
+      "key": "x_a_analysis_hz",
+      "label": "Expanded · A Analysis Hz",
+      "engine": 2,
+      "low": 20,
+      "high": 2000,
+      "scale": "log",
+      "span": 1980,
+      "models": [
+        7
+      ],
+      "side": "a"
+    },
+    {
+      "id": 110,
+      "key": "x_a_spectral_time",
+      "label": "Expanded · A Response ms",
+      "engine": 2,
+      "low": 5,
+      "high": 2000,
+      "scale": "log",
+      "span": 1995,
+      "models": [
+        7
+      ],
+      "side": "a"
+    },
+    {
+      "id": 111,
+      "key": "x_a_spectral_scan",
+      "label": "Expanded · A Spectrum frame",
+      "engine": 2,
+      "low": 0,
+      "high": 15,
+      "scale": "linear",
+      "span": 15,
+      "models": [
+        7
+      ],
+      "side": "a"
+    },
+    {
+      "id": 112,
+      "key": "x_a_spectral_tilt",
+      "label": "Expanded · A Spectral tilt",
+      "engine": 2,
+      "low": -2,
+      "high": 2,
+      "scale": "linear",
+      "span": 4,
+      "models": [
+        7
+      ],
+      "side": "a"
+    },
+    {
+      "id": 113,
+      "key": "x_a_spectral_blur",
+      "label": "Expanded · A Spectral blur",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        7
+      ],
+      "side": "a"
+    },
+    {
+      "id": 114,
+      "key": "x_a_grain_position",
+      "label": "Expanded · A Source position",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        8
+      ],
+      "side": "a"
+    },
+    {
+      "id": 115,
+      "key": "x_a_grain_ms",
+      "label": "Expanded · A Grain ms",
+      "engine": 2,
+      "low": 5,
+      "high": 1000,
+      "scale": "log",
+      "span": 995,
+      "models": [
+        8
+      ],
+      "side": "a"
+    },
+    {
+      "id": 116,
+      "key": "x_a_grain_density",
+      "label": "Expanded · A Density / s",
+      "engine": 2,
+      "low": 0.25,
+      "high": 100,
+      "scale": "log",
+      "span": 99.75,
+      "models": [
+        8
+      ],
+      "side": "a"
+    },
+    {
+      "id": 117,
+      "key": "x_a_grain_pitch",
+      "label": "Expanded · A Transpose st",
+      "engine": 2,
+      "low": -36,
+      "high": 36,
+      "scale": "linear",
+      "span": 72,
+      "models": [
+        8
+      ],
+      "side": "a"
+    },
+    {
+      "id": 118,
+      "key": "x_a_grain_jitter",
+      "label": "Expanded · A Position scatter",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        8
+      ],
+      "side": "a"
+    },
+    {
+      "id": 119,
+      "key": "x_a_grain_pitchrand",
+      "label": "Expanded · A Pitch scatter st",
+      "engine": 2,
+      "low": 0,
+      "high": 24,
+      "scale": "linear",
+      "span": 24,
+      "models": [
+        8
+      ],
+      "side": "a"
+    },
+    {
+      "id": 120,
+      "key": "x_a_grain_width",
+      "label": "Expanded · A Grain stereo",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        8
+      ],
+      "side": "a"
+    },
+    {
+      "id": 121,
+      "key": "x_b_analysis_hz",
+      "label": "Expanded · B Analysis Hz",
+      "engine": 2,
+      "low": 20,
+      "high": 2000,
+      "scale": "log",
+      "span": 1980,
+      "models": [
+        7
+      ],
+      "side": "b"
+    },
+    {
+      "id": 122,
+      "key": "x_b_spectral_time",
+      "label": "Expanded · B Response ms",
+      "engine": 2,
+      "low": 5,
+      "high": 2000,
+      "scale": "log",
+      "span": 1995,
+      "models": [
+        7
+      ],
+      "side": "b"
+    },
+    {
+      "id": 123,
+      "key": "x_b_spectral_scan",
+      "label": "Expanded · B Spectrum frame",
+      "engine": 2,
+      "low": 0,
+      "high": 15,
+      "scale": "linear",
+      "span": 15,
+      "models": [
+        7
+      ],
+      "side": "b"
+    },
+    {
+      "id": 124,
+      "key": "x_b_spectral_tilt",
+      "label": "Expanded · B Spectral tilt",
+      "engine": 2,
+      "low": -2,
+      "high": 2,
+      "scale": "linear",
+      "span": 4,
+      "models": [
+        7
+      ],
+      "side": "b"
+    },
+    {
+      "id": 125,
+      "key": "x_b_spectral_blur",
+      "label": "Expanded · B Spectral blur",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        7
+      ],
+      "side": "b"
+    },
+    {
+      "id": 126,
+      "key": "x_b_grain_position",
+      "label": "Expanded · B Source position",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        8
+      ],
+      "side": "b"
+    },
+    {
+      "id": 127,
+      "key": "x_b_grain_ms",
+      "label": "Expanded · B Grain ms",
+      "engine": 2,
+      "low": 5,
+      "high": 1000,
+      "scale": "log",
+      "span": 995,
+      "models": [
+        8
+      ],
+      "side": "b"
+    },
+    {
+      "id": 128,
+      "key": "x_b_grain_density",
+      "label": "Expanded · B Density / s",
+      "engine": 2,
+      "low": 0.25,
+      "high": 100,
+      "scale": "log",
+      "span": 99.75,
+      "models": [
+        8
+      ],
+      "side": "b"
+    },
+    {
+      "id": 129,
+      "key": "x_b_grain_pitch",
+      "label": "Expanded · B Transpose st",
+      "engine": 2,
+      "low": -36,
+      "high": 36,
+      "scale": "linear",
+      "span": 72,
+      "models": [
+        8
+      ],
+      "side": "b"
+    },
+    {
+      "id": 130,
+      "key": "x_b_grain_jitter",
+      "label": "Expanded · B Position scatter",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        8
+      ],
+      "side": "b"
+    },
+    {
+      "id": 131,
+      "key": "x_b_grain_pitchrand",
+      "label": "Expanded · B Pitch scatter st",
+      "engine": 2,
+      "low": 0,
+      "high": 24,
+      "scale": "linear",
+      "span": 24,
+      "models": [
+        8
+      ],
+      "side": "b"
+    },
+    {
+      "id": 132,
+      "key": "x_b_grain_width",
+      "label": "Expanded · B Grain stereo",
+      "engine": 2,
+      "low": 0,
+      "high": 1,
+      "scale": "linear",
+      "span": 1,
+      "models": [
+        8
+      ],
+      "side": "b"
+    }
+  ],
+  "notes": "Catalog IDs are append-only. Amounts are signed fractions of the documented target span; log targets scale multiplicatively. New routes default off and do not change stored base controls."
+}

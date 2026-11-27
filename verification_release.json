@@ -1,6 +1,6 @@
 {
   "status": "environment-blocked",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "scope": "Offline numerical references, deterministic Max API mocks and serialized graph audits.",
   "native_max_executed": false,
   "native_externals_executed": false,
@@ -10,65 +10,76 @@
   "numpy_version": "2.3.5",
   "source_sha256": {
     ".github/workflows/verify.yml": "46493bb2431197cc9c86ffab8aa9ad56d5937b41f8643c4362209debc8ffb714",
-    "Complex_Dual_Oscillator.maxpat": "437237371712f55b9dc4bce234e4a1ac67959814cd2ef08bec6ce247067fb0b1",
-    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
+    "Complex_Dual_Oscillator.maxpat": "8d4f38d26bf5126fcb1c37e03e94721c1acc5d2e4bbc6c871dfee48125cff5ec",
+    "Expanded_Oscillators_v061.maxpat": "680fca33b758dffdca6dd0e0cc43a428fc3a3796e99534877283e4122ce5159f",
     "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
     "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+    "Global_Motion.maxpat": "1c177481b3e2c32368ca1e1b2c835786f25e6bc8074ad472354f0c1a3b1e9002",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
-    "complex_voice.maxpat": "d4e2e438c1fbc263695b02db86abe1f0866e1e3ff300d35f039589c2a224bbc2",
-    "coupled_core.gendsp": "d94e385c11cd05a8608d8c4b8afc06e00f684f0acfa37fab45eac934620946a3",
-    "coupled_core.genexpr": "016003247262861c39cd2d5e62fc2a8cbf2b57ce353270555b5402f79fabf48a",
+    "complex_voice.maxpat": "7fd86f9e69c64696e910552e1c1f7314388aa1d99487b5d9477dcfea11f317c5",
+    "coupled_core.gendsp": "8092bfbb3418a58b76ae0fc2016c4f996ae3ae23f0dbc55bb70762f627de6833",
+    "coupled_core.genexpr": "8405faddf81410f3c6ef1ca3a3d34ed88fc135dd62236a0ac188d6491b3dd94c",
     "dependency_manifest.json": "6c1d8473b4af83ddf36e5a97bf046bf22f975be1516519998344c8f8ee39859a",
-    "expanded_core_v061.gendsp": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350",
-    "expanded_core_v061.genexpr": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c",
-    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
+    "expanded_core_v061.gendsp": "e35b502f26b55cdd7811ae49d594e3efb056ab1599adf9057771d52e1fe12d90",
+    "expanded_core_v061.genexpr": "77a7c7e494e9cc86684b5dbafb3ee52e3845e5c1f126b3c97dad675c66f64080",
+    "expanded_ui.js": "13e2424aa6e21da9666b16e79bc879b9adea1e32a2256e4df5355bdd3f894151",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
     "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
-    "instrument_spec.json": "a2ac1d04f4975574482cdd022a81001ec810a79dbc032b3c8fb24a9d15e91a20",
+    "global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d",
+    "global_lfo.genexpr": "67de86ba9aa367b803840b3f5072fe7b2d431d5dcf6479579bb67174a2d0352e",
+    "global_motion_meter.js": "9085875f4755e9623f82d2ecf653ac90b50e0d81ee34ecf160454d5a95bdf451",
+    "global_motion_ui.js": "43860c67989ed33f97090c089303ed6d1ec0fa1ada7129a75d3d6f537ba21a81",
+    "instrument_spec.json": "fcc95c04adaf9fc08f903eb7f7b736a735df4548eca39a30358f6198343d4578",
     "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
     "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
     "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
     "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
-    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
-    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
-    "parameter_schema.json": "7bde98382169e52c2682febba5744b6f2605276f2bde6c2a87353b483b5b5060",
+    "oscillator_materials_v061.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
+    "oscillator_presets.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
+    "parameter_schema.json": "91ad1f3709fb2c204126e27fc20a6d5f26bb6ee38fa011e5d57b14041501ec25",
     "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
     "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
     "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
     "requirements-test.txt": "99f43573522565d7c480efd1f954892948033915df6a4e685327e995d3396eb6",
-    "source/BUILD_CONTRACT.md": "f4ac8e23337e8bacbf813f2f45eab845877bc13d7d871a953ea4daf75166135f",
-    "source/audit_control_ui.py": "956feee03e4b54a6d810aced9cca46388cfab0b862a60f125be923f14d2ee027",
-    "source/audit_expanded_host.py": "25ffea43ecf7669f178077761f0dc3f2023da1c6936fbcc0ad4568e1a23a286e",
-    "source/audit_flux_host.py": "cbd8b868578d55dedb8eff41971762372ada8699bc16916358cc8f9fc750dc40",
-    "source/audit_host.py": "63e61073836f16ac9950c69c78e2c7d2aca17dc6288e0a90c3be1c1fef7005bb",
-    "source/build_controller.py": "e2f4a858ba7749ad5fa94735eab73bfbb5b15901d4f75b780fbe3ebc88190f5a",
-    "source/build_core.py": "bec3bbd8aabac9490da02cb6d6dba0341f5b28f3a08911b039ebe42c747facbf",
-    "source/build_expanded_core.py": "c51ac7651cb882042441b9893b1b3df19ef0e307a71676bb5cf30dc71afbaf39",
-    "source/build_expanded_host.py": "ec75292469546cfee7bf7c1c458f020f09c536c3631887946dacd729b5b3722f",
+    "source/BUILD_CONTRACT.md": "13f8dc758d69f06ef99a2bddac11d37212ff9fe9e9e849219347db399866aa07",
+    "source/audit_control_ui.py": "7fe1037af6ac24ddc8e7bc8becc123738d5675bd44f2a087de844f8d9a270f49",
+    "source/audit_expanded_host.py": "3e2662792479e49111a5dd7ff686d9e4176517e314823283e38d7bffb445de46",
+    "source/audit_flux_host.py": "dd8b4797b5e67067cf3e20d9aa3fed95b490c21e65b991bd5545d84e2dea5c00",
+    "source/audit_host.py": "8844375b3a2b69d665808d1cd5352a8451fffa8504440148d7fd25d2293f7fa7",
+    "source/build_controller.py": "13a916e78aee5457b9f2528c1db47beb406063ff40896c1c480726a44586cb9d",
+    "source/build_core.py": "140b5cee178f8d07a024fdd87bb08a2048ceef4f1654fc24eaacf939508a3e6a",
+    "source/build_expanded_core.py": "2bac9836083e454561690fc5ebd78232bf50f15194162de88f13268a53cd23cd",
+    "source/build_expanded_host.py": "118bc9f32f33556d1ba2e08c4235fb7f36a8d8cd6965bc2651f4073ea60bd265",
     "source/build_expanded_performance.py": "5909a35171f5e1a8a5870af6d6a70100a7dbc25cdc3d4777368a1d56419c45dd",
     "source/build_flux.py": "d47009b1601851aa86ccecc67d5e7a06a0180a3a813fc5807b4c1a49f151964b",
     "source/build_flux_controller.py": "0c799b8de70af86b10ce3903a7dba3ddb24af25b36e642e3f084110d17e16853",
-    "source/build_instrument.py": "ef939cea4292a6eb4b3aa5b3168804906b83973dd8a74338961c34d25543d7d7",
+    "source/build_global_lfo.py": "23b48e84056542474dd14cfe5fd9e8071a30db94fbeaae1a522b5fdb1a0778ce",
+    "source/build_global_motion.py": "718aadb832f17748ec4c5b2254b59195c55c06db331f663fbb3d9d65519723df",
+    "source/build_instrument.py": "16a5c7672d3cd1df8db1ec98a22578c2a5246b39d7616820b09a44f57cf93e5a",
     "source/build_materials.py": "3decebc620b791a704631681e29ccd037aea126016d79fdedb91f6749e7895df",
     "source/build_monitor.py": "f2f5d6e179befa53bfff3e20f2e88368045a2c0a3901a85f3a748dd2613600b4",
-    "source/controller_body.js": "163171601fd57389952907265847c421dfbd49a5f12f9772ac6dacf838570966",
-    "source/core_parameter_contract.json": "6dae82207d0642a0252efe8e00edd2bc8b3d5dffcdefd6989d46d1e1819d1b47",
-    "source/dsp_reference.py": "833b0e2f4d9823ac788f3d6dc79cd1d547d975abe997f664d832bfbf7a1e25ce",
+    "source/controller_body.js": "47fe40c5f804a7106525bb9240db776398c8253fa19eebfe6a0e04ebda4e3839",
+    "source/core_parameter_contract.json": "1ecae992036882bc3302d6f18086ae5fa0eaeb4c6dc6b9f15f1ddc8628beffe4",
+    "source/dsp_reference.py": "7f22740281955e7b8c449f45b1a52645c0447f6488dbb6c09aaf7d95c19c310f",
     "source/expanded_sample_parts.py": "afe9241a681b491e1c70c1c00df90bf7061eb156239739178fa208e68bc8d6f2",
-    "source/expanded_schema.json": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
-    "source/expanded_ui_body.js": "bf59de7122a31d209f829c39fab296d5ae12928519f31937480025a0c43bb453",
+    "source/expanded_schema.json": "213d005b2fdb38e4e6143c7d218c2be816ff63795f0670208e93f9ffbb2edd51",
+    "source/expanded_ui_body.js": "8d8f27cdcdc343d5a2a87ea705dec3f227c5754a84d38f38c408cca4e2e5d809",
     "source/flux_contract.json": "ce62a567aaa0180049ecd61b3936cfa12e91ec442973f4b7a81877afa2aa2375",
     "source/flux_controller_body.js": "965a3356ac80f53035424d88a2e70830685312a373eea9416f01ba12ffe86a4b",
     "source/flux_dsp_contract.json": "dd7d2d1e9d8febe980e2ce08ec70e5dcc62570b8da5b8c65b84dc80a5392cca7",
     "source/flux_dsp_reference.py": "b4dad5a118c4c2ce8231a590f61a0c26062ef361dfe66eacce65ef0b51aa85ea",
+    "source/global_motion_codegen.py": "6422c403c9ae1df11ca5cbdd2b30bc175f1a1d5ecbabbd4eadee67418a75eaeb",
+    "source/global_motion_host.py": "3daec8fdcb4b35d823491c3b1727213ce3faf1ba291dcb124d267b21e3d01912",
+    "source/global_motion_spec.json": "fc318cc06b277a051496f31b77fc65351a69d59aadec3e93b1fcc3432352957c",
+    "source/global_motion_ui_body.js": "dafc62fc53d67ffa6de41584f6090608c27997c96cc5224ac0760e8edaabf00e",
     "source/legacy_spec.json": "7666a8c3f0e1ce0084fcde75b25589b7fb1070720f6b3def9f296d7b2286bcaf",
     "source/materials_body.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
     "source/monitor_strip_body.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
-    "source/package_release.py": "9231225629c52242212bfa977efc4a6a81144c5d66f1964e981e8c8720d85325",
+    "source/package_release.py": "7ff2595e20d0f32eaba63fef404f9c1a1b9f05ee2b694dbe8fdacfe6e9f37f2c",
     "source/patch_build.py": "a33879f390a04ed7dc0d964325ec795cd3ab2743456b0e381ebc24e3e6f2c6d3",
     "source/performance_ui_body.js": "b5db933211e501c7a70d8d0864a31f204d8111a311433f4e2306682da78781c3",
     "source/plaits_models.json": "73042a3346e5ad0856eab92dcafe1221a609d7ebaf3f4447b7e23634b537bd28",
@@ -77,16 +88,20 @@
     "source/stress_controller.cjs": "6884b3dd768ca8926481f2c553520b3054e6a6fc15668efb7aaf360e675eb906",
     "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa",
     "source/stress_materials.cjs": "0310490e4aea062cf1177851da469394f7ae867ab907d429f7d590a4069a1f6c",
-    "source/validate_controller.cjs": "ab542855c7ae2856e425d87523d0d663530adb2c98a950ece647901597bbfc51",
+    "source/validate_controller.cjs": "497cad7c3ce32fe62c22d3c01383c927cc4560bec49ab1363c1c200cacbf20c6",
     "source/validate_flux_controller.cjs": "5662aefe4c44e38b6c5b2b5c301a9aef2326bce4e9d081c904ee12a668cf4089",
-    "source/verify_all.py": "6b5fb8711d3871f9fa97733d9fb362027f53c146af4aaab2226cffafb1b182bc",
+    "source/verify_all.py": "b065a55dc3fdb8c2c43ddc2ad32b6847270d004aa9b778289dfe2006968d07ea",
     "source/verify_core_cv.py": "d5754f0b3e4c6f64287aa237a3434804cafc0948247b5cee6d6796b6f0307cd5",
     "source/verify_dsp.py": "0711232ab23e0a4f3c78b0aa0ffd6824ffca1bb2ad14ac0fd5d54ac09a87062d",
-    "source/verify_expanded_dsp.py": "e7432a54e03547e57702e04a0c99e5c271fab0aa97d79c1c9f176b9f3f5f0911",
-    "source/verify_expanded_ui.cjs": "70c116b20911d0795c69c03cd074b8eac62e96d00a640d877b5ddb10c5dc949b",
+    "source/verify_expanded_dsp.py": "a2f937c80a01fc3129d02e8335efab0d1d2a185864d54c9fae248a7e87f2d687",
+    "source/verify_expanded_ui.cjs": "7ecd92c6194e6b0290a0166c2ded518fb4011d2f2841d2ce60aa3bd7c1e93a2f",
     "source/verify_flux_dsp.py": "38ed6ff67bde453612d02a1aa06fb9f383d739702ecde1d606c1a57dcf5f0796",
     "source/verify_gen_lexing.py": "373d38e391ff5d9cfa3b8da4e6f052fcd2f3744fa2bd98c423c003d0b8cc295a",
-    "source/verify_material_ux.cjs": "6eb69a2026945ea26a9bd700f3ba9b11ff66b549a2163b320c99721155a73671",
+    "source/verify_global_motion.py": "7c251eb53fc56376cafd3288b2c8fa53da9d3848d0edb770d72c55c1c7532e57",
+    "source/verify_global_motion_controller.cjs": "550abe5e66baf06cab04ad053577662dc72e070e17397c0b7c25c462d9a491b8",
+    "source/verify_global_motion_host.py": "6df798a8b7ed1cfbf2b7336fcc4a228f1b1acf7a895d264b6e88565f4bf95911",
+    "source/verify_global_motion_ui.cjs": "5f817c4f83c15739a551e132b85a73e8e44c304d81c5ca574399b40f5484c425",
+    "source/verify_material_ux.cjs": "744798d3ce233023905763f1de852d3e3a09ef88c47c833b711964def0720b46",
     "source/verify_materials.cjs": "db8c511ecb4279a719e748a3ca335648d28fd53de77d7c0976b47d2ebf859053",
     "source/verify_materials_messages.cjs": "8e8dad86dd88a7aee8492d5b92a21fba01a86511b071390d74661f0441a0148d",
     "source/verify_monitor.cjs": "52fdb9422348b2e018e46c647a9638ba5e0d972d60316cba9d0dd583a1cce9ab",
@@ -96,7 +111,8 @@
     "source/verify_sample_spectral.py": "076874bedc1ab52738976c473e3ad216ef9e488ccee92e6e574ca19fa65089a7",
     "source/verify_sound_history.cjs": "19117fd710601666ed86d24b449c3f6a772434b4cb1fa41c26ef1ea763df786f",
     "source/verify_transport_ux.cjs": "af9e43f70f8ed7066cb0f9bb50c3510acac7b0ea2e88f7d12d2f39694c3e2047",
-    "source/verify_trigger.py": "d3184fa6530792f48bfc3a5ebd864a7cb33db932a6c8487ea7599a06a5391247"
+    "source/verify_trigger.py": "d3184fa6530792f48bfc3a5ebd864a7cb33db932a6c8487ea7599a06a5391247",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0"
   },
   "suites": [
     {
@@ -106,7 +122,7 @@
         "source/verify_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 0.973,
+      "seconds": 1.253,
       "status": "passed"
     },
     {
@@ -118,7 +134,7 @@
         "verification_core_cv.json"
       ],
       "exit_code": 0,
-      "seconds": 0.563,
+      "seconds": 0.86,
       "status": "passed"
     },
     {
@@ -128,7 +144,7 @@
         "source/verify_flux_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 0.146,
+      "seconds": 0.122,
       "status": "passed"
     },
     {
@@ -138,7 +154,7 @@
         "source/verify_trigger.py"
       ],
       "exit_code": 0,
-      "seconds": 0.093,
+      "seconds": 0.087,
       "status": "passed"
     },
     {
@@ -148,7 +164,7 @@
         "source/verify_gen_lexing.py"
       ],
       "exit_code": 0,
-      "seconds": 0.032,
+      "seconds": 0.035,
       "status": "passed"
     },
     {
@@ -158,7 +174,17 @@
         "source/verify_expanded_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 2.619,
+      "seconds": 2.309,
+      "status": "passed"
+    },
+    {
+      "name": "Global Motion DSP",
+      "command": [
+        "python3",
+        "source/verify_global_motion.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.301,
       "status": "passed"
     },
     {
@@ -168,7 +194,7 @@
         "source/verify_sample_spectral.py"
       ],
       "exit_code": 0,
-      "seconds": 0.26,
+      "seconds": 0.243,
       "status": "passed"
     },
     {
@@ -178,7 +204,7 @@
         "source/verify_recording_counter.py"
       ],
       "exit_code": 0,
-      "seconds": 0.081,
+      "seconds": 0.074,
       "status": "passed"
     },
     {
@@ -188,7 +214,27 @@
         "source/validate_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 1.928,
+      "seconds": 2.112,
+      "status": "passed"
+    },
+    {
+      "name": "Global Motion controller",
+      "command": [
+        "node",
+        "source/verify_global_motion_controller.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.439,
+      "status": "passed"
+    },
+    {
+      "name": "Global Motion UI",
+      "command": [
+        "node",
+        "source/verify_global_motion_ui.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.273,
       "status": "passed"
     },
     {
@@ -198,7 +244,7 @@
         "source/validate_flux_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.114,
+      "seconds": 0.123,
       "status": "passed"
     },
     {
@@ -208,7 +254,7 @@
         "source/verify_materials.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.756,
+      "seconds": 0.793,
       "status": "passed"
     },
     {
@@ -218,7 +264,7 @@
         "source/verify_materials_messages.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.086,
+      "seconds": 0.089,
       "status": "passed"
     },
     {
@@ -228,7 +274,7 @@
         "source/verify_material_ux.cjs"
       ],
       "exit_code": 0,
-      "seconds": 8.599,
+      "seconds": 9.918,
       "status": "passed"
     },
     {
@@ -238,7 +284,7 @@
         "source/verify_transport_ux.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.761,
+      "seconds": 0.765,
       "status": "passed"
     },
     {
@@ -248,7 +294,7 @@
         "source/verify_sound_history.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.192,
+      "seconds": 0.21,
       "status": "passed"
     },
     {
@@ -258,7 +304,7 @@
         "source/verify_expanded_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.123,
+      "seconds": 0.134,
       "status": "passed"
     },
     {
@@ -268,7 +314,7 @@
         "source/verify_performance_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.157,
+      "seconds": 0.153,
       "status": "passed"
     },
     {
@@ -278,7 +324,7 @@
         "source/verify_monitor.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.091,
+      "seconds": 0.093,
       "status": "passed"
     },
     {
@@ -288,7 +334,7 @@
         "source/verify_monitor_strip.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.089,
+      "seconds": 0.096,
       "status": "passed"
     },
     {
@@ -300,7 +346,7 @@
         "verification_host.json"
       ],
       "exit_code": 0,
-      "seconds": 0.082,
+      "seconds": 0.176,
       "status": "passed"
     },
     {
@@ -312,7 +358,7 @@
         "verification_flux_host.json"
       ],
       "exit_code": 0,
-      "seconds": 0.145,
+      "seconds": 0.449,
       "status": "passed"
     },
     {
@@ -324,7 +370,17 @@
         "verification_control_ui.json"
       ],
       "exit_code": 0,
-      "seconds": 0.045,
+      "seconds": 0.06,
+      "status": "passed"
+    },
+    {
+      "name": "Global Motion host",
+      "command": [
+        "python3",
+        "source/verify_global_motion_host.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.137,
       "status": "passed"
     },
     {
@@ -334,7 +390,7 @@
         "source/audit_expanded_host.py"
       ],
       "exit_code": 0,
-      "seconds": 0.148,
+      "seconds": 0.256,
       "status": "passed"
     },
     {
@@ -344,9 +400,9 @@
         "source/stress_dsp.py"
       ],
       "exit_code": 1,
-      "seconds": 1.005,
+      "seconds": 1.153,
       "status": "environment-blocked",
-      "output_tail": "\nTraceback (most recent call last):\n  File \"<workspace>/source/stress_dsp.py\", line 318, in <module>\n    main()\n  File \"<workspace>/source/stress_dsp.py\", line 89, in main\n    lib, compilation = instrumented_library()\n                       ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<workspace>/source/stress_dsp.py\", line 69, in instrumented_library\n    lib = ctypes.CDLL(str(shared))\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<python-runtime>/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n    self._handle = _dlopen(self._name, mode)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: dlopen(<temporary-directory>/dsp-stress/stress.so, 0x0006): Library not loaded: @rpath/libclang_rt.ubsan_osx_dynamic.dylib\n  Referenced from: <A5814BAB-0352-3797-8538-BF24E8545741> <temporary-directory>/dsp-stress/stress.so\n  Reason: tried: '<python-runtime>/bin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (code signature in <5F8EB964-9B3F-3248-8422-205701F0C7F4> '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/bin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (code signature in <5F8EB964-9B3F-3248-8422-205701F0C7F4> '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/lib/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/lib/libclang_rt.ubsan_osx_dynamic.dylib' (no such file)\n",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"<workspace>/source/stress_dsp.py\", line 318, in <module>\n    main()\n  File \"<workspace>/source/stress_dsp.py\", line 89, in main\n    lib, compilation = instrumented_library()\n                       ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<workspace>/source/stress_dsp.py\", line 69, in instrumented_library\n    lib = ctypes.CDLL(str(shared))\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<python-runtime>/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n    self._handle = _dlopen(self._name, mode)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: dlopen(<temporary-directory>, 0x0006): Library not loaded: @rpath/libclang_rt.ubsan_osx_dynamic.dylib\n  Referenced from: <434AD037-2D0A-3D33-83ED-3F8CC02BB525> <temporary-directory>\n  Reason: tried: '<python-runtime>/bin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (code signature in <5F8EB964-9B3F-3248-8422-205701F0C7F4> '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/bin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (code signature in <5F8EB964-9B3F-3248-8422-205701F0C7F4> '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/lib/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/lib/libclang_rt.ubsan_osx_dynamic.dylib' (no such file)\n",
       "reason": "macOS refused to load the UBSan runtime before DSP stress cases could execute."
     },
     {
@@ -356,7 +412,7 @@
         "source/stress_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 8.382,
+      "seconds": 9.996,
       "status": "passed"
     },
     {
@@ -366,16 +422,16 @@
         "source/stress_materials.cjs"
       ],
       "exit_code": 0,
-      "seconds": 11.334,
+      "seconds": 11.854,
       "status": "passed"
     }
   ],
   "bundle_integrity": {
     "third_party_files": 15,
-    "patch_json_files": 15
+    "patch_json_files": 17
   },
-  "elapsed_seconds": 38.886,
-  "suites_passed": 25,
+  "elapsed_seconds": 46.682,
+  "suites_passed": 29,
   "suites_blocked": 1,
-  "publication_note": "Absolute local workspace/runtime/temporary paths were redacted; results and source hashes are unchanged."
+  "publication_note": "Only personal filesystem and temporary-directory paths in diagnostic tails were redacted; statuses, counts and source hashes are unchanged."
 }

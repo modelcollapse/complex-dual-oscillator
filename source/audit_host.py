@@ -21,6 +21,8 @@ def audit_patch(path: Path) -> dict:
     names = [b['varname'] for b in boxes.values() if b.get('varname')]
     assert len(set(names)) == len(names), f'{path.name}: duplicate scripting names'
     for b in boxes.values():
+        assert not (b.get('maxclass')=='newobj' and re.match(r'^expr~(?:\s|$)',b.get('text',''))), \
+            f'{path.name}: expr~ is not a Max MSP object; use a supported MSP operator'
         if b.get('presentation'):
             r = b.get('presentation_rect')
             assert r and len(r) == 4 and r[2] > 0 and r[3] > 0, f'{path.name}: invalid presentation rectangle'
@@ -75,6 +77,37 @@ class SignalGraph:
         assert len(refs) == 1, f'{destination} inlet {inlet}: expected one MSP cord, got {refs}'
         return refs[0]
 
+    def signal_cycle(self):
+        """Return an MSP-only cycle; a bang/float conversion breaks this graph.
+
+        Max rejects recursive MSP patch cords even when each Gen abstraction
+        maintains its own internal history. Control-rate output from edge~ or
+        snapshot~ must not be treated as another sample-rate dependency.
+        """
+        adjacency={key:[] for key in self.boxes}
+        for edge in self.lines:
+            source,outlet=edge['source'];destination,_=edge['destination']
+            types=self.boxes[source].get('outlettype',[])
+            if outlet<len(types) and types[outlet]=='signal':
+                adjacency[source].append(destination)
+        colors={};active=[];positions={}
+        for start in self.boxes:
+            if colors.get(start):continue
+            colors[start]=1;positions[start]=0;active.append(start)
+            stack=[(start,iter(adjacency[start]))]
+            while stack:
+                node,following=stack[-1]
+                try:destination=next(following)
+                except StopIteration:
+                    stack.pop();active.pop();positions.pop(node);colors[node]=2
+                    continue
+                if colors.get(destination)==1:
+                    return active[positions[destination]:]+[destination]
+                if not colors.get(destination):
+                    colors[destination]=1;positions[destination]=len(active);active.append(destination)
+                    stack.append((destination,iter(adjacency[destination])))
+        return []
+
     def assert_xfade(self, result, first, second, weight):
         """Require the actual a*(1-w)+b*w connection topology."""
         result = (result, 0) if isinstance(result, str) else result
@@ -120,10 +153,10 @@ def audit(root: Path) -> dict:
     assert re.search(r'(?<!@)\bup\s+4\b', poly['text']), 'Use documented positional up 4'
     assert '@up' not in poly['text'], '@up is not a documented poly~ attribute'
     assert re.search(r'(?:@?args)\s+#0\s*$', poly['text']), 'Instance argument must be last'
-    assert poly['numinlets'] == 6 and poly['numoutlets'] == 7
+    assert poly['numinlets'] == 8 and poly['numoutlets'] == 7
     sender = next(b for b in main_boxes if b.get('text') == 's #0-core-params')
     assert any(b.get('text') == 'r #1-core-params' for b in voice_boxes)
-    for i in range(1,7):
+    for i in range(1,9):
         assert any(b.get('text') == f'in~ {i}' for b in voice_boxes), f'Missing voice input {i}'
     for i in range(1,8):
         assert any(b.get('text') == f'out~ {i}' for b in voice_boxes), f'Missing voice output {i}'
@@ -145,8 +178,8 @@ def audit(root: Path) -> dict:
     stripped = clean_code(code)
     inputs = sorted(set(map(int, re.findall(r'\bin([0-9]+)\b', stripped))))
     outputs = sorted(set(map(int, re.findall(r'\bout([0-9]+)\b', stripped))))
-    assert inputs == list(range(1,7)) and outputs == list(range(1,8))
-    assert codeboxes[0]['numinlets'] == 6 and codeboxes[0]['numoutlets'] == 7
+    assert inputs == list(range(1,9)) and outputs == list(range(1,8))
+    assert codeboxes[0]['numinlets'] == 8 and codeboxes[0]['numoutlets'] == 7
     params = re.findall(r'\bParam\s+([A-Za-z_]\w*)\s*\(', stripped)
     assert len(params) == len(set(params)), 'Duplicate Gen parameter declarations'
     named = {b['varname']: b for b in main_boxes if b.get('varname')}
@@ -165,6 +198,8 @@ def audit(root: Path) -> dict:
     # These checks inspect real connections, not only object presence. They guard
     # against dropped note-offs, disconnected velocity, and repeated pulse edges.
     signal = SignalGraph(main)
+    cycle=signal.signal_cycle()
+    assert not cycle, 'Recursive MSP graph: '+' -> '.join(signal.boxes[key].get('varname',signal.boxes[key].get('text',key)) for key in cycle)
     flux = named['flux_bridge']
     assert flux['text'] == 'FLUX_ES8 #0' and flux['numoutlets'] == 7
     cv = signal.bridge_outputs(flux['id'], 7)
@@ -174,19 +209,45 @@ def audit(root: Path) -> dict:
     signal.assert_xfade(signal.signal_input(poly['id'], 1), held[0]['id'], cv[2], active)
     velocity = following(controller['id'], 'sig~ 1.', outlet=4)
     assert len(velocity) == 1
-    unity = [b for b in main_boxes if b.get('text') == 'sig~ 1.' and b['id'] != velocity[0]['id']]
-    assert len(unity) == 1 and not any(e['patchline']['destination'][0] == unity[0]['id'] for e in main['lines'])
-    signal.assert_xfade(signal.signal_input(poly['id'], 3), velocity[0]['id'], unity[0]['id'], active)
+    velocity_mix=signal.signal_input(poly['id'],3)
+    cv_velocity_term=signal.signal_input(velocity_mix[0],1)
+    unity=signal.signal_input(cv_velocity_term[0],0)
+    assert unity[1]==0 and signal.boxes[unity[0]].get('text')=='sig~ 1.'
+    assert not any(e['patchline']['destination'][0]==unity[0] for e in main['lines']), 'CV velocity must remain an unmodified unity constant'
+    signal.assert_xfade(velocity_mix, velocity[0]['id'], unity, active)
     clicks = following(controller['id'], 'click~', outlet=3)
     assert len(clicks) == 1
     selected_trigger = signal.signal_input(poly['id'], 2)
     signal.assert_xfade(selected_trigger, clicks[0]['id'], cv[3], active)
     assert signal.signal_input(poly['id'], 4) == cv[4]
     assert signal.signal_input(poly['id'], 5) == cv[5]
+    shared_lfo=named['global_lfo']
+    assert shared_lfo['text']=='gen~ global_lfo' and shared_lfo['numinlets']==1 and shared_lfo['numoutlets']==4
+    shared_motion=signal.bridge_outputs(shared_lfo['id'],4)
+    assert signal.signal_input(poly['id'],6)==shared_motion[0]
+    assert signal.signal_input(poly['id'],7)==shared_motion[1]
     manual_hz = chain(named['note']['id'], ['mtof', 'pack 0. 5', 'line~ 130.81278265'])
     converted_cv = following(cv[0][0], 'mtof~')
     assert len(manual_hz) == len(converted_cv) == 1
-    signal.assert_xfade(signal.signal_input(poly['id'], 0), manual_hz[0], converted_cv[0]['id'], active)
+    pitched_hz=signal.signal_input(poly['id'],0)
+    assert pitched_hz[1]==0 and signal.boxes[pitched_hz[0]].get('text')=='*~'
+    selected_hz=signal.signal_input(pitched_hz[0],0)
+    pitch_ratio=signal.signal_input(pitched_hz[0],1)
+    assert pitch_ratio==(named['global_pitch_factor']['id'],0)
+    assert signal.boxes[pitch_ratio[0]].get('text')=='pow~ 2.'
+    assert not signal.signal_inputs(pitch_ratio[0],1), 'The documented right/base argument must remain 2'
+    pitch_exponent=signal.signal_input(pitch_ratio[0],0)
+    assert pitch_exponent[1]==0 and signal.boxes[pitch_exponent[0]].get('text')=='*~ 0.08333333333333333'
+    pitch_semitones=signal.signal_input(pitch_exponent[0])
+    assert pitch_semitones[1]==0 and signal.boxes[pitch_semitones[0]].get('text')=='clip~ -48. 48.'
+    signal.assert_xfade(selected_hz, manual_hz[0], converted_cv[0]['id'], active)
+    plaits_a=named['engine_a']
+    plaits_pitch=signal.signal_input(plaits_a['id'],1)
+    assert plaits_pitch[1]==0 and signal.boxes[plaits_pitch[0]].get('text')=='+~'
+    assert signal.signal_input(plaits_pitch[0],1)==pitch_semitones
+    manual_note=chain(named['note']['id'],['pack 0. 5','line~ 48.0'])
+    assert len(manual_note)==1
+    signal.assert_xfade(signal.signal_input(plaits_pitch[0],0),manual_note[0],cv[0],active)
 
     pulse_edges = chain(poly['id'], ['*~ 1.', '>~ 0.5', 'delta~', '>~ 0.'], outlet=6)
     assert len(pulse_edges) == 1, 'Threshold resampled effective gate before differentiating'
@@ -209,8 +270,8 @@ def audit(root: Path) -> dict:
     gen_instance = next(b for b in voice_boxes if b.get('text') == 'gen~ coupled_core')
     receiver = next(b for b in voice_boxes if b.get('text') == 'r #1-core-params')
     assert voice_direct(receiver['id'], gen_instance['id'])
-    assert gen_instance['numinlets'] == 6 and gen_instance['numoutlets'] == 7
-    for i in range(6):
+    assert gen_instance['numinlets'] == 8 and gen_instance['numoutlets'] == 7
+    for i in range(8):
         inlet = next(b for b in voice_boxes if b.get('text') == f'in~ {i+1}')
         assert voice_direct(inlet['id'], gen_instance['id'], inlet=i)
     for i in range(7):
@@ -240,7 +301,7 @@ def audit(root: Path) -> dict:
     assert len(registered) == len(set(registered)), 'Presentation object registered on multiple pages'
     common_names = ['play', 'master', 'view', 'factory', 'status', 'gate', 'scene_morph',
                     'tab_core', 'tab_motion', 'tab_plaits', 'tab_expanded', 'engine', 'mode', 'note',
-                    'c_attack','c_decay','c_sustain','c_release','monitor_strip']
+                    'c_attack','c_decay','c_sustain','c_release','monitor_strip','global_motion_button']
     assert not set(common_names) & set(registered), 'A common control is hidden as part of a page'
     assert all(not named[n].get('hidden', 0) for n in common_names if n!='tab_motion')
     assert named['tab_motion'].get('hidden')==1, 'Core-only motion is initially hidden while Expanded is selected'
@@ -254,11 +315,19 @@ def audit(root: Path) -> dict:
     # occupy the same rectangle but are never displayed simultaneously.
     interactive_classes = {'live.dial', 'live.text', 'umenu', 'number', 'flonum'}
     registered_set = set(registered)
+    def visible_on_page(box,page,members):
+        # Core Motion is a contextual common control: its real controller
+        # hides it for Plaits/Expanded. Those engine pages must not include an
+        # invisible Core-only button in their geometry comparison.
+        name=box.get('varname')
+        if name=='tab_motion' and str(page) not in {'0','1'}:
+            return False
+        return name not in registered_set or name in members
     interactive_counts = {}
     for page, members in page_names.items():
         visible = [b for n, b in named.items() if b.get('presentation') and
                    b['maxclass'] in interactive_classes and
-                   (n not in registered_set or n in members)]
+                   visible_on_page(b,page,members)]
         interactive_counts[page] = len(visible)
         for i, a in enumerate(visible):
             x, y, w, h = a['presentation_rect']
@@ -270,7 +339,7 @@ def audit(root: Path) -> dict:
     foreground_counts = {}
     for page, members in page_names.items():
         foreground = [b for b in ui if b['maxclass'] != 'panel' and
-                      (b.get('varname') not in registered_set or b.get('varname') in members)]
+                      visible_on_page(b,page,members)]
         foreground_counts[page] = len(foreground)
         for i, a in enumerate(foreground):
             x, y, w, h = a['presentation_rect']
@@ -287,7 +356,7 @@ def audit(root: Path) -> dict:
         'gen_compiler_executed': False,
         'audio_device_tested': False,
         'patches': details,
-        'core_signal_inputs': 6,
+        'core_signal_inputs': 8,
         'core_signal_outputs': 7,
         'core_parameters': len(params),
         'documented_oversampling_factor': 4,
@@ -296,11 +365,16 @@ def audit(root: Path) -> dict:
         'manual_cv_signal_selection_topology_checked': True,
         'cv_core_velocity_is_unity': True,
         'cv_gesture_signal_inputs_checked': True,
+        'shared_lfo_audio_inputs_checked': True,
+        'bounded_shared_pitch_after_manual_cv_selection_checked':True,
+        'native_pow_pitch_operator_checked':True,
+        'signal_only_msp_graph_acyclic':True,
         'threshold_before_pulse_edge_checked': True,
         'legacy_pulse_mode_gate_checked': True,
         'legacy_trigger_conditioner_routes_checked': True,
         'presentation_bounds': {'width': width, 'height': height, 'objects_checked': len(ui)},
         'initial_page_visibility_checked': True,
+        'core_only_motion_visibility_applied_to_geometry':True,
         'interactive_controls_do_not_overlap': True,
         'interactive_control_counts_by_page': interactive_counts,
         'foreground_ui_rectangles_do_not_overlap': True,

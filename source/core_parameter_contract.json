@@ -6,7 +6,9 @@
     "retrigger",
     "velocity",
     "gesture_1_with_depth",
-    "gesture_2_with_depth"
+    "gesture_2_with_depth",
+    "global_lfo1",
+    "global_lfo2"
   ],
   "outputs": [
     "left",
@@ -289,6 +291,150 @@
       "max": 16,
       "default": 0,
       "integer": true
+    },
+    "gm_route1_source": {
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route1_target": {
+      "min": 0,
+      "max": 132,
+      "default": 0,
+      "integer": true
+    },
+    "gm_route1_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "gm_route2_source": {
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route2_target": {
+      "min": 0,
+      "max": 132,
+      "default": 0,
+      "integer": true
+    },
+    "gm_route2_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "gm_route3_source": {
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route3_target": {
+      "min": 0,
+      "max": 132,
+      "default": 0,
+      "integer": true
+    },
+    "gm_route3_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "gm_route4_source": {
+      "min": 1,
+      "max": 2,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route4_target": {
+      "min": 0,
+      "max": 132,
+      "default": 0,
+      "integer": true
+    },
+    "gm_route4_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "gm_route5_source": {
+      "min": 1,
+      "max": 2,
+      "default": 2,
+      "integer": true
+    },
+    "gm_route5_target": {
+      "min": 0,
+      "max": 132,
+      "default": 0,
+      "integer": true
+    },
+    "gm_route5_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "gm_route6_source": {
+      "min": 1,
+      "max": 2,
+      "default": 2,
+      "integer": true
+    },
+    "gm_route6_target": {
+      "min": 0,
+      "max": 132,
+      "default": 0,
+      "integer": true
+    },
+    "gm_route6_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "gm_route7_source": {
+      "min": 1,
+      "max": 2,
+      "default": 2,
+      "integer": true
+    },
+    "gm_route7_target": {
+      "min": 0,
+      "max": 132,
+      "default": 0,
+      "integer": true
+    },
+    "gm_route7_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "gm_route8_source": {
+      "min": 1,
+      "max": 2,
+      "default": 2,
+      "integer": true
+    },
+    "gm_route8_target": {
+      "min": 0,
+      "max": 132,
+      "default": 0,
+      "integer": true
+    },
+    "gm_route8_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
     }
   },
   "gesture_targets": {

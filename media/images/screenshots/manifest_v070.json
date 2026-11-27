@@ -1,0 +1,156 @@
+{
+  "version": "0.7.0",
+  "captured_date": "2026-11-27",
+  "max_version": "9.2.1 (b6a40ee953d)",
+  "scope": "Unmodified native Max JPEG captures from an isolated full-host verification fixture. Runtime scripts and Gen code are byte-identical under test filenames; the fixture has a unique bus namespace and zero-gain speaker routes. The Global Motion capture has DSP and playback on; editor and main captures show stopped transport. Scope/meters may retain earlier display data. Images document interface states, not audio quality, CPU performance, hardware behavior or every modulation destination.",
+  "capture_method": "Native CUA app screenshots; original encoded JPEG bytes retained without cropping, resizing, compositing or regeneration.",
+  "native_evidence": {
+    "report": "../../../verification_native_ux.json",
+    "sha256": "66eea3ce94da35774974823337171af03a6d6aae2663bac63f67bc926beb47b7",
+    "automated_checks_passed": 51,
+    "observed_visual_checks_passed": 5,
+    "visual_checks_are_separate_from_automated_count": true
+  },
+  "runtime_sha256": {
+    "Complex_Dual_Oscillator.maxpat": "8d4f38d26bf5126fcb1c37e03e94721c1acc5d2e4bbc6c871dfee48125cff5ec",
+    "oscillator_presets.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
+    "Expanded_Oscillators_v061.maxpat": "680fca33b758dffdca6dd0e0cc43a428fc3a3796e99534877283e4122ce5159f",
+    "expanded_ui.js": "13e2424aa6e21da9666b16e79bc879b9adea1e32a2256e4df5355bdd3f894151",
+    "oscillator_materials_v061.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
+    "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
+    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
+    "complex_voice.maxpat": "7fd86f9e69c64696e910552e1c1f7314388aa1d99487b5d9477dcfea11f317c5",
+    "coupled_core.gendsp": "8092bfbb3418a58b76ae0fc2016c4f996ae3ae23f0dbc55bb70762f627de6833",
+    "coupled_core.genexpr": "8405faddf81410f3c6ef1ca3a3d34ed88fc135dd62236a0ac188d6491b3dd94c",
+    "expanded_core_v061.gendsp": "e35b502f26b55cdd7811ae49d594e3efb056ab1599adf9057771d52e1fe12d90",
+    "expanded_core_v061.genexpr": "77a7c7e494e9cc86684b5dbafb3ee52e3845e5c1f126b3c97dad675c66f64080",
+    "Global_Motion.maxpat": "1c177481b3e2c32368ca1e1b2c835786f25e6bc8074ad472354f0c1a3b1e9002",
+    "global_motion_ui.js": "43860c67989ed33f97090c089303ed6d1ec0fa1ada7129a75d3d6f537ba21a81",
+    "global_motion_meter.js": "9085875f4755e9623f82d2ecf653ac90b50e0d81ee34ecf160454d5a95bdf451",
+    "global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d",
+    "global_lfo.genexpr": "67de86ba9aa367b803840b3f5072fe7b2d431d5dcf6479579bb67174a2d0352e",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+    "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9"
+  },
+  "screenshots": [
+    {
+      "path": "04-global-motion.jpg",
+      "view": "Global Motion",
+      "state": {
+        "engine": "Expanded",
+        "playing": true,
+        "dsp_running": true,
+        "speaker_routes_muted": true,
+        "tempo_bpm": 120,
+        "lfo1": {
+          "waveform": "Sine",
+          "clock": "Free Hz",
+          "rate_hz": 0.11,
+          "restart": "Free running"
+        },
+        "lfo2": {
+          "waveform": "Triangle",
+          "clock": "Tempo sync",
+          "division": "1/4",
+          "effective_rate_hz": 2,
+          "stored_free_rate_hz": 0.07,
+          "restart": "Free running"
+        },
+        "routes": [
+          {
+            "row": 1,
+            "source": "LFO 1",
+            "target": "Expanded · A Position",
+            "target_id": 53,
+            "amount_percent": 25,
+            "status": "Active"
+          },
+          {
+            "row": 2,
+            "source": "LFO 1",
+            "target": "Expanded · B Pan",
+            "target_id": 77,
+            "amount_percent": -20,
+            "status": "Active"
+          },
+          {
+            "row": 3,
+            "source": "LFO 2",
+            "target": "Expanded · A Fold",
+            "target_id": 50,
+            "amount_percent": 10,
+            "status": "Active"
+          }
+        ],
+        "other_routes": "Off"
+      },
+      "sha256": "9f79cae4e1cbd0dc07e0acf9dd6dafa2568509c691c0e5d9b5ef0620ac0b6af9",
+      "bytes": 326815,
+      "format": "JPEG",
+      "width": 2376,
+      "height": 1712,
+      "image_modified": false
+    },
+    {
+      "path": "05-wave-thumbnails.jpg",
+      "view": "Expanded source editor · Tables / Banks",
+      "state": {
+        "playing": false,
+        "speaker_routes_muted": true,
+        "side": "A",
+        "bank_label": "Starter bank · 8 frames",
+        "frames_in_bank": 8,
+        "visible_frame_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "selected_editing_frame": 3,
+        "base_audible_position": 0,
+        "wave_edit_status": "Applied",
+        "selection_changes_audible_position": false
+      },
+      "sha256": "6e9d70dc5b183afb8e6fc91c63b551a6ea9c2aff1ea649179738acddfb71adf3",
+      "bytes": 443513,
+      "format": "JPEG",
+      "width": 2696,
+      "height": 2012,
+      "image_modified": false
+    },
+    {
+      "path": "06-main-shared-motion.jpg",
+      "view": "Main playing surface",
+      "state": {
+        "playing": false,
+        "speaker_routes_muted": true,
+        "version_label": "v0.7.0",
+        "engine": "Expanded",
+        "factory_number": 11,
+        "factory_name": "Editable wavetable + sine",
+        "play_mode": "Drone",
+        "source_a": "Wavetable",
+        "source_b": "Classic",
+        "master_db": -18,
+        "global_motion_button_visible": true,
+        "new_routes": "Off"
+      },
+      "sha256": "078032327af266842708a5f9a2c43d767e6c97e1973b57ceec850a9514f61295",
+      "bytes": 588088,
+      "format": "JPEG",
+      "width": 2696,
+      "height": 1992,
+      "image_modified": false
+    }
+  ],
+  "historical_manifests": [
+    "manifest.json",
+    "types/manifest.json"
+  ],
+  "session_cleanup": "Temporary DSP was restored off, verification windows were closed and the user document was left open."
+}

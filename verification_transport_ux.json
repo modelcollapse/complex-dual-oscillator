@@ -14,9 +14,9 @@
     "Only accepted parent playback reaches the serialized main audio mute and DSP-start graph"
   ],
   "source_sha256": {
-    "oscillator_presets.js": "77037502b4052f768018b5ff3ea82c3b4107472555c46961a1e06600e86fdac0",
-    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
-    "source/controller_body.js": "163171601fd57389952907265847c421dfbd49a5f12f9772ac6dacf838570966",
+    "oscillator_presets.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
+    "oscillator_materials_v061.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
+    "source/controller_body.js": "47fe40c5f804a7106525bb9240db776398c8253fa19eebfe6a0e04ebda4e3839",
     "source/verify_transport_ux.cjs": "af9e43f70f8ed7066cb0f9bb50c3510acac7b0ea2e88f7d12d2f39694c3e2047"
   }
 }

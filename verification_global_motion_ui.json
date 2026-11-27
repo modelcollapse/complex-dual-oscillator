@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "scope": "Global Motion proxy routing, independent percent amounts, authoritative reflection, contextual availability, transport, actual-snapshot-only meters and serialized geometry; native Max rendering/DSP not executed.",
+  "parameters": 35,
+  "routes": 8,
+  "destinations": 132,
+  "presentation_size": [
+    1120,
+    760
+  ],
+  "checks": [
+    {
+      "name": "All 35 saved controls proxy to parent without optimistic writes and reflect silently",
+      "passed": true
+    },
+    {
+      "name": "Percent amounts and source menu indices roundtrip independently on all eight routes",
+      "passed": true
+    },
+    {
+      "name": "Already accepted values survive delayed initialization and trigger an authoritative query",
+      "passed": true
+    },
+    {
+      "name": "Free rate and tempo division availability follows each LFO independently",
+      "passed": true
+    },
+    {
+      "name": "Multiple destinations share a source while keeping separate amounts and inactive settings",
+      "passed": true
+    },
+    {
+      "name": "Route notes precisely identify method, waveform and navigation requirements",
+      "passed": true
+    },
+    {
+      "name": "Every catalog destination remains selectable regardless of current engine",
+      "passed": true
+    },
+    {
+      "name": "Actual meter reflection clamps malformed ranges without editing saved state or feedback",
+      "passed": true
+    },
+    {
+      "name": "Local transport uses parent requests and accurately reflects update cancellation",
+      "passed": true
+    },
+    {
+      "name": "The complete workspace has no foreground overlaps and stays within its window",
+      "passed": true
+    },
+    {
+      "name": "Every proxy and accepted-state bus is connected with one host inlet and no synthesis objects",
+      "passed": true
+    },
+    {
+      "name": "Read-only graphics draw only actual snapshots and have no timer or outgoing messages",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "Global_Motion.maxpat": "1c177481b3e2c32368ca1e1b2c835786f25e6bc8074ad472354f0c1a3b1e9002",
+    "global_motion_ui.js": "43860c67989ed33f97090c089303ed6d1ec0fa1ada7129a75d3d6f537ba21a81",
+    "global_motion_meter.js": "9085875f4755e9623f82d2ecf653ac90b50e0d81ee34ecf160454d5a95bdf451",
+    "source/global_motion_spec.json": "fc318cc06b277a051496f31b77fc65351a69d59aadec3e93b1fcc3432352957c"
+  }
+}

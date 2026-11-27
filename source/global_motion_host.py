@@ -1,0 +1,57 @@
+"""Shared LFO audio graph helpers; base controls remain parent-owned."""
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+SPEC=json.loads((ROOT/'source/global_motion_spec.json').read_text())
+
+class GlobalMotion:
+    def __init__(self,patch,controls):
+        self.p=patch;self.controls=controls;self.cache={};self.targets={t['key']:t for t in SPEC['targets'] if t['id']}
+        p=patch
+        self.gen=p.obj('gen~ global_lfo',ins=1,outs=4,types=['signal']*4,varname='global_lfo')
+        self.outputs=[]
+        for n in range(4):
+            q=p.obj('*~ 1.',ins=2,types=['signal']);p.wire(self.gen,q,so=n);self.outputs.append(q)
+        for key in SPEC['schema']:
+            if key.startswith('gm_route'):continue
+            q=p.obj('prepend '+key);p.wire(controls[key],q);p.wire(q,self.gen)
+        self.rows=[]
+        for n in range(1,9):
+            choose=p.obj('== 1',ins=2);p.wire(controls[f'gm_route{n}_source'],choose)
+            select=p.smooth(choose,1. if n<=4 else 0.,10)
+            a=p.binary('*~',self.outputs[0],select)
+            b=p.binary('*~',self.outputs[1],p.unary('!-~ 1.',select))
+            value=p.binary('*~',p.binary('+~',a,b),p.smooth(controls[f'gm_route{n}_amount'],0.,10))
+            self.rows.append((value,controls[f'gm_route{n}_target']))
+    def normalized(self,key):
+        if key in self.cache:return self.cache[key]
+        p=self.p;target=self.targets[key];parts=[]
+        for value,selector in self.rows:
+            match=p.obj('== '+str(target['id']),ins=2);p.wire(selector,match)
+            parts.append(p.binary('*~',value,p.smooth(match,0.,10)))
+        result=parts[0]
+        for value in parts[1:]:result=p.binary('+~',result,value)
+        self.cache[key]=result
+        return result
+    def delta(self,key):
+        return self.p.unary('*~ '+str(self.targets[key]['span']),self.normalized(key))
+    def effective(self,key,base):
+        p=self.p;t=self.targets[key]
+        if t['scale']=='log':
+            ratio=p.obj('pow~ '+str(t['high']/t['low']),ins=2,types=['signal'])
+            p.wire(self.normalized(key),ratio)
+            value=p.binary('*~',base,ratio)
+        else:value=p.binary('+~',base,self.delta(key))
+        return p.unary('clip~ '+str(t['low'])+' '+str(t['high']),value)
+    def control(self,key,initial=0.,ms=20):
+        return self.effective(key,self.p.smooth(self.controls[key],initial,ms))
+    def meters(self,destination):
+        p=self.p
+        clock=p.obj('qmetro 50');p.wire(p.obj('loadmess 1'),clock)
+        for n in (1,2):
+            order=p.obj('t b b',outs=2,types=['bang','bang']);p.wire(clock,order)
+            value=p.obj('snapshot~',ins=2,types=['float']);phase=p.obj('snapshot~',ins=2,types=['float'])
+            p.wire(self.outputs[n-1],value);p.wire(self.outputs[n+1],phase)
+            p.wire(order,phase,so=1);p.wire(order,value)
+            pair=p.obj('pack 0. 0.',ins=2);p.wire(value,pair);p.wire(phase,pair,di=1)
+            q=p.obj('prepend meter '+str(n));p.wire(pair,q);p.wire(q,destination)

@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "scope": "Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/4 migration, strict old/current validation, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.",
+  "parameters": 231,
+  "global_parameters": 35,
+  "legacy_v3_parameters": 196,
+  "checks": [
+    {
+      "name": "All existing factories preserve their sound values and add disabled shared routes",
+      "passed": true
+    },
+    {
+      "name": "Eight routes, independent amounts and both LFO configurations roundtrip through saved sounds and scenes",
+      "passed": true
+    },
+    {
+      "name": "Version 1 legacy import preserves old controls and supplies disabled global defaults",
+      "passed": true
+    },
+    {
+      "name": "Version 2 and 3 imports preserve each scene and never inherit enabled global routes",
+      "passed": true
+    },
+    {
+      "name": "Version 3 imports retain current and scene materials while acquiring only disabled globals",
+      "passed": true
+    },
+    {
+      "name": "Version 3 missing original current or scene parameters rejects atomically before material restoration",
+      "passed": true
+    },
+    {
+      "name": "Version 4 rejects incomplete or nonnumeric global fields and scenes without partial mutation",
+      "passed": true
+    },
+    {
+      "name": "Amount edits create separate Undo entries and do not overwrite another route or restart playback",
+      "passed": true
+    },
+    {
+      "name": "Rapid same-route drags coalesce while different routes remain independently reversible",
+      "passed": true
+    },
+    {
+      "name": "Scene morphing interpolates route amounts and changes selected destinations at midpoint",
+      "passed": true
+    },
+    {
+      "name": "Latest panel edits merge into a pending sound load without resetting its deadline",
+      "passed": true
+    },
+    {
+      "name": "Latest panel edits also survive asynchronous material loading and never authorize autoplay",
+      "passed": true
+    },
+    {
+      "name": "Panel queries reflect saved intent and full context silently while preserving transport and pending edits",
+      "passed": true
+    },
+    {
+      "name": "Panel edits cannot mutate non-global fields or accept non-finite saved values",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "oscillator_presets.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
+    "instrument_spec.json": "fcc95c04adaf9fc08f903eb7f7b736a735df4548eca39a30358f6198343d4578",
+    "source/global_motion_spec.json": "fc318cc06b277a051496f31b77fc65351a69d59aadec3e93b1fcc3432352957c",
+    "source/controller_body.js": "47fe40c5f804a7106525bb9240db776398c8253fa19eebfe6a0e04ebda4e3839",
+    "source/validate_controller.cjs": "497cad7c3ce32fe62c22d3c01383c927cc4560bec49ab1363c1c200cacbf20c6",
+    "source/verify_global_motion_controller.cjs": "550abe5e66baf06cab04ad053577662dc72e070e17397c0b7c25c462d9a491b8"
+  }
+}

@@ -202,7 +202,7 @@ test('Latest live edits and MIDI survive the pending preset/model transition wit
 
 test('Schema, defaults and all factories contain valid complete sound states', () => {
     const h = instrument().initialize();
-    assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length);
+    assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length + specification.global_parameters.length);
     assert.equal(specification.core_parameters.length, 41);
     assert.equal(specification.factories.length, 18);
     assert.deepEqual(h.state(), specification.defaults);
@@ -985,7 +985,7 @@ test('Save preflights states before sidecars and persists current plus both scen
     const h=instrument().initialize(),m=attachMaterialManager(h);
     h.c.capture_scene(0);m.edit({tag:'sceneB'});h.c.capture_scene(1);m.edit({tag:'current'});
     h.c.save_to('/tmp/material sound.json');const d=JSON.parse(h.files['/tmp/material sound.json']);
-    assert.equal(d.format,'dual-oscillator/3');assert.equal(d.materials.tag,'current');assert.equal(d.scene_materials_a.tag,'initial');assert.equal(d.scene_materials_b.tag,'sceneB');
+    assert.equal(d.format,'dual-oscillator/4');assert.equal(d.materials.tag,'current');assert.equal(d.scene_materials_a.tag,'initial');assert.equal(d.scene_materials_b.tag,'sceneB');
     assert.deepEqual(m.calls.filter(c=>c[0]==='save').map(c=>c[2]),['sound','sceneA','sceneB']);
     m.calls.length=0;h.c.sceneB.note=NaN;h.c.save_to('bad.json');assert(!('bad.json' in h.files));assert.equal(m.calls.filter(c=>c[0]==='save').length,0);
 });

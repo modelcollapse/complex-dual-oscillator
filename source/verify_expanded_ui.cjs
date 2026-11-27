@@ -153,6 +153,56 @@ check('Editor context distinguishes editing and audible scan without changing so
  assert(object('wave_scan_context').value.includes('Editing frame 5'));assert(object('wave_scan_context').value.includes('scan 1.8'));
  const n=named.length;c.engine_context(1);assert(object('wave_scan_context').value.includes('inactive'));assert.equal(named.length,n);
 });
+check('Wave editor marks valid global motion on each side and distinguishes it from the stored base scan',h=>{
+ const {c,object,named,outputs}=h;
+ const catalog=JSON.parse(fs.readFileSync(path.join(root,'source/global_motion_spec.json'),'utf8'));
+ const target=key=>catalog.targets.find(t=>t.key===key).id;
+ for(const side of ['a','b']){
+  c.open_editor('waves',side);object('mat_count').value=8;object('mat_frame').value=5;
+  c.reflect('x_'+side+'_model',1);c.reflect('x_'+side+'_position',.25);c.reflect('x_'+side+'_lfo_depth',0);c.engine_context(2);
+  for(const navigation of [0,1])for(const field of ['position','row','column']){
+   c.reflect('x_'+side+'_navigation',navigation);c.reflect('gm_route8_target',target('x_'+side+'_'+field));c.reflect('gm_route8_amount',-.3);
+   const text=object('wave_scan_context').value,expected=navigation?field!=='position':field==='position';
+   assert.equal(text.includes('global motion'),expected,side+' '+navigation+' '+field);
+   assert(text.includes('Editing frame 5'));assert(text.includes(navigation?'base grid':'base scan 1.8'));
+   c.reflect('gm_route8_amount',0);assert(!object('wave_scan_context').value.includes('global motion'));
+  }
+  c.reflect('x_'+side+'_navigation',0);c.reflect('gm_route8_target',target('x_'+(side==='a'?'b':'a')+'_position'));c.reflect('gm_route8_amount',.5);
+  assert(!object('wave_scan_context').value.includes('global motion'),'Other-side route must not mark this editor');
+  c.reflect('gm_route8_target',target('x_'+side+'_position'));assert(object('wave_scan_context').value.includes('global motion'));
+  const n=named.length,o=outputs.length;c.engine_context(1);assert(!object('wave_scan_context').value.includes('global motion'));
+  c.engine_context(2);c.reflect('x_'+side+'_model',0);assert(!object('wave_scan_context').value.includes('global motion'));
+  assert.equal(named.length,n);assert.equal(outputs.length,o);
+  c.reflect('gm_route8_amount',0);c.reflect('x_'+side+'_model',1);c.reflect('x_'+side+'_lfo_depth',.3);c.reflect('x_'+side+'_lfo_target',2);
+  assert(!object('wave_scan_context').value.includes('local LFO'));
+  c.reflect('x_'+side+'_navigation',1);assert(object('wave_scan_context').value.includes('local LFO'));
+ }
+});
+check('Thumbnail selection navigates the existing editor without changing sound, playback or material',h=>{
+ const {c,object,matCalls,named,outputs}=h;object('mat_count').value=8;
+ const sound=JSON.stringify(c.state),beforeNamed=named.length,beforeOutputs=outputs.length;
+ c.thumbnail_frame(5);assert.deepStrictEqual(matCalls.at(-1),['select_frame',5]);
+ assert.equal(JSON.stringify(c.state),sound);assert.equal(named.length,beforeNamed);assert.equal(outputs.length,beforeOutputs);
+ const beforeCalls=matCalls.length;for(const invalid of [-1,8,1.5,NaN,'bad'])c.thumbnail_frame(invalid);
+ assert.equal(matCalls.length,beforeCalls);
+});
+check('Thumbnail browser paginates all32frames and rejects invalid data without applying edits',()=>{
+ const calls=[],draws=[],graphics=new Proxy({init(){},redraw(){draws.push(true);}},{get(target,name){return target[name]||function(){};}});
+ const c={mgraphics:graphics,box:{rect:[0,0,744,72]},Math,Number,String,isFinite,
+  arrayfromargs:a=>Array.prototype.slice.call(a),outlet(...a){calls.push(a);}};
+ vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'wave_bank_thumbnails.js'),'utf8'),c);
+ c.begin_bank('Custom bank · 32 frames',32,31);assert.equal(c.bankPage,3);
+ for(let i=0;i<32;i++)c.wave(i,i===31?1:0,...Array.from({length:64},(_,j)=>Math.sin(j*.1)));
+ assert.equal(c.frameWaves.length,32);assert.equal(c.dirtyFrames[31],1);c.end_bank();c.paint();
+ c.onclick(60,48);assert.deepStrictEqual(calls.at(-1),[0,24]);
+ const n=calls.length;c.onclick(8,48);assert.equal(c.bankPage,2);assert.equal(calls.length,n,'Page arrows only browse');
+ c.onclick(735,48);assert.equal(c.bankPage,3);assert.equal(calls.length,n);
+ c.onclick(735,48);assert.equal(c.bankPage,3);c.onclick(60,12);assert.equal(calls.length,n);
+ const sample=c.frameWaves[31][0];c.wave(31,0,...Array(64).fill(NaN));assert.equal(c.frameWaves[31][0],sample);
+ c.begin_bank('invalid',33,0);assert.equal(c.frameCount,32);
+ c.begin_bank('Starter bank · 8 frames',8,0);assert.equal(c.bankPage,0);assert.equal(c.frameWaves.length,0);
+ c.onclick(735,48);assert.equal(c.bankPage,0);c.onclick(100,48);assert.deepStrictEqual(calls.at(-1),[0,0]);
+});
 check('Editor actions, transport and material history stay together and every draft input reaches its owner',()=>{
  const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators_v061.maxpat'),'utf8')).patcher;
  const boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),obj=n=>boxes.find(b=>b.varname===n);
@@ -169,6 +219,10 @@ check('Editor actions, transport and material history stay together and every dr
  }
  for(const side of ['a','b'])assert(obj('audio_play_'+side)&&obj('audio_undo_'+side)&&obj('audio_redo_'+side));
  assert(obj('transport_status')&&obj('operation_status')&&obj('history_status'));
+ const thumbs=obj('wave_bank_thumbnails'),thumbRoute=boxes.find(b=>b.text==='prepend thumbnail_frame');
+ assert.equal(thumbs.maxclass,'jsui');assert.equal(thumbs.filename,'wave_bank_thumbnails.js');
+ assert(wire(thumbs,thumbRoute)&&wire(thumbRoute,obj('expanded_ui')));
+ assert(thumbs.presentation_rect[1]+thumbs.presentation_rect[3]<=obj('mat_points').presentation_rect[1]);
 });
 check('record sync, clock/epoch snapshot ordering, staging callbacks and sample metadata are wired',()=>{
  const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators_v061.maxpat'),'utf8')).patcher,boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),named=n=>boxes.find(b=>b.varname===n);
@@ -185,5 +239,5 @@ check('record sync, clock/epoch snapshot ordering, staging callbacks and sample 
  for(const side of ['a','b'])assert(conn(named('analysis_selector_'+side),named('expanded_gen'),0,side==='a'?4:5));
 });
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex');
-fs.writeFileSync(path.join(root,'verification_expanded_ui.json'),JSON.stringify({scope:'Deterministic mocked Max UI/material callbacks and serialized graph; native record~ and Max UI not executed',checks,source_sha256:{'expanded_ui.js':sha('expanded_ui.js'),'Expanded_Oscillators_v061.maxpat':sha('Expanded_Oscillators_v061.maxpat'),'recording_counter.genexpr':sha('recording_counter.genexpr')}},null,2)+'\n');
+fs.writeFileSync(path.join(root,'verification_expanded_ui.json'),JSON.stringify({scope:'Deterministic mocked Max UI/material callbacks, paginated thumbnail drawing/input and serialized graph; native record~ and Max UI not executed',checks,source_sha256:{'expanded_ui.js':sha('expanded_ui.js'),'Expanded_Oscillators_v061.maxpat':sha('Expanded_Oscillators_v061.maxpat'),'wave_bank_thumbnails.js':sha('wave_bank_thumbnails.js'),'recording_counter.genexpr':sha('recording_counter.genexpr')}},null,2)+'\n');
 console.log(JSON.stringify({expanded_ui_groups:checks.length,passed:true}));

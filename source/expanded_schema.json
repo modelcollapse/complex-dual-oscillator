@@ -1289,6 +1289,126 @@
       0,
       1000000,
       0
+    ],
+    "gm_route1_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route1_target": [
+      0,
+      132,
+      0
+    ],
+    "gm_route1_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route2_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route2_target": [
+      0,
+      132,
+      0
+    ],
+    "gm_route2_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route3_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route3_target": [
+      0,
+      132,
+      0
+    ],
+    "gm_route3_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route4_source": [
+      1,
+      2,
+      1
+    ],
+    "gm_route4_target": [
+      0,
+      132,
+      0
+    ],
+    "gm_route4_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route5_source": [
+      1,
+      2,
+      2
+    ],
+    "gm_route5_target": [
+      0,
+      132,
+      0
+    ],
+    "gm_route5_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route6_source": [
+      1,
+      2,
+      2
+    ],
+    "gm_route6_target": [
+      0,
+      132,
+      0
+    ],
+    "gm_route6_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route7_source": [
+      1,
+      2,
+      2
+    ],
+    "gm_route7_target": [
+      0,
+      132,
+      0
+    ],
+    "gm_route7_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route8_source": [
+      1,
+      2,
+      2
+    ],
+    "gm_route8_target": [
+      0,
+      132,
+      0
+    ],
+    "gm_route8_amount": [
+      -1,
+      1,
+      0
     ]
   },
   "buffers": {
@@ -1331,7 +1451,9 @@
     "gesture1",
     "gesture2",
     "audioA",
-    "audioB"
+    "audioB",
+    "global_lfo1",
+    "global_lfo2"
   ],
   "outputs": [
     "stereo_L",

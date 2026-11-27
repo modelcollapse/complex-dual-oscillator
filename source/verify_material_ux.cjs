@@ -189,4 +189,30 @@ test('Spectrum capture requires advancing audio, commits stored values, and supp
  assert.deepEqual(tx(e).map(x=>x.values[0]),['material_begin','material_failure']);
  assert.equal(c.snapshot(),before);assert.equal(c.captureCounters[0],1);
 });
+test('Thumbnail bank exposes starter waves, selected drafts and actual custom contents through Undo and side changes',()=>{
+ const e=ready(),c=e.context,commands=[],original=c.patcher.getnamed;
+ c.patcher.getnamed=function(name){return name==='wave_bank_thumbnails'?{message(...args){commands.push(plain(args));}}:original(name);};
+ const capture=()=>{commands.length=0;c.refreshUI();return commands.slice();};
+ let list=capture();assert.deepEqual(list[0],['begin_bank','Starter bank · 8 frames',8,0]);
+ assert.equal(list.filter(x=>x[0]==='wave').length,8);assert.equal(list.at(-1)[0],'end_bank');
+ for(let i=0;i<8;i++){
+  const shown=list.find(x=>x[0]==='wave'&&x[1]===i);assert.equal(shown.length,67);assert.equal(shown[2],0);
+  assert.deepEqual(shown.slice(3),plain(c.resampleCycle(c.material.sides[0].frames[i],64)));
+ }
+ draw(e,wave);list=capture();assert(list[0][1].includes('edits pending'));
+ assert.equal(list.find(x=>x[0]==='wave'&&x[1]===0)[2],1);
+ assert.deepEqual(list.find(x=>x[0]==='wave'&&x[1]===0).slice(3),plain(c.resampleCycle(e.into(wave),64)));
+ const before=c.snapshot(),events=e.events.length;c.select_frame(3);c.select_frame(0);
+ assert.equal(c.snapshot(),before);assert.deepEqual(plain(e.ui.mat_points),wave);
+ assert(!e.events.slice(events).some(x=>x.type==='poke'||x.type==='send'));
+ c.edit('apply_draw','keep');e.flush();list=capture();assert.equal(list[0][1],'Custom bank · 8 frames');
+ assert.equal(list.find(x=>x[0]==='wave'&&x[1]===0)[2],0);
+ c.undo();e.flush();assert.equal(capture()[0][1],'Starter bank · 8 frames');
+ c.redo();e.flush();assert.equal(capture()[0][1],'Custom bank · 8 frames');
+ c.select_side(1);assert.equal(capture()[0][1],'Starter bank · 8 frames');
+ c.frame_count(32);e.flush();c.select_frame(31);list=capture();
+ assert.deepEqual(list[0],['begin_bank','Custom bank · 32 frames',32,31]);
+ assert.equal(list.filter(x=>x[0]==='wave').length,32);
+ c.frame_count(1);e.flush();list=capture();assert.deepEqual(list[0],['begin_bank','Custom bank · 1 frame',1,0]);
+});
 console.log(JSON.stringify({status:'passed',groups:checks.length,checks,native_max_executed:false}));
