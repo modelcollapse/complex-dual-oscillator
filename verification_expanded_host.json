@@ -4,59 +4,51 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 934,
-      "connections": 1071,
-      "named_objects": 297,
-      "expr_tilde_absent": true
+      "boxes": 1142,
+      "connections": 1472,
+      "named_objects": 304
     },
     {
-      "file": "Expanded_Oscillators.maxpat",
-      "boxes": 508,
-      "connections": 411,
-      "named_objects": 297,
-      "expr_tilde_absent": true
+      "file": "Expanded_Oscillators_v061.maxpat",
+      "boxes": 559,
+      "connections": 459,
+      "named_objects": 324
     },
     {
-      "file": "expanded_core.gendsp",
+      "file": "expanded_core_v061.gendsp",
       "boxes": 13,
       "connections": 12,
-      "named_objects": 0,
-      "expr_tilde_absent": true
+      "named_objects": 0
     },
     {
       "file": "Monitor.maxpat",
       "boxes": 87,
       "connections": 85,
-      "named_objects": 26,
-      "expr_tilde_absent": true
+      "named_objects": 26
     },
     {
       "file": "monitor_core.gendsp",
       "boxes": 19,
       "connections": 18,
-      "named_objects": 0,
-      "expr_tilde_absent": true
+      "named_objects": 0
     },
     {
       "file": "recording_counter.gendsp",
       "boxes": 11,
       "connections": 10,
-      "named_objects": 0,
-      "expr_tilde_absent": true
+      "named_objects": 0
     },
     {
       "file": "Expanded_Performance.maxpat",
       "boxes": 301,
       "connections": 257,
-      "named_objects": 167,
-      "expr_tilde_absent": true
+      "named_objects": 167
     },
     {
       "file": "Monitor_Strip.maxpat",
       "boxes": 28,
       "connections": 12,
-      "named_objects": 14,
-      "expr_tilde_absent": true
+      "named_objects": 14
     }
   ],
   "expanded_sound_parameters": 125,
@@ -81,19 +73,17 @@
   "main_expanded_ui_only": true,
   "main_monitor_passive": true,
   "editor_side_selected_before_open": true,
-  "expr_tilde_absent_in_audited_patches": true,
-  "drawn_waveform_uses_float_multislider": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "fbe47c6fab1341fa908811ebeeb5a357dd0923d8acacd44aa0e5ad250a053fcd",
-    "Expanded_Oscillators.maxpat": "ab5f3c5864910ddb82d3f239aed5dc22d67c507263a782d26f5c5b867f8cb388",
-    "expanded_core.gendsp": "25e338d09c554aed0723aafd6407e9afa02c0e6a47c3aac24bea4e930e1fc113",
+    "Complex_Dual_Oscillator.maxpat": "9b1d60b2f45e598dd1a0bca9161a13ac40a2456cf0708527394777748dab3b45",
+    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
+    "expanded_core_v061.gendsp": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
     "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
     "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
     "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
-    "expanded_ui.js": "dcdf81358e855a62dab88ee5cfc3bb738fc9a21fba5801e4f787a113c828cacb",
-    "oscillator_presets.js": "6e5616b6d3f7a979928ec9ef0f8603ee6507bee376075bde7150f5ce1ca0f72d",
+    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
+    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
     "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c"

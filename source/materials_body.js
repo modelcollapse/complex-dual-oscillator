@@ -20,6 +20,156 @@ var decoderQuarantine = {table:false,source:false};
 var sessionStamp = new Date().getTime().toString(36);
 var audioCache = {}, buffers = {}, captureCounters = [0,0];
 var material = null;
+var uxSerial = Number(assets.ux_serial)||0, draftSerial = 0, editPolicy = null;
+var waveDrafts = {}, partialDrafts = {}, undoStates = [], redoStates = [];
+var HISTORY_LIMIT = 16;
+var shownWaveKey = null, shownPartialKey = null, shownWave = null, shownPartial = null;
+var audioClock = -1, audioClockAt = 0, audioRate = 0;
+
+function audio_clock(clock,rate) {
+    clock=Number(clock);rate=Number(rate);
+    if(!isFinite(clock)||clock<0||!isFinite(rate)||rate<8000||rate>384000)return;
+    if(clock!==audioClock){audioClock=clock;audioClockAt=new Date().getTime();}
+    audioRate=rate;
+}
+
+function waveKey() { return selectedSide + ':' + selectedFrame; }
+function partialKey() { return selectedSide + ':' + selectedPartial; }
+function sameValues(a,b) {
+    if (!a || !b || a.length !== b.length) return false;
+    for (var i=0;i<a.length;i++) if (Math.abs(Number(a[i])-Number(b[i]))>1e-12) return false;
+    return true;
+}
+function draftLabels() {
+    var waveDirty=own(waveDrafts,waveKey())?1:0,partialDirty=own(partialDrafts,partialKey())?1:0;
+    ui('wave_edit_status',waveDirty ? 'Modified · not applied' : 'Applied');
+    ui('partial_edit_status',partialDirty ? 'Modified · not applied' : 'Applied');
+    ui('history_status',(undoStates.length ? 'Undo: '+undoStates[undoStates.length-1].label : 'Nothing to undo')+
+        (redoStates.length ? ' · Redo available' : ''));
+    assets.undo_count=undoStates.length;assets.redo_count=redoStates.length;
+    assets.wave_dirty=waveDirty;assets.partial_dirty=partialDirty;
+    outlet(2,'history',undoStates.length,redoStates.length);
+    outlet(2,'draft',waveDirty,partialDirty);
+}
+function storeDraft(kind,key,values) {
+    var drafts=kind==='wave'?waveDrafts:partialDrafts;
+    if(material&&!assets.busy){
+        var parts=key.split(':'),side=material.sides[Number(parts[0])],index=Number(parts[1]);
+        var committed=kind==='wave'?(side.frames[index]?resampleCycle(side.frames[index],128):null):side.partials[index];
+        if(committed&&sameValues(values,committed)){delete drafts[key];draftLabels();return;}
+    }
+    if (drafts[key] && sameValues(drafts[key].values,values)) return;
+    drafts[key]={values:values.slice(),revision:++draftSerial};draftLabels();
+}
+function draft_points() {
+    try {
+        var values=arr(arguments);if(values.length!==128)throw new Error('Draw 128 waveform points.');
+        for(var i=0;i<values.length;i++)values[i]=finite(Number(values[i]),'wave point',-1,1);
+        storeDraft('wave',waveKey(),values);
+    } catch(e){errorStatus(e);}
+}
+function draft_partial(key,value) {
+    try {
+        var keys=['ratio','amplitude','phase','pan'],i=keys.indexOf(String(key));
+        if(i<0)throw new Error('Unknown partial field.');
+        var bounds=[[.0625,64],[0,1],[0,1],[-1,1]],k=partialKey();
+        var values=own(partialDrafts,k)?partialDrafts[k].values.slice():material.sides[selectedSide].partials[selectedPartial].slice();
+        values[i]=finite(Number(value),String(key),bounds[i][0],bounds[i][1]);
+        storeDraft('partial',k,values);
+    } catch(e){errorStatus(e);}
+}
+function captureDrafts() {
+    if(!initialized || !material)return;
+    var o=null,v,i,values;
+    try{o=host.patcher.getnamed('mat_points');if(o)v=o.getvalueof();}catch(ignored){}
+    if(shownWaveKey!==null && v instanceof Array && v.length===128 && !sameValues(v,shownWave)) {
+        values=[];for(i=0;i<v.length;i++)values[i]=finite(Number(v[i]),'wave point',-1,1);
+        storeDraft('wave',shownWaveKey,values);
+    }
+    if(shownPartialKey!==null && shownPartial) {
+        values=[];var names=['ratio','amplitude','phase','pan'];
+        for(i=0;i<4;i++)values[i]=uiNumber('mat_'+names[i],shownPartial[i]);
+        if(!sameValues(values,shownPartial))storeDraft('partial',shownPartialKey,values);
+    }
+}
+function draftMarker(kind,key) {
+    var drafts=kind==='wave'?waveDrafts:partialDrafts;
+    return {kind:kind,key:key,revision:own(drafts,key)?drafts[key].revision:-1};
+}
+function clearAppliedDraft(marker) {
+    if(!marker)return;var drafts=marker.kind==='wave'?waveDrafts:partialDrafts;
+    if(own(drafts,marker.key)&&drafts[marker.key].revision===marker.revision)delete drafts[marker.key];
+}
+function revert_wave() {delete waveDrafts[waveKey()];refreshUI();status('Selected waveform draft reverted.');}
+function revert_partial() {delete partialDrafts[partialKey()];refreshUI();status('Selected partial draft reverted.');}
+function transport(kind,ux) {
+    if(!ux)return;
+    if(kind==='material_begin')messnamed(parentId+'-material-transport',kind,ux.token,ux.policy);
+    else messnamed(parentId+'-material-transport',kind,ux.token);
+}
+function beginUX(policy,label) {
+    var ux={token:++uxSerial,policy:policy||'keep',label:label||'Material edit',previous:initialized?clone(material):null};
+    assets.ux_serial=uxSerial;
+    transport('material_begin',ux);return ux;
+}
+function remember(stack,state,label) {
+    stack.push({state:state,label:label});if(stack.length>HISTORY_LIMIT)stack.shift();
+}
+function finishHistory(op) {
+    if(op.history==='undo') {
+        undoStates.pop();remember(redoStates,op.ux.previous,op.historyLabel);
+    } else if(op.history==='redo') {
+        redoStates.pop();remember(undoStates,op.ux.previous,op.historyLabel);
+    } else if(op.ux.previous) {
+        remember(undoStates,op.ux.previous,op.ux.label);redoStates=[];
+    }
+}
+function historyMove(direction) {
+    try {
+        assertIdle();var stack=direction==='undo'?undoStates:redoStates;
+        if(!stack.length)throw new Error(direction==='undo'?'Nothing to undo.':'Nothing to redo.');
+        var entry=stack[stack.length-1],next=clone(entry.state),jobs=[];
+        validateObject(next,false);
+        for(var s=0;s<2;s++){addSideJobs(jobs,s,next.sides[s]);sourceJobs(jobs,s,next.sides[s].source);}
+        runJobs(next,jobs,(direction==='undo'?'Undid: ':'Redid: ')+entry.label,false,null,{history:direction,historyLabel:entry.label});
+    }catch(e){errorStatus(e);}
+}
+function undo(){historyMove('undo');}
+function redo(){historyMove('redo');}
+function apply_draw() {
+    try{assertIdle();var key=waveKey(),draft=waveDrafts[key];
+        if(!draft)throw new Error('Draw a waveform before applying.');
+        draw_points.apply(host,draft.values);
+    }catch(e){errorStatus(e);}
+}
+// Policy applies only to this accepted call. Async requests retain it in their own UX token.
+function edit(command,policy) {
+    var allowed={apply_draw:apply_draw,draw_points:draw_points,apply_partial:apply_partial,set_partial:set_partial,
+        frame_count:frame_count,move_frame:move_frame,move_selected:move_selected,generate:generate,generate_bank:generate_bank,
+        capture:capture,import_table:import_table,source_file:source_file,capture_spectrum:capture_spectrum,harmonic_bank:harmonic_bank,
+        revert_wave:revert_wave,revert_partial:revert_partial,undo:undo,redo:redo};
+    command=String(command);policy=String(policy);
+    if(!own(allowed,command)||(policy!=='keep'&&policy!=='listen'&&policy!=='none')){errorStatus('Unknown material action or playback policy.');return;}
+    var args=arr(arguments).slice(2),previous=editPolicy;editPolicy=policy;
+    try{allowed[command].apply(host,args);}catch(e){errorStatus(e);}finally{editPolicy=previous;}
+}
+function draft_snapshot() {captureDrafts();return JSON.stringify({waves:waveDrafts,partials:partialDrafts});}
+function restore_drafts(text) {
+    text=String(text);if(text.length>MAX_STATE_CHARS)throw new Error('Draft snapshot is too large.');
+    var parsed=JSON.parse(text),k,i,source,keys=['waves','partials'];
+    if(!parsed||typeof parsed!=='object')throw new Error('Invalid draft snapshot.');
+    for(var kind=0;kind<2;kind++){
+        source=parsed[keys[kind]]||{};
+        for(k in source)if(own(source,k)){
+            if(!/^[01]:([0-9]|[12][0-9]|3[01])$/.test(k))throw new Error('Invalid draft address.');
+            var values=source[k].values;
+            if(!(values instanceof Array)||values.length!==(kind===0?128:4))throw new Error('Invalid draft values.');
+            for(i=0;i<values.length;i++)finite(Number(values[i]),'draft value',kind===0?-1:[.0625,0,0,-1][i],kind===0?1:[64,1,1,1][i]);
+        }
+    }
+    for(var type=0;type<2;type++){source=parsed[keys[type]]||{};for(k in source)if(own(source,k))storeDraft(type===0?'wave':'partial',k,source[k].values);}
+    refreshUI();return true;
+}
 
 function own(o,k) { return Object.prototype.hasOwnProperty.call(o,k); }
 function clamp(v,lo,hi) { return Math.max(lo,Math.min(hi,v)); }
@@ -42,19 +192,22 @@ function sideIndex(v) {
 }
 function sideName(i) { return i ? 'B' : 'A'; }
 function sideKey(i) { return i ? 'b' : 'a'; }
-function status(s) { outlet(0,String(s)); ui('mat_status',String(s)); }
+function status(s) {
+    s=String(s);outlet(0,s);ui('mat_status',s);
+    var names=['operation_status','wave_operation_status','partial_operation_status','audio_operation_status_a','audio_operation_status_b'];
+    for(var i=0;i<names.length;i++)ui(names[i],s);
+}
 function errorStatus(e) { status('Material error: ' + (e.message || e)); }
 function ui(name,value) {
     var o = null;
     try { o = host.patcher.getnamed(name); } catch (ignored) {}
-    if (o) o.message('set',value);
-}
-function uiList(name,values) {
-    var o = null;
-    try { o = host.patcher.getnamed(name); } catch (ignored) {}
-    // multislider "set" requires a slider number and one value. "setlist"
-    // replaces the complete waveform silently; send each sample as an atom.
-    if (o) o.message.apply(o,['setlist'].concat(values));
+    if (!o) return;
+    if (value && typeof value === 'object' && value.length !== undefined) {
+        var list = ['setlist'];
+        for (var i = 0; i < value.length; i++) { var n = Number(value[i]); list.push(isFinite(n) ? Math.max(-1, Math.min(1, n)) : 0); }
+        o.message.apply(o, list);
+    }
+    else o.message('set',value);
 }
 function uiNumber(name,fallback) {
     var o = null, v;
@@ -88,6 +241,7 @@ function assertIdle() {
     if (!initialized) throw new Error('Materials are still initializing.');
     if (assets.busy) throw new Error('Wait for the current material operation.');
     readSpectra();
+    captureDrafts();
 }
 function mute() { messnamed(parentId + '-expanded-mute','bang'); }
 function normalizeWave(input) {
@@ -254,8 +408,11 @@ function refreshUI() {
     if(!material)return;
     var side=material.sides[selectedSide];selectedFrame=clamp(selectedFrame,0,side.frames.length-1);
     ui('mat_side',selectedSide);ui('mat_frame',selectedFrame);ui('mat_count',side.frames.length);ui('mat_partial',selectedPartial);
-    uiList('mat_points',resampleCycle(side.frames[selectedFrame],128));
-    var p=side.partials[selectedPartial];ui('mat_ratio',p[0]);ui('mat_amplitude',p[1]);ui('mat_phase',p[2]);ui('mat_pan',p[3]);
+    shownWaveKey=waveKey();shownPartialKey=partialKey();
+    shownWave=own(waveDrafts,shownWaveKey)?waveDrafts[shownWaveKey].values.slice():resampleCycle(side.frames[selectedFrame],128);
+    ui('mat_points',shownWave);
+    var p=own(partialDrafts,shownPartialKey)?partialDrafts[shownPartialKey].values:side.partials[selectedPartial];
+    shownPartial=p.slice();ui('mat_ratio',p[0]);ui('mat_amplitude',p[1]);ui('mat_phase',p[2]);ui('mat_pan',p[3]);draftLabels();
     ui('mat_source_status',side.source.frames ? sideName(selectedSide)+': '+(side.source.frames/side.source.sample_rate).toFixed(2)+' seconds · '+Math.round(side.source.sample_rate)+' Hz' : sideName(selectedSide)+': no recorded source');
 }
 function readSpectra() {
@@ -270,7 +427,6 @@ function readSpectra() {
 function snapshot() {
     assertIdle();publish();return assets.state;
 }
-function bufferRate(b) {var frames=b.framecount(),ms=b.length();return ms>0?frames*1000/ms:48000;}
 function readMono(b,count) {
     var channels=Math.min(2,Math.max(1,b.channelcount())),out=[],i,c,chunk,k;
     for(i=0;i<count;i++)out[i]=0;
@@ -313,44 +469,99 @@ function sourceJobs(jobs,s,source) {
     addBufferJobs(jobs,'source'+sideName(s),cached.samples,1);
     jobs.push(function(){b.send('sr',cached.sample_rate);sendParam('source_frames_'+sideKey(s),cached.samples.length);sendParam('source_sr_'+sideKey(s),cached.sample_rate);});
 }
+function copyDraftMap(drafts) {var result={};for(var key in drafts)if(own(drafts,key))result[key]=drafts[key];return result;}
+function restoreDraftMap(drafts,previous) {
+    // Preserve revisions created during a synchronous native/UI callback.
+    for(var key in previous)if(own(previous,key)&&(!own(drafts,key)||drafts[key].revision<=previous[key].revision))drafts[key]=previous[key];
+}
+function restoreFinalState(op) {
+    var previous=op.finalBefore;if(!previous)return;
+    material=previous.material;initialized=previous.initialized;
+    undoStates=previous.undo;redoStates=previous.redo;
+    restoreDraftMap(waveDrafts,previous.waves);restoreDraftMap(partialDrafts,previous.partials);
+    assets.undo_count=undoStates.length;assets.redo_count=redoStates.length;
+    assets.wave_dirty=own(waveDrafts,waveKey())?1:0;assets.partial_dirty=own(partialDrafts,partialKey())?1:0;
+    publish();op.finalBefore=null;
+}
 function finishOperation(next,message) {
-    var wasRestore=operation&&operation.isRestore;
-    material=next;operation=null;initialized=true;publish();refreshUI();sendParam('x_ready',1);
+    var op=operation,wasRestore=op&&op.isRestore;
+    op.finalBefore={material:material,initialized:initialized,undo:undoStates.slice(),redo:redoStates.slice(),
+        waves:copyDraftMap(waveDrafts),partials:copyDraftMap(partialDrafts)};
+    captureDrafts();material=next;initialized=true;finishHistory(op);clearAppliedDraft(op.clearDraft);
+    operation=null;publish();refreshUI();sendParam('x_ready',1);
     if(wasRestore){assets.restore_status='success';assets.restore_error='';}
-    busy(false);status(message+' Press PLAY when ready.');
+    busy(false);status(message);
+    // Consumer callback errors after terminal delivery cannot uncommit an
+    // already successful operation or cause a contradictory second terminal.
+    op.terminal='success';op.finalBefore=null;
+    try{transport('material_success',op.ux);}catch(ignored){}
 }
 function restoreError(e) {assets.restore_status='error';assets.restore_error=String(e.message||e);}
-function runJobs(next,jobs,message,isRestore) {
-    var token=++generation,at=0;operation={token:token,isRestore:!!isRestore};busy(true);mute();
+function failJobs(op,error) {
+    if(op.terminal)return;
+    // Final UI/parameter callbacks can throw after logical activation. Restore
+    // material/history as well as buffers, retaining newer draft revisions.
+    try{restoreFinalState(op);}catch(ignored){}
+    operation=op;
+    try{busy(true);}catch(ignored){}
+    try{sendParam('x_ready',0);}catch(ignored){}
+    if(op.isRestore)restoreError(error);
+    if(op.cancel){try{op.cancel();}catch(ignored){}}
+    // Keep the last committed state recoverable even if a native buffer write fails.
+    var rollback=[],at=0,previous=op.ux.previous;
+    function done(rollbackError){
+        operation=null;
+        try{refreshUI();}catch(ignored){}
+        try{busy(false);}catch(ignored){}
+        try{draftLabels();}catch(ignored){}
+        try{errorStatus(error+(rollbackError?' · recovery: '+rollbackError:''));}catch(ignored){}
+        op.terminal='failure';try{transport('material_failure',op.ux);}catch(ignored){}
+    }
+    if(!previous){done();return;}
+    try{for(var s=0;s<2;s++){addSideJobs(rollback,s,previous.sides[s]);sourceJobs(rollback,s,previous.sides[s].source);}}
+    catch(e){sendParam('x_ready',0);done(e.message||e);return;}
+    function recover(){
+        if(!alive||operation!==op)return;
+        try{if(at<rollback.length){rollback[at++]();jobTask=later(recover,1);}
+            else{sendParam('x_ready',1);done();}}
+        catch(e){sendParam('x_ready',0);done(e.message||e);}
+    }
+    jobTask=later(recover,1);
+}
+function runJobs(next,jobs,message,isRestore,ux,details) {
+    var token=++generation,at=0;details=details||{};
+    ux=ux||beginUX(isRestore?'none':(editPolicy||'keep'),message);
+    operation={token:token,isRestore:!!isRestore,ux:ux,clearDraft:details.clearDraft,history:details.history,historyLabel:details.historyLabel,cancel:details.cancel};
+    var op=operation;busy(true);mute();status('Updating material…');
     function work() {
-        if(token!==generation||!alive)return;
+        if(token!==generation||!alive||operation!==op)return;
         try {
             if(at===0)sendParam('x_ready',0);
-            if(at<jobs.length){jobs[at++]();jobTask=later(work,1);}
+            if(at<jobs.length){var wait=jobs[at++]();jobTask=later(work,typeof wait==='number'?Math.max(1,wait):1);}
             else finishOperation(next,message);
-        } catch(e){if(operation&&operation.isRestore)restoreError(e);operation=null;busy(false);errorStatus(e);}
+        } catch(e){failJobs(op,e.message||e);}
     }
     jobTask=later(work,60);
 }
-function commit(next,sides,message,includeSources,isRestore) {
+function commit(next,sides,message,includeSources,isRestore,ux,details) {
     validateObject(next,true);var jobs=[];
     for(var i=0;i<sides.length;i++){var s=sides[i];addSideJobs(jobs,s,next.sides[s]);if(includeSources)sourceJobs(jobs,s,next.sides[s].source);}
-    runJobs(next,jobs,message,isRestore);
+    runJobs(next,jobs,message,isRestore,ux,details);
 }
 function init() {
     if(initialized||assets.busy)return;
     try {
-        material=initialState();busy(true);
+        material=initialState();
         var jobs=[];for(var s=0;s<2;s++){addSideJobs(jobs,s,material.sides[s]);sourceJobs(jobs,s,material.sides[s].source);}
-        runJobs(material,jobs,'Factory waveforms and editable banks ready.');
+        runJobs(material,jobs,'Factory waveforms and editable banks ready.',false,beginUX('none','Initialize materials'));
     }catch(e){busy(false);errorStatus(e);}
 }
-function select_side(v) {try{selectedSide=sideIndex(v);refreshUI();}catch(e){errorStatus(e);}}
-function select_frame(v) {try{selectedFrame=integer(Number(v),'frame',0,MAX_FRAMES-1);refreshUI();}catch(e){errorStatus(e);}}
-function select_partial(v) {try{selectedPartial=integer(Number(v),'partial',0,PARTIALS-1);refreshUI();}catch(e){errorStatus(e);}}
+function select_side(v) {try{captureDrafts();selectedSide=sideIndex(v);refreshUI();}catch(e){errorStatus(e);}}
+function select_frame(v) {try{captureDrafts();selectedFrame=integer(Number(v),'frame',0,MAX_FRAMES-1);refreshUI();}catch(e){errorStatus(e);}}
+function select_partial(v) {try{captureDrafts();selectedPartial=integer(Number(v),'partial',0,PARTIALS-1);refreshUI();}catch(e){errorStatus(e);}}
 function draw_points() {
     try{assertIdle();var points=arr(arguments);if(points.length<2||points.length>2048)throw new Error('Draw 2–2048 points.');
-        var next=clone(material);next.sides[selectedSide].frames[selectedFrame]=normalizeWave(resampleCycle(points,N));commit(next,[selectedSide],'Drawn frame updated.',false);
+        var next=clone(material),marker=draftMarker('wave',waveKey());next.sides[selectedSide].frames[selectedFrame]=normalizeWave(resampleCycle(points,N));commit(next,[selectedSide],'Drawn frame applied.',false,false,null,{clearDraft:marker});
     }catch(e){errorStatus(e);}
 }
 function frame_count(v) {
@@ -376,10 +587,13 @@ function set_partial(index,ratio,amplitude,phase,pan) {
     try{assertIdle();index=integer(Number(index),'partial',0,31);ratio=finite(Number(ratio),'ratio',0.0625,64);amplitude=finite(Number(amplitude),'amplitude',0,1);phase=finite(Number(phase),'phase',0,1);pan=finite(Number(pan),'pan',-1,1);
         var values=[ratio,amplitude,phase,pan],b=buffer('partial'+sideName(selectedSide));
         // A single coefficient edit is small; one shared mute precedes its delayed write.
-        var next=clone(material);next.sides[selectedSide].partials[index]=values;runJobs(next,[function(){for(var c=0;c<4;c++)b.poke(c+1,index,values[c]);}],'Partial updated.');
+        var next=clone(material),marker=draftMarker('partial',selectedSide+':'+index);next.sides[selectedSide].partials[index]=values;runJobs(next,[function(){for(var c=0;c<4;c++)b.poke(c+1,index,values[c]);}],'Partial applied.',false,null,{clearDraft:marker});
     }catch(e){errorStatus(e);}
 }
-function apply_partial() {set_partial(selectedPartial,uiNumber('mat_ratio',1),uiNumber('mat_amplitude',1),uiNumber('mat_phase',0),uiNumber('mat_pan',0));}
+function apply_partial() {
+    try{assertIdle();var k=partialKey();if(!own(partialDrafts,k))throw new Error('Edit a partial before applying.');var p=partialDrafts[k].values;
+        set_partial(selectedPartial,p[0],p[1],p[2],p[3]);}catch(e){errorStatus(e);}
+}
 function harmonic_bank() {
     try{assertIdle();var next=clone(material);next.sides[selectedSide].partials=initialPartials();commit(next,[selectedSide],'Harmonic bank restored.',false);}catch(e){errorStatus(e);}
 }
@@ -427,17 +641,35 @@ function soundFileInfo(path) {
         return {frames:frames,sample_rate:rate,channels:channels};
     }finally{f.close();}
 }
+function decodeStaged(name,path,info,frames) {
+    // Native import/read can retain the staging buffer's original one-ms
+    // allocation. Allocate exact bounded frames first; read does not resize.
+    frames=integer(Number(frames),'decoded frames',2,MAX_AUDIO_FRAMES);
+    var channels=Math.min(2,info.channels),b=buffer(name);
+    b.send('sr',info.sample_rate);b.send('sizeinsamps',frames,channels);
+    b.send('read',path,0,(frames+.5)*1000/info.sample_rate,channels);
+}
+function decodedFileInfo(p) {
+    // Trust explicit container/native metadata, never a rate inferred from a
+    // possibly rounded millisecond duration. Recheck asynchronous file changes.
+    var current=soundFileInfo(p.path),expected=p.info;
+    if(Math.abs(current.sample_rate-expected.sample_rate)>.1||current.frames!==expected.frames||current.channels!==expected.channels)
+        throw new Error('Source audio no longer matches its validated sample rate/length: '+p.path);
+    return current;
+}
 function beginRead(kind,path,details) {
     assertIdle();assertDecoderReady(kind);if(!fileExists(path))throw new Error('Audio file does not exist: '+path);
     var info=soundFileInfo(path);
     if(kind==='table'&&info.frames!==details.size*details.count)throw new Error('File has '+info.frames+' samples per channel; expected exactly '+(details.size*details.count)+'. Set cycle size and frame count explicitly.');
     details.info=info;
+    details.frames=kind==='table'?info.frames:Math.min(info.frames,Math.floor(info.sample_rate*10),MAX_AUDIO_FRAMES);
+    details.ux=beginUX(editPolicy||'keep',kind==='table'?'Import wavetable':'Load source audio');
     busy(true);pendingRead=details;pendingRead.kind=kind;pendingRead.path=path;pendingRead.token=++generation;
-    var b=buffer(kind==='table'?'tableImport':'sourceImport');
+    timeoutTask=later(function(){if(pendingRead&&pendingRead.token===details.token){pendingRead=null;decoderQuarantine[kind]=true;timeoutTask=null;busy(false);status(decoderWaitMessage(kind));transport('material_failure',details.ux);}},15000);
     // Native decoding uses an isolated staging buffer; current playable material is preserved until validation succeeds.
-    if(kind==='table')b.send('read',path,0,-1,Math.min(2,info.channels));
-    else b.send('import',path,0,Math.min(10000,(info.frames+0.5)*1000/info.sample_rate),Math.min(2,info.channels));
-    timeoutTask=later(function(){if(pendingRead&&pendingRead.path===path){pendingRead=null;decoderQuarantine[kind]=true;timeoutTask=null;busy(false);status(decoderWaitMessage(kind));}},15000);
+    try{
+        decodeStaged(kind==='table'?'tableImport':'sourceImport',path,info,details.frames);
+    }catch(e){pendingRead=null;freeTask(timeoutTask);timeoutTask=null;busy(false);transport('material_failure',details.ux);throw e;}
 }
 function decoderWaitMessage(kind) {return 'Previous '+(kind==='table'?'wavetable':'source audio')+' decoder is still finishing after a timeout. Current sound retained. Retry after it finishes; reopen this patch if it never returns.';}
 function assertDecoderReady(kind) {if(decoderQuarantine[kind])throw new Error(decoderWaitMessage(kind));}
@@ -454,38 +686,48 @@ function import_ready() {
     if(drainTimedOutDecoder('table'))return;
     if(!pendingRead||pendingRead.kind!=='table')return;
     var p=pendingRead;pendingRead=null;freeTask(timeoutTask);timeoutTask=null;
-    try{var b=buffer('tableImport');if(b.framecount()!==p.size*p.count)throw new Error('File has '+b.framecount()+' samples per channel; expected exactly '+(p.size*p.count)+'. Set cycle size and frame count explicitly.');
+    try{decodedFileInfo(p);var b=buffer('tableImport');if(b.framecount()!==p.size*p.count)throw new Error('File has '+b.framecount()+' samples per channel; expected exactly '+(p.size*p.count)+'. Set cycle size and frame count explicitly.');
         var samples=readMono(b,p.size*p.count),next=clone(material),f=[];
         for(var i=0;i<p.count;i++)f.push(normalizeWave(resampleCycle(samples.slice(i*p.size,(i+1)*p.size),N)));
-        next.sides[p.side].frames=f;busy(false);commit(next,[p.side],'Imported '+p.count+' wavetable frames.',false);
-    }catch(e){busy(false);errorStatus(e);}
+        next.sides[p.side].frames=f;commit(next,[p.side],'Imported '+p.count+' wavetable frames.',false,false,p.ux);
+    }catch(e){busy(false);errorStatus(e);transport('material_failure',p.ux);}
 }
 function source_file() {try{beginRead('source',pathArgs(arguments),{side:selectedSide});}catch(e){errorStatus(e);}}
 function source_ready() {
     if(drainTimedOutDecoder('source'))return;
     if(!pendingRead||pendingRead.kind!=='source')return;
     var p=pendingRead;pendingRead=null;freeTask(timeoutTask);timeoutTask=null;
-    try{var b=buffer('sourceImport'),sr=bufferRate(b);finite(sr,'sample rate',8000,192000);var count=Math.min(b.framecount(),p.info.frames,Math.floor(sr*10),MAX_AUDIO_FRAMES);if(count<2)throw new Error('Audio file contains no playable samples.');
+    try{var info=decodedFileInfo(p),b=buffer('sourceImport'),sr=info.sample_rate,count=p.frames;
+        if(b.framecount()!==count)throw new Error('Decoded source length does not match its bounded allocation.');
         var ref=cacheAudio(readMono(b,count),sr,p.path),next=clone(material);next.sides[p.side].source=ref;
-        var jobs=[];sourceJobs(jobs,p.side,ref);runJobs(next,jobs,'Source audio loaded (maximum ten seconds).');
-    }catch(e){busy(false);errorStatus(e);}
+        var jobs=[];sourceJobs(jobs,p.side,ref);runJobs(next,jobs,'Source audio loaded (maximum ten seconds).',false,p.ux);
+    }catch(e){busy(false);errorStatus(e);transport('material_failure',p.ux);}
 }
 function begin_recording(sideValue,sampleRate) {
+    var accepted=null;
     try{assertIdle();var s=sideIndex(sideValue),sr=finite(Number(sampleRate),'sample rate',8000,192000);
-        recording={side:s,sample_rate:sr};busy(true);buffer('record'+sideName(s)).send('sr',sr);buffer('record'+sideName(s)).send('sizeinsamps',Math.floor(sr*10),1);buffer('record'+sideName(s)).send('clear');outlet(2,'record_begin',s);status('Recording source '+sideName(s)+' — ten seconds maximum.');return true;
-    }catch(e){errorStatus(e);return false;}
+        accepted={side:s,sample_rate:sr,ux:beginUX('none','Record source audio')};recording=accepted;busy(true);mute();buffer('record'+sideName(s)).send('sr',sr);buffer('record'+sideName(s)).send('sizeinsamps',Math.floor(sr*10),1);buffer('record'+sideName(s)).send('clear');outlet(2,'record_begin',s);status('Recording source '+sideName(s)+' — ten seconds maximum.');return true;
+    }catch(e){if(accepted){recording=null;busy(false);transport('material_failure',accepted.ux);}errorStatus(e);return false;}
 }
-function cancel_recording() {if(recording){outlet(2,'record_cancel',recording.side);recording=null;busy(false);status('Recording canceled; previous source retained.');}}
+function cancel_recording() {if(recording){var canceled=recording;outlet(2,'record_cancel',recording.side);recording=null;busy(false);status('Recording canceled; previous source retained.');transport('material_failure',canceled.ux);}}
 function recording_done(sideValue,frameCount,sampleRate) {
     try{var s=sideIndex(sideValue);if(!recording||recording.side!==s)throw new Error('No matching recording is active.');
         var b=buffer('record'+sideName(s)),sr=finite(Number(sampleRate),'sample rate',8000,192000);
         if(Math.abs(sr-recording.sample_rate)>0.1)throw new Error('Sample rate changed during recording.');
         var count=integer(Number(frameCount),'recorded frames',2,Math.min(b.framecount(),Math.floor(sr*10),MAX_AUDIO_FRAMES));
-        var next=clone(material),ref=cacheAudio(readMono(b,count),sr,'');next.sides[s].source=ref;var jobs=[];sourceJobs(jobs,s,ref);recording=null;runJobs(next,jobs,'Recording captured. SAVE SOUND includes its audio sidecar.');
-    }catch(e){recording=null;busy(false);errorStatus(e);}
+        var next=clone(material),ref=cacheAudio(readMono(b,count),sr,''),ux=recording.ux;next.sides[s].source=ref;var jobs=[];sourceJobs(jobs,s,ref);recording=null;runJobs(next,jobs,'Recording captured. SAVE SOUND includes its audio sidecar.',false,ux);
+    }catch(e){var failed=recording;recording=null;busy(false);errorStatus(e);if(failed)transport('material_failure',failed.ux);}
 }
 function capture_spectrum(sideValue,frame) {
-    try{assertIdle();var s=sideIndex(sideValue);frame=integer(Number(frame),'spectral frame',0,15);sendSound('x_'+sideKey(s)+'_spectral_store',frame);captureCounters[s]=(captureCounters[s]+1)%1000000;sendParam('sp_capture_'+sideKey(s),captureCounters[s]);status('Spectral frame capture requested for '+sideName(s)+'.');}catch(e){errorStatus(e);}
+    try{assertIdle();var s=sideIndex(sideValue);frame=integer(Number(frame),'spectral frame',0,15);
+        if(audioClock<0||new Date().getTime()-audioClockAt>250)throw new Error('Start audio before capturing a spectrum.');
+        var next=clone(material),captureClock=-1,captureRate=audioRate,previousCounter=captureCounters[s],triggered=false;
+        runJobs(next,[function(){captureClock=audioClock;sendSound('x_'+sideKey(s)+'_spectral_store',frame);captureCounters[s]=(captureCounters[s]+1)%1000000;triggered=true;sendParam('sp_capture_'+sideKey(s),captureCounters[s]);return 100;},
+            function(){
+                if(audioClock===captureClock||audioRate!==captureRate||new Date().getTime()-audioClockAt>250)throw new Error('Audio stopped or changed during spectral capture. Previous stored spectra retained.');
+                var values=buffer('spectral'+sideName(s)).peek(1,0,PARTIALS*SPECTRA);if(!(values instanceof Array)||values.length!==PARTIALS*SPECTRA)throw new Error('Spectral capture buffer is unavailable.');for(var i=0;i<values.length;i++)values[i]=clamp(finite(Number(values[i]),'spectral value'),0,16);next.sides[s].spectra=values;}],
+            'Spectral frame captured for '+sideName(s)+'.',false,null,{cancel:function(){if(triggered){captureCounters[s]=previousCounter;sendParam('sp_capture_'+sideKey(s),previousCounter);}}});
+    }catch(e){errorStatus(e);}
 }
 function writeWave(path,samples,sr) {
     var f=new File(path,'write');if(!f.isopen)throw new Error('Cannot write source audio: '+path);
@@ -519,32 +761,36 @@ function restore_state(text) {
     assets.restore_status='pending';assets.restore_error='';
     if(!unloaded.length){commit(next,[0,1],'Material state restored.',true,true);return true;}
     // Stage all referenced sources before changing any currently playable buffer.
-    busy(true);var token=++generation,index=0;operation={restore:next,unloaded:unloaded,index:0,token:token,isRestore:true};
+    var ux=beginUX('none','Restore materials');busy(true);var token=++generation,index=0;operation={restore:next,unloaded:unloaded,index:0,token:token,isRestore:true,ux:ux};
     function stageNext(){
         if(!operation||operation.token!==token)return;
-        if(index>=unloaded.length){operation=null;freeTask(timeoutTask);timeoutTask=null;busy(false);commit(next,[0,1],'Material state restored.',true,true);return;}
+        if(index>=unloaded.length){operation=null;freeTask(timeoutTask);timeoutTask=null;commit(next,[0,1],'Material state restored.',true,true,ux);return;}
         var s=unloaded[index++],src=next.sides[s].source;
         var info=soundFileInfo(src.path);
         if(Math.abs(info.sample_rate-src.sample_rate)>0.1||info.frames<src.frames)throw new Error('Saved source metadata no longer matches '+src.path);
-        pendingRead={kind:'restore',side:s,path:src.path,next:next,continuation:stageNext,token:token};
-        buffer('sourceImport').send('import',src.path,0,Math.min(10000,(src.frames+0.5)*1000/src.sample_rate),Math.min(2,info.channels));
+        pendingRead={kind:'restore',side:s,path:src.path,next:next,continuation:stageNext,token:token,ux:ux,info:info,frames:src.frames};
+        decodeStaged('sourceImport',src.path,info,src.frames);
     }
-    timeoutTask=later(function(){if(operation&&operation.token===token){operation=null;pendingRead=null;decoderQuarantine.source=true;timeoutTask=null;restoreError('Source restoration did not complete. '+decoderWaitMessage('source'));busy(false);status(assets.restore_error);}},15000);
-    stageNext();return true;
+    timeoutTask=later(function(){if(operation&&operation.token===token){operation=null;pendingRead=null;decoderQuarantine.source=true;timeoutTask=null;restoreError('Source restoration did not complete. '+decoderWaitMessage('source'));busy(false);status(assets.restore_error);transport('material_failure',ux);}},15000);
+    try{stageNext();return true;}catch(e){operation=null;pendingRead=null;freeTask(timeoutTask);timeoutTask=null;restoreError(e);busy(false);transport('material_failure',ux);throw e;}
 }
 function restore_source_ready() {
     if(drainTimedOutDecoder('source'))return;
     if(!pendingRead||pendingRead.kind!=='restore')return;
     var p=pendingRead;pendingRead=null;
-    try{var b=buffer('sourceImport'),src=p.next.sides[p.side].source,sr=bufferRate(b),count=Math.min(b.framecount(),Math.floor(sr*10));
-        if(Math.abs(sr-src.sample_rate)>0.1||count<src.frames)throw new Error('Source audio no longer matches its saved sample rate/length: '+src.path);
+    try{var info=decodedFileInfo(p),b=buffer('sourceImport'),src=p.next.sides[p.side].source,sr=info.sample_rate,count=b.framecount();
+        if(Math.abs(sr-src.sample_rate)>0.1||count!==src.frames)throw new Error('Source audio no longer matches its saved sample rate/length: '+src.path);
         var samples=readMono(b,src.frames);audioCache[src.id]={samples:samples,sample_rate:src.sample_rate,path:src.path};
         p.continuation();
-    }catch(e){operation=null;pendingRead=null;freeTask(timeoutTask);timeoutTask=null;restoreError(e);busy(false);errorStatus(e);}
+    }catch(e){operation=null;pendingRead=null;freeTask(timeoutTask);timeoutTask=null;restoreError(e);busy(false);errorStatus(e);transport('material_failure',p.ux);}
 }
 function source_import_ready() {if(pendingRead&&pendingRead.kind==='restore')restore_source_ready();else source_ready();}
 function restore() {try{return restore_state(String(assets.pending));}catch(e){errorStatus(e);return false;}}
-function notifydeleted() {alive=false;generation++;freeTask(jobTask);freeTask(timeoutTask);assets.busy=0;}
+function notifydeleted() {
+    var ux=operation?operation.ux:pendingRead?pendingRead.ux:recording?recording.ux:null;
+    if(ux)transport('material_failure',ux);
+    alive=false;generation++;freeTask(jobTask);freeTask(timeoutTask);assets.busy=0;
+}
 
 // Shared functions are installed synchronously as js loads; init is an explicit delayed host message.
 assets.busy=0;
@@ -557,3 +803,7 @@ assets.prepare_save=prepare_save;
 assets.resolve_state=resolve_state;
 assets.restore_state=restore_state;
 assets.max_state_chars=MAX_STATE_CHARS;
+assets.draft_snapshot=draft_snapshot;
+assets.restore_drafts=restore_drafts;
+assets.undo_count=0;assets.redo_count=0;
+assets.wave_dirty=0;assets.partial_dirty=0;

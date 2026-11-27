@@ -85,7 +85,7 @@ class Renderer:
         self.image = Image.new('RGB', (self.width*self.scale, self.height*self.scale), rgba(BG))
         self.draw = ImageDraw.Draw(self.image)
         self.svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
-                    '<title>Complex Dual Oscillator v0.6.1 layout preview</title>',
+                    '<title>Complex Dual Oscillator v0.6.0 layout preview</title>',
                     '<desc>Illustration from serialized patch rectangles and controller state. Native Max rendering is not verified. Audio is stopped and displays contain no invented measurements.</desc>']
         self.fonts = {}
         self.clipped = []

@@ -1,0 +1,196 @@
+{
+  "status": "passed",
+  "date": "2026-11-27",
+  "scope": "Factory recall defaults; all18 factory sounds are Drone. Manual Keys/Pulse selection and saved user sound modes are preserved.",
+  "factories": [
+    {
+      "name": "01  Clean coupled pair",
+      "mode": 0
+    },
+    {
+      "name": "02  Through-zero pair",
+      "mode": 0
+    },
+    {
+      "name": "03  Phase and fold",
+      "mode": 0
+    },
+    {
+      "name": "04  Sync and pulse",
+      "mode": 0
+    },
+    {
+      "name": "05  FM envelope",
+      "mode": 0
+    },
+    {
+      "name": "06  Slow stereo folds",
+      "mode": 0
+    },
+    {
+      "name": "07  Plaits \u2014 wavetable motion",
+      "mode": 0
+    },
+    {
+      "name": "08  Plaits \u2014 string + resonator",
+      "mode": 0
+    },
+    {
+      "name": "09  Plaits \u2014 speech + ring",
+      "mode": 0
+    },
+    {
+      "name": "10  Plaits \u2014 percussion pair",
+      "mode": 0
+    },
+    {
+      "name": "11  Editable wavetable + sine",
+      "mode": 0
+    },
+    {
+      "name": "12  Additive spectrum",
+      "mode": 0
+    },
+    {
+      "name": "13  Eight-voice ensemble",
+      "mode": 0
+    },
+    {
+      "name": "14  Phase distortion + FM",
+      "mode": 0
+    },
+    {
+      "name": "15  Wave terrain",
+      "mode": 0
+    },
+    {
+      "name": "16  Scanned string",
+      "mode": 0
+    },
+    {
+      "name": "17  Spectral capture",
+      "mode": 0
+    },
+    {
+      "name": "18  Recorded grains",
+      "mode": 0
+    }
+  ],
+  "source_sha256": {
+    "Complex_Dual_Oscillator.maxpat": "9684b6a8de244ebe0d1a5084450af018c0a0f297a03f647debe4b65ff54d97b7",
+    "instrument_spec.json": "cb23ba2ea7e3637e8cca8cfc7ad48bb509ae511bbc35f77a2f8b140c9d047aeb",
+    "oscillator_presets.js": "2c04a9b5ac6bccfcc1ba2dc5d443b267dae8472426ee6ff98467511a335e5c83",
+    "source/audit_control_ui.py": "0b0f5edefc94b7df0ecde6a6f77345cf7e85ff3974b6fbefb1ece8b5944648bf",
+    "source/build_controller.py": "b914fe40535eedeb1d5e5c96aaf32614d796f853d185c4d027154e1fdb6b515c",
+    "source/validate_controller.cjs": "dd7e2a514fd47344101072608794f3cb6e1ad2f1cfa7ba5cf721c3b9530f2348",
+    "verification_stress_controller.json": "494b7fa1f9d336a4ce65120c00a20230282a87283e459eaa5d841f1882d3051e"
+  },
+  "dsp_unchanged": true,
+  "reports": {
+    "controller": {
+      "status": "passed",
+      "scope": "Deterministic Node VM mocks of Max js, Task, named UI objects and File; no native Max or audio execution",
+      "parameters": 196,
+      "factories": 18,
+      "test_groups": 36,
+      "source_sha256": {
+        "oscillator_presets.js": "2c04a9b5ac6bccfcc1ba2dc5d443b267dae8472426ee6ff98467511a335e5c83",
+        "instrument_spec.json": "cb23ba2ea7e3637e8cca8cfc7ad48bb509ae511bbc35f77a2f8b140c9d047aeb",
+        "source/validate_controller.cjs": "dd7e2a514fd47344101072608794f3cb6e1ad2f1cfa7ba5cf721c3b9530f2348"
+      },
+      "tests": [
+        "Main launch opens Expanded muted while retained factories and sound defaults stay compatible",
+        "Latest live edits and MIDI survive the pending preset/model transition without losing other edits",
+        "Schema, defaults and all factories contain valid complete sound states",
+        "Manual Keys/Pulse selection and loaded user sound modes remain available",
+        "MIDI applies note, velocity and gate before retrigger; note-off retains release velocity",
+        "Last-note stack restores pitch and velocity across MIDI channels without a stuck gate",
+        "Repeated notes, unrelated note-offs, invalid MIDI and extreme pitches have bounded behavior",
+        "Manual gate and held notes combine without dropping an active key",
+        "HIT releases after 120 ms, preserves velocity and survives overlap with active notes",
+        "Repeated HIT, MIDI, manual gate, mode changes and PANIC invalidate stale release Tasks",
+        "Engine pages hide complete groups and Core Motion stays within the coupled engine",
+        "Scene endpoints are exact, continuous morphs use logarithmic rates and semitone pitch",
+        "Discrete scene changes switch only at midpoint under a bounded output duck",
+        "Fast preset and morph requests use the latest state without leaving output muted",
+        "Capture/save while a sound is awaiting commit cannot snapshot a partial state",
+        "Saved sounds round-trip both complete scenes and preserve session playback settings",
+        "All invalid parameter/scene files reject atomically before ducking or state mutation",
+        "Valid values clamp to limits, extra session keys are ignored and failed preflight is atomic",
+        "Version 1 import restores all legacy values, fills core defaults and selects legacy engine",
+        "New valid actions supersede pending loads atomically; rejected loads preserve the valid pending action",
+        "Deleting the controller invalidates scheduled HIT and preset callbacks",
+        "Every completed or canceled native Task is explicitly freed",
+        "Model labels and hints update independently for all sixteen models without changing macro values",
+        "Inactive controls retain values and restore activity when waveform, mode or engine changes",
+        "Shared Plaits decay identifies the applicable instance and never replaces model-owned decay",
+        "Factory, file and midpoint scene commits refresh captions and activity from the committed state",
+        "FLUX source clears stale notes and blocks MIDI, HOLD and HIT until returning to Manual/MIDI",
+        "Sound loads, scenes, engines and panic preserve selected external input without capturing it",
+        "Version 2 imports its 71 controls and fills all expanded defaults",
+        "Expanded page, discrete edits and remote performance controls preserve shared behavior",
+        "Material restore finishes before numeric preset commit and never restarts PLAY",
+        "Invalid scene materials and asynchronous decoder failure preserve numeric state",
+        "A quarantined material decoder can reject synchronously without stranding the transition or scenes",
+        "New requests during material loading commit only the newest numeric state",
+        "Save preflights states before sidecars and persists current plus both scene materials",
+        "Scene material changes happen at midpoint once with playback muted during replacement"
+      ]
+    },
+    "controller_stress": {
+      "status": "passed",
+      "groups": 8,
+      "operations": 24358,
+      "max_live_task_peers": 2,
+      "seed": 1812799526,
+      "counts": {
+        "mixed_rounds": 320,
+        "midi_events": 10000,
+        "material_rounds": 120,
+        "material_load_requests": 160,
+        "scene_morph_requests": 2002,
+        "decoder_quarantine_rounds": 80,
+        "isolated_instruments": 4,
+        "interleaved_instance_rounds": 600
+      }
+    },
+    "control_ui": {
+      "status": "passed",
+      "scope": "Serialized UI context, original model metadata, shared placement, factory Drone recall and the retained v0.2 sound contract outside that intentional mode/label change; unchanged legacy assets/dependencies.",
+      "native_max_executed": false,
+      "native_presentation_rendered": false,
+      "direct_context_callbacks": [
+        "a_model",
+        "b_model",
+        "c_wave_a",
+        "c_wave_b",
+        "c_lfo1_target",
+        "c_lfo2_target"
+      ],
+      "page_registered_context_labels": 13,
+      "common_context_label": "pulse_rate_note",
+      "plaits_models": 16,
+      "stable_plaits_parameter_names_and_ranges": true,
+      "shared_control_regions": {
+        "core_shared_panel": [
+          "c_stereo",
+          "c_reset"
+        ],
+        "plaits_shared_panel": [
+          "decay"
+        ]
+      },
+      "unchanged_from_v020": {
+        "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+        "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+        "Offline_Reference_Demo.wav": "a16476b7988650c2f84a3afaa950df2d4f78d525f081f959ee2a31ef5bd44a12"
+      },
+      "sound_schema_defaults_factories_hash": "51a17036905b1a3a5f903048d4ae99d0d4b6cb9e4fa0a7686579ccd297aa4e18",
+      "factory_recall_mode": "Drone",
+      "factory_modes_checked": 18,
+      "dependency_hashes_verified": 15,
+      "runtime_verification": "See source/controller_validation.json for mocked context transitions and preservation of parameter values.",
+      "remaining_boundary": "Native text rendering, disabled appearance, tooltip presentation, and actual Max execution remain unverified."
+    }
+  }
+}

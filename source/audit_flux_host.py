@@ -286,6 +286,8 @@ def audit(root: Path):
     expanded_outputs=mg.bridge_outputs(mn['expanded_engine']['id'],6)
     expression_ref = None
     engine_output_refs = []
+    accepted_playback = mn['accepted_playback']
+    assert accepted_playback.get('text') == 'r #0-transport-output', 'Playback must use the authoritative accepted-state bus'
     for side in range(2):
         clipped = mg.signal_input(mn['audio_out']['id'], side)
         assert mg.boxes[clipped[0]].get('text') == 'clip~ -0.98 0.98'
@@ -293,7 +295,7 @@ def audit(root: Path):
         gain_and_play, duck = product_inputs(mg, master_gain)
         master_level, play_ramp = product_inputs(mg, gain_and_play)
         play_source, play_outlet = smooth_source(mg, play_ramp, 35)
-        assert play_source['id'] == mn['play']['id'] and play_outlet == 0
+        assert play_source['id'] == accepted_playback['id'] and play_outlet == 0
         engine_mix, expression = product_inputs(mg, audible)
         if expression_ref is None:
             expression_ref = expression

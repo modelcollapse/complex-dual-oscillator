@@ -1,18 +1,30 @@
-# Tables, partial banks, recordings, and spectra
+# Tables, partial banks, recordings, and spectra — v0.6.2
 
-Open **Expanded Oscillators** from the main instrument. The **SOURCES** page chooses a method independently for A and B. The **TABLES / BANKS** and **AUDIO / SPECTRA** pages edit the material those methods use. Pitch, play mode, amplitude envelope, MIDI/FLUX input, master gain, and PLAY remain shared with the main window.
+Choose an Expanded method on the main A/B cards, then use its contextual **EDIT WAVES**, **EDIT PARTIALS**, **EDIT VOICES** or audio shortcut. **TABLES / BANKS** and **AUDIO / SPECTRA** edit material for that oscillator. Pitch, play mode, amplitude envelope, MIDI/FLUX input, master gain and playback remain shared with the main window. Plaits' Wavetable model has built-in banks; editable frames belong to Expanded.
 
 The first open generates original waveform banks and one-second harmonic source recordings in memory: A is based on110Hz, B on220Hz. This gives the granular and live spectral models a source before importing anything. These are synthesized examples, not hardware recordings.
 
 ## Edit a wavetable
 
-1. On SOURCES, choose **Wavetable** for A or B.
-2. On TABLES / BANKS, select that oscillator. Choose **Frame** to inspect a cycle. All frame numbers start at0.
-3. Draw in the128-point waveform editor and press **APPLY DRAW**. Merely drawing does not change the playing bank.
-4. The selected frame is resampled to2048 samples, centered and normalized. The manager rebuilds its pitch-dependent mip tables. Wait for ready status, then press PLAY.
-5. Return to SOURCES. Linear navigation scans **Position**. Grid navigation uses **Row** and **Column** across an eight-column/four-row map; shorter banks clamp at their last available frame. Choose smooth or stepped interpolation.
+1. Choose Expanded **Wavetable** for A or B, then **EDIT WAVES**.
+2. On TABLES / BANKS, choose that oscillator and a **Frame**. Frame numbers start at 0.
+3. Draw in the 128-point editor. **Modified · not applied** identifies a draft; drawing alone does not change the bank.
+4. Press **APPLY** to commit while retaining the prior playing/stopped state, or **APPLY & LISTEN** to commit and start the current mix after success. The selected frame is resampled to 2048 samples, centered, normalized and rebuilt into pitch-dependent tables. Playback pauses while buffers change.
+5. Use nearby **PLAY / STOP** whenever needed. Stop or PANIC during an update prevents its completion from restarting playback. Failed or canceled work does not start playback.
+
+The context line shows the frame being edited and the source's scan context. Selecting an editor frame does not move the audible scan or solo the source. Linear **Position**, grid **Row / Column**, interpolation and LFO motion still determine the frames heard. Apply & Listen plays the current mix with those settings. The editor also identifies when Expanded or the relevant source method is inactive.
 
 **Frames in bank** sets1–32 frames. Expanding copies the final existing frame, which can then be edited. FRAME←/→ swaps the selected frame with its neighbor. Each oscillator has its own material bank.
+
+## Drafts, Revert and histories
+
+Each A/B frame retains its own waveform draft, and each A/B partial row retains its numeric draft. Navigation, unrelated material changes and host material restores keep those drafts. Applying clears only the draft that was committed; an edit made during an earlier Apply remains unfinished. **REVERT** discards only the selected wave or partial draft.
+
+Material **UNDO / REDO** restores up to 16 committed changes, including tables, partial banks, loaded or recorded source audio and stored spectra. A failed or canceled operation does not enter history. These buttons retain the previous playback state after successful restoration, subject to a later Stop or PANIC.
+
+The main **UNDO SOUND / REDO** is separate: it retains up to 32 numeric sound changes and groups a knob drag until a 250 ms pause. Factory/file/scene recalls establish a new numeric-history baseline. It does not undo a material bank, draft, recording or playback command.
+
+Drafts and histories belong to the open instrument instance. **SAVE SOUND** and scene capture store applied material only; apply a draft before saving it. Drafts and history are not restored by reopening the application or loading the sound file.
 
 ### Import a table
 
@@ -22,7 +34,7 @@ The first two channels, when present, are averaged. Every frame is DC-centered a
 
 ### Generate table material
 
-The generator has three original mathematical bases. **GENERATE FRAME** replaces the selected cycle. **GENERATE BANK** fills the existing bank with shape variations.
+The generator has three original mathematical bases. **REPLACE FRAME** generates the selected cycle. **REPLACE BANK** fills the existing bank with shape variations. Both are committed material changes and can be undone.
 
 | Basis | Shape | Brightness |
 | --- | --- | --- |
@@ -40,19 +52,19 @@ Choose a duration that corresponds to the intended cycle. For example, one cycle
 
 ## Edit additive and ensemble components
 
-On TABLES / BANKS, select A or B and a **Partial / voice** index. Edit frequency ratio, amplitude, phase in cycles, and pan, then press **APPLY PARTIAL**.
+On TABLES / BANKS, select A or B and a **Partial / voice** index. Edit frequency ratio, amplitude, phase in cycles and pan. Its **APPLY** preserves the prior playback state after success; **APPLY & LISTEN** explicitly starts the current mix after success.
 
 - **Additive** uses up to32 rows, subject to its source controls and high-frequency suppression.
 - **Ensemble** uses the first eight rows. Their ratios can form unison, chords, or other tunings.
-- **HARMONIC BANK** restores integer ratios and falling amplitudes.
+- **RESET HARMONIC BANK** restores integer ratios and falling amplitudes.
 
 The bank forms one composite sound under the instrument's shared articulation. It is not an eight-note MIDI voice allocator.
 
 ## Load or record source audio
 
-Use **LOAD AUDIO** on sideA orB. The first ten seconds are retained, with exact source sample-rate metadata; shorter files retain their actual duration. The first two channels are averaged to mono. This audio supplies granular playback and can be looped into spectral analysis.
+Use **LOAD AUDIO** on side A or B to retain the prior playback state after success, or **LOAD & LISTEN** to start the current mix once loading succeeds. The first ten seconds are retained, with exact source sample-rate metadata; shorter files retain their actual duration. The first two channels are averaged to mono. This audio supplies granular playback and can be looped into spectral analysis.
 
-To record, choose the logical input channel, press **RECORD**, then **STOP**. The maximum is ten seconds. The patch measures duration in audio samples. Recording takes place in a separate staging buffer; the old source remains available until the completed recording is committed. Empty recordings and sample-rate changes during a take are rejected.
+To record, choose the logical input channel, press **RECORD**, then **STOP REC**. The maximum is ten seconds. The patch measures duration in audio samples. Recording uses a separate staging buffer; the old source remains available until the take is committed. Empty recordings and sample-rate changes during a take are rejected. Recording, completion and cancellation leave playback stopped; use Play afterward.
 
 When using the ES-8 for FLUX control, choose the recording/analysis inputs deliberately: logical channels1 and2 may carry control voltage rather than audio. Loaded files and the generated examples work without any external interface.
 
@@ -60,15 +72,15 @@ When using the ES-8 for FLUX control, choose the recording/analysis inputs delib
 
 Choose **Spectral** on SOURCES. Set its analysis frequency to the fundamental of the source being analyzed; the starting generated source roots are110Hz forA and220Hz forB. The engine measures32 harmonic amplitudes. This is harmonic analysis with an explicit source root, not unrestricted tracking of arbitrary spectral peaks.
 
-On AUDIO / SPECTRA, choose a source and a destination spectral frame, then request capture while Max audio is running. The DSP writes that frame on its next processing sample. Sixteen frames are available per side; the Spectral method can read and interpolate those stored amplitudes. The output pitch remains controlled by the played note independently of the source analysis frequency.
+On AUDIO / SPECTRA, choose a source and a destination spectral frame, then **CAPTURE SPECTRUM** with Max audio running. Keep audio running until completion. The manager waits briefly for an advancing audio clock and reads the stored magnitudes after settling; the developer contract describes the limits of that check. Sixteen frames are available per side; Spectral can read and interpolate them. The played note controls output pitch independently of analysis frequency.
 
 ## Save and recall
 
 Use **SAVE SOUND** in the main window. It saves the numeric sound, scenes, editable cycles, partial banks, and stored spectral amplitudes. Source audio is written as float WAV sidecars next to the JSON preset. Keep the JSON and its WAV files together when moving the sound.
 
-Scene captures retain their material state. Changes between different waveform/audio/spectral banks are discrete, and material replacement mutes PLAY while buffers are rebuilt. Continuous parameter morphing remains available for numeric controls; the patch does not continuously interpolate the underlying audio files or entire waveform banks.
+Scene captures retain applied material. Changes between different waveform/audio/spectral banks are discrete. Host scene/file material restores stop playback while rebuilding and leave it stopped, preserving any editor drafts. Continuous parameter morphing remains available; the patch does not continuously interpolate whole audio files or waveform banks.
 
-Material operations report busy/ready. Wait for completion before capturing a scene, loading another sound, or saving. No material operation starts playback automatically.
+Local feedback reports work in progress, success or failure. Wait for completion before scene capture, another sound load or saving. Initialization and host material restores leave playback stopped; they do not inherit an earlier Apply & Listen request.
 
 ## Verification status
 

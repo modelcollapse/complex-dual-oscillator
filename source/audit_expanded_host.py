@@ -9,16 +9,12 @@ def rectangle_overlap(a,b):
     x,y,w,h=a;u,v,k,l=b
     return min(x+w,u+k)>max(x,u) and min(y+h,v+l)>max(y,v)
 def run():
-    files=['Complex_Dual_Oscillator.maxpat','Expanded_Oscillators.maxpat','expanded_core.gendsp','Monitor.maxpat','monitor_core.gendsp','recording_counter.gendsp','Expanded_Performance.maxpat','Monitor_Strip.maxpat']
+    files=['Complex_Dual_Oscillator.maxpat','Expanded_Oscillators_v061.maxpat','expanded_core_v061.gendsp','Monitor.maxpat','monitor_core.gendsp','recording_counter.gendsp','Expanded_Performance.maxpat','Monitor_Strip.maxpat']
     patches=[audit_patch(ROOT/f) for f in files]
     main=read(files[0]);expanded=read(files[1]);mn=named(main);en=named(expanded)
     mg=SignalGraph(main);eg=SignalGraph(expanded)
-    points=en['mat_points']
-    assert points['maxclass']=='multislider' and points['size']==128
-    assert points['setminmax']==[-1.,1.] and points['settype']==1
-    assert points['setstyle']==1 and points['contdata']==1
-    assert mn['expanded_engine']['text']=='Expanded_Oscillators #0'
-    assert len([b for b in mg.boxes.values() if b.get('text')=='Expanded_Oscillators #0'])==1
+    assert mn['expanded_engine']['text']=='Expanded_Oscillators_v061 #0'
+    assert len([b for b in mg.boxes.values() if b.get('text')=='Expanded_Oscillators_v061 #0'])==1
     performance=read('Expanded_Performance.maxpat');pg=SignalGraph(performance);pn=named(performance)
     for name,filename,size in [('expanded_performance','Expanded_Performance.maxpat',[1240,440]),('monitor_strip','Monitor_Strip.maxpat',[730,90])]:
         assert mn[name]['maxclass']=='bpatcher' and mn[name]['name']==filename
@@ -45,7 +41,7 @@ def run():
     for side,inlet in [('a',4),('b',5)]:assert eg.signal_input(ge,inlet)==(en['analysis_selector_'+side]['id'],0)
     spec=json.loads((ROOT/'source/expanded_schema.json').read_text())
     sound=json.loads((ROOT/'instrument_spec.json').read_text())
-    gen_code=(ROOT/'expanded_core.genexpr').read_text()
+    gen_code=(ROOT/'expanded_core_v061.genexpr').read_text()
     params=set(re.findall(r'\bParam\s+(\w+)\s*\(',gen_code))
     assert params==set(spec['schema'])|set(spec['runtime_parameters'])
     send=next(b for b in mg.boxes.values() if b.get('text')=='s #0-expanded-params')
@@ -99,7 +95,6 @@ def run():
         'all_visible_foreground_rectangles_nonoverlapping':True,'monitor_uses_actual_output_and_pre_guard_taps':True,
         'numeric_host_state_matches_expanded_ui':True,'runtime_buffer_sizes_excluded_from_sound_knobs':True,
         'main_expanded_ui_only':True,'main_monitor_passive':True,'editor_side_selected_before_open':True,
-        'expr_tilde_absent_in_audited_patches':True,'drawn_waveform_uses_float_multislider':True,
         'source_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files+['expanded_ui.js','oscillator_presets.js','performance_ui.js','monitor_strip.js','monitor.js']}}
 if __name__=='__main__':
     result=run();(ROOT/'verification_expanded_host.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

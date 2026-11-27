@@ -1,14 +1,15 @@
-# Changes in v0.6.1
+# Changes in v0.6.2
 
-This compatibility correction follows a user's native Max report of unsupported `expr~` objects, Gen `variable w is not defined` compilation failures, unknown `cv_target1`/`cv_target2` messages, and incorrect multislider arguments. Passing the previous offline reference did not establish that the patch could compile in Max.
-
-- Replaced both host `expr~` stereo-width expressions with supported MSP arithmetic and `sqrt~` objects.
-- Switched the waveform multislider's full-list refresh from `set` to `setlist`, passed as 128 numeric atoms, with explicit floating-point display mode.
-- Moved Expanded wavetable/spectral join variables to their enclosing scope and rewrote BLEP/BLAMP helpers with descriptive branchless locals, removing `w`.
-- Added a separate Gen lexical-scope gate, an unsupported-object audit and stricter multislider message mocks that reject the previous code.
-- Preserved the sound schema and intended numerical equations. Refreshed numerical, controller, material and graph evidence against the corrected generated files.
-
-The reported `w` was assigned before use in the previous helper; its exact native compiler failure was not reproduced here. Removing that helper structure and fixing independently verified scope errors does not substitute for a new native Max run. See `NATIVE_CHECKS.md`.
+- Put Apply, Apply & Listen, reflected Play/Stop, Revert and material Undo/Redo beside wave and partial editing, with local operation feedback and inactive controls while work is pending.
+- Made ordinary material edits retain the prior playback state after successful completion. Apply & Listen and Load & Listen explicitly start the current mix after success; Stop, PANIC and newer transport intentions defeat stale callbacks. Initialization, host material restores and recording leave playback stopped.
+- Retained unfinished wave/partial drafts per A/B frame or row across navigation, unrelated commits and host restores. Revert discards the selected draft; sound files continue to contain applied material only.
+- Added bounded 16-step material Undo/Redo, retaining source-audio metadata and in-session samples, plus a separate 32-step numeric sound history with 250 ms drag coalescing.
+- Added material transaction identity, rollback after a failed native buffer write, timeout/cancellation failure handling and advancing-audio-clock checks around spectral capture.
+- Fixed large material sound files being truncated by Max's per-string file-write limit; chunked JSON save/load now preserves the complete sound and Unicode content.
+- Fixed fresh saved-source and table loads retaining the decoder buffer's original one-ms allocation. All decode paths now preallocate the validated bounded length before reading, including cache-miss WAV sidecar restoration.
+- Clarified the edited frame versus scan position, Expanded editable tables versus Plaits built-in banks, and the scope of whole-bank replacement actions.
+- Set all 18 factory presets to Drone; manual Keys/Pulse and saved user sound modes remain available.
+- Added focused material UX, transport and sound-history suites. The full gate contains 26 suites; actual execution status is recorded in `verification_release.json`. Native UI and DSP behavior require the corresponding native checks.
 
 # Changes in v0.6.0
 

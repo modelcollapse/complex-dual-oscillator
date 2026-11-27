@@ -1,4 +1,4 @@
-"""Build the v0.6.1 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
+"""Build the v0.6.0 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
 import json
 from pathlib import Path
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
@@ -60,14 +60,14 @@ def xfade(a, b, weight):
 
 # Common header and performance controls.
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
-p.label('A + B · sound shaping, articulation and measurement · v0.6.1', 24, 51, 610, 20, 12, MUTED)
+p.label('A + B · sound shaping, articulation and measurement · v0.6.2', 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
-play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='MUTE')
+play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='STOP')
 hit = p.button('HIT', 934, 22, 80, 'hit_button')
 settings = p.button('AUDIO SETTINGS', 1026, 22, 132, 'audio_settings')
 panic = p.button('PANIC',1170,22,90,'panic_button')
 
-for text,x,w in [('STARTING SOUND',24,260),('PLAY MODE',528,144),('NOTE',688,72),('PULSE HZ',884,80)]:
+for text,x,w in [('FACTORY PRESET',24,260),('PLAY MODE',528,144),('NOTE',688,72),('PULSE HZ',884,80)]:
     p.label(text,x,75,w,14,10,MUTED)
 factory = p.menu('factory', [f['name'] for f in SPEC['factories']],24,94,260)
 save = p.button('SAVE SOUND',296,92,100,'save_button')
@@ -80,6 +80,13 @@ gate_button = p.button('HOLD',772,92,88,'gate',toggle=True,on='RELEASE')
 number('pulse_rate',884,94,80)
 p.label('Pulse mode only',874,124,100,16,9,MUTED,varname='pulse_rate_note')
 p.label('Input: Manual / MIDI · last held note takes priority',982,85,278,44,11,MUTED,varname='performance_source')
+sound_undo=p.button('UNDO SOUND',24,126,114,'sound_undo')
+sound_redo=p.button('REDO',148,126,78,'sound_redo')
+for item in [sound_undo,sound_redo]:
+    b=next(e['box'] for e in p.boxes if e['box']['id']==item)
+    b['patching_rect'][3]=24.;b['presentation_rect'][3]=24.;b['fontsize']=10
+p.label('No sound changes to undo',240,128,262,18,10,MUTED,varname='sound_history_status')
+p.label('Stopped',528,128,320,18,11,ACCENT,varname='transport_status')
 
 tabs = [p.button('COUPLED',20,152,130,'tab_core',toggle=True),
         p.button('CORE MOTION',494,152,152,'tab_motion',toggle=True),
@@ -90,6 +97,7 @@ cap_a = p.button('STORE SCENE A',700,152,144,'capture_a')
 cap_b = p.button('STORE SCENE B',856,152,144,'capture_b')
 morph = p.dial('scene_morph','Scene A → B',1012,130,0,1,0,1,88,64)
 p.label('Store two sounds.\nMorph between scenes.',1116,150,144,40,11,MUTED)
+p.label('Expanded · editable wave, partial and audio banks',24,186,960,14,10,MUTED,varname='engine_context')
 
 # Page 0: oscillator cores and their relationships.
 start = len(p.boxes)
@@ -244,12 +252,18 @@ spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='sp
                bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
 status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
 p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
-p.label('v0.6.1 · main playing surface · editors open for the selected source',24,880,1236,16,10,MUTED)
+p.label('v0.6.2 · main controls are live · editors retain drafts and material history',24,880,1236,16,10,MUTED)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 
 # Controller and the coupled DSP voice.
 ctrl=p.obj('js oscillator_presets.js #0',outs=5,types=['','','','bang','float'],varname='controller')
+send_to(play,'play_changed',ctrl)
+accepted_play=p.obj('r #0-transport-output',ins=0,varname='accepted_playback')
+for key in controls:
+    send_to(controls[key],'sound_edit '+key,ctrl)
+for source,command in [(sound_undo,'undo_sound'),(sound_redo,'redo_sound')]:
+    q=p.msg(command);p.wire(source,q);p.wire(q,ctrl)
 for key in SPEC['v2_parameters']:
     send_to(controls[key],'live_edit '+key,ctrl)
 flux=p.obj('FLUX_ES8 #0',ins=1,outs=7,types=['signal']*7,varname='flux_bridge')
@@ -414,12 +428,8 @@ balance=p.smooth(controls['balance'],0.5)
 dry_a=p.binary('*~',sources['a'],p.unary('!-~ 1.',balance))
 dry_b=p.binary('*~',sources['b'],balance)
 width=p.smooth(controls['width'],0.55)
-# Native MSP arithmetic preserves the original equal-power width equations.
-# expr~ belongs to other environments and is not a stock Max/MSP object.
-width_plus=p.obj('+~ 1.',ins=2,types=['signal'])
-p.wire(width,width_plus)
-near=p.unary('sqrt~',p.unary('*~ 0.5',width_plus))
-far=p.unary('sqrt~',p.unary('*~ 0.5',p.unary('!-~ 1.',width)))
+near=p.unary('sqrt~',p.unary('clip~ 0. 1.',p.unary('*~ 0.5',p.unary('+~ 1.',width))))
+far=p.unary('sqrt~',p.unary('clip~ 0. 1.',p.unary('*~ 0.5',p.unary('!-~ 1.',width))))
 dry_l=p.binary('+~',p.binary('*~',dry_a,near),p.binary('*~',dry_b,far))
 dry_r=p.binary('+~',p.binary('*~',dry_a,far),p.binary('*~',dry_b,near))
 dry_l=p.unary('delay~ 128 59',dry_l)
@@ -436,7 +446,7 @@ engine_mix=p.smooth(legacy_selected,0.,25)
 mix_l=xfade(core_out[0],legacy_l,engine_mix)
 mix_r=xfade(core_out[1],legacy_r,engine_mix)
 
-expanded=p.obj('Expanded_Oscillators #0',ins=4,outs=6,types=['signal']*6,varname='expanded_engine')
+expanded=p.obj('Expanded_Oscillators_v061 #0',ins=4,outs=6,types=['signal']*6,varname='expanded_engine')
 expanded_out=[signal_out(expanded,i) for i in range(6)]
 for i,source in enumerate([selected_hz,trigger,flux_out[4],flux_out[5]]): p.wire(source,expanded,di=i)
 expanded_send=p.obj('s #0-expanded-params',outs=0)
@@ -445,8 +455,9 @@ expanded_edits=p.obj('r #0-expanded-edit',ins=0); send_to(expanded_edits,'expand
 expanded_commands=p.obj('r #0-expanded-host-command',ins=0); send_to(expanded_commands,'expanded_command',ctrl)
 material_edits=p.obj('r #0-expanded-ui',ins=0); send_to(material_edits,'material_param',ctrl)
 material_ready=p.obj('r #0-material-ready',ins=0); send_to(material_ready,'materials_changed',ctrl)
+material_transport=p.obj('r #0-material-transport',ins=0,varname='material_transport_receive'); p.wire(material_transport,ctrl)
 expanded_mute=p.obj('r #0-expanded-mute',ins=0)
-expanded_stop=p.msg('0'); p.wire(expanded_mute,expanded_stop); p.wire(expanded_stop,play)
+send_to(expanded_mute,'material_mute',ctrl)
 # Select the requested editor and source before bringing its existing window forward.
 editor_request=p.obj('r #0-expanded-editor',ins=0,varname='editor_request')
 editor_order=p.obj('t b l',outs=2,types=['bang','list'],varname='editor_open_order')
@@ -468,7 +479,7 @@ mix_r=p.binary('*~',mix_r,expression)
 db=p.obj('dbtoa')
 p.wire(master,db)
 gain=p.smooth(db,0.12589254,30)
-run=p.smooth(play,0.,35)
+run=p.smooth(accepted_play,0.,35)
 duck=p.smooth(ctrl,1.,15)
 total=p.binary('*~',p.binary('*~',gain,run),duck)
 preclip_l=p.binary('*~',mix_l,total)
@@ -479,7 +490,7 @@ dac=p.obj('dac~ 1 2',ins=2,outs=0,varname='audio_out')
 p.wire(out_l,dac)
 p.wire(out_r,dac,di=1)
 on=p.obj('sel 1',outs=2,types=['bang',''])
-p.wire(play,on)
+p.wire(accepted_play,on)
 start_dsp=p.msg('start')
 p.wire(on,start_dsp)
 p.wire(start_dsp,dac)
@@ -548,7 +559,7 @@ patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architectu
                                {'name':'coupled_core.gendsp','bootpath':'.','type':'gDSP','implicit':1},
                                {'name':'legacy_trigger.gendsp','bootpath':'.','type':'gDSP','implicit':1},
                                {'name':'FLUX_ES8.maxpat','bootpath':'.','type':'JSON','implicit':1},
-                               {'name':'Expanded_Oscillators.maxpat','bootpath':'.','type':'JSON','implicit':1},
+                               {'name':'Expanded_Oscillators_v061.maxpat','bootpath':'.','type':'JSON','implicit':1},
                                {'name':'Expanded_Performance.maxpat','bootpath':'.','type':'JSON','implicit':1},
                                {'name':'Monitor.maxpat','bootpath':'.','type':'JSON','implicit':1},
                                {'name':'Monitor_Strip.maxpat','bootpath':'.','type':'JSON','implicit':1},

@@ -131,12 +131,12 @@
         "cases": [
           {
             "sample_rate": 44100,
-            "positive_end": 0.6321205588285689,
+            "positive_end": 0.6321205588285688,
             "negative_end": -0.9816843611112656
           },
           {
             "sample_rate": 48000,
-            "positive_end": 0.6321205588285473,
+            "positive_end": 0.6321205588285472,
             "negative_end": -0.9816843611112659
           },
           {

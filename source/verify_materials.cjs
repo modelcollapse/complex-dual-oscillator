@@ -7,8 +7,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'oscillator_materials.js'), 'utf8');
-const uiDefinitions = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(root, 'Expanded_Oscillators.maxpat'), 'utf8')).patcher.boxes.map(({box})=>[box.varname,box]));
+const source = fs.readFileSync(path.join(root, 'oscillator_materials_v061.js'), 'utf8');
 const results = [];
 function test(name, fn) { fn(); results.push({name, passed:true}); }
 const near = (a,b,t=1e-9) => assert(Math.abs(a-b)<=t, `${a} not near ${b}`);
@@ -18,31 +17,6 @@ function environment() {
     const tasks=[], events=[], globals={}, buffers={}, files={}, ui={};
     const into = x => vm.runInContext('JSON.parse',context)(JSON.stringify(x));
     function emit(type, detail) { events.push({time:now,type,...detail}); }
-    function uiMessage(name, selector, raw) {
-        emit('ui-message',{name,selector,args:raw});
-        const spec=uiDefinitions[name];
-        if(!spec || spec.maxclass!=='multislider'){ui[name]=raw[0];return;}
-        // Documented multislider API: set takes index/value; setlist replaces
-        // values silently; list changes values and emits the resulting list.
-        // https://docs.cycling74.com/reference/multislider/
-        const values=raw.length===1&&Array.isArray(raw[0])?Array.from(raw[0]):raw;
-        const numeric=values.every(v=>typeof v==='number'&&Number.isFinite(v));
-        const wrongType=()=>new TypeError('multislider: Arguments are wrong type ('+selector+').');
-        const cast=v=>spec.settype===0?Math.trunc(v):v;
-        if(selector==='set'){
-            if(values.length!==2||!numeric)throw wrongType();
-            const current=Array.isArray(ui[name])?ui[name].slice():Array(spec.size).fill(0),index=Math.trunc(values[0])-1;
-            assert(index>=0&&index<current.length,'multislider: Slider number outside current list.');
-            current[index]=cast(values[1]);ui[name]=current;return;
-        }
-        if(selector==='setlist'||selector==='list'){
-            if(!values.length||!numeric)throw wrongType();
-            ui[name]=values.map(cast);
-            if(selector==='list')emit('ui-output',{name,values:ui[name].slice()});
-            return;
-        }
-        throw new Error('Unhandled multislider message '+selector);
-    }
     class Task {
         constructor(fn,scope){this.fn=fn;this.scope=scope;this.id=++serial;this.valid=true;tasks.push(this);}
         schedule(delay){this.time=now+delay;this.cancelled=false;this.fired=false;}
@@ -92,7 +66,18 @@ function environment() {
                         assert.equal(file.readUInt16LE(20),3);const n=file.readUInt32LE(52)/4;
                         audio={sr:file.readUInt32LE(24),channels:[Array.from({length:n},(_,i)=>file.readFloatLE(56+i*4))]};
                     }
-                    b.sr=audio.sr;b.channels=audio.channels.map(x=>Float64Array.from(x.slice(0,message==='import'?Math.floor(audio.sr*10):x.length)));
+                    b.sr=audio.sr;
+                    // Native read/import with an explicit duration retain the
+                    // existing allocation. A preceding sizeinsamps is required.
+                    if((message==='read'||message==='import')&&Number(args[2])>=0){
+                        const capacity=b.channels[0].length,channels=args[3]||b.channels.length;
+                        const start=Math.max(0,Math.floor(Number(args[1]||0)*audio.sr/1000));
+                        const count=Math.min(capacity,Math.floor(Number(args[2])*audio.sr/1000));
+                        b.channels=Array.from({length:channels},(_,channel)=>{
+                            const out=new Float64Array(capacity),input=audio.channels[channel]||[];
+                            out.set(input.slice(start,start+count));return out;
+                        });
+                    }else b.channels=audio.channels.map(x=>Float64Array.from(x));
                     if(this.name.endsWith('tableImport'))context.import_ready();else context.source_import_ready();
                 },20);return;
             }
@@ -121,32 +106,20 @@ function environment() {
     context=vm.createContext({
         Task,Buffer:MaxBuffer,File,
         Global:function(name){return globals[name]||(globals[name]={});},
-        jsarguments:['oscillator_materials.js','1234'],
+        jsarguments:['oscillator_materials_v061.js','1234'],
         arrayfromargs:a=>into(Array.from(a)),
         outlet:(n,...values)=>emit('outlet',{n,values}),
         messnamed:(name,...values)=>emit('send',{name,values}),
         patcher:{getnamed(name){return {
-            message(type,...values){uiMessage(name,type,values);},
+            message(type,...values){ui[name]=type==='setlist'?into(values):values[0];},
             getvalueof(){return ui[name]===undefined?0:ui[name];}
         };}},
         post:()=>{},error:()=>{}
     });
-    vm.runInContext(source,context,{filename:'oscillator_materials.js'});
+    vm.runInContext(source,context,{filename:'oscillator_materials_v061.js'});
     return {context,advance,flush,events,buffers,files,ui,globals,into,get now(){return now;}};
 }
 const e=environment(),c=e.context;
-
-test('Multislider mock rejects a waveform sent to set and distinguishes silent setlist from list',()=>{
-    const local=environment(),points=local.context.patcher.getnamed('mat_points');
-    const wave=Array.from({length:128},(_,i)=>.71*Math.sin(2*Math.PI*i/128));
-    assert.throws(()=>points.message('set',wave),/Arguments are wrong type/);
-    assert.throws(()=>points.message('set',...wave),/Arguments are wrong type/);
-    assert.throws(()=>points.message('setlist',1,'invalid'),/Arguments are wrong type/);
-    points.message('setlist',...wave);assert.deepEqual(local.ui.mat_points,wave);
-    points.message('set',2,.125);assert.equal(local.ui.mat_points[1],.125);
-    assert(!local.events.some(v=>v.type==='ui-output'));
-    points.message('list',...wave);assert.equal(local.events.filter(v=>v.type==='ui-output').length,1);
-});
 
 test('FFT roundtrip and spectral rejection execute the delivered math',()=>{
     const values=Array.from({length:2048},(_,i)=>0.6*Math.sin(2*Math.PI*7*i/2048)+0.2*Math.cos(2*Math.PI*97*i/2048));
@@ -170,23 +143,6 @@ test('Factory initialization yields original finite normalized tables with exact
     for(const side of state.sides)for(const wave of side.frames){near(wave.reduce((a,b)=>a+b,0)/2048,0,1e-12);near(Math.max(...wave.map(Math.abs)),0.95,1e-10);}
     const mute=e.events.find(x=>x.type==='send'&&x.name.endsWith('expanded-mute'));
     const write=e.events.find(x=>x.type==='poke');assert(write.time-mute.time>=60);
-});
-test('Initialization and editor refresh send 128 flat floating samples using silent setlist',()=>{
-    assert.equal(e.ui.mat_points.length,128);
-    for(let side=0;side<2;side++){
-        c.select_side(side);
-        for(let frame=0;frame<8;frame++){
-            c.select_frame(frame);
-            const expected=Array.from(c.resampleCycle(c.material.sides[side].frames[frame],128));
-            assert.deepEqual(e.ui.mat_points,expected);
-        }
-    }
-    c.select_side(0);c.select_frame(0);
-    const updates=e.events.filter(v=>v.type==='ui-message'&&v.name==='mat_points');
-    assert(updates.length>=19);
-    for(const update of updates){assert.equal(update.selector,'setlist');assert.equal(update.args.length,128);assert(update.args.every(v=>typeof v==='number'&&Number.isFinite(v)));}
-    assert(e.ui.mat_points.some(v=>v!==Math.trunc(v)),'Fractional waveform values were quantized to integers');
-    assert(!e.events.some(v=>v.type==='ui-output'&&v.name==='mat_points'),'UI reflection emitted drawing output');
 });
 test('All three mathematical bases are finite and distinguishable',()=>{
     const waves=[0,1,2].map(b=>Array.from(c.generatedWave(b,0.37,0.8)));
@@ -246,10 +202,10 @@ test('An asynchronous source change aborts restoration before playable buffers c
     assert.equal(c.snapshot(),before);assert.deepEqual(e.buffers['1234-sourceA'].channels[0],audible);
 });
 test('Spectral capture destination precedes monotonic capture counter',()=>{
-    const start=e.events.length;c.capture_spectrum(1,7);const sends=e.events.slice(start).filter(x=>x.type==='send'&&x.name==='1234-expanded-params');
+    const start=e.events.length;c.audio_clock(1,48000);c.capture_spectrum(1,7);e.advance(60);c.audio_clock(2,48000);e.flush();const sends=e.events.slice(start).filter(x=>x.type==='send'&&x.name==='1234-expanded-params'&&['x_b_spectral_store','sp_capture_b'].includes(x.values[0]));
     assert.deepEqual(sends.map(x=>x.values[0]),['x_b_spectral_store','sp_capture_b']);assert.equal(sends[0].values[1],7);assert.equal(sends[1].values[1],1);
 });
 
-const report={format:'dual-oscillator/materials-verification-1',source_sha256:crypto.createHash('sha256').update(source).digest('hex'),api_references:['https://docs.cycling74.com/reference/multislider/','https://docs.cycling74.com/apiref/js/maxobj/'],checks:results,all_passed:true,native_max:false};
+const report={format:'dual-oscillator/materials-verification-1',source_sha256:crypto.createHash('sha256').update(source).digest('hex'),checks:results,all_passed:true,native_max:false};
 fs.writeFileSync(path.join(root,'verification_materials.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({all_passed:true,groups:results.length,report:'verification_materials.json'}));

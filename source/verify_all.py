@@ -52,17 +52,21 @@ def main():
         raise SystemExit('Install the numerical dependency: python3 -m pip install -r requirements-test.txt')
     py = sys.executable
     suites = [
-        ('Gen lexical scope', [py, 'source/verify_gen_scopes.py'], None),
         ('coupled DSP', [py, 'source/verify_dsp.py'], None),
         ('core CV', [py, 'source/verify_core_cv.py', '--output', 'verification_core_cv.json'], None),
         ('FLUX DSP', [py, 'source/verify_flux_dsp.py'], None),
         ('trigger', [py, 'source/verify_trigger.py'], None),
+        ('Gen lexical safety', [py, 'source/verify_gen_lexing.py'], None),
         ('Expanded DSP', [py, 'source/verify_expanded_dsp.py'], None),
         ('sample, spectral and monitor DSP', [py, 'source/verify_sample_spectral.py'], None),
         ('recording counter', [py, 'source/verify_recording_counter.py'], None),
         ('main controller', ['node', 'source/validate_controller.cjs'], 'source/controller_validation.json'),
         ('FLUX controller', ['node', 'source/validate_flux_controller.cjs'], 'source/flux_controller_validation.json'),
         ('materials', ['node', 'source/verify_materials.cjs'], None),
+        ('materials message selectors', ['node', 'source/verify_materials_messages.cjs'], None),
+        ('material drafts and history', ['node', 'source/verify_material_ux.cjs'], None),
+        ('transaction playback', ['node', 'source/verify_transport_ux.cjs'], 'verification_transport_ux.json'),
+        ('sound history', ['node', 'source/verify_sound_history.cjs'], 'verification_sound_history.json'),
         ('Expanded UI', ['node', 'source/verify_expanded_ui.cjs'], None),
         ('performance UI', ['node', 'source/verify_performance_ui.cjs'], None),
         ('monitor UI', ['node', 'source/verify_monitor.cjs'], None),
@@ -76,12 +80,10 @@ def main():
         ('material and recording stress', ['node', 'source/stress_materials.cjs'], None),
     ]
     start = time.perf_counter()
-    report = {'status': 'running', 'version': '0.6.1',
+    report = {'status': 'running', 'version': '0.6.2',
               'scope': 'Offline numerical references, deterministic Max API mocks and serialized graph audits.',
               'native_max_executed': False, 'native_externals_executed': False,
               'hardware_tested': False, 'realtime_cpu_tested': False,
-              'native_validation': {'0.6.0': 'User reported startup failures in Max; see NATIVE_CHECKS.md.',
-                                    '0.6.1': 'Compatibility fixes require a fresh native Max run.'},
               'python_version': platform.python_version(), 'numpy_version': numpy.__version__,
               'source_sha256': source_hashes(), 'suites': []}
     destination = ROOT / 'verification_release.json'
@@ -99,19 +101,32 @@ def main():
                 (ROOT / stdout_report).write_text(json.dumps(parsed, indent=2) + '\n')
             if completed.returncode:
                 entry['output_tail'] = (completed.stdout + '\n' + completed.stderr)[-8000:]
+                # macOS can reject Apple's UBSan dylib before this suite runs
+                # any cases. Record that exact host limitation and still run
+                # the remaining suites; it must never count as a passing gate.
+                output = entry['output_tail']
+                if (name == 'DSP stress'
+                        and 'OSError: dlopen(' in output
+                        and 'lib = ctypes.CDLL(str(shared))' in output
+                        and 'Library not loaded: @rpath/libclang_rt.ubsan_osx_dynamic.dylib' in output
+                        and 'Sanitizer load violates platform policy' in output):
+                    entry['status'] = 'environment-blocked'
+                    entry['reason'] = 'macOS refused to load the UBSan runtime before DSP stress cases could execute.'
             report['suites'].append(entry)
             print(json.dumps(entry), flush=True)
-            if completed.returncode:
+            if completed.returncode and entry['status'] != 'environment-blocked':
                 raise RuntimeError(f'{name} failed')
         assert source_hashes() == report['source_sha256'], 'Source changed while verification was running'
-        report['status'] = 'passed'
+        report['status'] = 'environment-blocked' if any(s['status'] == 'environment-blocked' for s in report['suites']) else 'passed'
     except Exception as exc:
         report['status'] = 'failed'
         report['error'] = f'{type(exc).__name__}: {exc}'
     report['elapsed_seconds'] = round(time.perf_counter() - start, 3)
     report['suites_passed'] = sum(s['status'] == 'passed' for s in report['suites'])
+    report['suites_blocked'] = sum(s['status'] == 'environment-blocked' for s in report['suites'])
     destination.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'status': report['status'], 'suites_passed': report['suites_passed'],
+                      'suites_blocked': report['suites_blocked'],
                       'elapsed_seconds': report['elapsed_seconds'], 'report': destination.name,
                       **({'error': report['error']} if 'error' in report else {})}), flush=True)
     raise SystemExit(0 if report['status'] == 'passed' else 1)

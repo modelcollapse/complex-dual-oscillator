@@ -3,16 +3,17 @@
   "scope": "Deterministic Node VM mocks of Max js, Task, named UI objects and File; no native Max or audio execution",
   "parameters": 196,
   "factories": 18,
-  "test_groups": 35,
+  "test_groups": 38,
   "source_sha256": {
-    "oscillator_presets.js": "6e5616b6d3f7a979928ec9ef0f8603ee6507bee376075bde7150f5ce1ca0f72d",
-    "instrument_spec.json": "c101c64c5ec0e4590db52c92d2c68ea8809a0974047297b83df516e65fc3593c",
-    "source/validate_controller.cjs": "eb24a01705c3770acda741e208900e2b7da898b1dddbfb78135f7139b10cc92b"
+    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
+    "instrument_spec.json": "92e25399fd6c18d91f1cb4dc6e85dee0600aee4b3801f0516821bdef795d8094",
+    "source/validate_controller.cjs": "b7e804b293027a8e30d3ef035d9762469ef601951799bb0cc4883ca2ba734687"
   },
   "tests": [
     "Main launch opens Expanded muted while retained factories and sound defaults stay compatible",
     "Latest live edits and MIDI survive the pending preset/model transition without losing other edits",
     "Schema, defaults and all factories contain valid complete sound states",
+    "Manual Keys/Pulse selection and loaded user sound modes remain available",
     "MIDI applies note, velocity and gate before retrigger; note-off retains release velocity",
     "Last-note stack restores pitch and velocity across MIDI channels without a stuck gate",
     "Repeated notes, unrelated note-offs, invalid MIDI and extreme pitches have bounded behavior",
@@ -37,6 +38,8 @@
     "Factory, file and midpoint scene commits refresh captions and activity from the committed state",
     "FLUX source clears stale notes and blocks MIDI, HOLD and HIT until returning to Manual/MIDI",
     "Sound loads, scenes, engines and panic preserve selected external input without capturing it",
+    "Large material sounds round-trip beyond native File string limits with Unicode paths intact",
+    "Chunked UTF-8 reading handles multibyte boundaries, BOM and malformed input without partial restore",
     "Version 2 imports its 71 controls and fills all expanded defaults",
     "Expanded page, discrete edits and remote performance controls preserve shared behavior",
     "Material restore finishes before numeric preset commit and never restarts PLAY",

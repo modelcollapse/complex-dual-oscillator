@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Execute a mechanical C++ translation of expanded_core.genexpr.
+"""Execute a mechanical C++ translation of expanded_core_v061.genexpr.
 
 This restricted reference is NOT the Cycling '74 compiler or a Max runtime.
 Data/Buffer reads and writes use frame/channel addressing. Host envelopes,
@@ -10,7 +10,7 @@ import ctypes, hashlib, json, os, re, subprocess, tempfile
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-PATH=ROOT/'expanded_core.genexpr'
+PATH=ROOT/'expanded_core_v061.genexpr'
 SPEC_PATH=ROOT/'source/expanded_schema.json'
 TRACE_NAMES=['hzA','hzB','phaseA','phaseB','pmA','pmB','modeA','modeB','fadeA','fadeB',
              'rawA','rawB','modA','modB','index','wtMipA','wtMipB']
@@ -178,11 +178,11 @@ def actual_material_fixture():
     script=r'''
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=process.argv[1],dest=process.argv[2],globals={};
-const c=vm.createContext({jsarguments:['oscillator_materials.js','fixture'],
+const c=vm.createContext({jsarguments:['oscillator_materials_v061.js','fixture'],
  Global:function(k){return globals[k]||(globals[k]={});},
  messnamed:()=>{},outlet:()=>{},post:()=>{},error:()=>{},
  patcher:{getnamed:()=>null},arrayfromargs:x=>Array.from(x)});
-vm.runInContext(fs.readFileSync(path.join(root,'oscillator_materials.js'),'utf8'),c);
+vm.runInContext(fs.readFileSync(path.join(root,'oscillator_materials_v061.js'),'utf8'),c);
 const state=c.initialState();
 for(let s=0;s<2;s++){
  const bank=new Float32Array(11*32*2048),side=state.sides[s];
@@ -264,7 +264,7 @@ def main():
     report={'status':'passed','verification':'same-source C++ numerical reference; not native Max/Gen execution',
             'genexpr_sha256':hashlib.sha256(PATH.read_bytes()).hexdigest(),
             'schema_sha256':hashlib.sha256(SPEC_PATH.read_bytes()).hexdigest(),
-            'materials_js_sha256':hashlib.sha256((ROOT/'oscillator_materials.js').read_bytes()).hexdigest(),
+            'materials_js_sha256':hashlib.sha256((ROOT/'oscillator_materials_v061.js').read_bytes()).hexdigest(),
             'checks':results,'check_count':len(results)}
     path=ROOT/'verification_expanded_dsp.json';path.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'status':'passed','checks':len(results),'report':str(path)}))

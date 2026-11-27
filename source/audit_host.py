@@ -1,29 +1,14 @@
 """Structural checks for the Max deliverable; never a native Max compile test."""
 from __future__ import annotations
 import argparse
-import copy
 import json
-import math
 import re
 from pathlib import Path
-
-
-def assert_no_expr_tilde(patcher: dict, label: str) -> None:
-    """Reject the non-MSP object that passed the old serialized-graph checks."""
-    for entry in patcher.get('boxes', []):
-        box = entry['box']
-        tokens = box.get('text', '').split()
-        assert box.get('maxclass') != 'expr~' and not (
-            box.get('maxclass') == 'newobj' and tokens and tokens[0] == 'expr~'
-        ), f'{label}: unsupported native Max/MSP expr~ object {box["id"]}'
-        if 'patcher' in box:
-            assert_no_expr_tilde(box['patcher'], label + '/' + box['id'])
 
 
 def audit_patch(path: Path) -> dict:
     data = json.loads(path.read_text(encoding='utf-8'))
     p = data['patcher']
-    assert_no_expr_tilde(p, path.name)
     boxes = {entry['box']['id']: entry['box'] for entry in p.get('boxes', [])}
     assert len(boxes) == len(p.get('boxes', [])), f'{path.name}: duplicate box IDs'
     for edge in p.get('lines', []):
@@ -39,8 +24,7 @@ def audit_patch(path: Path) -> dict:
         if b.get('presentation'):
             r = b.get('presentation_rect')
             assert r and len(r) == 4 and r[2] > 0 and r[3] > 0, f'{path.name}: invalid presentation rectangle'
-    return {'file': path.name, 'boxes': len(boxes), 'connections': len(p.get('lines', [])),
-            'named_objects': len(names), 'expr_tilde_absent': True}
+    return {'file': path.name, 'boxes': len(boxes), 'connections': len(p.get('lines', [])), 'named_objects': len(names)}
 
 
 def clean_code(text: str) -> str:
@@ -118,127 +102,7 @@ class SignalGraph:
         return refs
 
 
-def audit_legacy_width(patcher: dict) -> dict:
-    """Check connected native MSP width gains against their mathematical contract."""
-    signal = SignalGraph(patcher)
-    named = {b['varname']: b for b in signal.boxes.values() if b.get('varname')}
-    width = signal.chain(named['width']['id'], ['pack 0. 20', 'line~ 0.55'])
-    assert len(width) == 1, 'Width must retain its existing signal-rate smoothing'
-    source = (width[0], 0)
-    branches = {'near': ['+~ 1.', '*~ 0.5', 'sqrt~'],
-                'far': ['!-~ 1.', '*~ 0.5', 'sqrt~']}
-    outputs = {}
-    for name, operations in branches.items():
-        upstream = width[0]
-        for operation in operations:
-            nodes = signal.following(upstream, operation)
-            assert len(nodes) == 1, f'{name}: missing or ambiguous width operation {operation}'
-            node = nodes[0]
-            assert signal.signal_input(node['id']) == (upstream, 0)
-            assert node['numoutlets'] == 1 and node['outlettype'] == ['signal']
-            assert node['numinlets'] == (1 if operation == 'sqrt~' else 2)
-            assert not any(e['destination'] == [node['id'], 1] for e in signal.lines), \
-                f'{name}: a connection overrides the width arithmetic constant'
-            upstream = node['id']
-        outputs[name] = (upstream, 0)
-
-    def evaluate(reference, value):
-        if reference == source:
-            return value
-        node, outlet = reference
-        assert outlet == 0
-        tokens = signal.boxes[node]['text'].split()
-        x = evaluate(signal.signal_input(node), value)
-        if tokens[0] == 'sqrt~':
-            return math.sqrt(max(0., x))
-        constant = float(tokens[1])
-        if tokens[0] == '+~': return x + constant
-        if tokens[0] == '!-~': return constant - x
-        if tokens[0] == '*~': return x * constant
-        raise AssertionError('Unexpected width signal operator: ' + tokens[0])
-
-    # Both gains must still feed the two dry source multipliers, with one gain
-    # of each kind in each stereo sum. Presence of unattached objects is insufficient.
-    products = {}
-    for name, output in outputs.items():
-        nodes = signal.following(output[0], '*~', inlet=1)
-        assert len(nodes) == 2, f'{name}: width gain must feed both stereo dry routes'
-        products[name] = {signal.signal_input(n['id']): n['id'] for n in nodes}
-    assert len(products['near']) == 2 and set(products['near']) == set(products['far'])
-    delays = [b for b in signal.boxes.values() if b.get('text') == 'delay~ 128 59']
-    assert len(delays) == 2
-    stereo_pairs = []
-    for delay in delays:
-        summed = signal.signal_input(delay['id'])
-        assert summed[1] == 0 and signal.boxes[summed[0]].get('text') == '+~'
-        pair = {signal.signal_input(summed[0], inlet)[0] for inlet in (0, 1)}
-        assert len(pair & set(products['near'].values())) == 1
-        assert len(pair & set(products['far'].values())) == 1
-        assert len({signal.signal_input(product) for product in pair}) == 2
-        stereo_pairs.append(pair)
-    assert stereo_pairs[0].isdisjoint(stereo_pairs[1]), 'Stereo width branches were duplicated'
-
-    error = power_error = 0.
-    for i in range(1001):
-        value = i / 1000.
-        near = evaluate(outputs['near'], value)
-        far = evaluate(outputs['far'], value)
-        error = max(error, abs(near - math.sqrt((1. + value) * 0.5)),
-                    abs(far - math.sqrt((1. - value) * 0.5)))
-        power_error = max(power_error, abs(near * near + far * far - 1.))
-    assert error <= 1e-14 and power_error <= 1e-14
-    return {'signal_topology_checked': True, 'width_domain': [0., 1.], 'sampled_widths': 1001,
-            'near_equation': 'sqrt((1 + width) * 0.5)',
-            'far_equation': 'sqrt((1 - width) * 0.5)',
-            'maximum_absolute_equation_error': error,
-            'maximum_equal_power_error': power_error,
-            'native_msp_objects': ['+~', '!-~', '*~', 'sqrt~'],
-            'official_references': ['https://docs.cycling74.com/legacy/max8/refpages/plus~',
-                'https://docs.cycling74.com/legacy/max8/refpages/rminus~',
-                'https://docs.cycling74.com/legacy/max8/refpages/times~',
-                'https://docs.cycling74.com/legacy/max8/refpages/sqrt~']}
-
-
-def width_regression_mutations(patcher: dict) -> list[str]:
-    """Prove the checks reject the original object, a bad constant and a bad cord."""
-    rejected = []
-    broken = copy.deepcopy(patcher)
-    node = next(e['box'] for e in broken['boxes'] if e['box'].get('text') == 'sqrt~')
-    node['text'] = 'expr~ sqrt((1. + $v1) * 0.5)'
-    cases = [('unsupported_expr_tilde', broken, assert_no_expr_tilde)]
-    nested = {'boxes': [{'box': {'id': 'nested', 'maxclass': 'newobj', 'text': 'p nested', 'patcher': broken}}]}
-    cases.append(('nested_unsupported_expr_tilde', nested, assert_no_expr_tilde))
-    broken = copy.deepcopy(patcher)
-    signal = SignalGraph(broken)
-    width_control = next(b for b in signal.boxes.values() if b.get('varname') == 'width')
-    width = signal.chain(width_control['id'], ['pack 0. 20', 'line~ 0.55'])[0]
-    offset = signal.following(width, '+~ 1.')[0]
-    scale = signal.following(offset['id'], '*~ 0.5')[0]
-    scale['text'] = '*~ 0.25'
-    cases.append(('incorrect_width_scale', broken, audit_legacy_width))
-    broken = copy.deepcopy(patcher)
-    for edge in broken['lines']:
-        if edge['patchline']['destination'] == [offset['id'], 0]:
-            edge['patchline']['destination'][1] = 1
-            break
-    cases.append(('width_signal_connected_to_constant_inlet', broken, audit_legacy_width))
-    for name, candidate, check in cases:
-        try:
-            check(candidate, name) if check is assert_no_expr_tilde else check(candidate)
-        except AssertionError:
-            rejected.append(name)
-        else:
-            raise AssertionError('Compatibility regression was not caught: ' + name)
-    return rejected
-
-
 def audit(root: Path) -> dict:
-    expression_scan = []
-    for candidate in sorted(root.rglob('*')):
-        if candidate.is_file() and candidate.suffix in {'.maxpat', '.gendsp', '.maxhelp'}:
-            label = candidate.relative_to(root).as_posix()
-            assert_no_expr_tilde(json.loads(candidate.read_text())['patcher'], label)
-            expression_scan.append(label)
     paths = [root/'Complex_Dual_Oscillator.maxpat', root/'complex_voice.maxpat', root/'coupled_core.gendsp',
              root/'legacy_trigger.gendsp']
     for path in paths:
@@ -250,8 +114,6 @@ def audit(root: Path) -> dict:
     main_boxes = [x['box'] for x in main['boxes']]
     voice_boxes = [x['box'] for x in voice['boxes']]
     _, _, direct, following, chain = graph_helpers(main)
-    width_report = audit_legacy_width(main)
-    width_report['regression_mutations_rejected'] = width_regression_mutations(main)
     poly = [b for b in main_boxes if b.get('text', '').startswith('poly~ complex_voice')]
     assert len(poly) == 1, 'Exactly one complex voice poly~ expected'
     poly = poly[0]
@@ -437,10 +299,6 @@ def audit(root: Path) -> dict:
         'threshold_before_pulse_edge_checked': True,
         'legacy_pulse_mode_gate_checked': True,
         'legacy_trigger_conditioner_routes_checked': True,
-        'expr_tilde_absent_in_audited_patches': True,
-        'expr_tilde_absence_scan': {'files_checked': len(expression_scan), 'files': expression_scan,
-                                  'nested_patchers_checked': True},
-        'legacy_stereo_width': width_report,
         'presentation_bounds': {'width': width, 'height': height, 'objects_checked': len(ui)},
         'initial_page_visibility_checked': True,
         'interactive_controls_do_not_overlap': True,

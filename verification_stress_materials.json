@@ -91,16 +91,15 @@
       "max_retained_task_references": 0
     }
   ],
-  "elapsed_seconds": 15.284,
+  "elapsed_seconds": 11.251,
   "source_sha256": {
-    "oscillator_materials.js": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
-    "expanded_ui.js": "dcdf81358e855a62dab88ee5cfc3bb738fc9a21fba5801e4f787a113c828cacb",
-    "Expanded_Oscillators.maxpat": "ab5f3c5864910ddb82d3f239aed5dc22d67c507263a782d26f5c5b867f8cb388",
-    "source/materials_body.js": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
-    "source/expanded_ui_body.js": "2d28401c48e5b203734d348124cb018b448ab7ea15fb5db52deb42a3c5fc0cd6",
-    "source/verify_materials.cjs": "ee38354970f4db15206962f4aa01a175d6461da7d7ca0202dc1c078416753d7d",
-    "source/verify_expanded_ui.cjs": "17e3bba8d71ad6e5aeac36a1388ee79f465891b61f5645d7220285a68548f6e0",
-    "source/stress_materials.cjs": "5d8684efeaddf3fa8d1aaa611b3d8ec34bc2345c1b5cce67d18e52a5aba9fa98"
+    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
+    "source/materials_body.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+    "source/expanded_ui_body.js": "bf59de7122a31d209f829c39fab296d5ae12928519f31937480025a0c43bb453",
+    "source/verify_materials.cjs": "db8c511ecb4279a719e748a3ca335648d28fd53de77d7c0976b47d2ebf859053",
+    "source/verify_expanded_ui.cjs": "70c116b20911d0795c69c03cd074b8eac62e96d00a640d877b5ddb10c5dc949b",
+    "source/stress_materials.cjs": "0310490e4aea062cf1177851da469394f7ae867ab907d429f7d590a4069a1f6c"
   },
   "native_max": false
 }

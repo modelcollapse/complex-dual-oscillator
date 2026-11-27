@@ -2,31 +2,34 @@
 
 A Max/MSP instrument with three selectable engines: a coupled oscillator core, two Plaits sources with Warps, and an independently selectable nine-method A/B synthesis section. The Expanded playing controls, shared amplitude envelope, measured tuner and stereo output meters are on the main screen. The FLUX/ES-8 connection is optional.
 
-**Version 0.6.1** · [Download the complete Max package](https://github.com/modelcollapse/complex-dual-oscillator/raw/refs/heads/main/dist/Complex_Dual_Oscillator_v0_6_1.zip) · [Native startup check](NATIVE_CHECKS.md) · [Testing and build instructions](TESTING.md) · [Changes](CHANGELOG.md)
-
-Version 0.6.1 addresses startup errors reported from native Max in 0.6.0. The earlier offline checks missed unsupported host objects, a multislider message mismatch and Gen variable-scope problems. The compatibility checks have been strengthened; confirmation in native Max is still required.
+**Version 0.6.2** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.6.2/Complex_Dual_Oscillator_v0_6_2.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
-![Main presentation layout preview](UX_Overview.png)
+![Expanded A/B playing surface in native Max](media/images/screenshots/01-main-expanded.jpg)
 
-*Preview generated from the delivered patch data; native Max rendering has not been verified in the build environment.*
+*Native Max screenshot of the Expanded A/B playing surface in a factory/demo state.*
 
-## Interface views
+## Native interface screenshots
 
-The same A/B playing surface exposes each method's relevant controls. These are deterministic layout previews of the delivered patch, with inactive controls dimmed and signal displays left empty.
+![Wavetable and partial editing in native Max](media/images/screenshots/02-wavetable-editor.jpg)
+
+*Wave and partial editors put Apply, Apply & Listen, Play/Stop, Undo/Redo and Revert beside the material. Edit status identifies work that has not been applied.*
+
+![Audio and spectral workspace in native Max](media/images/screenshots/03-audio-spectra.jpg)
+
+*Audio/Spectra provides local loading, recording, playback and spectral-capture controls. These captures use factory/demo material. Screenshots show the interface; audio behavior and test limits are documented separately.*
 
 <details>
-<summary>Additive + Ensemble</summary>
+<summary>Generated layout illustrations</summary>
 
-![Additive and Ensemble layout preview](media/images/Additive_Ensemble.png)
+These additional views are illustrations generated from the 0.6.2 patch data, with inactive controls dimmed and signal displays empty. They are not native Max screenshots. `media/images/preview_manifest.json` records their input hashes, font and rendering overrides.
 
-</details>
+![Main presentation layout illustration](UX_Overview.png)
 
-<details>
-<summary>Spectral + Granular</summary>
+![Additive and Ensemble layout illustration](media/images/Additive_Ensemble.png)
 
-![Spectral and Granular layout preview](media/images/Spectral_Granular.png)
+![Spectral and Granular layout illustration](media/images/Spectral_Granular.png)
 
 </details>
 
@@ -34,26 +37,19 @@ The same A/B playing surface exposes each method's relevant controls. These are 
 
 [Listen to the nine method examples](media/audio/README.md). Each short clip demonstrates an Expanded method using the delivered Gen equations and original factory material. The clips are offline reference renders with fixed attenuation and fades; they are not recordings from native Max. No reverb, mastering or external sound libraries are used. The example notes include the exact settings, automation and measured levels.
 
+The audio examples and their original source-hash manifest are retained historical DSP reference renders. They do not demonstrate the 0.6.2 editing workflow or constitute current native UX evidence.
+
 Start with [Classic dual FM](media/audio/01_classic_dual_fm.mp3), [Wavetable scan](media/audio/02_wavetable_scan.mp3), or [Granular](media/audio/09_granular_factory_source.mp3). Each clip is eight seconds; the full set covers 72 seconds at 48 kHz stereo, encoded as 256 kbps MP3.
 
-## What changed in 0.6.1
+## What changed in 0.6.2
 
-- Replaced the two unsupported host `expr~` objects with stock MSP arithmetic and `sqrt~`, preserving the stereo-width equations.
-- Changed waveform-editor refresh to the documented silent `multislider setlist` message with flat numeric arguments.
-- Corrected Expanded Gen branch-local variables that were used outside their defining scope, and rewrote the BLEP/BLAMP helpers without the failing `w` identifier.
-- Added Gen scope checks and stricter native-message/object contracts to the automated gate.
-
-See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) for the reported failures and how to check this build in a fresh Max session.
-
-## What changed in 0.6.0
-
-- Renamed the instrument and main patch **Complex Dual Oscillator**.
-- Retained the direct A/B playing surface, visible shared ADSR, tuner, meters and source-specific editor shortcuts.
-- Fixed rapid edits being overwritten by pending method/preset transitions, including engine, articulation and held MIDI pitch.
-- Fixed a floating-point phase-wrap boundary that could address the next wavetable frame.
-- Isolated timed-out file decoders from subsequent imports, and released completed recording-task references.
-- Added reproducible numerical, controller and material stress suites, a consolidated verification command and GitHub Actions verification.
-- Added interface layout previews and short, reproducible sound examples.
+- Grouped material Apply, Apply & Listen, Play/Stop, Revert and Undo/Redo beside the editors, with local status and reflected playback state.
+- Made Apply retain the previous playing/stopped state after a successful update. Apply & Listen explicitly starts the current mix after success; a later Stop or PANIC wins.
+- Retained unfinished waveform and partial edits by oscillator and frame/row while navigating or changing other material.
+- Added 16-step material Undo/Redo and a separate 32-step numeric sound history, with knob drags grouped into one sound change.
+- Clarified Plaits' built-in wavetable banks, Expanded's editable frames, and the difference between the frame being edited and the audible scan position.
+- Made all 18 factory presets open in Drone while retaining manual Keys/Pulse and the mode saved in user sounds.
+- Fixed large sound JSON truncation and fresh audio loads that retained a one-millisecond staging buffer, including saved WAV sidecar restoration.
 
 The saved sound identifier remains `dual-oscillator/3` for compatibility. The methods are original implementations and credited Mutable Instruments ports; this project does not claim measured emulation of individual Eurorack modules.
 
@@ -68,21 +64,21 @@ The patch opens directly to Expanded, using starting sound 11 (Wavetable A / Cla
 | Set amplitude | Attack, Decay, Sustain and Release stay below every engine. They articulate Keys/Pulse; Drone sustains continuously. |
 | Check tuning and level | Tuner, source selector, stereo peak/RMS meters and guard status remain visible. DETAILS opens the full monitor; RESET clears held peaks and guard counts. |
 | Edit source material | The contextual button on A or B opens that source’s waves, partials or audio workspace directly. |
+| Hear or recover material edits | Local Apply, Apply & Listen, Play/Stop, Revert and material Undo/Redo sit beside the editor. |
+| Recover a sound-control change | UNDO SOUND and REDO near the factory menu affect numeric sound controls. |
 | Edit Core modulation | CORE MOTION appears when Coupled is selected. Loading another engine reveals that engine’s controls. |
 
 The source editors retain their detailed pages, but opening them no longer requires a separate performance window. Editor navigation selects A/B and its workspace without changing engine, method, PLAY or recording state. Existing sound parameters and material formats remain compatible.
 
-UX_Overview.png is a layout preview generated from the actual patch rectangles and UI state. It is not a native Max screenshot.
-
 ## Start here
 
-1. Close the previous patch. Extract this complete folder and open **Complex_Dual_Oscillator.maxpat** from it. Keep its Gen, JavaScript, external bundles and companion patches together.
+1. Use one active top-level instrument copy at a time. Save applied material before closing the previous patch; drafts and histories belong to that open instance. Extract this complete folder and open **Complex_Dual_Oscillator.maxpat** from it. Keep its Gen, JavaScript, external bundles and companion patches together.
 2. Use desktop Max with Gen available. The supplied Plaits/Warps externals contain macOS arm64/x86_64 and Windows x86_64 binaries. No new third-party external is required for the expanded engines or tuner.
 3. Choose your audio device with **AUDIO SETTINGS**. Your computer audio output works with **Manual / MIDI** selected; ES-8 and the breakout box are not required.
 4. The patch opens to **EXPANDED**, with **11 Editable wavetable + sine** selected. Wait for material initialization, then press **PLAY**. It starts muted at −18 dB.
 5. Choose the method on either oscillator card and adjust its controls directly. Tuning and levels are below the playing surface. Click **EDIT WAVES**, **EDIT PARTIALS**, **EDIT VOICES**, **EXCITATION AUDIO**, **AUDIO / CAPTURE** or **LOAD / RECORD** when the selected method needs material editing.
 
-The automated checks cover controller behavior, routing, geometry and numerical DSP. This release has not been opened or auditioned in native Max in the build environment; native compilation, font rendering, CPU use and listening remain to be checked on the target installation. See [TESTING.md](TESTING.md) for the exact scope and commands.
+Version 0.6.2 passed **25 native Max checks**, including editing, playback intent, Undo/Redo and fresh audio-file restoration. **25 of 26 offline suites passed**; macOS blocked the UBSan runtime before the remaining DSP stress suite could run. The native fixture captured guarded output with its speaker route muted. Listening quality, third-party model audio, complete visual quality, real-time CPU stability and ES-8 hardware behavior remain outside that evidence. See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [TESTING.md](TESTING.md) for the reports and scope.
 
 ## Check pitch and output level
 
@@ -140,21 +136,27 @@ Audio/excitation selectors on AUDIO / SPECTRA are session routing settings and s
 
 ## Edit waves and partials
 
-Click **EDIT WAVES** for the desired Wavetable source, or **EDIT PARTIALS / EDIT VOICES** for Additive or Ensemble. The editor opens on **TABLES / BANKS** with that A/B side already selected. Choose a frame. Draw in the 128-point editor and press **APPLY DRAW**. Drawing is applied explicitly, not continuously during the drag. Imported cycles retain 2048-sample storage; the drawing display is a reduced editable view.
+Click **EDIT WAVES** for an Expanded Wavetable source, or **EDIT PARTIALS / EDIT VOICES** for Additive or Ensemble. The editor opens on **TABLES / BANKS** with that A/B side selected. Plaits' Wavetable model uses its own built-in banks; these editors belong to Expanded.
+
+Choose a frame and draw in the 128-point editor. **APPLY** commits the draft and retains the previous playing/stopped state after rebuilding. **APPLY & LISTEN** commits and starts the current mix after success. Playback pauses during buffer replacement. The nearby **PLAY / STOP** control and **PANIC** remain authoritative; stopping during an update prevents a later callback from restarting playback. Apply & Listen does not solo the edited oscillator or move the scan to the edited frame.
+
+The context line distinguishes the frame being edited from the audible Position or grid scan, including motion and an inactive engine/method. Editing frame 3 does not itself select frame 3 for playback. Imported cycles retain 2048-sample storage; the drawing display is a reduced editable view.
+
+Waveform drafts stay with each A/B frame; partial drafts stay with each A/B row. Navigation, unrelated commits and host material restores retain them. **REVERT** discards only the selected draft. Drafts and both histories last while this instrument instance remains open. **SAVE SOUND** stores applied material, so apply a draft before saving it.
 
 **IMPORT TABLE** accepts WAV/AIFF audio with explicit samples-per-frame (16–16384) and frame-count (1–32) settings. The file must have exactly that shape; unrelated proprietary wavetable container formats are not guessed. Cycles are periodically resampled, DC removed and normalized. The frame arrows reorder adjacent frames. Increasing Frames in bank copies the final existing frame.
 
-Wave generation offers original Fourier, Walsh and Daubechies D4 methods. **GENERATE FRAME** replaces the selected frame; **GENERATE BANK** fills the current bank with variations. These are original mathematical generators, not copied manufacturer banks.
+Wave generation offers original Fourier, Walsh and Daubechies D4 methods. **REPLACE FRAME** generates the selected frame; **REPLACE BANK** fills the current bank with variations. These are original mathematical generators, not copied manufacturer banks.
 
 To extract a cycle from loaded/recorded audio, set its start and cycle length in milliseconds, then **CAPTURE FRAME**. This is explicit periodic extraction, not automatic cycle detection. At 110 Hz, one cycle is approximately 9.091 ms.
 
-The partial editor controls frequency ratio, amplitude, phase in cycles and pan for 32 entries. Additive uses up to 32 entries; Ensemble uses the first eight. **APPLY PARTIAL** commits the edited row. **HARMONIC BANK** restores the harmonic default organization. There are no independent per-partial envelopes or MIDI voice allocator in this release.
+The partial editor controls frequency ratio, amplitude, phase in cycles and pan for 32 entries. Additive uses up to 32 entries; Ensemble uses the first eight. Its **APPLY** and **APPLY & LISTEN** buttons commit the selected row. **RESET HARMONIC BANK** restores the harmonic default organization. There are no independent per-partial envelopes or MIDI voice allocator in this release.
 
-Material changes mute PLAY before a buffer is replaced. Wait for readiness, then press PLAY. This avoids listening through a half-written table. Ordinary sound-knob changes use the normal parameter and method-transition behavior.
+Material **UNDO / REDO** restores up to 16 successful committed material changes, including banks, source audio and stored spectra. Failed or canceled work does not create an entry. This history is separate from **UNDO SOUND / REDO**, which retains up to 32 numeric sound changes and groups repeated changes to one control until a 250 ms pause. Factory/file/scene recalls establish a new sound-history baseline. Neither history saves a playback command; Stop and PANIC still win.
 
 ## Load, record and analyze audio
 
-Click **LOAD / RECORD** under Granular, **AUDIO / CAPTURE** under Spectral, or **EXCITATION AUDIO** under Scanned. **AUDIO / SPECTRA** opens with that side identified. It has separate A/B source displays, file loading, recording, and analysis/excitation selection. One-second original factory sources are included through initialization: A at 110 Hz and B at 220 Hz. They make the spectral and granular starting sounds usable before importing audio.
+Click **LOAD / RECORD** under Granular, **AUDIO / CAPTURE** under Spectral, or **EXCITATION AUDIO** under Scanned. **AUDIO / SPECTRA** opens with that side identified. **LOAD AUDIO** retains the prior playback state after a successful load; **LOAD & LISTEN** explicitly starts the current mix after success. Recording and **STOP REC** leave playback stopped after the take. One-second original factory sources are included through initialization: A at 110 Hz and B at 220 Hz.
 
 Loaded WAV/AIFF material is capped at ten seconds and the first two channels are averaged to mono. Its sample-rate metadata is preserved. Recording is explicit and uses isolated staging buffers, leaving the current source intact until recording finishes. Choose Input 1 or Input 2 and press RECORD; STOP commits the measured recorded length. A changed sample rate cancels the take and retains the prior source. PANIC in either window cancels pending or active recordings and keeps the previous source.
 
@@ -165,7 +167,7 @@ For spectral capture:
 1. Select **Spectral** on the desired main oscillator card.
 2. Click **AUDIO / CAPTURE**, then choose loaded audio or a live input on AUDIO / SPECTRA.
 3. Set **Analysis Hz** to the audio source's root; A's factory source is 110 Hz, B's 220 Hz.
-4. Use **Live analysis**, allow the response to settle, select a store slot and press **CAPTURE SPECTRUM**.
+4. Use **Live analysis**, allow the response to settle, select a store slot and press **CAPTURE SPECTRUM**. Keep Max audio running until capture completes.
 5. Choose **Stored spectra** and move Spectrum frame to interpolate saved amplitudes.
 
 This is harmonic amplitude analysis with an explicit analysis frequency. It does not perform arbitrary FFT partial tracking, automatic input-pitch detection or preservation of incoming phase. The played note controls resynthesis independently of the analysis tuning.
@@ -174,7 +176,7 @@ For granular playback, **Source root MIDI** is the keyboard note that reproduces
 
 ## Starting sounds
 
-All 18 starting sounds remain. The Expanded starting sounds are:
+All 18 factory presets start in **Drone**. You can select Keys or Pulse afterward; loaded user sounds retain their saved mode. The Expanded starting sounds are:
 
 11. Editable wavetable + sine
 12. Additive spectrum
@@ -185,15 +187,17 @@ All 18 starting sounds remain. The Expanded starting sounds are:
 17. Spectral capture
 18. Recorded grains
 
-These are useful parameter starting points and have not been auditioned in native Max here. Factory selection sets controls while retaining your current editable material. It does not silently overwrite your imported waves or recordings.
+These presets are parameter starting points; their listening quality has not been assessed. Factory selection sets controls while retaining your current editable material. It does not silently overwrite your imported waves or recordings.
 
 ## Save sounds and scenes
 
 **SAVE SOUND** uses format `dual-oscillator/3`, storing 196 sound parameters plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Source audio is written as 32-bit float WAV files beside the preset. Keep the JSON and its WAV sidecars together when moving a sound.
 
+Only applied material is saved or captured into scenes. Unfinished editor drafts remain in the open instance; draft and Undo/Redo histories are not part of the sound file.
+
 Versions 1 and 2 import into the expanded format, retaining their original parameter meanings and filling new defaults. Hardware calibration and input-routing choices remain separate from sound presets. SAVE SOUND does not save PLAY, master volume or monitoring choices.
 
-Scene morphing interpolates numeric controls with appropriate logarithmic scaling where specified. Discrete methods switch at the midpoint. If the two scenes use different waveform/audio materials, the material replacement is also a midpoint operation and mutes PLAY until it finishes; it is not a seamless crossfade between different recorded assets. The numeric state only commits after its corresponding material restore succeeds. Invalid or missing source files are reported.
+Scene morphing interpolates numeric controls with appropriate logarithmic scaling where specified. Discrete methods switch at the midpoint. When scene materials differ, their midpoint replacement stops playback and leaves it stopped; press Play after completion. Host material restores, initialization and recording do not inherit an editor's Apply & Listen request. The numeric state commits only after its corresponding material restore succeeds. Invalid or missing source files are reported.
 
 ## Verification and source
 

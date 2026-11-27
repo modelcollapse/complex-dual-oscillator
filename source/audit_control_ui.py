@@ -108,14 +108,25 @@ def audit(root: Path):
         actual = digest((root/name).read_bytes())
         assert actual == expected_hash, f'Unchanged baseline asset differs: {name}'
         checked[name] = actual
-    # Project v0.4 back to the complete v0.2 sound contract. The new engine and
-    # controls are intentional additions; every original meaning must survive.
+    # Factory recall now explicitly selects Drone. Preserve the frozen legacy
+    # comparison for every other field by projecting only this approved change
+    # and the fifth factory's corresponding label back to the original values.
+    assert len(spec['factories']) == 18
+    assert all(factory['values']['mode'] == 0 for factory in spec['factories']), \
+        'Every factory must explicitly recall Drone'
+    assert spec['factories'][4]['name'] == '05  FM envelope'
+    # Project v0.4 additions back to the original v0.2 sound contract.
     original_keys=spec['v2_parameters']
     sound_state = {name: spec[name] for name in SOUND_FIELDS}
     sound_state['schema']={key:spec['schema'][key] for key in original_keys}
     sound_state['schema']['engine']=[0,1,1]
     sound_state['defaults']={key:spec['defaults'][key] for key in original_keys}
-    sound_state['factories']=spec['factories'][:10]
+    sound_state['factories']=json.loads(json.dumps(spec['factories'][:10]))
+    for factory in sound_state['factories']:
+        factory['values'].pop('mode')
+    sound_state['factories'][4]['name']='05  Keys — FM envelope'
+    for index, mode in [(4,1),(7,2),(9,2)]:
+        sound_state['factories'][index]['values']['mode']=mode
     sound_state['log_parameters']=[key for key in spec['log_parameters'] if key in original_keys]
     state_hash = digest(json.dumps(sound_state, sort_keys=True, separators=(',', ':')).encode())
     assert state_hash == V020_SOUND_STATE_HASH, 'Original sound parameter meanings/defaults/factories changed'
@@ -127,7 +138,7 @@ def audit(root: Path):
 
     return {
         'status': 'passed',
-        'scope': 'Serialized UI context, original model metadata, shared placement, retained v0.2 sound contract and unchanged legacy assets/dependencies.',
+        'scope': 'Serialized UI context, original model metadata, shared placement, factory Drone recall and the retained v0.2 sound contract outside that intentional mode/label change; unchanged legacy assets/dependencies.',
         'native_max_executed': False,
         'native_presentation_rendered': False,
         'direct_context_callbacks': callbacks,
@@ -138,6 +149,8 @@ def audit(root: Path):
         'shared_control_regions': shared_controls,
         'unchanged_from_v020': checked,
         'sound_schema_defaults_factories_hash': state_hash,
+        'factory_recall_mode': 'Drone',
+        'factory_modes_checked': len(spec['factories']),
         'dependency_hashes_verified': len(dependencies),
         'runtime_verification': 'See source/controller_validation.json for mocked context transitions and preservation of parameter values.',
         'remaining_boundary': 'Native text rendering, disabled appearance, tooltip presentation, and actual Max execution remain unverified.',

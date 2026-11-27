@@ -129,7 +129,7 @@ def write_schema():
     (ROOT/'source/expanded_schema.json').write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
     return obj
 
-FUNCTIONS=r'''// Original dual-source engine, v0.6.1.
+FUNCTIONS=r'''// Original dual-source engine, v0.4.
 // Sources are independently selected. All mutual feedback is one sample old.
 // Runs at the host sample rate. External audio buffers retain their own rate.
 ec_phase(x) {
@@ -142,30 +142,29 @@ ec_safe(x, bound) {
     if (x == x && abs(x) <= bound) { result = x; }
     return result;
 }
+// Branch-free oscillator helpers: every shape is computed, then selected.
 ec_blep(p, d) {
-    // Straight-line helper temporaries avoid conditional helper state joins.
-    blepWidth = max(0.0000001, d);
-    blepLeft = p / blepWidth;
-    blepRight = (p - 1) / blepWidth;
-    blepLeftValue = 2*blepLeft-blepLeft*blepLeft-1;
-    blepRightValue = blepRight*blepRight+2*blepRight+1;
-    return p < blepWidth ? blepLeftValue : (p > 1-blepWidth ? blepRightValue : 0);
+    bw = max(0.0000001, d);
+    tl = p / bw;
+    th = (p - 1) / bw;
+    lo = p < bw;
+    hi = (p > 1 - bw) * (1 - lo);
+    return lo * (2*tl - tl*tl - 1) + hi * (th*th + 2*th + 1);
 }
 ec_blamp(p,d) {
-    blampWidth = max(0.0000001, d);
-    blampLeft = 1-p/blampWidth;
-    blampRight = 1+(p-1)/blampWidth;
-    blampLeftValue = blampWidth*blampLeft*blampLeft*blampLeft/3;
-    blampRightValue = blampWidth*blampRight*blampRight*blampRight/3;
-    return p < blampWidth ? blampLeftValue : (p > 1-blampWidth ? blampRightValue : 0);
+    bw = max(0.0000001, d);
+    tl = 1 - p / bw;
+    th = 1 + (p - 1) / bw;
+    lo = p < bw;
+    hi = (p > 1 - bw) * (1 - lo);
+    return bw * (lo*tl*tl*tl + hi*th*th*th) / 3;
 }
 ec_classic(p,d,pw,wave) {
-    result=sin(6.283185307179586*p);
-    if (wave==1) {
-        result=1-4*abs(p-.5)+4*(ec_blamp(p,d)-ec_blamp(ec_phase(p-.5),d));
-    } else if (wave==2) { result=2*p-1-ec_blep(p,d); }
-    else if (wave==3) { result=(p<pw ? 1 : -1)+ec_blep(p,d)-ec_blep(ec_phase(p-pw),d); }
-    return result;
+    sv = sin(6.283185307179586*p);
+    tv = 1-4*abs(p-.5)+4*(ec_blamp(p,d)-ec_blamp(ec_phase(p-.5),d));
+    sw = 2*p-1-ec_blep(p,d);
+    pv = (p < pw ? 1 : -1)+ec_blep(p,d)-ec_blep(ec_phase(p-pw),d);
+    return wave==1 ? tv : (wave==2 ? sw : (wave==3 ? pv : sv));
 }
 ec_fold(x,amount,bias) {
     driven=(x+bias)*(1+2*amount);
@@ -182,7 +181,7 @@ wtPos{S}=clamp(sx_{s}_position+positionMod{S},0,1)*(wtCount{S}-1);
 wtX{S}=clamp(sx_{s}_column+columnMod{S},0,1)*7;
 wtY{S}=clamp(sx_{s}_row+positionMod{S},0,1)*3;
 wtBlend{S}=floor(clamp(x_{s}_interp,0,1)+.5);
-// Both navigation branches assign these values; subsequent readers share them.
+// Both navigation branches update variables owned by this outer scope.
 wtF00{S}=0; wtF10{S}=0; wtF01{S}=0; wtF11{S}=0; wtFX{S}=0; wtFY{S}=0;
 if (x_{s}_navigation < .5) {{
     wtF00{S}=floor(wtPos{S}); wtF10{S}=min(wtCount{S}-1,wtF00{S}+1);
@@ -265,7 +264,7 @@ def phase_distortion(side):
     S=side.upper();s=side.lower()
     return f'''pdBend{S}=clamp(sx_{s}_pd_bend+shapeMod{S},-.95,.95);
 pdBreak{S}=.5+.49*pdBend{S};
-pdPhase{S}=read{S}<pdBreak{S} ? .5*read{S}/pdBreak{S} : .5+.5*(read{S}-pdBreak{S})/(1-pdBreak{S});
+pdPhase{S}=read{S} < pdBreak{S} ? .5*read{S}/pdBreak{S} : .5+.5*(read{S}-pdBreak{S})/(1-pdBreak{S});
 if (x_{s}_pd_shape>=.5 && x_{s}_pd_shape<1.5) {{
     pdPhase{S}=read{S}+pdBend{S}*sin(6.283185307179586*read{S})/6.283185307179586;
 }}
@@ -471,7 +470,7 @@ h_lastL=preL;h_lastR=preR;h_dcL=ec_safe(dcL,1000);h_dcR=ec_safe(dcR,1000);
 def build(spec):
     from patch_build import Patch
     src=code(spec)
-    (ROOT/'expanded_core.genexpr').write_text(src)
+    (ROOT/'expanded_core_v061.genexpr').write_text(src)
     p=Patch()
     ins=[p.obj('in '+str(i+1),ins=0,types=[''],rect=[20+i*110,20,70,22]) for i in range(6)]
     cb=p.box('codebox',[20,80,960,560],ins=6,outs=6,types=['']*6,code=src,fontname='Menlo',fontsize=11)
@@ -480,9 +479,9 @@ def build(spec):
     for i,o in enumerate(outs):p.wire(cb,o,so=i)
     patch={'patcher':{'fileversion':1,'appversion':{'major':8,'minor':6,'revision':5,'architecture':'x64','modernui':1},
                       'classnamespace':'dsp.gen','rect':[0,0,1020,740],'boxes':p.boxes,'lines':p.lines}}
-    (ROOT/'expanded_core.gendsp').write_text(json.dumps(patch,indent=2)+'\n')
+    (ROOT/'expanded_core_v061.gendsp').write_text(json.dumps(patch,indent=2)+'\n')
 
 if __name__=='__main__':
     result=write_schema();build(result)
     print(json.dumps({'parameters':len(result['schema']),'runtime':len(result['runtime_parameters']),
-                      'source':str(ROOT/'expanded_core.genexpr')}))
+                      'source':str(ROOT/'expanded_core_v061.genexpr')}))

@@ -1,21 +1,17 @@
 {
-  "status": "passed",
-  "version": "0.6.1",
+  "status": "environment-blocked",
+  "version": "0.6.2",
   "scope": "Offline numerical references, deterministic Max API mocks and serialized graph audits.",
   "native_max_executed": false,
   "native_externals_executed": false,
   "hardware_tested": false,
   "realtime_cpu_tested": false,
-  "native_validation": {
-    "0.6.0": "User reported startup failures in Max; see NATIVE_CHECKS.md.",
-    "0.6.1": "Compatibility fixes require a fresh native Max run."
-  },
   "python_version": "3.12.14",
   "numpy_version": "2.3.5",
   "source_sha256": {
     ".github/workflows/verify.yml": "46493bb2431197cc9c86ffab8aa9ad56d5937b41f8643c4362209debc8ffb714",
-    "Complex_Dual_Oscillator.maxpat": "fbe47c6fab1341fa908811ebeeb5a357dd0923d8acacd44aa0e5ad250a053fcd",
-    "Expanded_Oscillators.maxpat": "ab5f3c5864910ddb82d3f239aed5dc22d67c507263a782d26f5c5b867f8cb388",
+    "Complex_Dual_Oscillator.maxpat": "9b1d60b2f45e598dd1a0bca9161a13ac40a2456cf0708527394777748dab3b45",
+    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
     "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
     "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
@@ -24,91 +20,85 @@
     "coupled_core.gendsp": "d94e385c11cd05a8608d8c4b8afc06e00f684f0acfa37fab45eac934620946a3",
     "coupled_core.genexpr": "016003247262861c39cd2d5e62fc2a8cbf2b57ce353270555b5402f79fabf48a",
     "dependency_manifest.json": "6c1d8473b4af83ddf36e5a97bf046bf22f975be1516519998344c8f8ee39859a",
-    "expanded_core.gendsp": "25e338d09c554aed0723aafd6407e9afa02c0e6a47c3aac24bea4e930e1fc113",
-    "expanded_core.genexpr": "ee561d4ab43a83a0b21fdf0ff1a58bd2ea493d9a5a7307b68ea5b6804f23b79a",
-    "expanded_ui.js": "dcdf81358e855a62dab88ee5cfc3bb738fc9a21fba5801e4f787a113c828cacb",
+    "expanded_core_v061.gendsp": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350",
+    "expanded_core_v061.genexpr": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c",
+    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
     "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
-    "instrument_spec.json": "c101c64c5ec0e4590db52c92d2c68ea8809a0974047297b83df516e65fc3593c",
+    "instrument_spec.json": "92e25399fd6c18d91f1cb4dc6e85dee0600aee4b3801f0516821bdef795d8094",
     "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
     "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
     "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
     "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
-    "oscillator_materials.js": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
-    "oscillator_presets.js": "6e5616b6d3f7a979928ec9ef0f8603ee6507bee376075bde7150f5ce1ca0f72d",
-    "parameter_schema.json": "f38a831d6939e93d3b9dbb36f1f7bcb7b2a7b8626f53e34bcfad81326f67b85f",
+    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
+    "parameter_schema.json": "7bde98382169e52c2682febba5744b6f2605276f2bde6c2a87353b483b5b5060",
     "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
     "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
     "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
     "requirements-test.txt": "99f43573522565d7c480efd1f954892948033915df6a4e685327e995d3396eb6",
-    "source/BUILD_CONTRACT.md": "dd3f1e8e585351b0b078dca2293430ae21184133d19bbbdbc43ca2b63cb0380c",
-    "source/audit_control_ui.py": "0604d8817857fb54ec96633234a8f7727ad56f056cd2ac1a4cb827eb27c0aaf8",
-    "source/audit_expanded_host.py": "66979504a16325883aebf4165a7dbddb5878dc6c73f7e8b369c0a7da757f737d",
-    "source/audit_flux_host.py": "9ce0de1c0125fbbf85596950316576f077baf1043e644268f0351bdfff4d2ad0",
-    "source/audit_host.py": "acab010f1c95129126efef97e7994c4d1b17e517a5a5011222554ae299056a7f",
-    "source/build_controller.py": "088da76688cfbb3ab173d37fd5ddcb4bb90a25107b400e75c893f76f87fc2cbf",
+    "source/BUILD_CONTRACT.md": "f4ac8e23337e8bacbf813f2f45eab845877bc13d7d871a953ea4daf75166135f",
+    "source/audit_control_ui.py": "0b0f5edefc94b7df0ecde6a6f77345cf7e85ff3974b6fbefb1ece8b5944648bf",
+    "source/audit_expanded_host.py": "25ffea43ecf7669f178077761f0dc3f2023da1c6936fbcc0ad4568e1a23a286e",
+    "source/audit_flux_host.py": "cbd8b868578d55dedb8eff41971762372ada8699bc16916358cc8f9fc750dc40",
+    "source/audit_host.py": "63e61073836f16ac9950c69c78e2c7d2aca17dc6288e0a90c3be1c1fef7005bb",
+    "source/build_controller.py": "2493fdd4821d18b705cfd5852e0766db182acc66ac412716d34166f494813cfc",
     "source/build_core.py": "bec3bbd8aabac9490da02cb6d6dba0341f5b28f3a08911b039ebe42c747facbf",
-    "source/build_expanded_core.py": "279fb0b3c526b6267057ad3fc1a7f98eb94a9f0a198df4c50abaafac87c5d655",
-    "source/build_expanded_host.py": "475653b49fdd2fca61fa6cad8fb9ced49943b7808d0e2fed36d69deef802a257",
+    "source/build_expanded_core.py": "c51ac7651cb882042441b9893b1b3df19ef0e307a71676bb5cf30dc71afbaf39",
+    "source/build_expanded_host.py": "ec75292469546cfee7bf7c1c458f020f09c536c3631887946dacd729b5b3722f",
     "source/build_expanded_performance.py": "5909a35171f5e1a8a5870af6d6a70100a7dbc25cdc3d4777368a1d56419c45dd",
     "source/build_flux.py": "d47009b1601851aa86ccecc67d5e7a06a0180a3a813fc5807b4c1a49f151964b",
     "source/build_flux_controller.py": "0c799b8de70af86b10ce3903a7dba3ddb24af25b36e642e3f084110d17e16853",
-    "source/build_instrument.py": "74370d987c500578895ebf48b66832494932942a5362fb7e475a8a7f8a7c0897",
-    "source/build_materials.py": "79a4d3cda6d3783bef66384728c31b0590f29a022e9e06680fb15130463df3b7",
+    "source/build_instrument.py": "ef89190eab00847e5fda8bcd2eabae1db3e8813bc2ea9fd78424aa688a9db15d",
+    "source/build_materials.py": "3decebc620b791a704631681e29ccd037aea126016d79fdedb91f6749e7895df",
     "source/build_monitor.py": "f2f5d6e179befa53bfff3e20f2e88368045a2c0a3901a85f3a748dd2613600b4",
-    "source/controller_body.js": "9459e923d2127844ec36582f8291d0f80344744878ab4e398b64b3ee4669e50c",
+    "source/controller_body.js": "a2054f7b8ca91ff253ccbc55203abfd60af76ed53074d4e25d036b08aa52e45f",
     "source/core_parameter_contract.json": "6dae82207d0642a0252efe8e00edd2bc8b3d5dffcdefd6989d46d1e1819d1b47",
     "source/dsp_reference.py": "833b0e2f4d9823ac788f3d6dc79cd1d547d975abe997f664d832bfbf7a1e25ce",
-    "source/expanded_sample_parts.py": "41138d433a9f820ff2c2a35eed64a744a84faad380f70cb563047968149d20cd",
+    "source/expanded_sample_parts.py": "afe9241a681b491e1c70c1c00df90bf7061eb156239739178fa208e68bc8d6f2",
     "source/expanded_schema.json": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
-    "source/expanded_ui_body.js": "2d28401c48e5b203734d348124cb018b448ab7ea15fb5db52deb42a3c5fc0cd6",
+    "source/expanded_ui_body.js": "bf59de7122a31d209f829c39fab296d5ae12928519f31937480025a0c43bb453",
     "source/flux_contract.json": "ce62a567aaa0180049ecd61b3936cfa12e91ec442973f4b7a81877afa2aa2375",
     "source/flux_controller_body.js": "965a3356ac80f53035424d88a2e70830685312a373eea9416f01ba12ffe86a4b",
     "source/flux_dsp_contract.json": "dd7d2d1e9d8febe980e2ce08ec70e5dcc62570b8da5b8c65b84dc80a5392cca7",
     "source/flux_dsp_reference.py": "b4dad5a118c4c2ce8231a590f61a0c26062ef361dfe66eacce65ef0b51aa85ea",
     "source/legacy_spec.json": "7666a8c3f0e1ce0084fcde75b25589b7fb1070720f6b3def9f296d7b2286bcaf",
-    "source/materials_body.js": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
+    "source/materials_body.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
     "source/monitor_strip_body.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
-    "source/package_release.py": "04dfc5d1acf82890b381fcfd46c0ed8ecb08d2e8525a3a67d3d2c249554eeeb2",
+    "source/package_release.py": "d318f7e001ddd6bf4fdfb2d7c6ae72139c13c0bc5157b14a9735ec5c75a1ec23",
     "source/patch_build.py": "a33879f390a04ed7dc0d964325ec795cd3ab2743456b0e381ebc24e3e6f2c6d3",
     "source/performance_ui_body.js": "b5db933211e501c7a70d8d0864a31f204d8111a311433f4e2306682da78781c3",
     "source/plaits_models.json": "73042a3346e5ad0856eab92dcafe1221a609d7ebaf3f4447b7e23634b537bd28",
-    "source/render_audio_examples.py": "837e8f2fc0cbf871361ba0a2172a01e0a477b31df5e70f6ec3e46e3646692bfc",
-    "source/render_layout_preview.py": "4865d2ab0cc7252cd8c8ea2cfdd38000036d357586aa45549001372906f4e647",
-    "source/stress_controller.cjs": "ed3ff7568b5bed5886a389d514c34b8f1cda695f4a19a905b30224fcc5403359",
-    "source/stress_dsp.py": "13ad702688ee8fc6fd3fef580bd60e571fbfd9d86d378028f73679c257d5a4e9",
-    "source/stress_materials.cjs": "5d8684efeaddf3fa8d1aaa611b3d8ec34bc2345c1b5cce67d18e52a5aba9fa98",
-    "source/validate_controller.cjs": "eb24a01705c3770acda741e208900e2b7da898b1dddbfb78135f7139b10cc92b",
+    "source/render_audio_examples.py": "3a98f76ff7140ca589d4eaab8befee6dd8942519953a0c612767a747fea107ee",
+    "source/render_layout_preview.py": "5298c05e9562b3b9a53baa1849c0917afa6dcd2da0411283b1b30aa3c0a12556",
+    "source/stress_controller.cjs": "6884b3dd768ca8926481f2c553520b3054e6a6fc15668efb7aaf360e675eb906",
+    "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa",
+    "source/stress_materials.cjs": "0310490e4aea062cf1177851da469394f7ae867ab907d429f7d590a4069a1f6c",
+    "source/validate_controller.cjs": "b7e804b293027a8e30d3ef035d9762469ef601951799bb0cc4883ca2ba734687",
     "source/validate_flux_controller.cjs": "5662aefe4c44e38b6c5b2b5c301a9aef2326bce4e9d081c904ee12a668cf4089",
-    "source/verify_all.py": "4c7770779a85bbee7512bad41d395b81168ef5dab2302c7caed377995904b011",
+    "source/verify_all.py": "046a680ad2f3c8d0567b9d3fef6af262e1be4cef1e211bcf1bc4fb2904b46e39",
     "source/verify_core_cv.py": "d5754f0b3e4c6f64287aa237a3434804cafc0948247b5cee6d6796b6f0307cd5",
     "source/verify_dsp.py": "0711232ab23e0a4f3c78b0aa0ffd6824ffca1bb2ad14ac0fd5d54ac09a87062d",
-    "source/verify_expanded_dsp.py": "bc5b0f8878fe24ae8257eddebdc7934f8da34cbef370ed52f998fd15ad6e383f",
-    "source/verify_expanded_ui.cjs": "17e3bba8d71ad6e5aeac36a1388ee79f465891b61f5645d7220285a68548f6e0",
+    "source/verify_expanded_dsp.py": "e7432a54e03547e57702e04a0c99e5c271fab0aa97d79c1c9f176b9f3f5f0911",
+    "source/verify_expanded_ui.cjs": "70c116b20911d0795c69c03cd074b8eac62e96d00a640d877b5ddb10c5dc949b",
     "source/verify_flux_dsp.py": "38ed6ff67bde453612d02a1aa06fb9f383d739702ecde1d606c1a57dcf5f0796",
-    "source/verify_gen_scopes.py": "1cdd28ce05def00680df5d2e87e6f422e637f4f840eb159541e5aeb33ceddee0",
-    "source/verify_materials.cjs": "ee38354970f4db15206962f4aa01a175d6461da7d7ca0202dc1c078416753d7d",
+    "source/verify_gen_lexing.py": "373d38e391ff5d9cfa3b8da4e6f052fcd2f3744fa2bd98c423c003d0b8cc295a",
+    "source/verify_material_ux.cjs": "6eb69a2026945ea26a9bd700f3ba9b11ff66b549a2163b320c99721155a73671",
+    "source/verify_materials.cjs": "db8c511ecb4279a719e748a3ca335648d28fd53de77d7c0976b47d2ebf859053",
+    "source/verify_materials_messages.cjs": "8e8dad86dd88a7aee8492d5b92a21fba01a86511b071390d74661f0441a0148d",
     "source/verify_monitor.cjs": "52fdb9422348b2e018e46c647a9638ba5e0d972d60316cba9d0dd583a1cce9ab",
     "source/verify_monitor_strip.cjs": "316a17db4f65de6553855ab3ad43ff5e9358e44a6fbf80c625da37a5d9176927",
     "source/verify_performance_ui.cjs": "9945c47b84b9c2715f6795ad4ba82a5a1a7c66418dbe5e2f915cdba10a3260ee",
     "source/verify_recording_counter.py": "9afb83f5ed4c3dd8c8b4a741dc7f5eeaed5ea21931e8a942b38006133dc4c19d",
     "source/verify_sample_spectral.py": "076874bedc1ab52738976c473e3ad216ef9e488ccee92e6e574ca19fa65089a7",
+    "source/verify_sound_history.cjs": "9b2ebf8c02123e4d17b9dfc3d48e2785d66b7e0f66a65c9c756a16f9243d7431",
+    "source/verify_transport_ux.cjs": "af9e43f70f8ed7066cb0f9bb50c3510acac7b0ea2e88f7d12d2f39694c3e2047",
     "source/verify_trigger.py": "d3184fa6530792f48bfc3a5ebd864a7cb33db932a6c8487ea7599a06a5391247"
   },
   "suites": [
-    {
-      "name": "Gen lexical scope",
-      "command": [
-        "python3",
-        "source/verify_gen_scopes.py"
-      ],
-      "exit_code": 0,
-      "seconds": 0.106,
-      "status": "passed"
-    },
     {
       "name": "coupled DSP",
       "command": [
@@ -116,7 +106,7 @@
         "source/verify_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 1.168,
+      "seconds": 0.963,
       "status": "passed"
     },
     {
@@ -128,7 +118,7 @@
         "verification_core_cv.json"
       ],
       "exit_code": 0,
-      "seconds": 0.802,
+      "seconds": 0.567,
       "status": "passed"
     },
     {
@@ -138,7 +128,7 @@
         "source/verify_flux_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 0.219,
+      "seconds": 0.151,
       "status": "passed"
     },
     {
@@ -148,7 +138,17 @@
         "source/verify_trigger.py"
       ],
       "exit_code": 0,
-      "seconds": 0.17,
+      "seconds": 0.09,
+      "status": "passed"
+    },
+    {
+      "name": "Gen lexical safety",
+      "command": [
+        "python3",
+        "source/verify_gen_lexing.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.032,
       "status": "passed"
     },
     {
@@ -158,7 +158,7 @@
         "source/verify_expanded_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 3.895,
+      "seconds": 2.059,
       "status": "passed"
     },
     {
@@ -168,7 +168,7 @@
         "source/verify_sample_spectral.py"
       ],
       "exit_code": 0,
-      "seconds": 1.225,
+      "seconds": 0.243,
       "status": "passed"
     },
     {
@@ -178,7 +178,7 @@
         "source/verify_recording_counter.py"
       ],
       "exit_code": 0,
-      "seconds": 0.115,
+      "seconds": 0.075,
       "status": "passed"
     },
     {
@@ -188,7 +188,7 @@
         "source/validate_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 1.007,
+      "seconds": 1.89,
       "status": "passed"
     },
     {
@@ -198,7 +198,7 @@
         "source/validate_flux_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.125,
+      "seconds": 0.123,
       "status": "passed"
     },
     {
@@ -208,7 +208,47 @@
         "source/verify_materials.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.971,
+      "seconds": 0.774,
+      "status": "passed"
+    },
+    {
+      "name": "materials message selectors",
+      "command": [
+        "node",
+        "source/verify_materials_messages.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.085,
+      "status": "passed"
+    },
+    {
+      "name": "material drafts and history",
+      "command": [
+        "node",
+        "source/verify_material_ux.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 8.379,
+      "status": "passed"
+    },
+    {
+      "name": "transaction playback",
+      "command": [
+        "node",
+        "source/verify_transport_ux.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.711,
+      "status": "passed"
+    },
+    {
+      "name": "sound history",
+      "command": [
+        "node",
+        "source/verify_sound_history.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.178,
       "status": "passed"
     },
     {
@@ -218,7 +258,7 @@
         "source/verify_expanded_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.12,
+      "seconds": 0.116,
       "status": "passed"
     },
     {
@@ -228,7 +268,7 @@
         "source/verify_performance_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.171,
+      "seconds": 0.146,
       "status": "passed"
     },
     {
@@ -238,7 +278,7 @@
         "source/verify_monitor.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.063,
+      "seconds": 0.084,
       "status": "passed"
     },
     {
@@ -248,7 +288,7 @@
         "source/verify_monitor_strip.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.067,
+      "seconds": 0.085,
       "status": "passed"
     },
     {
@@ -260,7 +300,7 @@
         "verification_host.json"
       ],
       "exit_code": 0,
-      "seconds": 0.444,
+      "seconds": 0.075,
       "status": "passed"
     },
     {
@@ -272,7 +312,7 @@
         "verification_flux_host.json"
       ],
       "exit_code": 0,
-      "seconds": 0.117,
+      "seconds": 0.135,
       "status": "passed"
     },
     {
@@ -284,7 +324,7 @@
         "verification_control_ui.json"
       ],
       "exit_code": 0,
-      "seconds": 0.049,
+      "seconds": 0.044,
       "status": "passed"
     },
     {
@@ -294,7 +334,7 @@
         "source/audit_expanded_host.py"
       ],
       "exit_code": 0,
-      "seconds": 0.125,
+      "seconds": 0.14,
       "status": "passed"
     },
     {
@@ -303,9 +343,11 @@
         "python3",
         "source/stress_dsp.py"
       ],
-      "exit_code": 0,
-      "seconds": 61.886,
-      "status": "passed"
+      "exit_code": 1,
+      "seconds": 0.937,
+      "status": "environment-blocked",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"<workspace>/source/stress_dsp.py\", line 318, in <module>\n    main()\n  File \"<workspace>/source/stress_dsp.py\", line 89, in main\n    lib, compilation = instrumented_library()\n                       ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<workspace>/source/stress_dsp.py\", line 69, in instrumented_library\n    lib = ctypes.CDLL(str(shared))\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<python-runtime>/lib/python3.12/ctypes/__init__.py\", line 379, in __init__\n    self._handle = _dlopen(self._name, mode)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: dlopen(<temporary-directory>/dsp-stress/stress.so, 0x0006): Library not loaded: @rpath/libclang_rt.ubsan_osx_dynamic.dylib\n  Referenced from: <09396B63-BFAA-3703-9DEF-591961899F9F> <temporary-directory>/dsp-stress/stress.so\n  Reason: tried: '<python-runtime>/bin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (code signature in <5F8EB964-9B3F-3248-8422-205701F0C7F4> '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/bin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (code signature in <5F8EB964-9B3F-3248-8422-205701F0C7F4> '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/lib/libclang_rt.ubsan_osx_dynamic.dylib' (no such file), '<python-runtime>/lib/libclang_rt.ubsan_osx_dynamic.dylib' (no such file)\n",
+      "reason": "macOS refused to load the UBSan runtime before DSP stress cases could execute."
     },
     {
       "name": "controller stress",
@@ -314,7 +356,7 @@
         "source/stress_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 9.852,
+      "seconds": 8.01,
       "status": "passed"
     },
     {
@@ -324,7 +366,7 @@
         "source/stress_materials.cjs"
       ],
       "exit_code": 0,
-      "seconds": 15.383,
+      "seconds": 11.34,
       "status": "passed"
     }
   ],
@@ -332,6 +374,8 @@
     "third_party_files": 15,
     "patch_json_files": 15
   },
-  "elapsed_seconds": 98.159,
-  "suites_passed": 22
+  "elapsed_seconds": 37.478,
+  "suites_passed": 25,
+  "suites_blocked": 1,
+  "publication_note": "Absolute local workspace, Python-runtime and temporary paths were redacted. Results, the UBSan failure reason and all source hashes are unchanged."
 }

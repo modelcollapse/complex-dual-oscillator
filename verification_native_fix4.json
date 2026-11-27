@@ -1,0 +1,206 @@
+{
+  "status": "passed",
+  "date": "2026-11-27",
+  "max_version": "9.2.1 (b6a40ee953d)",
+  "scope": "Isolated native Max Gen engine compilation/audio capture and actual Materials refreshUI waveform display. Full instrument, third-party plugin execution, physical audio output and ES-8 hardware were not tested.",
+  "engine_source_sha256": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c",
+  "engine_patch_sha256": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350",
+  "materials_source_sha256": "fdf4a8cdbf609cd661f34b49948c41908cfc59a2d0e37f242a26cca9798d1358",
+  "host_patch_sha256": "0acd9b9d106400ae536cb678f8af3c636c3853a57a8931a35290708b7be7f9de",
+  "audio_test": {
+    "case_count": 18,
+    "passed": 18,
+    "method": "Each source separately at 220 Hz; valid wavetable mip pages, partials, sample and stored-spectrum buffers; captured 10000 native output samples per case. Speaker route multiplied by zero. DSP restored to off.",
+    "cases": [
+      {
+        "side": "a",
+        "mode": 0,
+        "peak": 0.2569527328014374,
+        "rms": 0.18151355154201107,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "a",
+        "mode": 1,
+        "peak": 0.2569524347782135,
+        "rms": 0.1817838664350564,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "a",
+        "mode": 2,
+        "peak": 0.18169300258159637,
+        "rms": 0.1285301165509305,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "a",
+        "mode": 3,
+        "peak": 0.2298247367143631,
+        "rms": 0.16252709697719744,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "a",
+        "mode": 4,
+        "peak": 0.256952702999115,
+        "rms": 0.18190272614199823,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "a",
+        "mode": 5,
+        "peak": 0.24851305782794952,
+        "rms": 0.12970190968587655,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "a",
+        "mode": 6,
+        "peak": 0.07314340770244598,
+        "rms": 0.020487386031027687,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "a",
+        "mode": 7,
+        "peak": 0.256952702999115,
+        "rms": 0.18178400940669245,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "a",
+        "mode": 8,
+        "peak": 0.21431295573711395,
+        "rms": 0.10144220931572251,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 0,
+        "peak": 0.19903501868247986,
+        "rms": 0.140829605179237,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 1,
+        "peak": 0.19903486967086792,
+        "rms": 0.14068656135409188,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 2,
+        "peak": 0.14073900878429413,
+        "rms": 0.09948358387209193,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 3,
+        "peak": 0.17802169919013977,
+        "rms": 0.12573179515354305,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 4,
+        "peak": 0.19903501868247986,
+        "rms": 0.14068667206052365,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 5,
+        "peak": 0.19249668717384338,
+        "rms": 0.10063104738105887,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 6,
+        "peak": 0.05733034759759903,
+        "rms": 0.016139723998045516,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 7,
+        "peak": 0.19903501868247986,
+        "rms": 0.14068667201116875,
+        "finite": true,
+        "passed": true
+      },
+      {
+        "side": "b",
+        "mode": 8,
+        "peak": 0.14837226271629333,
+        "rms": 0.05649797697597663,
+        "finite": true,
+        "passed": true
+      }
+    ]
+  },
+  "materials_test": {
+    "native": true,
+    "count": 128,
+    "max_error": 0,
+    "passed": true,
+    "method": "Actual corrected refreshUI() with a 2048-point sine wave and float multislider; all 128 values read back and compared."
+  },
+  "parser_reduction": [
+    {
+      "name": "compact",
+      "channel": 1,
+      "peak": 0.5
+    },
+    {
+      "name": "spaced",
+      "channel": 2,
+      "peak": 0.5
+    },
+    {
+      "name": "comparison",
+      "channel": 3,
+      "peak": 0
+    },
+    {
+      "name": "classic_original",
+      "channel": 4,
+      "peak": 0
+    },
+    {
+      "name": "classic_comparison_spaced",
+      "channel": 5,
+      "peak": 1
+    },
+    {
+      "name": "classic_long_names",
+      "channel": 6,
+      "peak": 1
+    },
+    {
+      "name": "classic_intermediate",
+      "channel": 7,
+      "peak": 1
+    }
+  ],
+  "third_party_bundles": "Bundled file contents preserved; codesign --verify --deep passed for both macOS bundles. Existing Downloads binaries have com.apple.quarantine attributes. Quarantine was not removed."
+}

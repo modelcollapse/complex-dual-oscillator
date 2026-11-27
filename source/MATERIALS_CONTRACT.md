@@ -1,18 +1,29 @@
-# Editable source materials — v0.4
+# Editable source materials — v0.6.2
 
 ## Host integration
 
-Object: `js oscillator_materials.js #1` in `Expanded_Oscillators.maxpat`. `#1` is the main patch's `#0` instance namespace. Call `init` after the named buffer objects exist. Initialization generates original factory waves cooperatively and leaves PLAY muted. Shared `Global` methods are installed synchronously when the script is loaded, before `init` runs.
+Object: `js oscillator_materials_v061.js #1` in `Expanded_Oscillators_v061.maxpat`. `#1` is the main patch's `#0` instance namespace. Call `init` after the named buffer objects exist. Initialization generates original factory waves cooperatively and leaves PLAY muted. Shared `Global` methods are installed synchronously when the script is loaded, before `init` runs.
 
 Initialization also generates one second of original harmonic audio per side at48kHz (A110Hz, B220Hz), with10ms edge fades. Spectral and granular sources therefore have material before the user loads a file. These arrays follow the same save-to-WAV-sidecar path as recordings; they are not recordings of hardware or native Max output.
 
-Outlets: 0 status string; 1 reserved; 2 messages `ready 0/1`, `record_begin side`, `record_cancel side`. Side is 0=A or 1=B. All table/source commits send `#parent-expanded-mute bang`, wait 60ms for the parent's fade, then set `x_ready 0` immediately before writing buffers. They set `x_ready 1` when all material writes finish. Staging file imports and recording set the busy flag but preserve current playable buffers until commit. No callback enables PLAY.
+Outlets: 0 status string; 1 reserved; 2 messages `ready 0/1`, `record_begin side`, `record_cancel side`, `history undoCount redoCount`, and `draft waveDirty partialDirty`. Side is 0=A or 1=B; dirty flags describe the selected editors. All playable-buffer commits wait 60 ms for the parent's fade, set `x_ready 0` before writes, and set `x_ready 1` after complete valid buffers. Imports and recording stage independently of the current playable buffers.
+
+Every table/source decode explicitly sets staging `sr` and `sizeinsamps` from validated container metadata, then sends a bounded positive-duration `read`. Native read/import can retain the original one-ms allocation, so automatic resizing is not assumed. Table reads allocate their exact declared frame shape; source reads allocate at most ten seconds/1,920,000 frames and at most two channels. Cache-miss restores allocate the saved source length. Completion rechecks the file header and exact staging allocation; sample rate is never inferred from a possibly rounded millisecond duration.
+
+### Parent transport authority
+
+Accepted operations send `#parent-material-transport material_begin token policy` before busy/mute or staging. The manager retains the same monotonically increasing UX token across asynchronous decoding and commit; this token is distinct from task generations and persists through JS reload in `g.ux_serial`. The parent captures actual prior PLAY and mutes output. The compatibility `#parent-expanded-mute bang` follows begin and must be handled as an internal mute, not a new user Stop.
+
+Policy `keep` retains the previous playing/stopped state after success. `listen` explicitly requests starting the current mix after success. `none` is used by initialization, host material restores and recording; it never resumes. Local mutations default to `keep`. The parent invalidates pending resume when the user issues Stop/PANIC or a newer conflicting transport intention.
+
+`material_success token` is emitted only after commit, `x_ready 1` and `busy(false)`. `material_failure token` ends accepted failures, cancellation, timeouts or deletion without starting playback. A native write or final-activation callback failure attempts to rebuild the preceding committed buffers and restores logical material/history, including the consumed draft; newer draft revisions remain intact. Rejected validation does not begin a transaction or leave a policy armed for later work. Generic `ready 1` is never permission to start PLAY.
 
 Control sends:
 
 - `#parent-expanded-params`: runtime or DSP parameters. `source_frames_a/b`, `source_sr_a/b`, `sp_capture_a/b`, `x_ready`, and the sound fields below.
 - `#parent-expanded-ui`: sound fields `x_a_frames`, `x_b_frames`, `x_a_spectral_store`, `x_b_spectral_store`. Parent must mirror these into the saved sound state. The same values also reach Gen directly.
 - `#parent-material-control`: root may route to this JS object for `restore` or other public messages.
+- `#parent-material-transport`: transaction identity and policy messages above. The manager never writes parent PLAY directly.
 
 Required buffers, scoped with `#1-`:
 
@@ -30,18 +41,23 @@ Required buffers, scoped with `#1-`:
 
 All numeric indices are zero-based. Messages with path arguments join Max's path atoms with spaces.
 
+UI mutations use `edit command policy ...args`, with `policy` one of `keep`, `listen`, or `none`. The wrapper whitelists apply/draw, partial edits, frame count/order, generators, imports/source loading, cycle/spectrum capture, bank reset, Revert and Undo/Redo commands. Its policy is scoped to that call; an accepted asynchronous request retains its own copy. Initialization, host restore and recording use their dedicated safety paths.
+
 | Message | Behavior |
 | --- | --- |
 | `select_side 0/1` | Select A/B for material editor. |
 | `select_frame index` | Select frame, clamped to existing bank length. |
 | `select_partial index` | Select one of32 editable rows. |
+| `draft_points 128-scalars...` | Retain unfinished waveform values by A/B + frame; no buffer mutation. |
+| `draft_partial key value` | Retain ratio/amplitude/phase/pan edits by A/B + partial row; no buffer mutation. |
+| `apply_draw` | Commit the selected dirty waveform draft; reject an unchanged editor. |
 | `draw_points list...` | Replace selected frame with2–2048 periodic sample points, resampled to2048. |
 | `frame_count n` | Set1–32 frames; expanding copies the last frame. |
 | `move_frame index delta` / `move_selected delta` | Swap a frame with previous/next; delta−1 or+1. |
 | `generate basis shape brightness` | Generate selected frame; no args uses matching editor controls. |
 | `generate_bank basis shape brightness` | Fill all existing frames with variations in shape. |
 | `set_partial index ratio amplitude phase pan` | Edit ratio0.0625–64, amplitude0–1, phase0–1, pan−1..1. |
-| `apply_partial` | Read currently selected partial editor fields. |
+| `apply_partial` | Capture fallback UI fields, then commit the selected dirty partial draft. |
 | `harmonic_bank` | Restore32 default partial rows. |
 | `capture startMs lengthMs` | Convert a selected source-audio slice to one wavetable cycle; no args reads editor fields. This is explicit periodic extraction, not automatic pitch detection. |
 | `import_table path` | Decode file, then require exactly cycle-size × frame-count samples per channel. Settings are explicit. |
@@ -49,9 +65,20 @@ All numeric indices are zero-based. Messages with path arguments join Max's path
 | `begin_recording side sampleRate` | Validate idle, allocate/clear stagingrecord buffer, set busy, then emit `record_begin side`. Root starts record~ only after this output. |
 | `recording_done side frameCount sampleRate` | Root first stops record~ and provides measured audio-sample count. Copy that exact range into source buffer asynchronously. Reject changed sample rate or fewer than2 frames. |
 | `cancel_recording` | Emit record_cancel and retain old source. |
-| `capture_spectrum side frame` | First set saved destination, then increment that side's capture counter. Audio DSP stores the current analysis magnitudes at next sample. |
+| `audio_clock clock sampleRate` | Silently track the actual advancing DSP clock forwarded by the editor's sample-rate poll. |
+| `capture_spectrum side frame` | Require fresh audio, send destination before capture counter, wait 100 ms after requesting capture, require continued clock progress and unchanged sample rate, then read stored magnitudes. |
+| `revert_wave` / `revert_partial` | Discard only the selected draft and show the committed values. |
+| `undo` / `redo` | Restore committed material from the bounded 16-entry instance history. |
 
-Optional named UI objects, updated silently with `set`: `mat_side`, `mat_frame`, `mat_count`, `mat_points` (128 values), `mat_partial`, `mat_ratio`, `mat_amplitude`, `mat_phase`, `mat_pan`, `mat_status`, `mat_source_status`. Read controls: `mat_basis`, `mat_shape`, `mat_brightness`, `mat_capture_start`, `mat_capture_length`, `mat_import_size` (default2048), `mat_import_frames` (default1).
+Optional named UI objects: `mat_side`, `mat_frame`, `mat_count`, `mat_points` (128 float values via `setlist`), `mat_partial`, `mat_ratio`, `mat_amplitude`, `mat_phase`, `mat_pan`, `mat_status`, `mat_source_status`, `wave_edit_status`, `partial_edit_status`, `history_status`, and the local operation-status labels. Scalar/label updates use silent `set`. Read controls: `mat_basis`, `mat_shape`, `mat_brightness`, `mat_capture_start`, `mat_capture_length`, `mat_import_size` (default2048), `mat_import_frames` (default1).
+
+### Draft and history ownership
+
+Wave drafts are keyed by side/frame and partial drafts by side/row. Navigation captures displayed UI values as a fallback to explicit draft messages. `refreshUI` displays dirty drafts rather than overwriting them from committed material. Unrelated commits and host restores retain drafts. A successful Apply clears only the revision it consumed; a newer revision made during that operation remains dirty. Revert is local to the selected draft. Editing-frame selection is independent of the audible Position/grid scan; the UI's context line reports that distinction.
+
+Undo/Redo retains at most 16 successful committed material states, including source metadata and references to cached audio. New successful mutations clear Redo; failed/canceled operations do not enter history or consume Redo. Drafts survive history replay. Audio arrays remain in the existing instance cache so history and scene references can restore them. Numeric sound history belongs to the parent and has a separate 32-entry limit.
+
+The spectral capture check uses an advancing host clock and settling interval, not a dedicated per-capture Gen acknowledgment. It establishes that DSP continued across the request window; native tests must still verify actual stored magnitudes and scheduling behavior. A stopped/changed clock fails the transaction and cancels the pending trigger before buffer recovery.
 
 ## Wave generation and mip processing
 
@@ -70,12 +97,16 @@ Global name: `dualosc_assets_<parent>`. Public shared methods are callable by th
 - `g.resolve_state(jsonText, presetPath)` converts relative audio filenames to paths beside the loading preset. Call for current and both scene material objects before validation/restoration.
 - `g.restore_state(jsonText)` validates, stages missing decoded audio, then starts asynchronous commit. It returns after acceptance, not after completion. `.busy` and outletready report completion. No currently playable buffers are modified until all sourcefiles have staged successfully.
 - `g.restore_status` is `idle`, `pending`, `success`, or `error`. `g.restore_error` describes an asynchronous restoration error. The parent should apply the associated numeric sound only after busy becomes0 and restore_status is success. An unrelated rejected edit does not change these scoped status fields.
+- `g.undo_count`, `g.redo_count`, `g.wave_dirty` and `g.partial_dirty` expose current history/selected-draft availability.
+- `g.draft_snapshot()` exports instance drafts; `g.restore_drafts(jsonText)` validates and merges them for an explicit live-instance handoff. These methods do not change the persisted sound format or automatically save drafts across application restarts.
 - `restore` message reads JSON from `g.pending` and invokes the same restore path.
 
 Material format `dual-oscillator-materials/1` contains two sides, each with1–32 cycles of2048 numbers,32 four-value partial rows,512 spectral magnitudes, and a source record `{id,path,frames,sample_rate}`. Raw audio is kept in-session by ID for scene restoration; save writes its sidecar. An audio ID alone is not portable. Parent must call prepare_save for every persisted material state. Derived mip buffers are rebuilt. Individual material JSON is limited to8million characters; parent may allow64MiB for the complete sound with both scenes.
 
+Snapshots, scene capture and SAVE SOUND include committed material only. Drafts and both Undo/Redo histories last within the open instance and are excluded from the sound JSON and sidecars.
+
 ## Verification boundary
 
-`verify_materials.cjs` runs the same ES5 implementation in a VM with mocked Max buffer, Task, Global and File objects. It checks numerical FFT/mip and D4 behavior, state validation, task ordering, imports, source persistence and recording. It does not run Cycling'74's native JavaScript engine, native audio decoder, or Gen compiler.
+`verify_materials.cjs` runs the same ES5 implementation in a VM with mocked Max buffer, Task, Global and File objects. It checks numerical FFT/mip and D4 behavior, validation, ordering, imports, persistence and recording. `verify_material_ux.cjs` adds draft/history/transaction, rollback and audio-clock cases; `verify_transport_ux.cjs` checks the parent authority separately. These suites do not run Cycling '74's native JavaScript engine, decoder or Gen compiler. Actual execution status belongs to the verification reports.
 
 Primary API references: [legacy Buffer](https://docs.cycling74.com/legacy/max8/vignettes/jsbuffer), [buffer~](https://docs.cycling74.com/reference/buffer~/), [legacy File](https://docs.cycling74.com/legacy/max8/vignettes/jsfileobject), [legacy Global](https://docs.cycling74.com/legacy/max8/vignettes/jsglobalobject).

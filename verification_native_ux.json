@@ -1,0 +1,176 @@
+{
+  "native": true,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Native startup is Drone and stopped",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native navigation preserves wave and partial drafts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Apply enters update without starting stopped playback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Apply from stopped remains stopped and clears only its draft",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Apply and Listen waits for completed buffers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Apply and Listen starts native playback only after success",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native edited waveform reaches guarded audio output",
+      "passed": true,
+      "details": {
+        "peak": 0.03653893247246742
+      }
+    },
+    {
+      "name": "Apply while playing temporarily mutes",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Apply restores previously playing transport",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Local Stop during update cancels pending playback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Panic during update cancels pending playback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native material Undo restores an earlier committed waveform",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native material Redo restores the exact applied material",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native sound edit creates numeric Undo history",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native Undo sound restores knob value without replacing material",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Partial Apply and Listen uses the same successful transport flow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Local Play Stop reflects authoritative playback state",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Unfinished drawing survives page navigation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Material history is available natively",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native Save Sound writes a complete material document beyond the Max string limit",
+      "passed": true,
+      "details": {
+        "bytes": 1114953
+      }
+    },
+    {
+      "name": "Fresh native sound restore has no cached audio sources",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native Load Sound restores large JSON, numeric controls and applied materials",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Loading applied sound keeps unfinished wave drafts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Native Load and Listen reads the full audio source into the bounded staging buffer",
+      "passed": true,
+      "details": {
+        "frames": 48000,
+        "sample_rate": 48000
+      }
+    },
+    {
+      "name": "Native wavetable import reads and commits all four source frames",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "live_snapshot": null,
+  "instance_prefix": "uxcheck20261127r3",
+  "isolated": true,
+  "window_location": [
+    100,
+    133,
+    1448,
+    1101
+  ],
+  "started_at": 1795804325235,
+  "step": 13,
+  "finished_at": 1795804336447,
+  "version": "0.6.2",
+  "date": "2026-11-27",
+  "max_version": "9.2.1 (b6a40ee953d)",
+  "scope": "25 checks in native Max using byte-identical delivered runtime scripts and actual button/message routes in a full-host fixture with an explicit isolated test namespace. Includes an exact 1,114,953-byte JSON save/load after clearing audioCache, both WAV sidecars decoded from disk, retained unfinished drafts, Load & Listen with the full 48,000-frame source and four-frame wavetable import. Guarded audio was captured while the speaker route was multiplied by zero. This does not establish perceptual listening, third-party model audio, complete visual typography/layout quality, real-time CPU stability, ES-8 hardware behavior or concurrent production top-level instances.",
+  "speakers_muted": true,
+  "native_output_audio_captured": true,
+  "native_ui_api_executed": true,
+  "native_ui_rendered": true,
+  "native_visual_layout_verified": false,
+  "visual_observation": "The source editor Tables/Banks page was observed to fit without overlaps; this is not an automated or complete visual-quality audit.",
+  "hardware_tested": false,
+  "third_party_model_audio_tested": false,
+  "source_sha256": {
+    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
+    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
+    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
+    "expanded_core_v061.gendsp": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350",
+    "expanded_core_v061.genexpr": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c",
+    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
+    "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
+    "Complex_Dual_Oscillator.maxpat": "9b1d60b2f45e598dd1a0bca9161a13ac40a2456cf0708527394777748dab3b45"
+  },
+  "fixture_adaptations": "Native_UX_* file aliases, explicit uxcheck20261127r3 instance namespace and zero-gain speaker route. Runtime JS aliases match the canonical delivered files byte-for-byte; unmodified source patch copies are recorded as fixture inputs.",
+  "instance_isolation_scope": "Test-only prefix; production requires one active top-level instrument copy at a time.",
+  "fixture_suite_sha256": "9baad86d72973b318e698524c7bf06aece417760d512340fda8fa90eb8d4f2a5"
+}

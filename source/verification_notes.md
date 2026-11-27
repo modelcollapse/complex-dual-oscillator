@@ -1,6 +1,6 @@
-# v0.6.1 verification and limits
+# Historical verification notes through v0.6.0
 
-Native Max startup failures were reported for 0.6.0 after its offline suites passed. That report invalidates any inference that those suites proved native compatibility. Version 0.6.1 adds explicit Gen scope checking, stock-MSP object checks and strict multislider message contracts, with corrections in the delivered generators. The corrected package still needs a fresh native run; see `NATIVE_CHECKS.md`.
+This file retains the earlier build's verification narrative. For 0.6.2, use `TESTING.md`, `CURRENT_VERSION.md`, `verification_release.json` and the current `verification_native_ux.json`. Main-interface previews have been regenerated from 0.6.2 patch data; their provenance is in `media/images/preview_manifest.json`. Audio examples retain their original historical render manifest and are not native UX recordings. Earlier environment limitations and suite outcomes below are historical, not claims about the current package.
 
 This build environment does not include native Max, its Gen compiler, the native fzero~ estimator, or ES-8 hardware. Source inspection, deterministic control mocks, numerical references, and graph audits are different evidence from native execution.
 

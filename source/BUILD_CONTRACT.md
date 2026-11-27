@@ -14,7 +14,7 @@ The original core parameter declarations below remain authoritative for generati
 
 The retained v0.3 contract below still defines the original core and hardware connection. Version 0.4 adds engine2 (Expanded sources), page3,196 total numeric sound parameters, and preset format dual-oscillator/3. All original71 parameter meanings survive; imports of versions1 and2 fill the125 new defaults.
 
-Expanded_Oscillators #0 accepts Hz, the shared conditioned trigger, and two gesture signals. It supplies six outputs: stereoL/R, sourceA/B and actual carrierA/B. The parent applies its existing shared amplitude envelope once and FLUX expression once. The window owns the eight instance-scoped material buffers and selects loaded/live audio for the final two Gen inputs. Expanded_core runs at base rate.
+Expanded_Oscillators_v061 #0 accepts Hz, the shared conditioned trigger, and two gesture signals. It supplies six outputs: stereoL/R, sourceA/B and actual carrierA/B. The parent applies its existing shared amplitude envelope once and FLUX expression once. The window owns the eight instance-scoped material buffers and selects loaded/live audio for the final two Gen inputs. Expanded_core runs at base rate.
 
 The parent stores each x_ sound parameter in a named hidden number box. Companion edits travel through #parent-expanded-edit and the parent's validated controller. Authoritative values return through #parent-expanded-params to the Gen instance and the companion's silent UI reflection. Runtime material dimensions/readiness and source metadata never enter numeric sound state.
 

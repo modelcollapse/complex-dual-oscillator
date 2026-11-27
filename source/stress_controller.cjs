@@ -113,7 +113,7 @@ check('Ten thousand MIDI, HIT, HOLD, input-switch and PANIC events never leave a
   if(i%100===0)h.clear();
  }
  call(()=>h.c.expanded_command('panic'));h.advance(500);settled(h);assert.equal(h.c.lastGate,0);
- assert(h.bus.every(e=>e[0]==='stress-expanded-cancel-recording'));counts.midi_events=10000;
+ assert(h.bus.every(e=>e[0]==='stress-expanded-cancel-recording'||e[0]==='stress-expanded-editor-command'||e[0]==='stress-transport-output'));counts.midi_events=10000;
  return {events:10000,reference_model:'Independent channel/pitch note stack, manual gate and 120 ms HIT deadline'};
 });
 
@@ -204,7 +204,7 @@ check('Four instrument instances stay isolated and stale callbacks cannot surviv
   settled(h);call(()=>h.c.factory(17));call(()=>h.c.hit());const retiring=[h.c.applyTask,h.c.hitTask].filter(Boolean);
   call(()=>h.c.notifydeleted());const after=JSON.stringify(h.values);
   for(const t of retiring)call(()=>t.fn.call(t.scope));assert.equal(JSON.stringify(h.values),after);assert.equal(live(h).length,0);
-  assert(h.bus.every(e=>e[0]===''+h.c.jsarguments[1]+'-expanded-cancel-recording'));
+  assert(h.bus.every(e=>e[0]===h.c.jsarguments[1]+'-expanded-cancel-recording'||e[0]===h.c.jsarguments[1]+'-expanded-editor-command'||e[0]===h.c.jsarguments[1]+'-transport-output'));
  }
  counts.isolated_instruments=4;counts.interleaved_instance_rounds=600;return {instruments:4,rounds:600};
 });

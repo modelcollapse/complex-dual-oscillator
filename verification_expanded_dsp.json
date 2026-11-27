@@ -1,9 +1,9 @@
 {
   "status": "passed",
   "verification": "same-source C++ numerical reference; not native Max/Gen execution",
-  "genexpr_sha256": "ee561d4ab43a83a0b21fdf0ff1a58bd2ea493d9a5a7307b68ea5b6804f23b79a",
+  "genexpr_sha256": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c",
   "schema_sha256": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
-  "materials_js_sha256": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
+  "materials_js_sha256": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
   "checks": [
     {
       "name": "Classic carrier pitch at 44.1/48/96 kHz",
@@ -47,16 +47,16 @@
       "name": "Ensemble custom intervals and stereo distribution",
       "passed": true,
       "component_amplitudes": [
-        948.6439081236268,
+        948.6439081236269,
         1050.9707960511569,
         1050.9707360761477,
-        948.6438129145248
+        948.6438129145247
       ]
     },
     {
       "name": "Phase distortion introduces controlled harmonics",
       "passed": true,
-      "second_to_fundamental": 0.33026554012974524
+      "second_to_fundamental": 0.3302655401297452
     },
     {
       "name": "Wave terrain produces finite nonconstant signal",
@@ -71,7 +71,7 @@
     {
       "name": "Signed cross FM traverses zero without nonfinite output",
       "passed": true,
-      "minimum_hz": -191.18232103717662
+      "minimum_hz": -191.1823210371766
     },
     {
       "name": "Mixed-source stress and invalid input containment",
@@ -81,31 +81,31 @@
           "A": 0,
           "B": 8,
           "finite": true,
-          "peak": 0.9999999559668885
+          "peak": 0.9999999417659421
         },
         {
           "A": 1,
           "B": 7,
           "finite": true,
-          "peak": 0.9999996567385443
+          "peak": 0.9999988651945886
         },
         {
           "A": 2,
           "B": 3,
           "finite": true,
-          "peak": 0.9997942884791131
+          "peak": 0.9999661561048456
         },
         {
           "A": 4,
           "B": 5,
           "finite": true,
-          "peak": 0.9999999417499748
+          "peak": 0.9999995878305983
         },
         {
           "A": 6,
           "B": 6,
           "finite": true,
-          "peak": 0.9999378452444974
+          "peak": 0.9999867800997021
         }
       ]
     },

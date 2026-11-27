@@ -26,7 +26,7 @@ SCHEMA = json.loads((ROOT / 'source/expanded_schema.json').read_text())
 
 def instrumented_library():
     """Keep the arithmetic translation unchanged; instrument its host boundary."""
-    source = (ROOT / 'expanded_core.genexpr').read_text()
+    source = (ROOT / 'expanded_core_v061.genexpr').read_text()
     code = ref.cpp(source)
     old_read = 'double peek(Buf&b,double i,double c){int ii=(int)i,cc=(int)c;return ii>=0&&ii<b.n&&cc>=0&&cc<b.c?b.a[ii*b.c+cc]:0;}'
     old_write = 'void poke(Buf&b,double v,double i,double c){int ii=(int)i,cc=(int)c;if(ii>=0&&ii<b.n&&cc>=0&&cc<b.c)b.a[ii*b.c+cc]=v;}'
@@ -305,7 +305,7 @@ def main():
         'not_tested': ['native Gen compilation', 'native Plaits/Warps binaries', 'device drivers or ES-8',
                        'native UI rendering', 'perceptual quality or alias rejection', 'real-time CPU/underruns'],
         'source_sha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-                          for name in ['expanded_core.genexpr', 'source/expanded_schema.json', 'oscillator_materials.js',
+                          for name in ['expanded_core_v061.genexpr', 'source/expanded_schema.json', 'oscillator_materials_v061.js',
                                        'source/verify_expanded_dsp.py', 'source/stress_dsp.py']}
     }
     destination = ROOT / 'verification_stress_dsp.json'

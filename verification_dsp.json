@@ -5,7 +5,7 @@
   "gen_compiler_executed": false,
   "sample_rate": 192000,
   "source_sha256": "016003247262861c39cd2d5e62fc2a8cbf2b57ce353270555b5402f79fabf48a",
-  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
   "checks": [
     {
       "name": "check_pitch",
@@ -16,7 +16,7 @@
         "measured_b_hz": 110.00000000002207,
         "method": "Interpolated positive zero crossings after 200 ms settling"
       },
-      "elapsed_seconds": 0.09865524000088044
+      "elapsed_seconds": 0.058538250043056905
     },
     {
       "name": "check_tuning",
@@ -57,7 +57,7 @@
           }
         ]
       },
-      "elapsed_seconds": 0.20920244000080856
+      "elapsed_seconds": 0.14505749999079853
     },
     {
       "name": "check_signed_fm",
@@ -66,9 +66,9 @@
         "minimum_instantaneous_a_hz": -329.9999941323906,
         "maximum_instantaneous_a_hz": 549.9999941323911,
         "fraction_negative_steps": 0.41957577572624644,
-        "phase_step_max_error_cycles": 2.172741153660951e-16
+        "phase_step_max_error_cycles": 2.3830763751231387e-16
       },
-      "elapsed_seconds": 0.03407633399910992
+      "elapsed_seconds": 0.024722250003833324
     },
     {
       "name": "check_envelopes",
@@ -81,7 +81,7 @@
         "amplitude_first_release_sample": 0.2799878472222451,
         "end_release_maximum": 0.0
       },
-      "elapsed_seconds": 0.04110047300127917
+      "elapsed_seconds": 0.032647249987348914
     },
     {
       "name": "check_retrigger",
@@ -92,7 +92,7 @@
         "drone_amplitude_deviation": 0.0,
         "drone_modulation_retrigger_peak": 1.0
       },
-      "elapsed_seconds": 0.04731408800034842
+      "elapsed_seconds": 0.036344332969747484
     },
     {
       "name": "check_pulse_gate",
@@ -107,7 +107,7 @@
         "input_gate": 0,
         "input_velocity": 0.2
       },
-      "elapsed_seconds": 0.12217431799945189
+      "elapsed_seconds": 0.09525591699639335
     },
     {
       "name": "check_event_behaviors",
@@ -153,7 +153,7 @@
           "zero_by_ms": 5.1
         }
       },
-      "elapsed_seconds": 0.10855080599867506
+      "elapsed_seconds": 0.08144874998833984
     },
     {
       "name": "check_stereo",
@@ -162,17 +162,17 @@
         "mono_bit_identical_from_initial_state": true,
         "stereo_spread": 0.65,
         "stereo_difference_rms": 0.17360337600046657,
-        "remaining_channel_difference_after_600ms_return_to_zero": 8.038930632281449e-12,
+        "remaining_channel_difference_after_600ms_return_to_zero": 8.038972265644873e-12,
         "qualification": "Returning from stereo to mono settles through control smoothing and DC filter memory"
       },
-      "elapsed_seconds": 0.05503932899955544
+      "elapsed_seconds": 0.04271241603419185
     },
     {
       "name": "check_stress",
       "status": "passed",
       "metrics": {
         "cases": 24,
-        "maximum_audio_peak": 0.4931573746394161,
+        "maximum_audio_peak": 0.48943140851401257,
         "sync_modes": [
           0,
           1,
@@ -186,20 +186,20 @@
         "deterministic_seed": 20261127,
         "coverage": "Legal endpoint combinations, not an exhaustive parameter-space proof"
       },
-      "elapsed_seconds": 0.21461463599916897
+      "elapsed_seconds": 0.27684512501582503
     },
     {
       "name": "check_performance",
       "status": "passed",
       "metrics": {
         "rendered_seconds": 2,
-        "elapsed_seconds": 0.11277183399943169,
-        "faster_than_realtime_factor": 17.734924839566578,
+        "elapsed_seconds": 0.08067137497710064,
+        "faster_than_realtime_factor": 24.791941386492045,
         "sample_rate": 192000,
         "includes_trace_capture": false,
         "qualification": "Offline generated C++ throughput on this machine; not Max CPU or latency"
       },
-      "elapsed_seconds": 0.11812703199939278
+      "elapsed_seconds": 0.08299954101676121
     }
   ]
 }

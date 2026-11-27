@@ -1,0 +1,44 @@
+{
+  "version": "0.6.2",
+  "date": "2026-11-27",
+  "capture_method": "Unedited native Max window images captured with cua.getScreenshot(), preserving the original JPEG bytes.",
+  "max_version": "9.2.1 (b6a40ee953d)",
+  "scope": "Factory/demo views in an isolated instrument fixture. Window titles were shortened for readability and speaker routes were muted; the instrument UI and runtime scripts match the delivered version. No personal sounds or recordings are included.",
+  "views": {
+    "01-main-expanded.jpg": "Factory preset 11, Expanded A/B, Drone, stopped.",
+    "02-wavetable-editor.jpg": "A drawn frame was applied, followed by a different unfinished draft. Apply/Listen, Play/Stop, Undo/Redo and Revert are visible.",
+    "03-audio-spectra.jpg": "Audio/Spectra workspace after selecting factory preset 18, with original one-second factory audio on both sides."
+  },
+  "runtime_sha256": {
+    "Complex_Dual_Oscillator.maxpat": "9b1d60b2f45e598dd1a0bca9161a13ac40a2456cf0708527394777748dab3b45",
+    "Expanded_Oscillators_v061.maxpat": "1520379feab5ab131b2851c81366d94af9e65103ef7c9efd031d23f1f180ee12",
+    "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
+    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
+    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+    "expanded_ui.js": "2e88657e4b704aff6e8d04e52851961bb9f3cffc6bfbc0ffdc57bcc62810a3bc",
+    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3"
+  },
+  "images": [
+    {
+      "path": "01-main-expanded.jpg",
+      "width": 2696,
+      "height": 1992,
+      "bytes": 559648,
+      "sha256": "292e8e55ccc5893a0acfad10631f8fc6ef86dd9ee1fc771b344aa66019f4fcf9"
+    },
+    {
+      "path": "02-wavetable-editor.jpg",
+      "width": 2696,
+      "height": 1852,
+      "bytes": 382931,
+      "sha256": "1541d20accd451eb78228a3f02cc89f5abc4dd1c6fb7322130d664c051ff45a1"
+    },
+    {
+      "path": "03-audio-spectra.jpg",
+      "width": 2696,
+      "height": 1852,
+      "bytes": 536770,
+      "sha256": "9b41541081466fcfcd27540917d4a12bb0ef385f33cb72e61931a8d188f06b84"
+    }
+  ]
+}

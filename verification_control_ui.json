@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "scope": "Serialized UI context, original model metadata, shared placement, retained v0.2 sound contract and unchanged legacy assets/dependencies.",
+  "scope": "Serialized UI context, original model metadata, shared placement, factory Drone recall and the retained v0.2 sound contract outside that intentional mode/label change; unchanged legacy assets/dependencies.",
   "native_max_executed": false,
   "native_presentation_rendered": false,
   "direct_context_callbacks": [
@@ -30,6 +30,8 @@
     "Offline_Reference_Demo.wav": "a16476b7988650c2f84a3afaa950df2d4f78d525f081f959ee2a31ef5bd44a12"
   },
   "sound_schema_defaults_factories_hash": "51a17036905b1a3a5f903048d4ae99d0d4b6cb9e4fa0a7686579ccd297aa4e18",
+  "factory_recall_mode": "Drone",
+  "factory_modes_checked": 18,
   "dependency_hashes_verified": 15,
   "runtime_verification": "See source/controller_validation.json for mocked context transitions and preservation of parameter values.",
   "remaining_boundary": "Native text rendering, disabled appearance, tooltip presentation, and actual Max execution remain unverified."

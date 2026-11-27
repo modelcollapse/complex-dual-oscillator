@@ -1,0 +1,211 @@
+{
+  "input_archive": "Complex_Dual_Oscillator_v0_6_1_fix3.zip",
+  "input_sha256": "26ecc391a045ec43f0bd55a7d53380b435f9881a14793fab98b52cbd32716125",
+  "changes": [
+    {
+      "path": "Expanded_Oscillators_v061.maxpat",
+      "change": "modified",
+      "sha256": "0acd9b9d106400ae536cb678f8af3c636c3853a57a8931a35290708b7be7f9de"
+    },
+    {
+      "path": "FIX4_NOTES.md",
+      "change": "added",
+      "sha256": "4db149036ad33640c4eb9659bc0d73bc2e80fe66cd03529d59ffdb5537067459"
+    },
+    {
+      "path": "TESTING.md",
+      "change": "modified",
+      "sha256": "c08d5c620be5b9b5ad0652438947d26633cc6bf1f0f07d0ef24de4f96fc02bdb"
+    },
+    {
+      "path": "expanded_core_v061.gendsp",
+      "change": "modified",
+      "sha256": "89f52b3eb6243ae59157d19a50f2da6938b3ea00861684582a85212a1094f350"
+    },
+    {
+      "path": "expanded_core_v061.genexpr",
+      "change": "modified",
+      "sha256": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c"
+    },
+    {
+      "path": "oscillator_materials_v061.js",
+      "change": "modified",
+      "sha256": "fdf4a8cdbf609cd661f34b49948c41908cfc59a2d0e37f242a26cca9798d1358"
+    },
+    {
+      "path": "source/BUILD_CONTRACT.md",
+      "change": "modified",
+      "sha256": "f4ac8e23337e8bacbf813f2f45eab845877bc13d7d871a953ea4daf75166135f"
+    },
+    {
+      "path": "source/EXPANDED_DSP_NOTES.md",
+      "change": "modified",
+      "sha256": "d2577eca1c2187eac7cad9793be1ff676f1f470238feea4dafbe8e677621f005"
+    },
+    {
+      "path": "source/MATERIALS_CONTRACT.md",
+      "change": "modified",
+      "sha256": "a02a966ef1b64850b7dfa3b6bca4ed81473d8e08430f234f9aa4e097bf30ee48"
+    },
+    {
+      "path": "source/audit_expanded_host.py",
+      "change": "modified",
+      "sha256": "25ffea43ecf7669f178077761f0dc3f2023da1c6936fbcc0ad4568e1a23a286e"
+    },
+    {
+      "path": "source/build_expanded_core.py",
+      "change": "modified",
+      "sha256": "c51ac7651cb882042441b9893b1b3df19ef0e307a71676bb5cf30dc71afbaf39"
+    },
+    {
+      "path": "source/build_expanded_host.py",
+      "change": "modified",
+      "sha256": "f3c72359b471dfcf4d1afb1c88d12fb55fb01f0da70a75331d43e07d71ab54fa"
+    },
+    {
+      "path": "source/build_instrument.py",
+      "change": "modified",
+      "sha256": "6c8cf32a9d6081fa4c26a8a95c5a6d9840c44b336843854b12469f389c2443a2"
+    },
+    {
+      "path": "source/build_materials.py",
+      "change": "modified",
+      "sha256": "3decebc620b791a704631681e29ccd037aea126016d79fdedb91f6749e7895df"
+    },
+    {
+      "path": "source/expanded_sample_parts.py",
+      "change": "modified",
+      "sha256": "afe9241a681b491e1c70c1c00df90bf7061eb156239739178fa208e68bc8d6f2"
+    },
+    {
+      "path": "source/materials_body.js",
+      "change": "modified",
+      "sha256": "fdf4a8cdbf609cd661f34b49948c41908cfc59a2d0e37f242a26cca9798d1358"
+    },
+    {
+      "path": "source/render_audio_examples.py",
+      "change": "modified",
+      "sha256": "3a98f76ff7140ca589d4eaab8befee6dd8942519953a0c612767a747fea107ee"
+    },
+    {
+      "path": "source/stress_dsp.py",
+      "change": "modified",
+      "sha256": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa"
+    },
+    {
+      "path": "source/stress_materials.cjs",
+      "change": "modified",
+      "sha256": "0310490e4aea062cf1177851da469394f7ae867ab907d429f7d590a4069a1f6c"
+    },
+    {
+      "path": "source/verify_all.py",
+      "change": "modified",
+      "sha256": "5edb20da670e0e14080418e490598665dbcb60efb00d54a8c1bd0a02d2a2604b"
+    },
+    {
+      "path": "source/verify_expanded_dsp.py",
+      "change": "modified",
+      "sha256": "e7432a54e03547e57702e04a0c99e5c271fab0aa97d79c1c9f176b9f3f5f0911"
+    },
+    {
+      "path": "source/verify_expanded_ui.cjs",
+      "change": "modified",
+      "sha256": "285263f9399bec9638e18e6bd71355da43fa4c57afee5355968a3f5af4ddbb58"
+    },
+    {
+      "path": "source/verify_gen_lexing.py",
+      "change": "added",
+      "sha256": "373d38e391ff5d9cfa3b8da4e6f052fcd2f3744fa2bd98c423c003d0b8cc295a"
+    },
+    {
+      "path": "source/verify_materials.cjs",
+      "change": "modified",
+      "sha256": "95772cbc6736cc2a1de943c1233a4abf64af35e722c5181393f4df25ae5d5b11"
+    },
+    {
+      "path": "source/verify_materials_messages.cjs",
+      "change": "added",
+      "sha256": "91e3deb5df480c253840d0b58bcf3c0efb3816d1b8d6a6c635a0a82af4d5bc3c"
+    },
+    {
+      "path": "verification_dsp.json",
+      "change": "modified",
+      "sha256": "dc44a7f1efc20b2e37892ab83c4750a3fee7e43f0cb4b9c74e5e7a9188509d0d"
+    },
+    {
+      "path": "verification_expanded_dsp.json",
+      "change": "modified",
+      "sha256": "37da2062b09edf5815b0f08885410be3e9c5d14ff87db552045741518337e4d7"
+    },
+    {
+      "path": "verification_expanded_host.json",
+      "change": "modified",
+      "sha256": "0bb7158de046d2db1cbeda9021fa7c1cb80909a8a1135a05d13f6ff852bc238f"
+    },
+    {
+      "path": "verification_expanded_ui.json",
+      "change": "modified",
+      "sha256": "e7bf730b6ad1b9954ecb7e937691cb0111b82fbb8a0ee1e8e44271079a9ede08"
+    },
+    {
+      "path": "verification_flux_dsp.json",
+      "change": "modified",
+      "sha256": "f6bdd2163bf10bacf51709df5e5fc35b680402b452b4a1ba76b40806d5c10d3d"
+    },
+    {
+      "path": "verification_flux_host.json",
+      "change": "modified",
+      "sha256": "e6f6c35543fe400342b020eb1fa9bfe0de2dc3ecf478b88c3df6b8662328265f"
+    },
+    {
+      "path": "verification_gen_lexing.json",
+      "change": "added",
+      "sha256": "1e951e176882d4d04f0e54e99173aea054a50d541d82f9cc174090076faddb61"
+    },
+    {
+      "path": "verification_host.json",
+      "change": "modified",
+      "sha256": "a3b97a3332eba6cb20cb823a2972e622e876142e320a98237254edbb58a3dad3"
+    },
+    {
+      "path": "verification_materials.json",
+      "change": "modified",
+      "sha256": "18a386b5e4238e28c19f9e71f0e9ef7e38e1038dc156778e91bb0e4406015076"
+    },
+    {
+      "path": "verification_monitor_dsp.json",
+      "change": "modified",
+      "sha256": "e8608ae2b89b12fdb2bf2dd36f8207f69fa54d78412e9be779e53a240ad991a4"
+    },
+    {
+      "path": "verification_native_fix4.json",
+      "change": "added",
+      "sha256": "531c8f6f8a4ddf298965d32bfcc1d6f75acb936847a443fec56669e754206556"
+    },
+    {
+      "path": "verification_release.json",
+      "change": "modified",
+      "sha256": "03e3e9f123667bd92c756cd04765807edf2405a0ed042fca9e7d40903a48b593"
+    },
+    {
+      "path": "verification_sample_spectral.json",
+      "change": "modified",
+      "sha256": "0ddae255598c4906f2e05b31e7831f2e0e6e89198d2a0da7e4eec5d278758b65"
+    },
+    {
+      "path": "verification_stress_controller.json",
+      "change": "modified",
+      "sha256": "dd9009e5577fb59b8c5309717055a7e2ba5bfdfa5e7a7938e7fa42bfd304a9ce"
+    },
+    {
+      "path": "verification_stress_dsp.json",
+      "change": "modified",
+      "sha256": "84ccefe6ba80bf70530c568d35176402699e2004be4891c0660263ae169d820d"
+    },
+    {
+      "path": "verification_stress_materials.json",
+      "change": "modified",
+      "sha256": "4083a38f3b87cf93ba89048cc09e15a3beb50c7f2eb64f327a3933adfaed8eb6"
+    }
+  ]
+}

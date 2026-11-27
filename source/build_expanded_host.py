@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SPEC=json.loads((ROOT/'source/expanded_schema.json').read_text())
 p=Patch(); groups={}; controls={}
 ui=p.obj('js expanded_ui.js #1',outs=1,varname='expanded_ui')
-materials=p.obj('js oscillator_materials.js #1',outs=3,types=['','',''],varname='materials')
+materials=p.obj('js oscillator_materials_v061.js #1',outs=3,types=['','',''],varname='materials')
 
 def send(src,msg,dst=ui,outlet=0):
     q=p.obj('prepend '+msg);p.wire(src,q,so=outlet);p.wire(q,dst);return q
@@ -38,6 +38,8 @@ def control(key,x,y,width=130):
     controls[key]=q;send(q,'param '+key);return q
 
 def button(title,x,y,w,command,dst=ui,name=None):
+    if name is None:
+        name='action_'+command.replace(' ','_').replace('-','minus_')
     q=p.button(title,x,y,w,name);message(q,command,dst);return q
 
 def number(name,label,x,y,w=130,lo=0,hi=1,integer=False,default=0):
@@ -51,9 +53,11 @@ p.label('SOURCE EDITORS',22,14,850,34,25,varname='editor_title')
 p.label('Advanced source controls · the main instrument also has A + B controls',24,52,1150,22,12,MUTED,varname='editor_context')
 for i,(label,x,w) in enumerate([('SOURCES',20,180),('INTERACTION',214,190),('TABLES / BANKS',418,220),('AUDIO / SPECTRA',652,230)]):
     q=p.button(label,x,82,w,'expanded_tab_'+str(i),toggle=True);message(q,'page '+str(i))
-button('PLAY / MUTE',902,82,150,'toggle_play',name='expanded_play')
+button('PLAY',902,82,150,'play_stop',name='expanded_play')
 button('HIT',1064,82,84,'hit',name='expanded_hit')
 button('PANIC',1160,82,100,'panic',name='expanded_panic')
+p.label('Stopped',24,116,270,14,11,ACCENT,varname='transport_status')
+p.label('Ready',310,116,940,14,11,MUTED,varname='operation_status')
 
 start=len(p.boxes)
 for side,x in [('a',20),('b',650)]:
@@ -89,67 +93,90 @@ p.panel(20,132,790,624);p.panel(828,132,432,624)
 p.label('WAVETABLE · A',42,148,210,28,18,ACCENT,varname='table_heading')
 side=p.menu('mat_side',['Oscillator A','Oscillator B'],42,188,210);send(side,'select_side',materials);send(side,'editor_side')
 frame=number('mat_frame','Frame (0–31)',276,164,138,0,31,True);send(frame,'select_frame',materials)
+send(frame,'selection_context')
 count=number('mat_count','Frames in bank',438,164,138,1,32,True);send(count,'frame_count',materials)
 button('FRAME ←',600,188,84,'move_selected -1',materials)
 button('FRAME →',696,188,90,'move_selected 1',materials)
-p.label('Draw the selected cycle, then press APPLY DRAW.',42,238,730,24,12,MUTED)
-points=p.box('multislider',[42,273,744,170],ins=1,outs=2,types=['',''],ui=True,varname='mat_points',
-    size=128,setminmax=[-1.,1.],settype=1,setstyle=1,contdata=1,bgcolor=BG,slidercolor=ACCENT,parameter_enable=0)
-button('APPLY DRAW',42,459,150,'apply_draw')
-button('IMPORT TABLE',206,459,154,'open_table')
-isize=number('mat_import_size','Samples / frame',382,445,164,16,16384,True)
-iframes=number('mat_import_frames','Frames in file',566,445,152,1,32,True)
-p.label('GENERATE WAVES',42,518,210,20,11,ACCENT)
-basis=p.menu('mat_basis',['Fourier','Walsh','Daubechies D4'],42,550,215)
-shape=number('mat_shape','Shape',278,526,132,0,1)
-bright=number('mat_brightness','Brightness',432,526,132,0,1)
-button('GENERATE FRAME',584,550,202,'generate_frame')
-button('GENERATE BANK',584,598,202,'generate_bank')
-p.label('CAPTURE A CYCLE FROM LOADED / RECORDED AUDIO',42,610,530,20,10,ACCENT)
-cstart=number('mat_capture_start','Start ms',42,641,154,0,10000)
-clen=number('mat_capture_length','Cycle length ms',218,641,154,0.05,10000)
-button('CAPTURE FRAME',394,665,170,'capture_cycle')
-p.label('The selected frame is replaced. Source edits mute PLAY.\nImport uses the explicit frame size and count above.',42,710,735,34,11,MUTED)
+p.label('Applied',42,232,410,22,12,MUTED,varname='wave_edit_status')
+p.label('Editing frame 0',470,232,316,22,11,MUTED,varname='wave_scan_context')
+points=p.box('multislider',[42,264,744,170],ins=1,outs=2,types=['',''],ui=True,varname='mat_points',
+    size=128,settype=1,setminmax=[-1.,1.],setstyle=1,contdata=1,bgcolor=BG,slidercolor=ACCENT,parameter_enable=0)
+send(points,'draft_points',materials)
+button('APPLY',42,446,110,'apply_draw',name='wave_apply')
+button('APPLY & LISTEN',164,446,174,'apply_draw_listen',name='wave_apply_listen')
+button('PLAY',350,446,100,'play_stop',name='wave_play')
+button('UNDO',462,446,78,'undo_material',name='wave_undo')
+button('REDO',552,446,78,'redo_material',name='wave_redo')
+button('REVERT',642,446,100,'revert_wave',name='wave_revert')
+p.label('Apply keeps playback. Apply & Listen starts the current mix.',42,483,744,20,11,MUTED,varname='wave_operation_status')
+button('IMPORT TABLE',42,536,154,'open_table')
+isize=number('mat_import_size','Samples / frame',218,512,164,16,16384,True)
+iframes=number('mat_import_frames','Frames in file',402,512,152,1,32,True)
+p.label('GENERATE WAVES',42,579,170,18,11,ACCENT)
+basis=p.menu('mat_basis',['Fourier','Walsh','Daubechies D4'],42,608,170)
+shape=number('mat_shape','Shape',228,584,100,0,1)
+bright=number('mat_brightness','Brightness',342,584,100,0,1)
+button('REPLACE FRAME',460,608,140,'generate_frame')
+button('REPLACE BANK',614,608,172,'generate_bank')
+p.label('CAPTURE A CYCLE FROM SOURCE AUDIO',42,655,700,18,11,ACCENT)
+cstart=number('mat_capture_start','Start ms',42,677,154,0,10000)
+clen=number('mat_capture_length','Cycle length ms',218,677,154,0.05,10000)
+button('CAPTURE FRAME',394,701,170,'capture_cycle')
+p.label('Drafts stay with each frame. Undo restores committed material.',42,737,735,17,11,MUTED)
 p.label('PARTIAL / VOICE BANK · A',850,148,385,28,17,ACCENT,varname='partial_heading')
 partial=number('mat_partial','Partial / voice (0–31)',852,188,250,0,31,True);send(partial,'select_partial',materials)
 for i,(key,title,lo,hi) in enumerate([('ratio','Frequency ratio',0.0625,64),('amplitude','Amplitude',0,1),('phase','Phase cycles',0,1),('pan','Pan',-1,1)]):
-    number('mat_'+key,title,852+(i%2)*194,280+(i//2)*98,172,lo,hi)
-button('APPLY PARTIAL',852,506,175,'apply_partial',materials)
-button('HARMONIC BANK',1042,506,195,'harmonic_bank',materials)
-p.label('Additive uses up to 32 entries.\nEnsemble uses the first eight entries.\n\nRatios define the tuning of each component.\nAmplitude, phase and pan are independent.\n\nSAVE SOUND in the main window keeps\nthese tables and banks with the sound.',852,570,380,158,13,MUTED)
+    q=number('mat_'+key,title,852+(i%2)*194,280+(i//2)*78,172,lo,hi)
+    send(q,'draft_partial '+key,materials)
+p.label('Applied',852,425,380,18,12,MUTED,varname='partial_edit_status')
+button('APPLY',850,456,90,'apply_partial',name='partial_apply')
+button('APPLY & LISTEN',950,456,164,'apply_partial_listen',name='partial_apply_listen')
+button('PLAY',1124,456,110,'play_stop',name='partial_play')
+button('UNDO',850,500,90,'undo_material',name='partial_undo')
+button('REDO',950,500,90,'redo_material',name='partial_redo')
+button('REVERT',1050,500,120,'revert_partial',name='partial_revert')
+button('RESET HARMONIC BANK',850,550,384,'harmonic_bank')
+p.label('Apply keeps playback.\nApply & Listen starts the current mix.',852,596,380,40,11,MUTED,varname='partial_operation_status')
+p.label('Additive: up to 32 partials. Ensemble: first eight.\nEach partial keeps its unfinished edits.\nSAVE SOUND keeps the applied banks.',852,665,380,70,12,MUTED)
 mark(start,'page2')
 
 start=len(p.boxes)
 for side,x in [('a',20),('b',650)]:
     p.panel(x,132,610,624)
     p.label('AUDIO '+side.upper(),x+18,148,570,27,18,ACCENT,varname='audio_heading_'+side)
-    p.label('No source loaded',x+18,186,570,36,12,MUTED,varname='audio_status_'+side)
-    button('LOAD AUDIO',x+18,242,160,'open_source '+side)
-    button('RECORD',x+190,242,125,'record_request '+side)
-    button('STOP',x+327,242,110,'record_stop '+side)
-    p.label('Record input',x+450,226,138,15,10,MUTED)
-    recin=p.menu('record_input_'+side,['Input 1','Input 2'],x+450,246,138)
+    p.label('No source loaded',x+18,186,330,36,12,MUTED,varname='audio_status_'+side)
+    button('LOAD AUDIO',x+18,242,144,'open_source '+side)
+    button('LOAD & LISTEN',x+174,242,172,'open_source_listen '+side)
+    button('RECORD',x+358,242,110,'record_request '+side)
+    button('STOP REC',x+480,242,110,'record_stop '+side)
+    p.label('Record input',x+450,298,138,18,11,MUTED)
+    recin=p.menu('record_input_'+side,['Input 1','Input 2'],x+450,325,138)
     next(e['box'] for e in p.boxes if e['box']['id']==recin)['hint']='Max logical audio input. With the ES-8, these inputs may currently carry FLUX control voltages.'
     send(recin,'record_input '+side)
     p.label('Analysis / excitation source',x+18,298,290,18,11,MUTED)
     aud=p.menu('audio_input_'+side,['Loaded audio loop','Live input 1','Live input 2'],x+18,325,340)
     next(e['box'] for e in p.boxes if e['box']['id']==aud)['hint']='Live input uses Max logical input 1 or 2. Select an input carrying audio; FLUX CV is a different signal.'
     send(aud,'audio_input '+side)
-    p.label('Recording: idle',x+376,314,210,50,12,MUTED,varname='record_status_'+side)
+    p.label('Recording: idle',x+368,186,220,36,12,MUTED,varname='record_status_'+side)
     wave=p.box('waveform~',[x+18,384,570,152],ins=5,outs=6,types=['float']*5+['list'],ui=True,
         varname='source_wave_'+side,buffername='#1-source'+side.upper(),bgcolor=BG,waveformcolor=ACCENT,
         selectioncolor=[0.3,0.4,0.2,0.5])
-    p.label('SPECTRAL FRAME CAPTURE',x+18,558,570,24,13,ACCENT)
-    sn=number('spectrum_slot_'+side,'Store slot (0–15)',x+18,601,180,0,15,True)
+    button('PLAY',x+18,550,100,'play_stop',name='audio_play_'+side)
+    button('UNDO',x+130,550,94,'undo_material',name='audio_undo_'+side)
+    button('REDO',x+236,550,94,'redo_material',name='audio_redo_'+side)
+    p.label('Ready',x+344,550,244,32,11,MUTED,varname='audio_operation_status_'+side)
+    p.label('SPECTRAL FRAME CAPTURE',x+18,602,570,24,13,ACCENT)
+    sn=number('spectrum_slot_'+side,'Store slot (0–15)',x+18,638,180,0,15,True)
     send(sn,'param x_'+side+'_spectral_store')
-    button('CAPTURE SPECTRUM',x+220,625,220,'capture_spectrum '+side)
-    p.label('Select Spectral on SOURCES. Set Analysis Hz to the source root.\nCapture while Live analysis is running, then choose Stored spectra.\nRecording uses up to 10 seconds. Loaded sources retain their sample rate.',x+18,688,570,58,11,MUTED)
+    button('CAPTURE SPECTRUM',x+220,662,220,'capture_spectrum '+side)
+    p.label('Spectral: match Analysis Hz to the source root, capture, then select Stored.\nRecord up to 10 seconds. Undo restores the preceding source or bank.',x+18,716,570,36,11,MUTED)
 mark(start,'page3')
 
-p.label('Preparing editable material banks…',24,779,1220,38,12,FG,varname='mat_status')
+p.label('No material changes to undo',24,769,1220,18,11,MUTED,varname='history_status')
+p.label('Preparing editable material banks…',24,794,1220,30,12,FG,varname='mat_status')
 
 # DSP, parameter reflection and instance-scoped buffers.
-gen=p.obj('gen~ expanded_core',ins=6,outs=6,types=['signal']*6,varname='expanded_gen')
+gen=p.obj('gen~ expanded_core_v061',ins=6,outs=6,types=['signal']*6,varname='expanded_gen')
 for i in range(4):
     inlet=p.box('inlet',[20+i*80,920,30,30],ins=0,outs=1,types=['signal'],index=i+1)
     p.wire(inlet,gen,di=i)
@@ -213,7 +240,7 @@ doc={'fileversion':1,'appversion':{'major':8,'minor':6,'revision':5,'architectur
     'classnamespace':'box','rect':[40.,40.,1280.,830.],'openinpresentation':1,'bgcolor':BG,
     'default_fontname':'Arial','default_fontsize':12.,'enablehscroll':0,'enablevscroll':1,
     'boxes':p.boxes,'lines':p.lines,'autosave':0}
-(ROOT/'Expanded_Oscillators.maxpat').write_text(json.dumps({'patcher':doc},indent=2)+'\n')
+(ROOT/'Expanded_Oscillators_v061.maxpat').write_text(json.dumps({'patcher':doc},indent=2)+'\n')
 header='autowatch=1; inlets=1; outlets=1;\nvar expandedSpec='+json.dumps(SPEC,separators=(',',':'))+';\nvar pageGroups='+json.dumps(groups,separators=(',',':'))+';\n'
 (ROOT/'expanded_ui.js').write_text(header+(ROOT/'source/expanded_ui_body.js').read_text())
 

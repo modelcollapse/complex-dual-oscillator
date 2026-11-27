@@ -1,0 +1,74 @@
+{
+  "version": "0.6.2",
+  "native_max_rendered": false,
+  "scope": "Current serialized main-interface rectangles with mocked accepted control state; empty audio displays. Source material editor is not illustrated by this renderer.",
+  "font": "Arial.ttf (macOS installed font)",
+  "source_sha256": {
+    "source/render_layout_preview.py": "5298c05e9562b3b9a53baa1849c0917afa6dcd2da0411283b1b30aa3c0a12556",
+    "Complex_Dual_Oscillator.maxpat": "9b1d60b2f45e598dd1a0bca9161a13ac40a2456cf0708527394777748dab3b45",
+    "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
+    "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
+    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
+    "instrument_spec.json": "92e25399fd6c18d91f1cb4dc6e85dee0600aee4b3801f0516821bdef795d8094",
+    "parameter_schema.json": "7bde98382169e52c2682febba5744b6f2605276f2bde6c2a87353b483b5b5060"
+  },
+  "views": [
+    {
+      "prefix": "UX_Overview",
+      "models": [
+        1,
+        0
+      ],
+      "visible_boxes": {
+        "Complex_Dual_Oscillator.maxpat": 49,
+        "Expanded_Performance.maxpat": 59,
+        "Monitor_Strip.maxpat": 18
+      },
+      "text_fit_findings": [],
+      "files": {
+        ".png": "45f19d378d4a08ac9128ee866ffe6cdf9048221faece4467ef78a016c1c30143",
+        ".svg": "c6d5685aeb2e63d19dd09ec1530f96fe9a54a1edca4925cbd2f5f8830ec9fd90"
+      }
+    },
+    {
+      "prefix": "media/images/Additive_Ensemble",
+      "models": [
+        2,
+        3
+      ],
+      "visible_boxes": {
+        "Complex_Dual_Oscillator.maxpat": 49,
+        "Expanded_Performance.maxpat": 61,
+        "Monitor_Strip.maxpat": 18
+      },
+      "text_fit_findings": [],
+      "files": {
+        ".png": "5a5c4fd5d586aab28cb804e9a06dc15c8344f25bbf979f3ed26048debf04c80b",
+        ".svg": "0ef351f08bc7b817f757349c715c714f2a4f1bfdc2f609860aca56950b1ccb64"
+      }
+    },
+    {
+      "prefix": "media/images/Spectral_Granular",
+      "models": [
+        7,
+        8
+      ],
+      "visible_boxes": {
+        "Complex_Dual_Oscillator.maxpat": 49,
+        "Expanded_Performance.maxpat": 72,
+        "Monitor_Strip.maxpat": 18
+      },
+      "text_fit_findings": [],
+      "files": {
+        ".png": "13147b54949aa1bc12166d67864bcada29b61785ed04b0a6495b9b831727a05d",
+        ".svg": "08d9effd5b7c5566bb697fb7a4299e0b87d0d38695f648b507d4fe7cc09dc1d8"
+      }
+    }
+  ],
+  "renderer_overrides": {
+    "FONT_PATH": "/System/Library/Fonts/Supplemental/Arial.ttf",
+    "SVG_title": "Complex Dual Oscillator v0.6.2 layout preview",
+    "footer": "v0.6.2 layout preview from patch data; native rendering not verified."
+  }
+}

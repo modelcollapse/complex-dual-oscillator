@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="934" viewBox="0 0 1280 934">
-<title>Complex Dual Oscillator v0.6.1 layout preview</title>
+<title>Complex Dual Oscillator v0.6.2 layout preview</title>
 <desc>Illustration from serialized patch rectangles and controller state. Native Max rendering is not verified. Audio is stopped and displays contain no invented measurements.</desc>
 <rect x="0" y="0" width="1280" height="934" rx="0" fill="#0e1114"/>
 <rect x="20" y="650" width="396" height="90" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
 <text x="23" y="16" font-family="DejaVu Sans, sans-serif" font-size="25" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">COMPLEX DUAL OSCILLATOR</text>
-<text x="25" y="53" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">A + B · sound shaping, articulation and measurement · v0.6.1</text>
+<text x="25" y="53" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">A + B · sound shaping, articulation and measurement · v0.6.2</text>
 <rect x="668" y="22" width="132" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
 <text x="734" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">FLUX / ES-8</text>
 <rect x="812" y="22" width="110" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
@@ -15,7 +15,7 @@
 <text x="1092" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">AUDIO SETTINGS</text>
 <rect x="1170" y="22" width="90" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
 <text x="1215" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">PANIC</text>
-<text x="25" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">STARTING SOUND</text>
+<text x="25" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">FACTORY PRESET</text>
 <text x="529" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">PLAY MODE</text>
 <text x="689" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">NOTE</text>
 <text x="885" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">PULSE HZ</text>
@@ -37,6 +37,12 @@
 <text x="892" y="100" font-family="DejaVu Sans, sans-serif" font-size="14" text-anchor="start" dominant-baseline="hanging" fill="#738087">2</text>
 <text x="875" y="126" font-family="DejaVu Sans, sans-serif" font-size="9" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Pulse mode only</text>
 <text x="983" y="87" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Input: Manual / MIDI · last held note takes priority</text>
+<rect x="24" y="126" width="114" height="24" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="81" y="132.05" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">UNDO SOUND</text>
+<rect x="148" y="126" width="78" height="24" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="187" y="132.05" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">REDO</text>
+<text x="241" y="130" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">No sound changes to undo</text>
+<text x="529" y="130" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">Stopped</text>
 <rect x="20" y="152" width="130" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
 <text x="85" y="160.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">COUPLED</text>
 <rect x="162" y="152" width="148" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
@@ -53,6 +59,7 @@
 <text x="1056" y="180" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
 <text x="1117" y="152" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Store two sounds.</text>
 <text x="1117" y="165.09" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Morph between scenes.</text>
+<text x="25" y="188" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Expanded · editable wave, partial and audio banks.</text>
 <rect x="20" y="200" width="462" height="440" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
 <rect x="494" y="200" width="462" height="440" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
 <rect x="968" y="200" width="292" height="440" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
@@ -355,7 +362,7 @@
 <polyline points="820,827.5 1260,827.5" fill="none" stroke="#24292e" stroke-width="0.5"/>
 <text x="25" y="856" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">11 Editable wavetable + sine — Drone.</text>
 <text x="821" y="856" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Plaits / Warps: Émilie Gillet · ports: Volker Böhm</text>
-<text x="25" y="882" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">v0.6.1 · main playing surface · editors open for the selected source</text>
+<text x="25" y="882" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">v0.6.2 · main controls are live · editors retain drafts and material history</text>
 <polyline points="0,900 1280,900" fill="none" stroke="#38424a" stroke-width="1"/>
-<text x="20" y="910" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Layout preview from patch data; native Max rendering not verified.</text>
+<text x="20" y="910" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">v0.6.2 layout preview from patch data; native rendering not verified.</text>
 </svg>

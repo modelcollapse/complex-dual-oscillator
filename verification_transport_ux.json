@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "Parent transport state and operation identity under deterministic Max API mocks; not native Max/audio.",
+  "checks": [
+    "Keep preserves stopped or playing transport only after its exact successful operation",
+    "Listen starts once from either state, whereas none never starts",
+    "Explicit editor Stop and the main STOP click cancel pending listening even when actual play is zero",
+    "Explicit Play while updating is rejected with clear status and cannot become a delayed start",
+    "PANIC, factory selection, saved sound requests and scene material requests supersede pending listening",
+    "Failures and obsolete completion tokens never revive playback or disturb a newer operation",
+    "Instance deletion invalidates callbacks without touching deleted UI objects",
+    "Transport and engine reflection are instance scoped, queryable and silent toward playback",
+    "The actual material manager protocol integrates keep, listen, Stop and rollback failure with the parent",
+    "Only accepted parent playback reaches the serialized main audio mute and DSP-start graph"
+  ],
+  "source_sha256": {
+    "oscillator_presets.js": "80cb03b345df0369d91d1abfe138060b25ecc7cca9c690e8727c8ab8f13fba87",
+    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+    "source/controller_body.js": "a2054f7b8ca91ff253ccbc55203abfd60af76ed53074d4e25d036b08aa52e45f",
+    "source/verify_transport_ux.cjs": "af9e43f70f8ed7066cb0f9bb50c3510acac7b0ea2e88f7d12d2f39694c3e2047"
+  }
+}

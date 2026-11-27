@@ -31,7 +31,7 @@ function instrument() {
                                   'b_harmonics_label', 'b_timbre_label', 'b_morph_label',
                                   'a_aux_note', 'b_aux_note', 'core_a_pw_note', 'core_b_pw_note',
                                   'core_scope_note', 'plaits_decay_note', 'core_motion_note',
-                                  'pulse_rate_note', 'performance_source']);
+                                  'pulse_rate_note', 'performance_source', 'transport_status', 'engine_context', 'sound_history_status']);
     const events = [];
     const files = Object.create(null);
     const tasks = [];
@@ -49,7 +49,7 @@ function instrument() {
                     event({kind:'metadata', name, type, attribute:value, values:rest});
                     return;
                 }
-                if (type === 'active' || type === 'textcolor') {
+                if (type === 'active' || type === 'textcolor' || type === 'text' || type === 'texton') {
                     this.attributes[type] = rest.length ? [value, ...rest] : value;
                     event({kind:'metadata', name, type, values:[value, ...rest]});
                     return;
@@ -69,7 +69,9 @@ function instrument() {
                     if (name === 'mode') context.mode_changed(value);
                     if (name === 'algorithm') context.algorithm_changed(value);
                     if (name === 'gate') context.manual_gate(value);
+                    if (name === 'play') context.play_changed(value);
                     if (contextInputs.has(name)) context.ui_changed(value);
+                    if (specification.schema[name]) context.sound_edit(name);
                 }
             },
             getvalueof() { return values[name]; }
@@ -122,11 +124,18 @@ function instrument() {
             this.name = name;
             this.mode = mode;
             this.isopen = mode === 'write' || name in files;
+            this.position = 0;
         }
-        get eof() { return (files[this.name] || '').length; }
-        set eof(size) { files[this.name] = (files[this.name] || '').slice(0, size); }
-        writestring(content) { files[this.name] = content; }
-        readstring(size) { return files[this.name].slice(0, size); }
+        bytes() { return Buffer.isBuffer(files[this.name]) ? files[this.name] : Buffer.from(files[this.name] || '', 'utf8'); }
+        get eof() { return this.bytes().length; }
+        set eof(size) { files[this.name] = this.bytes().slice(0, size).toString('utf8'); }
+        writestring(content) {
+            const bytes = Buffer.from(content, 'utf8').slice(0, 32767), previous = this.bytes();
+            files[this.name] = Buffer.concat([previous.slice(0, this.position), bytes, previous.slice(this.position + bytes.length)]).toString('utf8');
+            this.position += bytes.length;
+        }
+        readbytes(size) { const bytes=this.bytes().slice(this.position,this.position+size);this.position+=bytes.length;return vm.runInContext('JSON.parse',context)(JSON.stringify(Array.from(bytes))); }
+        readstring(size) { return Buffer.from(this.readbytes(Math.min(size,32767))).toString('utf8'); }
         close() { this.isopen = false; }
     }
     context = {
@@ -205,9 +214,12 @@ test('Schema, defaults and all factories contain valid complete sound states', (
         h.values.play = index % 2;
         h.values.master = -23;
         h.values.view = 1;
+        h.values.mode = 1 + index % 2;
         h.c.factory(index);
         h.flush();
         assert.deepEqual(h.state(), plain(h.c.factoryValues(index)));
+        assert.equal(specification.factories[index].values.mode, 0, 'Factory data must explicitly request Drone');
+        assert.equal(h.values.mode, 0, `Factory ${index + 1} must recall in Drone`);
         assert.equal(h.values.play, index % 2);
         assert.equal(h.values.master, -23);
         assert.equal(h.values.view, 1);
@@ -216,6 +228,23 @@ test('Schema, defaults and all factories contain valid complete sound states', (
             assert(Number.isFinite(value) && value >= low && value <= high, key);
             if (integer) assert(Number.isInteger(value), key);
         }
+    }
+});
+
+test('Manual Keys/Pulse selection and loaded user sound modes remain available', () => {
+    const h = instrument().initialize();
+    for (const mode of [1, 2]) {
+        h.c.factory(4); h.flush();
+        h.named.mode.message('int', mode); h.flush();
+        assert.equal(h.values.mode, mode, 'Manual mode selection must remain available');
+        const document = h.document();
+        document.parameters.mode = mode;
+        document.scene_a.mode = mode;
+        document.scene_b.mode = mode;
+        h.c.factory(0); h.flush();
+        assert.equal(h.values.mode, 0);
+        h.loadDocument(document); h.flush();
+        assert.equal(h.values.mode, mode, 'A user sound must retain its saved mode');
     }
 });
 
@@ -459,7 +488,8 @@ test('Fast preset and morph requests use the latest state without leaving output
     h.advance(10);
     h.c.factory(4);
     h.advance(15);
-    assert.equal(h.values.mode, 1, 'A newer preset failed to replace a waiting preset');
+    assert.equal(h.values.c_env_fm, 0.8, 'A newer preset failed to replace a waiting preset');
+    assert.equal(h.values.mode, 0, 'The newer factory must start in Drone');
     h.c.factory(3);
     assert.equal(h.values.c_sync, 1, 'A preset during settle should commit while already ducked');
     h.advance(25);
@@ -849,6 +879,33 @@ function attachMaterialManager(h, initial={tag:'initial'}) {
     h.c.Global=function(){return g;};h.c.jsarguments=['oscillator_presets.js','test'];h.c.materials_changed(1);
     return {g,calls,get current(){return material;},edit(v){material=plain(v);h.c.materials_changed(1);}};
 }
+test('Large material sounds round-trip beyond native File string limits with Unicode paths intact',()=>{
+    const h=instrument().initialize(10),m=attachMaterialManager(h);
+    const material={tag:'user wavetable',path:'Échantillons/波形 🎛️/café.wav',
+        sides:[{frames:Array.from({length:16},(_,frame)=>Array.from({length:2048},(_,i)=>.8*Math.sin((frame+1)*2*Math.PI*i/2048)))}]};
+    m.edit(material);h.values.note=83;h.c.save_to('/large-sound.json');
+    const saved=h.files['/large-sound.json'];assert(Buffer.byteLength(saved,'utf8')>524288);
+    assert(Array.from(saved).every(c=>c.charCodeAt(0)<128),'Saved JSON must use safe ASCII escape sequences');
+    assert.deepEqual(JSON.parse(saved).materials,material);
+    h.c.factory(0);h.flush();m.edit({tag:'replacement'});h.c.load_from('/large-sound.json');h.flush();
+    assert.equal(h.values.note,83);assert.deepEqual(m.current,material);assert.equal(h.values.play,0);
+});
+test('Chunked UTF-8 reading handles multibyte boundaries, BOM and malformed input without partial restore',()=>{
+    const h=instrument().initialize(10),m=attachMaterialManager(h);
+    for(const character of ['é','漢','🎛'])for(const offset of [4093,4094,4095]){
+        const text='x'.repeat(offset)+character+' tail';h.files['boundary.txt']=text;
+        const f=new h.c.File('boundary.txt','read');assert.equal(h.c.readPresetText(f),text);f.close();
+    }
+    const d=h.document();d.parameters.note=87;d.materials={tag:'Unicode 🌀 波形',path:'é/楽器.wav',padding:'a'.repeat(530000)};
+    h.files['external.json']='\ufeff'+JSON.stringify(d);h.c.load_from('external.json');h.flush();
+    assert.equal(h.values.note,87);assert.deepEqual(m.current,d.materials);
+    const state=h.state(),calls=m.calls.filter(c=>c[0]==='restore').length;
+    for(const bytes of [[0xC3],[0xE0,0x80,0x80],[0xED,0xA0,0x80],[0xF4,0x90,0x80,0x80]]){
+        h.files['bad-utf8.json']=Buffer.from(bytes);h.c.load_from('bad-utf8.json');h.flush();
+        assert.deepEqual(h.state(),state);assert.match(h.last(1),/UTF-8/);
+    }
+    assert.equal(m.calls.filter(c=>c[0]==='restore').length,calls);
+});
 test('Version 2 imports its 71 controls and fills all expanded defaults',()=>{
     const h=instrument().initialize(),old={};for(const k of specification.v2_parameters)old[k]=specification.defaults[k];
     old.engine=1;old.a_model=5;old.c_ratio=3;
@@ -868,7 +925,8 @@ test('Expanded page, discrete edits and remote performance controls preserve sha
     h.c.expanded_command('toggle_play');assert.equal(h.values.play,1);
     h.c.expanded_command('hit');assert.equal(h.last(2),1);
     h.c.expanded_command('panic');assert.equal(h.values.play,0);assert.equal(h.last(2),0);
-    assert.deepEqual(namedMessages,[['panic-test-expanded-cancel-recording','bang']]);
+    assert.deepEqual(namedMessages.filter(m=>m[0]==='panic-test-expanded-cancel-recording'),[['panic-test-expanded-cancel-recording','bang']]);
+    assert(namedMessages.some(m=>m[0]==='panic-test-expanded-editor-command'&&m[1]==='transport_state'&&m[2]===0));
 });
 test('Material restore finishes before numeric preset commit and never restarts PLAY',()=>{
     const h=instrument().initialize(),m=attachMaterialManager(h);h.values.play=1;const before=h.state();

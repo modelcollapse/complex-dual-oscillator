@@ -76,9 +76,9 @@ check('method controls accurately disable unsupported or inactive operations',h=
  c.reflect('x_a_model',1);c.reflect('x_a_navigation',0);c.reflect('x_a_lfo_target',2);assert.strictEqual(object('x_a_lfo_depth').ignoreclick,1);c.reflect('x_a_navigation',1);assert.strictEqual(object('x_a_lfo_depth').ignoreclick,0);
 });
 check('source/file dialogs preserve their side and ignore canceled stale results',h=>{
- const{c,matCalls}=h;c.open_source('b');c.source_selected('Disk:/My Samples/Tone.wav');assert.deepStrictEqual(matCalls.slice(-2),[['select_side',1],['source_file','Disk:/My Samples/Tone.wav']]);
+ const{c,matCalls}=h;c.open_source('b');c.source_selected('Disk:/My Samples/Tone.wav');assert.deepStrictEqual(matCalls.slice(-2),[['select_side',1],['edit','source_file','keep','Disk:/My Samples/Tone.wav']]);
  const n=matCalls.length;c.open_table();c.dialog_cancel();c.table_selected('stale.wav');assert.strictEqual(matCalls.length,n);
- c.open_table();c.table_selected('Disk:/My Tables/Table.wav');assert.deepStrictEqual(matCalls[matCalls.length-1],['import_table','Disk:/My Tables/Table.wav']);
+ c.open_table();c.table_selected('Disk:/My Tables/Table.wav');assert.deepStrictEqual(matCalls[matCalls.length-1],['edit','import_table','keep','Disk:/My Tables/Table.wav']);
 });
 check('UI edits are forwarded to authoritative host and page groups stay independent',h=>{
  const{c,named,outputs,object}=h;const before=c.state.x_a_level;c.param('x_a_level',.23);assert.strictEqual(c.state.x_a_level,before);assert.deepStrictEqual(named[named.length-1],["123-expanded-edit","x_a_level",.23]);
@@ -86,7 +86,7 @@ check('UI edits are forwarded to authoritative host and page groups stay indepen
  const n=named.length;c.param('unknown',1);c.param('x_a_level',NaN);assert.strictEqual(named.length,n);
  c.reflect('x_a_model',8);c.page(0);for(const name of c.pageGroups.model_a_8)assert.strictEqual(object(name).hidden,false);
  c.page(3);for(const name of c.pageGroups.model_a_8)assert.strictEqual(object(name).hidden,true);for(const name of c.pageGroups.page3)assert.strictEqual(object(name).hidden,false);
- c.toggle_play();c.hit();assert(outputs.some(a=>a[1]==='toggle_play'));assert(outputs.some(a=>a[1]==='hit'));
+ c.toggle_play();c.hit();assert(outputs.some(a=>a[1]==='play'));assert(outputs.some(a=>a[1]==='hit'));
 });
 check('direct editor navigation selects the material side before showing its page without changing sound or recording',h=>{
  const{c,object,matCalls,named,outputs}=h;
@@ -114,7 +114,7 @@ check('direct editor navigation selects the material side before showing its pag
 check('a table dialog retains its original target after another editor is selected',h=>{
  const{c,object,matCalls}=h;c.open_editor('waves','a');c.open_table();c.open_editor('waves','b');
  c.table_selected('Disk:/My Tables/Original A.wav');
- assert.deepStrictEqual(matCalls.slice(-2),[['select_side',0],['import_table','Disk:/My Tables/Original A.wav']]);
+ assert.deepStrictEqual(matCalls.slice(-2),[['select_side',0],['edit','import_table','keep','Disk:/My Tables/Original A.wav']]);
  assert.strictEqual(object('mat_side').value,0);assert.strictEqual(c.editorSide,0);
 });
 check('all four shared LFO destinations match their actual menu indices',h=>{
@@ -125,16 +125,53 @@ check('all four shared LFO destinations match their actual menu indices',h=>{
   assert.strictEqual(object('x_'+side+'_lfo_depth').ignoreclick,0);
  }
 });
-check('APPLY DRAW forwards all fractional multislider values as flat material arguments',h=>{
- const{c,object,matCalls}=h;
- object('mat_points').value=vm.runInContext('Array.apply(null,Array(128)).map(function(_,i){return 0.73*Math.sin(2*Math.PI*i/128);})',c);
- const expected=Array.from(object('mat_points').value),before=matCalls.length;c.apply_draw();
- assert.strictEqual(matCalls.length,before+1);
- assert.deepStrictEqual(matCalls[matCalls.length-1],['draw_points',...expected]);
- assert(expected.some(v=>v!==Math.trunc(v)));
+check('Apply variants carry distinct explicit policies and local transport reflects without feedback',h=>{
+ const {c,object,matCalls,outputs}=h;
+ object('mat_points').value=vm.runInContext('Array.from({length:128},function(_,i){return .5*Math.sin(i/128*2*Math.PI);})',c);
+ c.apply_draw();assert.deepStrictEqual(matCalls.at(-1),['edit','apply_draw','keep']);assert.equal(matCalls.at(-2)[0],'draft_points');assert.equal(matCalls.at(-2).length,129);
+ c.apply_draw_listen();assert.equal(matCalls.at(-1)[2],'listen');
+ c.apply_partial();assert.deepStrictEqual(matCalls.at(-1),['edit','apply_partial','keep']);
+ c.apply_partial_listen();assert.deepStrictEqual(matCalls.at(-1),['edit','apply_partial','listen']);
+ const n=outputs.length;c.transport_state(1,0,0);assert.equal(outputs.length,n,'Reflection must not emit parent commands');
+ assert(object('wave_play').messages.some(a=>a[0]==='text'&&a[1]==='STOP'));
+ c.play_stop();assert.deepStrictEqual(outputs.at(-1),[0,'stop']);
+ c.transport_state(0,1,1);c.play_stop();assert.deepStrictEqual(outputs.at(-1),[0,'stop'],'Stop updating even though internal play is off');
+ c.transport_state(0,0,0);c.play_stop();assert.deepStrictEqual(outputs.at(-1),[0,'play']);
+ c.material_event('draft',1,0);assert.equal(object('wave_apply').ignoreclick,0);assert.equal(object('partial_apply').ignoreclick,1);
+ c.transport_state(0,1,1);assert.equal(object('wave_apply').ignoreclick,1);
+ c.material_event('history',2,1);c.transport_state(0,0,0);assert.equal(object('wave_undo').ignoreclick,0);assert.equal(object('wave_redo').ignoreclick,0);
+ c.material_event('draft',0,0);assert.equal(object('wave_apply').ignoreclick,1);
+});
+check('Listen file dialog policy stays attached to its original side and ignores a canceled callback',h=>{
+ const {c,matCalls}=h;c.open_source_listen('b');c.editor_side('a');c.source_selected('Disk:/New Source.wav');
+ assert.deepStrictEqual(matCalls.slice(-2),[['select_side',1],['edit','source_file','listen','Disk:/New Source.wav']]);
+ const n=matCalls.length;c.open_source_listen('a');c.dialog_cancel();c.source_selected('stale.wav');assert.equal(matCalls.length,n);
+});
+check('Editor context distinguishes editing and audible scan without changing sound controls',h=>{
+ const {c,object,named}=h;c.open_editor('waves','a');object('mat_count').value=8;object('mat_frame').value=5;
+ c.reflect('x_a_model',1);c.reflect('x_a_position',.25);c.engine_context(2);
+ assert(object('wave_scan_context').value.includes('Editing frame 5'));assert(object('wave_scan_context').value.includes('scan 1.8'));
+ const n=named.length;c.engine_context(1);assert(object('wave_scan_context').value.includes('inactive'));assert.equal(named.length,n);
+});
+check('Editor actions, transport and material history stay together and every draft input reaches its owner',()=>{
+ const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators_v061.maxpat'),'utf8')).patcher;
+ const boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),obj=n=>boxes.find(b=>b.varname===n);
+ const wire=(a,b)=>lines.some(l=>l.source[0]===a.id&&l.destination[0]===b.id);
+ for(const prefix of ['wave','partial']){
+  const apply=obj(prefix+'_apply'),listen=obj(prefix+'_apply_listen'),play=obj(prefix+'_play');
+  assert(apply&&listen&&play);
+  assert.equal(apply.presentation_rect[1],listen.presentation_rect[1]);assert.equal(listen.presentation_rect[1],play.presentation_rect[1]);
+  const gap=play.presentation_rect[0]-(listen.presentation_rect[0]+listen.presentation_rect[2]);assert(gap>=0&&gap<=16,'Play must sit beside Apply and Listen');
+  assert(obj(prefix+'_undo')&&obj(prefix+'_redo')&&obj(prefix+'_revert'));
+ }
+ for(const [name,prefix] of [['mat_points','draft_points'],['mat_ratio','draft_partial ratio'],['mat_amplitude','draft_partial amplitude'],['mat_phase','draft_partial phase'],['mat_pan','draft_partial pan']]){
+  const prepend=boxes.find(b=>b.text==='prepend '+prefix);assert(prepend&&wire(obj(name),prepend)&&wire(prepend,obj('materials')));
+ }
+ for(const side of ['a','b'])assert(obj('audio_play_'+side)&&obj('audio_undo_'+side)&&obj('audio_redo_'+side));
+ assert(obj('transport_status')&&obj('operation_status')&&obj('history_status'));
 });
 check('record sync, clock/epoch snapshot ordering, staging callbacks and sample metadata are wired',()=>{
- const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators.maxpat'),'utf8')).patcher,boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),named=n=>boxes.find(b=>b.varname===n);
+ const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators_v061.maxpat'),'utf8')).patcher,boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),named=n=>boxes.find(b=>b.varname===n);
  const conn=(a,b,so=0,di=0)=>lines.some(l=>l.source[0]===a.id&&l.source[1]===so&&l.destination[0]===b.id&&l.destination[1]===di);
  assert.strictEqual(named('recording_counter').numoutlets,8);assert(conn(named('mat_recorder_a'),named('recording_counter'),0,0));assert(conn(named('mat_recorder_b'),named('recording_counter'),0,1));
  assert.strictEqual(named('mat_import_size').minimum,16);assert.strictEqual(named('mat_import_size').maximum,16384);
@@ -148,5 +185,5 @@ check('record sync, clock/epoch snapshot ordering, staging callbacks and sample 
  for(const side of ['a','b'])assert(conn(named('analysis_selector_'+side),named('expanded_gen'),0,side==='a'?4:5));
 });
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex');
-fs.writeFileSync(path.join(root,'verification_expanded_ui.json'),JSON.stringify({scope:'Deterministic mocked Max UI/material callbacks and serialized graph; native record~ and Max UI not executed',checks,source_sha256:{'expanded_ui.js':sha('expanded_ui.js'),'Expanded_Oscillators.maxpat':sha('Expanded_Oscillators.maxpat'),'recording_counter.genexpr':sha('recording_counter.genexpr')}},null,2)+'\n');
+fs.writeFileSync(path.join(root,'verification_expanded_ui.json'),JSON.stringify({scope:'Deterministic mocked Max UI/material callbacks and serialized graph; native record~ and Max UI not executed',checks,source_sha256:{'expanded_ui.js':sha('expanded_ui.js'),'Expanded_Oscillators_v061.maxpat':sha('Expanded_Oscillators_v061.maxpat'),'recording_counter.genexpr':sha('recording_counter.genexpr')}},null,2)+'\n');
 console.log(JSON.stringify({expanded_ui_groups:checks.length,passed:true}));

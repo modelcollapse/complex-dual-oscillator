@@ -1,87 +1,72 @@
-# v0.3 controller behavior
+# v0.6.2 controller behavior
 
-## FLUX source selection
+## Ownership and generated source
 
-The existing controller receives `external_input 0/1` from the hardware abstraction's actual `cv_enable` message. Switching clears held MIDI/manual notes and cancels pending HIT release tasks. While external input is selected, MIDI note messages, HOLD and HIT do not change performance state. NOTE/HOLD/HIT are dimmed and ignore mouse input; the persistent input label identifies FLUX. Sound presets, scene morphs, model captions and engine changes remain available and preserve this session state. The hardware source and its settings are excluded from sound captures. PANIC clears held manual notes and the parent always sets PLAY to zero; the CV receiver can remain active while playback is muted.
+`oscillator_presets.js` is the generated legacy-Max-JavaScript controller. Edit `source/controller_body.js`, `source/build_controller.py` or `source/plaits_models.json`, then run `python3 source/build_controller.py`. The generator writes `instrument_spec.json`: 196 sound parameters, defaults/ranges and 18 factory definitions. The controller has five outlets: output duck, status, held gate, retrigger and normalized velocity.
 
-The hardware controller owns calibration, input mapping, continuous expression, gesture routing, source-transition muting, and separate hardware files. Its complete contract is in `FLUX_CONTROLLER_NOTES.md`. The Max signal graph selects the performance streams and performs synthesis. The 25 main-controller test groups include two added cases for source isolation, restoration of Manual/MIDI control, and preservation across presets/scenes.
+The main controller owns accepted sound values, playback intentions and numeric sound history. The existing Expanded companion owns material buffers, recording, drafts and material history. Hardware calibration/routing belongs to the FLUX controller and is excluded from sound files.
 
-`oscillator_presets.js` is the generated legacy-Max-JavaScript controller. Edit `source/controller_body.js`, `source/build_controller.py`, or the model descriptions in `source/plaits_models.json`, then run `python source/build_controller.py`. The generator also writes `instrument_spec.json`: 71 sound parameters, their defaults and numeric limits, and 10 factory definitions. The controller has five outlets: output duck, status, held gate, retrigger bang, and normalized velocity.
+## Playback and material transactions
 
-## Contextual labels and activity
+Only the parent's accepted transport output reaches the audio mute/DSP-start graph. Main and editor Play/Stop controls reflect the same actual state. Editor material actions do not write PLAY directly.
 
-Version 0.2.1 changes interface metadata while keeping the version 2 sound format, all 71 parameter keys, numeric ranges, defaults, and factory values unchanged. The model description table is embedded in the generated JavaScript; it does not need to be read at runtime.
+The material manager sends `material_begin token policy` on `#parent-material-transport` before busy/muting or staging. The parent captures actual prior PLAY, records the current intent epoch and internally mutes output. Tokens are monotonic; stale or duplicate terminal callbacks are ignored. The compatibility `expanded-mute` route is an internal mute and does not invalidate the captured intention.
 
-Each Plaits instance independently updates its functional captions, knob hints, and AUX explanation from its selected model. The original Harmonics, Timbre, and Morph parameter names remain visible and retain their values. A caption names the selected model's control; it does not report an asynchronously sampled internal model change. In Drone mode, the three drum models show **Sustained level** for Morph. In Keys and Pulse modes, they return to their model-specific decay captions. The primary source basis is recorded in `source/plaits_models.json` and `source/PLAITS_CONTROL_MAP.md`.
+- `keep`: ordinary local Apply, generators, imports, captures and material Undo/Redo retain the prior playing/stopped state after successful commit.
+- `listen`: explicit Apply & Listen or Load & Listen starts the current mix only after successful commit.
+- `none`: initialization, host material restores and recording never resume playback.
 
-The controller sends `active` only to `live.dial` objects. Common box hints, annotations, `ignoreclick`, and box text colors use `sendbox`. Metadata messages never write numeric parameters, retrigger a note, or change the output duck. Dimmed controls retain their stored values and still accept programmatic preset or scene updates.
+`material_success token` arrives only after committed buffers, `x_ready 1` and manager busy=false. The parent may resume only the matching operation whose intent epoch remains current. Failure, timeout and cancellation never start playback. Generic ready notifications only refresh material state; they cannot authorize PLAY.
 
-- Each core pulse-width dial is active only when that core selects the pulse waveform.
-- The timbre envelope, its destination amounts, and the core LFO controls are dimmed while Plaits/Warps is selected. The shared amplitude ADSR remains available.
-- A core LFO amount is also inactive when its destination is Off. Its rate remains editable when the coupled core is selected.
-- The Pulse-rate number box is dimmed and ignores mouse input outside Pulse mode.
-- Shared Plaits internal-envelope/LPG decay is active only when Plaits/Warps and Pulse mode are selected and at least one instance uses a model from 0–10. Its note identifies A, B, or both. Physical/drum models bypass that LPG; their Morph captions and hints describe their own behavior. Inactive-state explanations distinguish this control from the shared amplitude ADSR.
+An explicit Stop or PANIC defeats a pending resume even when PLAY is already zero during an update. A later factory/load/material-scene request also invalidates the old listening intention. Play during an update is rejected; the control remains Stop so the user can cancel pending listening. PANIC additionally clears held notes/manual gate and cancels recording work. Initial load is Expanded factory 11, Drone, PLAY off, MASTER −18 dB and scope view 0.
 
-The six direct `ui_changed` inputs are `a_model`, `b_model`, `c_wave_a`, `c_wave_b`, `c_lfo1_target`, and `c_lfo2_target`. Mode, engine, page, initialization, and complete preset/scene writes refresh through their existing handlers. Batched writes suppress intermediate refreshes and update metadata after the complete sound is committed. Cached metadata avoids resending unchanged labels on every continuous morph tick.
+## Numeric sound Undo/Redo
 
-## Playing and stopping
+Main UNDO SOUND/REDO retains at most 32 manual numeric sound changes. Repeated updates to one control are coalesced until a 250 ms pause; changing another control flushes the preceding gesture. A new edit clears Redo. Discrete changes enter history only after the accepted numeric state commits.
 
-MIDI is monophonic, with the most recently pressed held note taking priority. Pitch and MIDI channel identify each held note. A second note-on for the same channel/pitch replaces that entry; one note-off releases it. Releasing the current note restores the previous held pitch and velocity and retriggers it. Releasing another held note leaves the current pitch and articulation alone. Pitch is bounded to the UI's MIDI 12–108 range. The controller sends pitch first, then velocity, gate, and retrigger. The final note-off lowers gate but retains velocity so that the release envelope can decay normally.
+History replay changes only fields affected by that entry. Performed MIDI notes, held-note articulation, PLAY, master gain, monitor/routing state and material bookkeeping are excluded. A currently held note retains its performed pitch. Factory, file and scene writes establish a new numeric-history baseline. Numeric Undo/Redo does not restore waveform banks, audio files or drafts; the editor's separate 16-step material history owns those committed assets.
 
-**HOLD** latches the manual gate until **RELEASE** is pressed. Manual hold and held MIDI notes combine: releasing either does not release the other. If no MIDI key is held, a manual attack uses full velocity. HOLD does not remember a separate pitch; it uses the current NOTE value.
+Both histories and editor drafts belong to the open instance and are excluded from sound files. SAVE SOUND and scene capture include applied material only. Drafts survive editor navigation, unrelated commits and host material restoration; Revert discards only the selected draft. See `MATERIALS_CONTRACT.md` for draft revision and rollback handling.
 
-**HIT** sends a retrigger and holds a gate for a nominal **120 ms**, then releases it. A held MIDI note or manual HOLD remains active after that timeout. HIT uses full velocity when no MIDI note is held, otherwise it retains the held note's velocity. A new HIT replaces the previous timeout. MIDI, manual-gate, mode, and PANIC events invalidate stale HIT callbacks.
+## MIDI, manual articulation and FLUX
 
-HOLD/HIT provide amplitude articulation in Keys mode. Drone forces continuous amplitude; its retriggers restart modulation articulation. Pulse uses the DSP's own clock and gate. The controller's timed HIT is an audition gesture, not a sample-accurate clock.
+MIDI is monophonic with channel/pitch-aware last-held-note priority. Repeated note-on for the same channel/pitch replaces that entry. Releasing the current note restores the preceding held pitch/velocity and retriggers it; another note-off leaves the active note alone. Pitch is bounded to MIDI 12–108. Pitch messages precede velocity, gate and retrigger. Final note-off lowers gate while retaining release velocity.
 
-The controller's `panic()` clears held notes, the manual latch, and the gate. The host PANIC button also explicitly turns PLAY off, so it silences Drone and Pulse too. Presets, MIDI, HIT, pages, and scene morphs never turn PLAY on. Initial load sets PLAY off, MASTER to −18 dB, and scope view 0. Later sound changes preserve PLAY, MASTER, and scope view.
+HOLD latches the manual gate until RELEASE. Manual hold and held MIDI notes combine. With no held MIDI note, manual attack uses full velocity and the current NOTE. HIT retriggers and holds a nominal 120 ms gate, then releases without releasing a held MIDI/manual gate. New HIT, MIDI/manual-gate, mode and PANIC events invalidate obsolete HIT callbacks. Task timing is control-rate, not a sample-accurate clock.
 
-## Pages and snapshots
+Keys uses shared amplitude articulation. Drone sustains continuously while retriggers can restart timbre articulation. Pulse uses the DSP clock/gate. Every factory preset explicitly recalls Drone; manual Keys/Pulse remains available and user sounds retain their saved mode.
 
-CORE selects engine 0. PLAITS / WARPS selects engine 1. ENVELOPES / MOTION preserves the selected engine; changing engines while this page is open keeps it visible. Its amplitude envelope can therefore shape the legacy engine. Page objects are hidden via `Maxobj.hidden` without altering their presentation coordinates.
+`external_input 0/1` follows the hardware abstraction's actual `cv_enable`. Switching clears held MIDI/manual notes and pending HIT releases. Under FLUX, MIDI, HOLD and HIT do not change performance state; NOTE/HOLD/HIT are dimmed and the persistent input label identifies FLUX. Presets, scenes and model controls remain available. PANIC stops playback while the CV receiver may remain active. Calibration, gesture routing and separate hardware files are described in `FLUX_CONTROLLER_NOTES.md`.
 
-Sound snapshots contain all 71 sound parameters. They exclude PLAY, MASTER, scope view, page and tab state, factory selection, morph position, manual HOLD, and held MIDI notes. Selecting a factory preserves the captured scenes.
+## Pages, context and inactive controls
 
-Save writes `dual-oscillator/2` JSON with complete current parameters and optional `scene_a` / `scene_b` objects. Load validates the entire parameter state and every supplied scene before queuing any change. Values must be finite numbers; ranges are clamped and integer choices rounded. Incomplete, nonnumeric, unsupported-format, and files larger than **262,144 bytes** are rejected. Unknown keys do not become control messages. A version 1 file imports all 29 legacy parameters, supplies current defaults for the new core controls, selects the legacy engine, and clears unavailable scenes. This is parameter compatibility; the shared amplitude envelope means articulation is not guaranteed to be acoustically identical to v0.1.
+COUPLED selects engine 0, PLAITS / WARPS engine 1 and EXPANDED engine 2. CORE MOTION is available only for Coupled. Common amplitude, tuning/meter and performance controls remain visible. Contextual editor shortcuts select a workspace/A-or-B side without changing engine, source method, playback or recording.
 
-## Scenes and transition timing
+Plaits functional captions, hints and AUX descriptions follow the selected model independently for A/B. Parameter names and stored values remain stable. In Drone, drum Morph captions describe sustained level; Keys/Pulse use model-specific decay captions. Plaits Wavetable refers to built-in banks, while Expanded Wavetable provides editable frames. The material editor distinguishes its selected frame from the accepted Position/grid scan and motion context; selecting an editor frame does not retune that scan.
 
-CAPTURE A/B records the complete committed sound. Capture and save are refused during the initial pending-apply stage, preventing a snapshot of the state before a queued preset takes effect. Initially, scenes A/B contain Clean coupled pair and Through-zero pair.
+`active` is sent to `live.dial`; shared box hints, annotations, `ignoreclick` and text colors use `sendbox`. Inactive controls retain values and accept programmatic updates. Pulse width requires Pulse waveform. Pulse rate is inactive outside Pulse mode. Core motion belongs to Coupled. Plaits LPG decay applies in Pulse mode to continuous models 0–10; physical/drum models use their own Morph controls. Expanded method/target combinations likewise retain inactive values. Batched accepted-state writes refresh metadata after commit, with unchanged metadata cached.
 
-Morph endpoints exactly reproduce their scenes. Continuous controls interpolate linearly, except positive ratio, envelope time, and modulation/pulse rates, which interpolate logarithmically. NOTE interpolates in MIDI semitones. Discrete engine, model, waveform, mode, sync, reset, and modulation-target choices stay at A below 0.5 and switch to B at 0.5. Warps ALGORITHM remains a continuous control. Morphing sends no note retriggers.
+## Files, scenes and transitions
 
-A factory, file load, or discrete scene change requests output duck = 0 immediately, applies the complete target after **25 ms**, and requests duck = 1 after a further **25 ms**. The current host smooths these requests over **15 ms**; an isolated transition therefore nominally finishes its fade-in around **65 ms** after it starts. Task timing can run late under UI load. Continuous morph ticks with unchanged discrete choices apply immediately and do not start another duck. New targets arriving during the first 25 ms replace the pending target without moving its deadline. New discrete targets during the settling stage apply while already ducked, then start a fresh 25 ms settle period. Ordinary continuous morph movement does not postpone an existing fade-in.
+SAVE SOUND writes `dual-oscillator/3` JSON with complete numeric parameters, optional scenes, current applied material and scene material references. Cycles, partial rows and spectra are embedded; cached source audio becomes 32-bit-float WAV sidecars beside the JSON. Prepare every sidecar before writing the preset. PLAY, master, scope/page/tab/factory selection, morph position, held notes and hardware settings are excluded.
 
-Canceled and completed Max Tasks are explicitly freed. Generation checks make late canceled callbacks harmless.
+Legacy Max File writes cap a single string at 32,767 bytes. The controller escapes non-ASCII JSON and writes bounded 4,096-character chunks with position checks. Loading reads bounded byte chunks and validates streaming UTF-8 before JSON decoding. Native validation includes a complete 1,114,953-byte material sound round-trip; normal sound size validation still applies.
 
-## Factory starting points
+Load validates the entire current state and all supplied scenes before mutation. Values must be finite; ranges are clamped and integer choices rounded. Unknown keys are not control messages. Unsupported, incomplete or nonnumeric state and files exceeding 64 MiB are rejected. Versions 1/2 import their supported fields and fill newer defaults. Relative source filenames resolve beside the preset. Numeric state commits only after its material restore succeeds. Host material restores use policy none, retain dirty editor drafts and leave playback stopped.
 
-These are parameter starting points. They have not been auditioned in native Max in this build environment.
+STORE SCENE A/B captures committed sound/material, not editor drafts. Capture/save is refused during pending apply/material work. Initial numeric scenes are Clean coupled pair and Through-zero pair. Continuous scene fields interpolate linearly, except positive ratios/rates/times use logarithmic interpolation; NOTE interpolates in MIDI semitones. Discrete choices switch at 0.5. Warps Algorithm remains continuous. A differing material bank is replaced discretely at that midpoint, with no automatic playback resume; it is not a continuous audio-file crossfade.
 
-| Factory | Starting behavior |
-|---|---|
-| 01 Clean coupled pair | Two sine oscillators at 2:1, without cross modulation or folding. |
-| 02 Through-zero pair | Strong B → A linear FM, lighter reverse FM, and slow interaction-depth movement. |
-| 03 Phase and fold | Bidirectional phase modulation, triangle B, folding, modest self-PM, and stereo variation. |
-| 04 Sync and pulse | Saw A resets pulse B; slow pulse-width movement changes the synced tone. |
-| 05 Keys — FM envelope | Keys articulation with a fast attack, decaying FM depth, and phase reset on retrigger. |
-| 06 Slow stereo folds | Near-unison triangle/sine pair, a sub component, folding, and slow stereo motion. |
-| 07 Plaits — wavetable motion | Legacy wavetable pair with modulation and stereo spread. |
-| 08 Plaits — string + resonator | Legacy string/modal pair excited in Pulse mode. |
-| 09 Plaits — speech + ring | Legacy speech and oscillator pair through ring-style Warps processing. |
-| 10 Plaits — percussion pair | Legacy kick/snare pair in Pulse mode. |
+A factory, file load or discrete scene change ducks output immediately, applies after nominally 25 ms, and requests fade-in after another 25 ms. Host smoothing is 15 ms. New targets during the first stage replace the pending target without postponing its deadline. Discrete targets during settle apply while already ducked and restart settle; continuous morph motion does not postpone release. MIDI and later accepted edits survive queued transitions. Completed/canceled native Tasks are freed and generation checks reject obsolete callbacks.
 
-## Verification and native API checks
+## Verification
 
-Run `node source/validate_controller.cjs`. Twenty-three test groups exercise the control code using deterministic mocks of Max named objects, Task, and File. The original nineteen groups cover note ordering and release velocity, channel-aware last-note priority, overlapping gates and HIT, cancellation, page recursion, exact/continuous/discrete scene behavior, rapid transitions, file round-trips, atomic rejection, range limits, v1 import, task cleanup, and preserved playback/level. Four additional groups check all sixteen model mappings independently for A/B; metadata/value separation and activity restoration; shared decay applicability; and caption/activity refresh after factory, file, and discrete scene commits. These tests do not prove native Max GUI behavior, file dialogs, MIDI device routing, DSP compilation, CPU use, or audio quality.
+Run `node source/validate_controller.cjs`, `node source/verify_transport_ux.cjs` and `node source/verify_sound_history.cjs`; material behavior has its own suites. These execute delivered ES5 under deterministic Max object/Task/File mocks. They cover transport authority, history, MIDI order, transitions, contexts, files and instance isolation. Actual counts/status and source hashes belong to their reports and `verification_release.json`; this document does not assert a full-gate pass. Native rendering, dialogs, MIDI routing, DSP compilation, decoder timing and listening require native verification.
 
-The host's page controls use `live.text` in toggle mode. Their numeric left outlet triggers a constant `page N` message, including when a selected tab is clicked again. The controller then silently restores the selected state with `set`. Official documentation specifies that `set` in toggle mode has no outlet output, so this does not create page recursion. HOLD also uses toggle mode. HIT, PANIC, and capture buttons use button mode, whose left outlet emits a bang on mouse activation.
+Primary API references:
 
-Primary API references, checked 2026-11-27:
-
-- [Max Task](https://docs.cycling74.com/apiref/js/task/): schedule/cancel/freepeer; callbacks run at low priority and timing latency varies.
-- [Max File](https://docs.cycling74.com/apiref/js/file/): file opening, byte length, position, readstring and writestring.
-- [Maxobj](https://docs.cycling74.com/apiref/js/maxobj/): getvalueof, message and hidden property.
-- [live.text](https://docs.cycling74.com/reference/live.text): button/toggle modes, bang/int behavior and silent set messages.
-- [live.dial](https://docs.cycling74.com/reference/live.dial): `active` controls mouse output and inactive colors; common box metadata is addressed through `sendbox`.
-- [comment](https://docs.cycling74.com/reference/comment/): text updates with `set`, and common box hints/annotations.
+- [Max Task](https://docs.cycling74.com/apiref/js/task/): schedule/cancel/freepeer and low-priority callbacks.
+- [Max File](https://docs.cycling74.com/apiref/js/file/): file access and string reads/writes.
+- [Maxobj](https://docs.cycling74.com/apiref/js/maxobj/): getvalueof, message and hidden.
+- [live.text](https://docs.cycling74.com/reference/live.text): button/toggle modes and silent set.
+- [live.dial](https://docs.cycling74.com/reference/live.dial): active state and common metadata.
+- [comment](https://docs.cycling74.com/reference/comment/): text and box metadata.

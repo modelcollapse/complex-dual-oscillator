@@ -1,174 +1,21 @@
 {
-  "status": "passed",
-  "scope": "Instrumented same-source C++ numerical stress; not native Max execution.",
-  "seed": 20261127,
-  "sample_rates_hz": [
-    44100,
-    48000,
-    96000
+  "status": "blocked",
+  "version": "0.6.2",
+  "scope": "Current Expanded DSP stress could not begin execution. Numerical references and native Max checks are reported separately.",
+  "reason": "macOS refused to load libclang_rt.ubsan_osx_dynamic.dylib into Python: Sanitizer load violates platform policy.",
+  "command": [
+    "python3",
+    "source/stress_dsp.py"
   ],
-  "numpy_version": "2.3.5",
-  "compilation": {
-    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
-    "flags": [
-      "-std=c++17",
-      "-O2",
-      "-shared",
-      "-fPIC",
-      "-fsanitize=undefined,float-cast-overflow",
-      "-fno-sanitize-recover=all"
-    ],
-    "histories_checked": 126,
-    "data_arrays_checked": 30
-  },
-  "checks": [
-    {
-      "name": "signed phase wrapping stays within [0,1), including negative sub-epsilon values",
-      "passed": true,
-      "inputs": [
-        -1.25,
-        -1.0,
-        -0.25,
-        -1e-20,
-        -5e-324,
-        0.0,
-        5e-324,
-        1e-20,
-        0.25,
-        1.0,
-        1.25
-      ],
-      "outputs": [
-        0.75,
-        0.0,
-        0.75,
-        0.0,
-        0.0,
-        0.0,
-        5e-324,
-        1e-20,
-        0.25,
-        0.0,
-        0.25
-      ],
-      "regression": "Before the fix, matrix 44100 Hz, Wavetable A / Additive B, upper profile, sample 2271 produced phaseB=1.0. ec_phase(-1e-20) also returned 1.0. Both now stay in [0,1)."
-    },
-    {
-      "name": "all 81 ordered source pairs with default and both boundary profiles at three rates",
-      "passed": true,
-      "cases": 729,
-      "seconds_per_case": 0.1,
-      "buffer_reads_outside_bounds": 0,
-      "buffer_writes_outside_bounds": 0
-    },
-    {
-      "name": "rapid seeded parameter/method changes, invalid audio/CV containment and clean-pitch recovery",
-      "passed": true,
-      "parameter_batches": 720,
-      "values_per_batch": 24,
-      "update_periods_ms": [
-        2,
-        5,
-        10,
-        25
-      ],
-      "seed": 20261127,
-      "recovered_carrier_hz": 440
-    },
-    {
-      "name": "short/missing samples, mismatched metadata, wavetable frame/grid endpoints and missing material",
-      "passed": true,
-      "cases": 90,
-      "short_source_lengths": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        31,
-        32,
-        33,
-        127
-      ],
-      "source_rates_hz": [
-        8000,
-        384000
-      ],
-      "wavetable_frame_counts": [
-        1,
-        2,
-        31,
-        32
-      ],
-      "guarded_outside_reads": 1853856,
-      "guarded_outside_writes": 384,
-      "note": "Out-of-range reads/writes occur only in deliberately missing buffers and use the translator's guarded fallback; native Gen buffer semantics are not executed."
-    },
-    {
-      "name": "sustained high-load source pairs with maximum interaction, repeated triggers and captures",
-      "passed": true,
-      "cases": [
-        {
-          "a": 2,
-          "b": 2,
-          "sample_rate": 96000,
-          "seconds": 10
-        },
-        {
-          "a": 6,
-          "b": 6,
-          "sample_rate": 96000,
-          "seconds": 10
-        },
-        {
-          "a": 7,
-          "b": 7,
-          "sample_rate": 96000,
-          "seconds": 10
-        },
-        {
-          "a": 8,
-          "b": 8,
-          "sample_rate": 96000,
-          "seconds": 10
-        },
-        {
-          "a": 7,
-          "b": 8,
-          "sample_rate": 96000,
-          "seconds": 10
-        }
-      ]
-    }
-  ],
-  "totals": {
-    "render_calls": 1595,
-    "samples_per_channel": 10277392,
-    "rendered_seconds": 137.35818594104438,
-    "peak_audio": 1.306082190247424,
-    "peak_source": 0.999999999998821,
-    "negative_frequency_samples": 9642364,
-    "minimum_carrier_hz": -43200.0,
-    "largest_phase": 0.9999999999999999
-  },
-  "invalid_numeric_buffer_indices": 0,
-  "wall_seconds": 61.765,
-  "performance_note": "Wall time includes compilation, material generation and Python checks. It is not a Max CPU, realtime deadline, latency or audio-underrun benchmark.",
-  "native_max_executed": false,
-  "memory_scope": "UBSan and finite-index checks cover the translated reference. Outputs/traces are checked at every sample; all History/Data cells are checked after each render call. No claim about native Max/Gen memory behavior.",
-  "not_tested": [
-    "native Gen compilation",
-    "native Plaits/Warps binaries",
-    "device drivers or ES-8",
-    "native UI rendering",
-    "perceptual quality or alias rejection",
-    "real-time CPU/underruns"
-  ],
+  "stress_cases_executed": 0,
+  "undefined_behavior_sanitizer_executed": false,
   "source_sha256": {
-    "expanded_core.genexpr": "ee561d4ab43a83a0b21fdf0ff1a58bd2ea493d9a5a7307b68ea5b6804f23b79a",
+    "expanded_core_v061.genexpr": "04bc173911503e5618cd15a939b23195f5e146a9e458c2b0d20157860f70502c",
     "source/expanded_schema.json": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
-    "oscillator_materials.js": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
-    "source/verify_expanded_dsp.py": "bc5b0f8878fe24ae8257eddebdc7934f8da34cbef370ed52f998fd15ad6e383f",
-    "source/stress_dsp.py": "13ad702688ee8fc6fd3fef580bd60e571fbfd9d86d378028f73679c257d5a4e9"
-  }
+    "oscillator_materials_v061.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
+    "source/verify_expanded_dsp.py": "e7432a54e03547e57702e04a0c99e5c271fab0aa97d79c1c9f176b9f3f5f0911",
+    "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa"
+  },
+  "gate_report": "verification_release.json",
+  "native_max_executed": false
 }

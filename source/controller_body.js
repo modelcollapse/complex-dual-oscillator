@@ -26,6 +26,227 @@ var uiContextCache = {};
 var externalInput = false;
 var materialRestoreSignature = null;
 var materialWaitStarted = 0;
+// Playback belongs to this parent. Material callbacks carry operation identity;
+// generic ready notifications never authorize starting the output.
+var transportInternal = 0, transportEpoch = 0, transportLastToken = 0;
+var transportOperation = null, transportAlive = true;
+var transportEngineReflected = null;
+var soundUndoStack = [], soundRedoStack = [], soundObserved = null;
+var soundGesture = null, soundHistoryTask = null, soundHistoryGeneration = 0;
+var soundHistoryMuted = 0, pendingSoundHistory = null;
+var SOUND_HISTORY_LIMIT = 32;
+
+function soundHistoryReflect() {
+    var canUndo = soundUndoStack.length > 0 || !!soundGesture;
+    uiBoxActive('sound_undo', canUndo);
+    uiBoxActive('sound_redo', soundRedoStack.length > 0);
+    uiLabel('sound_history_status', canUndo || soundRedoStack.length ?
+        'Sound edits · Undo ' + (soundUndoStack.length + (soundGesture ? 1 : 0)) + ' · Redo ' + soundRedoStack.length : 'No sound changes to undo');
+}
+
+function soundHistoryCancelGesture() {
+    soundHistoryGeneration++;
+    cancelTask(soundHistoryTask); soundHistoryTask = null; soundGesture = null;
+}
+
+function soundHistoryPush(before, after, key) {
+    if (JSON.stringify(before) === JSON.stringify(after)) return;
+    soundUndoStack.push({before:clone(before), after:clone(after), key:key});
+    if (soundUndoStack.length > SOUND_HISTORY_LIMIT) soundUndoStack.shift();
+    soundRedoStack = [];
+}
+
+function soundHistoryFlush() {
+    var gesture = soundGesture;
+    soundHistoryCancelGesture();
+    if (gesture) soundHistoryPush(gesture.before, gesture.after, gesture.key);
+    soundHistoryReflect();
+}
+
+function soundHistoryApplied(values, change) {
+    soundHistoryCancelGesture();
+    soundObserved = clone(values);
+    if (change && change.kind === 'edit') soundHistoryPush(change.before, values, change.key);
+    else if (change && change.kind === 'replay') {
+        var from = change.redo ? soundRedoStack : soundUndoStack;
+        var to = change.redo ? soundUndoStack : soundRedoStack;
+        if (from.length && from[from.length - 1] === change.entry) { from.pop(); to.push(change.entry); }
+    }
+    else if (!change) { soundUndoStack = []; soundRedoStack = []; }
+    soundHistoryReflect();
+}
+
+// Called after a named numeric control has changed. Programmatic preset writes
+// and performed MIDI pitches update the baseline without creating Undo entries.
+function sound_edit(name) {
+    name = String(name);
+    if (!own(schema, name) || !transportAlive) return;
+    var value;
+    try { value = sanitize(name, uiValue(name)); }
+    catch (ignored) { return; }
+    if (!soundObserved) {
+        if (!mutating && !soundHistoryMuted && transitionPhase !== 'waiting' && transitionPhase !== 'materials') soundObserved = capture();
+        return;
+    }
+    if (mutating) return;
+    if (soundHistoryMuted) {
+        soundObserved[name] = value;
+        if (soundGesture) {
+            soundGesture.before[name] = value;
+            if (soundGesture.after) soundGesture.after[name] = value;
+        }
+        if (pendingSoundHistory && pendingSoundHistory.kind === 'edit') pendingSoundHistory.before[name] = value;
+        return;
+    }
+    if (transitionPhase === 'waiting' || transitionPhase === 'materials') {
+        soundObserved[name] = value; return;
+    }
+    if (soundObserved[name] === value) return;
+    if (soundGesture && soundGesture.key !== name) soundHistoryFlush();
+    if (!soundGesture) soundGesture = {key:name, before:clone(soundObserved), after:null};
+    soundObserved[name] = value; soundGesture.after = clone(soundObserved);
+    // A new edit makes the former redo branch obsolete immediately.
+    soundRedoStack = [];
+    cancelTask(soundHistoryTask);
+    var generation = ++soundHistoryGeneration;
+    soundHistoryTask = scheduleOnce(function () {
+        if (generation !== soundHistoryGeneration || !transportAlive) return;
+        soundHistoryTask = null; soundHistoryFlush();
+    }, 250);
+    soundHistoryReflect();
+}
+
+function soundHistoryPlanned(key) {
+    soundHistoryFlush();
+    return {kind:'edit', before:clone(soundObserved || capture()), key:key};
+}
+
+function replay_sound_history(redo) {
+    transportCancelResume(); transportReflect();
+    if (transitionPhase === 'waiting' || transitionPhase === 'materials') {
+        notify('Wait for the current sound change before using sound Undo or Redo.'); return;
+    }
+    soundHistoryFlush();
+    var from = redo ? soundRedoStack : soundUndoStack;
+    if (!from.length) return;
+    var entry = from[from.length - 1];
+    try {
+        // Replay only fields this edit changed. MIDI pitches and material
+        // bookkeeping excluded from sound history keep their latest values.
+        var target = capture();
+        for (var key in schema) if (own(schema, key) && entry.before[key] !== entry.after[key]) {
+            target[key] = redo ? entry.after[key] : entry.before[key];
+        }
+        if (currentNote()) target.note = uiValue('note');
+        queueValues(target, redo ? 'Sound change redone.' : 'Sound change undone.', null, null, {kind:'replay', redo:redo, entry:entry});
+        soundHistoryReflect();
+    } catch (err) { notify('Sound history could not be applied: ' + err.message); }
+}
+function undo_sound() { replay_sound_history(false); }
+function redo_sound() { replay_sound_history(true); }
+
+function transportUpdating() {
+    if (transportOperation) return true;
+    var g = materialsManager(false);
+    return !!(g && g.busy);
+}
+
+function transportReflect() {
+    if (!transportAlive) return;
+    var playing = uiValue('play') > 0 ? 1 : 0;
+    var updating = transportUpdating() ? 1 : 0;
+    var canResume = transportOperation && transportOperation.resume && transportOperation.epoch === transportEpoch ? 1 : 0;
+    uiLabel('transport_status', updating ? (canResume ? 'Updating · playback resumes when ready' : 'Updating · playback stays stopped') : playing ? 'Playing' : 'Stopped');
+    uiMessage('play', 'text', [updating ? 'STOP' : 'PLAY'], false);
+    uiMessage('play', 'texton', ['STOP'], false);
+    uiHint('play', updating ? 'Stop cancels playback after this material update.' : playing ? 'Stop playback.' : 'Start playback.');
+    if (typeof messnamed === 'function' && typeof jsarguments !== 'undefined') {
+        messnamed(String(jsarguments[1]) + '-expanded-editor-command', 'transport_state', playing, updating, canResume);
+    }
+}
+
+function transportWrite(value) {
+    transportInternal++;
+    try { control('play').message('int', value > 0 ? 1 : 0); }
+    finally { transportInternal--; }
+    transportOutput();
+    transportReflect();
+}
+
+// Only this accepted-state bus reaches the audio mute and DSP-start graph.
+// Raw live.text output is a request and must never start DSP on a rejected click.
+function transportOutput() {
+    if (transportAlive && typeof messnamed === 'function' && typeof jsarguments !== 'undefined') {
+        messnamed(String(jsarguments[1]) + '-transport-output', 'int', uiValue('play') > 0 ? 1 : 0);
+    }
+}
+
+function transportCancelResume() {
+    transportEpoch++;
+    if (transportOperation) transportOperation.resume = false;
+}
+
+function transportRequest(value) {
+    if (!transportAlive) return;
+    var wanted = Number(value) > 0 ? 1 : 0;
+    transportCancelResume();
+    if (wanted && transportUpdating()) {
+        transportWrite(0);
+        notify('Materials are updating. Playback stays stopped; press PLAY when ready.');
+        return;
+    }
+    transportWrite(wanted);
+}
+
+// Main live.text emits even when its current value is already zero. During an
+// update its label says STOP: that click cancels pending listening, not toggles on.
+function play_changed(value) {
+    if (transportInternal || !transportAlive) return;
+    if (!isFinite(Number(value))) return;
+    if (transportUpdating()) transportRequest(0);
+    else { transportCancelResume(); transportOutput(); transportReflect(); }
+}
+
+function transport_stop() { transportRequest(0); }
+function engineContextReflect(force) {
+    if (!transportAlive) return;
+    var engine = Math.round(uiValue('engine'));
+    var label = engine === 2 ? 'Expanded · editable wave, partial and audio banks.' :
+        engine === 1 ? 'Plaits · built-in tables; custom waves are in Expanded.' :
+        'Coupled · built-in waves; custom waves are in Expanded.';
+    uiLabel('engine_context', label);
+    if ((force || transportEngineReflected !== engine) && typeof messnamed === 'function' && typeof jsarguments !== 'undefined') {
+        messnamed(String(jsarguments[1]) + '-expanded-editor-command', 'engine_context', engine);
+        transportEngineReflected = engine;
+    }
+}
+function transport_query() { transportReflect(); engineContextReflect(true); }
+function material_mute() { if (transportAlive) transportWrite(0); }
+
+function material_begin(token, policy) {
+    token = Number(token); policy = String(policy);
+    if (!transportAlive || !isFinite(token) || token !== Math.floor(token) || token <= transportLastToken) return;
+    transportLastToken = token;
+    var resume = policy === 'listen' || (policy === 'keep' && uiValue('play') > 0);
+    transportOperation = {token:token, epoch:transportEpoch, resume:resume};
+    transportWrite(0);
+}
+
+function material_success(token) {
+    if (!transportAlive || !transportOperation || Number(token) !== transportOperation.token) return;
+    var resume = transportOperation.resume && transportOperation.epoch === transportEpoch;
+    transportOperation = null;
+    // The manager emits success only after x_ready=1 and busy=false. Still
+    // refuse to start if another operation is already busy in this instance.
+    if (resume && !transportUpdating()) transportWrite(1);
+    else transportReflect();
+}
+
+function material_failure(token) {
+    if (!transportAlive || !transportOperation || Number(token) !== transportOperation.token) return;
+    transportOperation = null;
+    transportWrite(0);
+}
 
 function materialsManager(required) {
     if (typeof Global === 'undefined' || typeof jsarguments === 'undefined') {
@@ -66,9 +287,8 @@ function restoreMaterials(value) {
     if (g.busy) throw new Error('Wait for the current material edit to finish');
     var problem = g.validate_state(text);
     if (problem) throw new Error(String(problem));
-    // Material replacement can resize audio buffers. Mute before staging it;
-    // neither the host nor the material manager ever restarts PLAY.
-    control('play').message('int', 0);
+    // Host restores have policy none; they never inherit an editor's listen request.
+    material_mute();
     g.restore_state(text);
     materialRestoreSignature = text;
     materialWaitStarted = new Date().getTime();
@@ -88,7 +308,7 @@ function expanded_edit(key, value) {
         }
         if (schema[key][2] && next !== uiValue(key)) {
             var state = capture(); state[key] = next;
-            queueValues(state, 'Expanded oscillator updated.');
+            queueValues(state, 'Expanded oscillator updated.', null, null, soundHistoryPlanned(key));
         } else setControl(key, next);
     } catch (err) { notify('Control update failed: ' + err.message); }
 }
@@ -96,14 +316,17 @@ function expanded_edit(key, value) {
 function material_param(key, value) {
     key = String(key);
     if (key.indexOf('x_') === 0 && own(schema, key)) {
+        soundHistoryMuted++;
         try { setControl(key, sanitize(key, Number(value))); }
         catch (err) { notify('Material control failed: ' + err.message); }
+        finally { soundHistoryMuted--; }
     }
 }
 
 function enginePage(engine) { return engine === 2 ? 3 : engine === 1 ? 2 : 0; }
 
 function materials_changed(value) {
+    transportReflect();
     if (Number(value) !== 1) return;
     if (transitionPhase === 'materials') return;
     try {
@@ -113,9 +336,12 @@ function materials_changed(value) {
 }
 
 function expanded_command(command) {
-    if (command === 'toggle_play') control('play').message('int', uiValue('play') > 0 ? 0 : 1);
+    if (command === 'play') transportRequest(1);
+    else if (command === 'stop') transportRequest(0);
+    else if (command === 'toggle_play') transportRequest(transportUpdating() ? 0 : uiValue('play') > 0 ? 0 : 1);
+    else if (command === 'transport_query') transport_query();
     else if (command === 'hit') hit();
-    else if (command === 'panic') { panic(); control('play').message('int', 0); }
+    else if (command === 'panic') panic();
 }
 
 function own(object, key) {
@@ -186,6 +412,7 @@ function uiBoxActive(name, active) {
 
 function refreshControlContext() {
     if (mutating) return;
+    engineContextReflect(false);
     uiBoxActive('note', !externalInput);
     uiBoxActive('gate', !externalInput);
     uiBoxActive('hit_button', !externalInput);
@@ -368,7 +595,7 @@ function scheduleOnce(callback, delay) {
     return task;
 }
 
-function writeValues(values) {
+function writeValues(values, historyChange) {
     preflight();
     mutating++;
     try {
@@ -388,6 +615,7 @@ function writeValues(values) {
     algorithm_changed(values.algorithm);
     updatePage(currentPage === 1 && values.engine === 0 ? 1 : enginePage(values.engine));
     refreshControlContext();
+    soundHistoryApplied(values, historyChange);
 }
 
 function finishTransition(generation, message) {
@@ -434,9 +662,11 @@ function commitPending(generation) {
         var values = pendingValues;
         var message = pendingMessage;
         var scenes = pendingScenes;
+        var historyChange = pendingSoundHistory;
+        pendingSoundHistory = null;
         pendingValues = null; pendingMessage = ''; pendingScenes = null; pendingMaterials = null;
         materialWaitStarted = 0;
-        writeValues(values);
+        writeValues(values, historyChange);
         if (scenes) {
             sceneA = scenes.a;
             sceneB = scenes.b;
@@ -449,6 +679,7 @@ function commitPending(generation) {
         releaseTask = scheduleOnce(function () { finishTransition(generation, message); }, 25);
     } catch (err) {
         pendingValues = null; pendingMessage = ''; pendingScenes = null; pendingMaterials = null;
+        pendingSoundHistory = null;
         materialRestoreSignature = null; materialWaitStarted = 0;
         transitionPhase = 'idle';
         outlet(0, 1.0);
@@ -456,10 +687,12 @@ function commitPending(generation) {
     }
 }
 
-function queueValues(values, message, scenes, materials) {
+function queueValues(values, message, scenes, materials, historyChange) {
     var clean = validate(values);
     preflight();
     validateMaterials(materials);
+    soundHistoryCancelGesture();
+    pendingSoundHistory = historyChange || null;
     pendingValues = clean;
     pendingMessage = message || '';
     pendingScenes = scenes || null;
@@ -489,6 +722,7 @@ function factory(index) {
     var value = Number(index);
     if (!isFinite(value)) return;
     var selected = Math.max(0, Math.min(factories.length - 1, Math.floor(value)));
+    transportCancelResume(); transportReflect();
     try {
         var values = factoryValues(selected);
         optionalSet('factory', selected);
@@ -536,6 +770,7 @@ function page(index) {
         mutating++;
         try { setControl('engine', selected === 3 ? 2 : selected === 2 ? 1 : 0); }
         finally { mutating--; }
+        sound_edit('engine');
     }
     updatePage(selected);
     refreshControlContext();
@@ -600,6 +835,7 @@ function morph(value) {
         var values = interpolateScenes(amount);
         var materials = amount < 0.5 ? sceneMaterialsA : sceneMaterialsB;
         var materialChange = materials && JSON.stringify(materials) !== activeMaterialsSignature;
+        if (materialChange) { transportCancelResume(); transportReflect(); }
         optionalSet('scene_morph', amount);
         // During the first fade, retain the scheduled deadline and use the newest state.
         // Continuous slider events therefore cannot postpone the transition indefinitely.
@@ -643,7 +879,9 @@ function currentNote() {
 function activateNote(note, retrigger) {
     if (note) {
         // Max parameter messages are emitted before the gate and impulse.
-        setControl('note', note.pitch);
+        soundHistoryMuted++;
+        try { setControl('note', note.pitch); }
+        finally { soundHistoryMuted--; }
         emitVelocity(note.velocity / 127.0);
     }
     emitGate();
@@ -703,6 +941,7 @@ function hit() {
 }
 
 function panic() {
+    transportRequest(0);
     cancelHit();
     if (typeof messnamed === 'function' && typeof jsarguments !== 'undefined') {
         messnamed(String(jsarguments[1]) + '-expanded-cancel-recording', 'bang');
@@ -785,6 +1024,57 @@ function decodePreset(data, filename) {
     return {values:values, scenes:{a:a,b:b,ma:ma,mb:mb}, materials:material};
 }
 
+// Legacy Max File string calls have a per-call length limit. JSON escapes keep
+// every write ASCII, so chunk boundaries cannot split a UTF-8 character or a
+// UTF-16 surrogate pair. Unicode paths still round-trip through JSON.parse.
+function writePresetText(file, content) {
+    content = content.replace(/[\u007f-\uffff]/g, function (c) {
+        return '\\u' + ('0000' + c.charCodeAt(0).toString(16)).slice(-4);
+    });
+    for (var at = 0; at < content.length; at += 4096) {
+        var chunk = content.slice(at, at + 4096), before = file.position;
+        file.writestring(chunk);
+        if (file.position - before !== chunk.length) throw new Error('The sound file could not be written completely');
+    }
+}
+
+// Read bytes rather than separately decoded strings: external UTF-8 JSON can
+// contain a multibyte character spanning two reads. Retain up to three bytes
+// until the next chunk and reject malformed/truncated text before any restore.
+function readPresetText(file) {
+    var parts = [], carry = [];
+    file.position = 0;
+    while (file.position < file.eof) {
+        var before = file.position, bytes = file.readbytes(Math.min(4096, file.eof - before));
+        if (!(bytes instanceof Array) || !bytes.length || file.position <= before) throw new Error('The sound file could not be read completely');
+        carry = carry.concat(bytes);
+        var chars = [], at = 0;
+        while (at < carry.length) {
+            var first = Number(carry[at]), count, code;
+            if (first >= 0 && first < 128) { chars.push(String.fromCharCode(first)); at++; continue; }
+            if (first >= 194 && first <= 223) { count = 2; code = first & 31; }
+            else if (first >= 224 && first <= 239) { count = 3; code = first & 15; }
+            else if (first >= 240 && first <= 244) { count = 4; code = first & 7; }
+            else throw new Error('The sound file is not valid UTF-8');
+            if (at + count > carry.length) break;
+            for (var i = 1; i < count; i++) {
+                var next = Number(carry[at + i]);
+                if (next < 128 || next > 191) throw new Error('The sound file is not valid UTF-8');
+                code = code * 64 + (next & 63);
+            }
+            if (code < (count === 2 ? 128 : count === 3 ? 2048 : 65536) || code > 1114111 || (code >= 55296 && code <= 57343)) {
+                throw new Error('The sound file is not valid UTF-8');
+            }
+            if (code <= 65535) chars.push(String.fromCharCode(code));
+            else { code -= 65536; chars.push(String.fromCharCode(55296 + (code >> 10), 56320 + (code & 1023))); }
+            at += count;
+        }
+        parts.push(chars.join('')); carry = carry.slice(at);
+    }
+    if (carry.length) throw new Error('The sound file ends inside a UTF-8 character');
+    return parts.join('').replace(/^\ufeff/, '');
+}
+
 function save_to() {
     var filename = arrayfromargs(arguments).join(' ');
     if (!filename) return;
@@ -807,7 +1097,7 @@ function save_to() {
         if (!file.isopen) throw new Error('File could not be opened');
         file.eof = 0;
         file.position = 0;
-        file.writestring(content);
+        writePresetText(file, content);
         file.close();
         notify('Sound, scenes and material references saved. Keep the WAV sidecars with the JSON.');
     } catch (err) {
@@ -819,12 +1109,13 @@ function save_to() {
 function load_from() {
     var filename = arrayfromargs(arguments).join(' ');
     if (!filename) return;
+    transportCancelResume(); transportReflect();
     var file = null;
     try {
         file = new File(filename, 'read');
         if (!file.isopen) throw new Error('File could not be opened');
         if (file.eof > 67108864) throw new Error('The selected file is too large (64 MB sound limit)');
-        var content = file.readstring(file.eof);
+        var content = readPresetText(file);
         file.close();
         var decoded = decodePreset(JSON.parse(content), filename);
         queueValues(decoded.values, decoded.materials ? 'Sound materials loaded — press PLAY when ready.' : 'Saved sound loaded.', decoded.scenes, decoded.materials);
@@ -835,6 +1126,10 @@ function load_from() {
 }
 
 function init(startupFactory) {
+    transportAlive = true;
+    transportEngineReflected = null;
+    transportCancelResume(); transportOperation = null;
+    soundHistoryCancelGesture(); soundUndoStack = []; soundRedoStack = []; soundObserved = null; pendingSoundHistory = null;
     var requested = Number(startupFactory);
     var selected = isFinite(requested) && requested >= 0 && requested < factories.length && requested === Math.floor(requested) ? requested : 0;
     uiContextCache = {};
@@ -845,7 +1140,7 @@ function init(startupFactory) {
     materialRestoreSignature = null; materialWaitStarted = 0;
     mutating++;
     try {
-        control('play').message('int', 0);
+        transportWrite(0);
         control('master').message('float', -18.0);
         control('view').message('int', 0);
         optionalSet('scene_morph', 0);
@@ -861,6 +1156,8 @@ function init(startupFactory) {
 }
 
 function notifydeleted() {
+    transportCancelResume(); transportOperation = null; transportAlive = false;
+    soundHistoryCancelGesture(); pendingSoundHistory = null;
     transitionGeneration++;
     cancelTask(applyTask); cancelTask(releaseTask);
     applyTask = null; releaseTask = null;

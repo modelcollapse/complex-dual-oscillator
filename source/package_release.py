@@ -12,23 +12,76 @@ import zipfile
 from verify_all import bundle_check, source_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.6.1'
-STEM = 'Complex_Dual_Oscillator_v0_6_1'
+VERSION = '0.6.2'
+STEM = 'Complex_Dual_Oscillator_v0_6_2'
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def native_evidence():
+    """Use only current, hash-bound native UX evidence; older reports are historical."""
+    name = 'verification_native_ux.json'
+    path = ROOT / name
+    if not path.is_file():
+        return None
+    report = json.loads(path.read_text())
+    assert report.get('status') == 'passed' and report.get('native'), 'Native UX report did not pass.'
+    checks = report.get('checks', [])
+    assert checks and all(check.get('passed') for check in checks), 'Native UX checks are incomplete.'
+    hashes = report.get('source_sha256', {})
+    assert hashes, 'Native UX report must bind the tested runtime files by SHA-256.'
+    for relative, expected in hashes.items():
+        source = ROOT / relative
+        assert source.is_file() and digest(source.read_bytes()) == expected, f'Native UX evidence is stale: {relative}'
+    return {'report': name, 'sha256': digest(path.read_bytes()), 'checks_passed': len(checks),
+            'scope': report.get('scope', ''), 'max_version': report.get('max_version'),
+            'native_ui_rendered': bool(report.get('native_ui_rendered', False)),
+            'speakers_muted': bool(report.get('speakers_muted', False)),
+            'native_output_audio_captured': bool(report.get('native_output_audio_captured', False))}
+
+
+def offline_evidence(report, allow_environment_blocked, native):
+    suites = report.get('suites', [])
+    passed = [suite for suite in suites if suite.get('status') == 'passed' and suite.get('exit_code') == 0]
+    assert report.get('version') == VERSION and len(suites) == 26, 'Expected the complete v0.6.2 26-suite run.'
+    if report.get('status') == 'passed':
+        assert len(passed) == len(suites), 'A passed gate contains an incomplete suite.'
+        return {'status': 'passed', 'passed': len(passed), 'total': len(suites), 'environment_blocked': []}
+    assert allow_environment_blocked, 'Full gate did not pass. The explicit environment-block exception was not requested.'
+    other = [suite for suite in suites if suite not in passed]
+    assert len(passed) == 25 and len(other) == 1, 'Environment exception requires exactly 25 passed suites and one blocked suite.'
+    blocked = other[0]
+    tail = blocked.get('output_tail', '')
+    assert blocked.get('name') == 'DSP stress' and blocked.get('status') in {'blocked', 'environment-blocked'}, 'Only the recognized DSP stress environment block is eligible.'
+    assert 'Sanitizer load violates platform policy' in tail and 'libclang_rt.ubsan_osx_dynamic.dylib' in tail, 'DSP failure is not the recognized macOS UBSan loader block.'
+    assert native and native['checks_passed'] >= 19, 'Environment exception requires current hash-bound native UX evidence.'
+    stress = json.loads((ROOT / 'verification_stress_dsp.json').read_text())
+    assert stress.get('status') == 'blocked' and stress.get('stress_cases_executed') == 0 and stress.get('undefined_behavior_sanitizer_executed') is False, 'DSP stress report must disclose that no instrumented cases ran.'
+    assert 'Sanitizer load violates platform policy' in stress.get('reason', ''), 'DSP stress report lacks the platform block reason.'
+    hashes = stress.get('source_sha256', {})
+    assert hashes, 'Blocked DSP report must bind the current source.'
+    for relative, expected in hashes.items():
+        source = ROOT / relative
+        assert source.is_file() and digest(source.read_bytes()) == expected, f'Blocked DSP evidence is stale: {relative}'
+    return {'status': 'incomplete', 'passed': 25, 'total': 26,
+            'environment_blocked': [{'suite': 'DSP stress', 'reason': stress['reason'], 'cases_executed': 0,
+                                     'report': 'verification_stress_dsp.json'}]}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=ROOT / 'dist' / (STEM + '.zip'))
+    parser.add_argument('--allow-environment-blocked', action='store_true',
+                        help='Allow only the disclosed macOS UBSan loader block after 25 other suites and current native UX checks pass.')
     args = parser.parse_args()
     output = args.output.resolve()
     report = json.loads((ROOT / 'verification_release.json').read_text())
-    assert report['status'] == 'passed', 'Run python3 source/verify_all.py successfully before packaging.'
     assert source_hashes() == report['source_sha256'], 'Source inputs changed or were added/removed since verification.'
     bundle_check()
+    native = native_evidence()
+    offline = offline_evidence(report, args.allow_environment_blocked, native)
     paths = []
     excluded = {'.git', 'dist', '__pycache__', '.venv', '.pytest_cache', 'user_sounds', 'user_recordings'}
     for p in sorted(ROOT.rglob('*')):
@@ -42,8 +95,16 @@ def main():
     manifest = {'package': STEM, 'version': VERSION,
                 'repository': 'https://github.com/modelcollapse/complex-dual-oscillator',
                 'main_patch': 'Complex_Dual_Oscillator.maxpat',
-                'status': 'Offline release verification passed; native Max execution remains unverified.',
-                'native_max_executed': False, 'native_ui_rendered': False, 'hardware_connected': False,
+                'status': ('Offline release verification passed; ' if offline['status'] == 'passed' else
+                           'Offline gate incomplete: 25/26 suites passed; DSP stress could not run because macOS blocked the UBSan runtime; ')+
+                          ('native UX fixture checks passed within the recorded scope.' if native else 'no current native UX report supplied.'),
+                'native_max_executed': native is not None,
+                'native_ui_rendered': native['native_ui_rendered'] if native else False,
+                'native_evidence': native, 'hardware_connected': False,
+                'offline_verification_report': 'verification_release.json',
+                'offline_verification_sha256': digest((ROOT / 'verification_release.json').read_bytes()),
+                'offline_evidence': offline,
+                'historical_evidence': ['verification_native_fix4.json', 'verification_drone_defaults.json'],
                 'layout_preview': 'UX_Overview.png', 'sound_format': 'dual-oscillator/3',
                 'sound_parameters': 196, 'expanded_sound_parameters': 125, 'factory_sounds': 18,
                 'startup_factory': 11, 'startup_engine': 'Expanded',
@@ -70,7 +131,9 @@ def main():
     checksum = digest(output.read_bytes())
     (output.parent / 'SHA256SUMS.txt').write_text(checksum + '  ' + output.name + '\n')
     print(json.dumps({'artifact': str(output), 'files': len(paths), 'bytes': output.stat().st_size,
-                      'sha256': checksum, 'verified': True}))
+                      'sha256': checksum, 'archive_integrity_verified': True,
+                      'offline_gate_status': offline['status'], 'offline_suites_passed': offline['passed'],
+                      'native_ux_checks_passed': native['checks_passed'] if native else 0}))
 
 
 if __name__ == '__main__':
