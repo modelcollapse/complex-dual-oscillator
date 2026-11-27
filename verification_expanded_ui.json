@@ -62,13 +62,17 @@
       "passed": true
     },
     {
+      "name": "APPLY DRAW forwards all fractional multislider values as flat material arguments",
+      "passed": true
+    },
+    {
       "name": "record sync, clock/epoch snapshot ordering, staging callbacks and sample metadata are wired",
       "passed": true
     }
   ],
   "source_sha256": {
     "expanded_ui.js": "dcdf81358e855a62dab88ee5cfc3bb738fc9a21fba5801e4f787a113c828cacb",
-    "Expanded_Oscillators.maxpat": "49473cda3bf2cadaf027c0f6dbb52bbfc96c8fc6073536dd9ed0f2c54ce6e861",
+    "Expanded_Oscillators.maxpat": "ab5f3c5864910ddb82d3f239aed5dc22d67c507263a782d26f5c5b867f8cb388",
     "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b"
   }
 }

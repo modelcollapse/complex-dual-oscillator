@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="934" viewBox="0 0 1280 934">
-<title>Complex Dual Oscillator v0.6.0 layout preview</title>
+<title>Complex Dual Oscillator v0.6.1 layout preview</title>
 <desc>Illustration from serialized patch rectangles and controller state. Native Max rendering is not verified. Audio is stopped and displays contain no invented measurements.</desc>
 <rect x="0" y="0" width="1280" height="934" rx="0" fill="#0e1114"/>
 <rect x="20" y="650" width="396" height="90" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
 <text x="23" y="16" font-family="DejaVu Sans, sans-serif" font-size="25" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">COMPLEX DUAL OSCILLATOR</text>
-<text x="25" y="53" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">A + B · sound shaping, articulation and measurement · v0.6.0</text>
+<text x="25" y="53" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">A + B · sound shaping, articulation and measurement · v0.6.1</text>
 <rect x="668" y="22" width="132" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
 <text x="734" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">FLUX / ES-8</text>
 <rect x="812" y="22" width="110" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
@@ -316,7 +316,7 @@
 <polyline points="820,827.5 1260,827.5" fill="none" stroke="#24292e" stroke-width="0.5"/>
 <text x="25" y="856" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">11 Editable wavetable + sine — Drone.</text>
 <text x="821" y="856" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Plaits / Warps: Émilie Gillet · ports: Volker Böhm</text>
-<text x="25" y="882" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">v0.6.0 · main playing surface · editors open for the selected source</text>
+<text x="25" y="882" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">v0.6.1 · main playing surface · editors open for the selected source</text>
 <polyline points="0,900 1280,900" fill="none" stroke="#38424a" stroke-width="1"/>
 <text x="20" y="910" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Layout preview from patch data; native Max rendering not verified.</text>
 </svg>

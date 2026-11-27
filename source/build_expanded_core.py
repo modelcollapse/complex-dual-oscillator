@@ -129,7 +129,7 @@ def write_schema():
     (ROOT/'source/expanded_schema.json').write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
     return obj
 
-FUNCTIONS=r'''// Original dual-source engine, v0.4.
+FUNCTIONS=r'''// Original dual-source engine, v0.6.1.
 // Sources are independently selected. All mutual feedback is one sample old.
 // Runs at the host sample rate. External audio buffers retain their own rate.
 ec_phase(x) {
@@ -143,18 +143,21 @@ ec_safe(x, bound) {
     return result;
 }
 ec_blep(p, d) {
-    v = 0;
-    t = 0;
-    w = max(0.0000001, d);
-    if (p < w) { t = p / w; v = 2*t-t*t-1; }
-    else if (p > 1-w) { t=(p-1)/w; v=t*t+2*t+1; }
-    return v;
+    // Straight-line helper temporaries avoid conditional helper state joins.
+    blepWidth = max(0.0000001, d);
+    blepLeft = p / blepWidth;
+    blepRight = (p - 1) / blepWidth;
+    blepLeftValue = 2*blepLeft-blepLeft*blepLeft-1;
+    blepRightValue = blepRight*blepRight+2*blepRight+1;
+    return p < blepWidth ? blepLeftValue : (p > 1-blepWidth ? blepRightValue : 0);
 }
 ec_blamp(p,d) {
-    v=0; t=0; w=max(0.0000001,d);
-    if (p<w) { t=1-p/w; v=w*t*t*t/3; }
-    else if (p>1-w) { t=1+(p-1)/w; v=w*t*t*t/3; }
-    return v;
+    blampWidth = max(0.0000001, d);
+    blampLeft = 1-p/blampWidth;
+    blampRight = 1+(p-1)/blampWidth;
+    blampLeftValue = blampWidth*blampLeft*blampLeft*blampLeft/3;
+    blampRightValue = blampWidth*blampRight*blampRight*blampRight/3;
+    return p < blampWidth ? blampLeftValue : (p > 1-blampWidth ? blampRightValue : 0);
 }
 ec_classic(p,d,pw,wave) {
     result=sin(6.283185307179586*p);
@@ -179,6 +182,8 @@ wtPos{S}=clamp(sx_{s}_position+positionMod{S},0,1)*(wtCount{S}-1);
 wtX{S}=clamp(sx_{s}_column+columnMod{S},0,1)*7;
 wtY{S}=clamp(sx_{s}_row+positionMod{S},0,1)*3;
 wtBlend{S}=floor(clamp(x_{s}_interp,0,1)+.5);
+// Both navigation branches assign these values; subsequent readers share them.
+wtF00{S}=0; wtF10{S}=0; wtF01{S}=0; wtF11{S}=0; wtFX{S}=0; wtFY{S}=0;
 if (x_{s}_navigation < .5) {{
     wtF00{S}=floor(wtPos{S}); wtF10{S}=min(wtCount{S}-1,wtF00{S}+1);
     wtF01{S}=wtF00{S}; wtF11{S}=wtF10{S};

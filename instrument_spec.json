@@ -1,6 +1,6 @@
 {
   "format": "dual-oscillator/3",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "startup_factory": 10,
   "schema": {
     "mode": [

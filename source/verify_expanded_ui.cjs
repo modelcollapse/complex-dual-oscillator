@@ -125,6 +125,14 @@ check('all four shared LFO destinations match their actual menu indices',h=>{
   assert.strictEqual(object('x_'+side+'_lfo_depth').ignoreclick,0);
  }
 });
+check('APPLY DRAW forwards all fractional multislider values as flat material arguments',h=>{
+ const{c,object,matCalls}=h;
+ object('mat_points').value=vm.runInContext('Array.apply(null,Array(128)).map(function(_,i){return 0.73*Math.sin(2*Math.PI*i/128);})',c);
+ const expected=Array.from(object('mat_points').value),before=matCalls.length;c.apply_draw();
+ assert.strictEqual(matCalls.length,before+1);
+ assert.deepStrictEqual(matCalls[matCalls.length-1],['draw_points',...expected]);
+ assert(expected.some(v=>v!==Math.trunc(v)));
+});
 check('record sync, clock/epoch snapshot ordering, staging callbacks and sample metadata are wired',()=>{
  const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators.maxpat'),'utf8')).patcher,boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),named=n=>boxes.find(b=>b.varname===n);
  const conn=(a,b,so=0,di=0)=>lines.some(l=>l.source[0]===a.id&&l.source[1]===so&&l.destination[0]===b.id&&l.destination[1]===di);

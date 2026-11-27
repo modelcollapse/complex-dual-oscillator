@@ -152,7 +152,7 @@
     "largest_phase": 0.9999999999999999
   },
   "invalid_numeric_buffer_indices": 0,
-  "wall_seconds": 58.995,
+  "wall_seconds": 61.765,
   "performance_note": "Wall time includes compilation, material generation and Python checks. It is not a Max CPU, realtime deadline, latency or audio-underrun benchmark.",
   "native_max_executed": false,
   "memory_scope": "UBSan and finite-index checks cover the translated reference. Outputs/traces are checked at every sample; all History/Data cells are checked after each render call. No claim about native Max/Gen memory behavior.",
@@ -165,9 +165,9 @@
     "real-time CPU/underruns"
   ],
   "source_sha256": {
-    "expanded_core.genexpr": "683ffcdcc6e98a663906f0401879a89a5f1d138d3525923f7a578523a5d09002",
+    "expanded_core.genexpr": "ee561d4ab43a83a0b21fdf0ff1a58bd2ea493d9a5a7307b68ea5b6804f23b79a",
     "source/expanded_schema.json": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
-    "oscillator_materials.js": "87c33e260e68feeb371c8245cb799b8f15bd93410e1088d89b025d6f3389c840",
+    "oscillator_materials.js": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
     "source/verify_expanded_dsp.py": "bc5b0f8878fe24ae8257eddebdc7934f8da34cbef370ed52f998fd15ad6e383f",
     "source/stress_dsp.py": "13ad702688ee8fc6fd3fef580bd60e571fbfd9d86d378028f73679c257d5a4e9"
   }

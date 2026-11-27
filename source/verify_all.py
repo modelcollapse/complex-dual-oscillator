@@ -52,6 +52,7 @@ def main():
         raise SystemExit('Install the numerical dependency: python3 -m pip install -r requirements-test.txt')
     py = sys.executable
     suites = [
+        ('Gen lexical scope', [py, 'source/verify_gen_scopes.py'], None),
         ('coupled DSP', [py, 'source/verify_dsp.py'], None),
         ('core CV', [py, 'source/verify_core_cv.py', '--output', 'verification_core_cv.json'], None),
         ('FLUX DSP', [py, 'source/verify_flux_dsp.py'], None),
@@ -75,10 +76,12 @@ def main():
         ('material and recording stress', ['node', 'source/stress_materials.cjs'], None),
     ]
     start = time.perf_counter()
-    report = {'status': 'running', 'version': '0.6.0',
+    report = {'status': 'running', 'version': '0.6.1',
               'scope': 'Offline numerical references, deterministic Max API mocks and serialized graph audits.',
               'native_max_executed': False, 'native_externals_executed': False,
               'hardware_tested': False, 'realtime_cpu_tested': False,
+              'native_validation': {'0.6.0': 'User reported startup failures in Max; see NATIVE_CHECKS.md.',
+                                    '0.6.1': 'Compatibility fixes require a fresh native Max run.'},
               'python_version': platform.python_version(), 'numpy_version': numpy.__version__,
               'source_sha256': source_hashes(), 'suites': []}
     destination = ROOT / 'verification_release.json'

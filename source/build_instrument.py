@@ -1,4 +1,4 @@
-"""Build the v0.6.0 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
+"""Build the v0.6.1 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
 import json
 from pathlib import Path
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
@@ -60,7 +60,7 @@ def xfade(a, b, weight):
 
 # Common header and performance controls.
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
-p.label('A + B · sound shaping, articulation and measurement · v0.6.0', 24, 51, 610, 20, 12, MUTED)
+p.label('A + B · sound shaping, articulation and measurement · v0.6.1', 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
 play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='MUTE')
 hit = p.button('HIT', 934, 22, 80, 'hit_button')
@@ -244,7 +244,7 @@ spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='sp
                bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
 status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
 p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
-p.label('v0.6.0 · main playing surface · editors open for the selected source',24,880,1236,16,10,MUTED)
+p.label('v0.6.1 · main playing surface · editors open for the selected source',24,880,1236,16,10,MUTED)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 
@@ -414,8 +414,12 @@ balance=p.smooth(controls['balance'],0.5)
 dry_a=p.binary('*~',sources['a'],p.unary('!-~ 1.',balance))
 dry_b=p.binary('*~',sources['b'],balance)
 width=p.smooth(controls['width'],0.55)
-near=p.unary('expr~ sqrt((1. + $v1) * 0.5)',width)
-far=p.unary('expr~ sqrt((1. - $v1) * 0.5)',width)
+# Native MSP arithmetic preserves the original equal-power width equations.
+# expr~ belongs to other environments and is not a stock Max/MSP object.
+width_plus=p.obj('+~ 1.',ins=2,types=['signal'])
+p.wire(width,width_plus)
+near=p.unary('sqrt~',p.unary('*~ 0.5',width_plus))
+far=p.unary('sqrt~',p.unary('*~ 0.5',p.unary('!-~ 1.',width)))
 dry_l=p.binary('+~',p.binary('*~',dry_a,near),p.binary('*~',dry_b,far))
 dry_r=p.binary('+~',p.binary('*~',dry_a,far),p.binary('*~',dry_b,near))
 dry_l=p.unary('delay~ 128 59',dry_l)

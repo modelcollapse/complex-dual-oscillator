@@ -14965,6 +14965,7 @@
             -1.0,
             1.0
           ],
+          "settype": 1,
           "setstyle": 1,
           "contdata": 1,
           "bgcolor": [

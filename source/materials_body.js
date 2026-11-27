@@ -49,6 +49,13 @@ function ui(name,value) {
     try { o = host.patcher.getnamed(name); } catch (ignored) {}
     if (o) o.message('set',value);
 }
+function uiList(name,values) {
+    var o = null;
+    try { o = host.patcher.getnamed(name); } catch (ignored) {}
+    // multislider "set" requires a slider number and one value. "setlist"
+    // replaces the complete waveform silently; send each sample as an atom.
+    if (o) o.message.apply(o,['setlist'].concat(values));
+}
 function uiNumber(name,fallback) {
     var o = null, v;
     try { o = host.patcher.getnamed(name); } catch (ignored) {}
@@ -247,7 +254,7 @@ function refreshUI() {
     if(!material)return;
     var side=material.sides[selectedSide];selectedFrame=clamp(selectedFrame,0,side.frames.length-1);
     ui('mat_side',selectedSide);ui('mat_frame',selectedFrame);ui('mat_count',side.frames.length);ui('mat_partial',selectedPartial);
-    ui('mat_points',resampleCycle(side.frames[selectedFrame],128));
+    uiList('mat_points',resampleCycle(side.frames[selectedFrame],128));
     var p=side.partials[selectedPartial];ui('mat_ratio',p[0]);ui('mat_amplitude',p[1]);ui('mat_phase',p[2]);ui('mat_pan',p[3]);
     ui('mat_source_status',side.source.frames ? sideName(selectedSide)+': '+(side.source.frames/side.source.sample_rate).toFixed(2)+' seconds · '+Math.round(side.source.sample_rate)+' Hz' : sideName(selectedSide)+': no recorded source');
 }

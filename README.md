@@ -2,7 +2,9 @@
 
 A Max/MSP instrument with three selectable engines: a coupled oscillator core, two Plaits sources with Warps, and an independently selectable nine-method A/B synthesis section. The Expanded playing controls, shared amplitude envelope, measured tuner and stereo output meters are on the main screen. The FLUX/ES-8 connection is optional.
 
-**Version 0.6.0** · [Download the complete Max package](https://github.com/modelcollapse/complex-dual-oscillator/raw/refs/heads/main/dist/Complex_Dual_Oscillator_v0_6_0.zip) · [Testing and build instructions](TESTING.md) · [Changes](CHANGELOG.md)
+**Version 0.6.1** · [Download the complete Max package](https://github.com/modelcollapse/complex-dual-oscillator/raw/refs/heads/main/dist/Complex_Dual_Oscillator_v0_6_1.zip) · [Native startup check](NATIVE_CHECKS.md) · [Testing and build instructions](TESTING.md) · [Changes](CHANGELOG.md)
+
+Version 0.6.1 addresses startup errors reported from native Max in 0.6.0. The earlier offline checks missed unsupported host objects, a multislider message mismatch and Gen variable-scope problems. The compatibility checks have been strengthened; confirmation in native Max is still required.
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
@@ -33,6 +35,15 @@ The same A/B playing surface exposes each method's relevant controls. These are 
 [Listen to the nine method examples](media/audio/README.md). Each short clip demonstrates an Expanded method using the delivered Gen equations and original factory material. The clips are offline reference renders with fixed attenuation and fades; they are not recordings from native Max. No reverb, mastering or external sound libraries are used. The example notes include the exact settings, automation and measured levels.
 
 Start with [Classic dual FM](media/audio/01_classic_dual_fm.mp3), [Wavetable scan](media/audio/02_wavetable_scan.mp3), or [Granular](media/audio/09_granular_factory_source.mp3). Each clip is eight seconds; the full set covers 72 seconds at 48 kHz stereo, encoded as 256 kbps MP3.
+
+## What changed in 0.6.1
+
+- Replaced the two unsupported host `expr~` objects with stock MSP arithmetic and `sqrt~`, preserving the stereo-width equations.
+- Changed waveform-editor refresh to the documented silent `multislider setlist` message with flat numeric arguments.
+- Corrected Expanded Gen branch-local variables that were used outside their defining scope, and rewrote the BLEP/BLAMP helpers without the failing `w` identifier.
+- Added Gen scope checks and stricter native-message/object contracts to the automated gate.
+
+See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) for the reported failures and how to check this build in a fresh Max session.
 
 ## What changed in 0.6.0
 

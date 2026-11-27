@@ -13,6 +13,10 @@ def run():
     patches=[audit_patch(ROOT/f) for f in files]
     main=read(files[0]);expanded=read(files[1]);mn=named(main);en=named(expanded)
     mg=SignalGraph(main);eg=SignalGraph(expanded)
+    points=en['mat_points']
+    assert points['maxclass']=='multislider' and points['size']==128
+    assert points['setminmax']==[-1.,1.] and points['settype']==1
+    assert points['setstyle']==1 and points['contdata']==1
     assert mn['expanded_engine']['text']=='Expanded_Oscillators #0'
     assert len([b for b in mg.boxes.values() if b.get('text')=='Expanded_Oscillators #0'])==1
     performance=read('Expanded_Performance.maxpat');pg=SignalGraph(performance);pn=named(performance)
@@ -95,6 +99,7 @@ def run():
         'all_visible_foreground_rectangles_nonoverlapping':True,'monitor_uses_actual_output_and_pre_guard_taps':True,
         'numeric_host_state_matches_expanded_ui':True,'runtime_buffer_sizes_excluded_from_sound_knobs':True,
         'main_expanded_ui_only':True,'main_monitor_passive':True,'editor_side_selected_before_open':True,
+        'expr_tilde_absent_in_audited_patches':True,'drawn_waveform_uses_float_multislider':True,
         'source_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files+['expanded_ui.js','oscillator_presets.js','performance_ui.js','monitor_strip.js','monitor.js']}}
 if __name__=='__main__':
     result=run();(ROOT/'verification_expanded_host.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

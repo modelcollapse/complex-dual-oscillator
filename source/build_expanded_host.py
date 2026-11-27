@@ -94,7 +94,7 @@ button('FRAME ←',600,188,84,'move_selected -1',materials)
 button('FRAME →',696,188,90,'move_selected 1',materials)
 p.label('Draw the selected cycle, then press APPLY DRAW.',42,238,730,24,12,MUTED)
 points=p.box('multislider',[42,273,744,170],ins=1,outs=2,types=['',''],ui=True,varname='mat_points',
-    size=128,setminmax=[-1.,1.],setstyle=1,contdata=1,bgcolor=BG,slidercolor=ACCENT,parameter_enable=0)
+    size=128,setminmax=[-1.,1.],settype=1,setstyle=1,contdata=1,bgcolor=BG,slidercolor=ACCENT,parameter_enable=0)
 button('APPLY DRAW',42,459,150,'apply_draw')
 button('IMPORT TABLE',206,459,154,'open_table')
 isize=number('mat_import_size','Samples / frame',382,445,164,16,16384,True)

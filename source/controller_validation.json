@@ -5,8 +5,8 @@
   "factories": 18,
   "test_groups": 35,
   "source_sha256": {
-    "oscillator_presets.js": "8a42c755b48d89dd46a2714f3351d73a749be3dc00803c61c9d8d4c33e62cb77",
-    "instrument_spec.json": "435a23e60b20eb350303defa11e3d679b132b1852583c7c250e03b7fc41ce0d9",
+    "oscillator_presets.js": "6e5616b6d3f7a979928ec9ef0f8603ee6507bee376075bde7150f5ce1ca0f72d",
+    "instrument_spec.json": "c101c64c5ec0e4590db52c92d2c68ea8809a0974047297b83df516e65fc3593c",
     "source/validate_controller.cjs": "eb24a01705c3770acda741e208900e2b7da898b1dddbfb78135f7139b10cc92b"
   },
   "tests": [

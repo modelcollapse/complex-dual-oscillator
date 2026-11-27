@@ -7,21 +7,24 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 930,
-      "connections": 1067,
-      "named_objects": 297
+      "boxes": 934,
+      "connections": 1071,
+      "named_objects": 297,
+      "expr_tilde_absent": true
     },
     {
       "file": "FLUX_ES8.maxpat",
       "boxes": 195,
       "connections": 151,
-      "named_objects": 75
+      "named_objects": 75,
+      "expr_tilde_absent": true
     },
     {
       "file": "flux_input.gendsp",
       "boxes": 17,
       "connections": 16,
-      "named_objects": 0
+      "named_objects": 0,
+      "expr_tilde_absent": true
     }
   ],
   "abstraction_outlet_order": [
@@ -160,11 +163,11 @@
     "nonoverlapping_foreground_objects": 107
   },
   "input_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "0e6c26e4d554c2d85c2675ad022c5c723d4a9cf20245506195a6382e15da81f0",
+    "Complex_Dual_Oscillator.maxpat": "fbe47c6fab1341fa908811ebeeb5a357dd0923d8acacd44aa0e5ad250a053fcd",
     "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
-    "oscillator_presets.js": "8a42c755b48d89dd46a2714f3351d73a749be3dc00803c61c9d8d4c33e62cb77"
+    "oscillator_presets.js": "6e5616b6d3f7a979928ec9ef0f8603ee6507bee376075bde7150f5ce1ca0f72d"
   },
   "requires_native_verification": [
     "Gen compilation and external initialization",

@@ -11,7 +11,9 @@ python3 -m pip install -r requirements-test.txt
 python3 source/verify_all.py
 ```
 
-The runner executes 21 suites, validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records commands, durations and the hashes of the checked source. The more detailed `verification_*.json` files retain individual assertions and measurements. The controller reports are under `source/`.
+The runner executes 22 suites, validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records commands, durations and the hashes of the checked source. The more detailed `verification_*.json` files retain individual assertions and measurements. The controller reports are under `source/`.
+
+The added Gen lexical-scope gate catches variables used outside their declaring block before the C++ reference translator hoists them. The host audit rejects unsupported `expr~` boxes; the material mock enforces the documented distinction between multislider `set` and `setlist`. These additions follow actual native Max failures reported in 0.6.0. They are compatibility checks, not a replacement Gen compiler; see [NATIVE_CHECKS.md](NATIVE_CHECKS.md).
 
 ## What the stress tests cover
 
@@ -53,7 +55,7 @@ python3 source/build_instrument.py
 python3 source/verify_all.py
 ```
 
-`source/render_layout_preview.py` regenerates the SVG/PNG approximation of the presentation layout. The PNG conversion requires CairoSVG; the generated image is not a native Max screenshot. The optional demo renderer in `verify_dsp.py --demo ...` requires SciPy and renders the older coupled core only.
+`source/render_layout_preview.py` regenerates the SVG/PNG approximation of the presentation layout. It requires Pillow (`python3 -m pip install Pillow`) and DejaVu Sans at `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`; the generated image is not a native Max screenshot. The optional demo renderer in `verify_dsp.py --demo ...` requires SciPy and renders the older coupled core only.
 
 The new nine-method audio set is reproducible separately:
 
@@ -69,7 +71,7 @@ This also requires FFmpeg/FFprobe with `libmp3lame`. The delivered MP3s are unde
 python3 source/package_release.py
 ```
 
-This verifies that the checked code has not changed, writes `package_manifest.json`, builds `dist/Complex_Dual_Oscillator_v0_6_0.zip`, verifies each archived file against its SHA-256 digest, and writes `dist/SHA256SUMS.txt`. The archive excludes `dist/`, caches, local Git metadata and personal sound/recording folders. Original binary contents, credits and notices are retained.
+This verifies that the checked code has not changed, writes `package_manifest.json`, builds `dist/Complex_Dual_Oscillator_v0_6_1.zip`, verifies each archived file against its SHA-256 digest, and writes `dist/SHA256SUMS.txt`. The archive excludes `dist/`, caches, local Git metadata and personal sound/recording folders. Original binary contents, credits and notices are retained.
 
 Packaging compares the entire current source-hash map with the verified map, including the dependency manifest, parsed build contract and CI workflow. It also rechecks the bundled third-party hashes. Adding, removing or changing a checked source file requires running the gate again.
 

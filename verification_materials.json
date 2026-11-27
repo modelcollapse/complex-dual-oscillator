@@ -1,7 +1,15 @@
 {
   "format": "dual-oscillator/materials-verification-1",
-  "source_sha256": "87c33e260e68feeb371c8245cb799b8f15bd93410e1088d89b025d6f3389c840",
+  "source_sha256": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
+  "api_references": [
+    "https://docs.cycling74.com/reference/multislider/",
+    "https://docs.cycling74.com/apiref/js/maxobj/"
+  ],
   "checks": [
+    {
+      "name": "Multislider mock rejects a waveform sent to set and distinguishes silent setlist from list",
+      "passed": true
+    },
     {
       "name": "FFT roundtrip and spectral rejection execute the delivered math",
       "passed": true
@@ -12,6 +20,10 @@
     },
     {
       "name": "Factory initialization yields original finite normalized tables with exact layout",
+      "passed": true
+    },
+    {
+      "name": "Initialization and editor refresh send 128 flat floating samples using silent setlist",
       "passed": true
     },
     {

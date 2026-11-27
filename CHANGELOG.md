@@ -1,3 +1,15 @@
+# Changes in v0.6.1
+
+This compatibility correction follows a user's native Max report of unsupported `expr~` objects, Gen `variable w is not defined` compilation failures, unknown `cv_target1`/`cv_target2` messages, and incorrect multislider arguments. Passing the previous offline reference did not establish that the patch could compile in Max.
+
+- Replaced both host `expr~` stereo-width expressions with supported MSP arithmetic and `sqrt~` objects.
+- Switched the waveform multislider's full-list refresh from `set` to `setlist`, passed as 128 numeric atoms, with explicit floating-point display mode.
+- Moved Expanded wavetable/spectral join variables to their enclosing scope and rewrote BLEP/BLAMP helpers with descriptive branchless locals, removing `w`.
+- Added a separate Gen lexical-scope gate, an unsupported-object audit and stricter multislider message mocks that reject the previous code.
+- Preserved the sound schema and intended numerical equations. Refreshed numerical, controller, material and graph evidence against the corrected generated files.
+
+The reported `w` was assigned before use in the previous helper; its exact native compiler failure was not reproduced here. Removing that helper structure and fixing independently verified scope errors does not substitute for a new native Max run. See `NATIVE_CHECKS.md`.
+
 # Changes in v0.6.0
 
 - Renamed the product to **Complex Dual Oscillator** and the main patch to `Complex_Dual_Oscillator.maxpat`. Kept the existing preset identifiers and parameter meanings.

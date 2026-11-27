@@ -1,9 +1,9 @@
 {
   "status": "passed",
   "verification": "same-source C++ numerical reference; not native Max/Gen execution",
-  "genexpr_sha256": "683ffcdcc6e98a663906f0401879a89a5f1d138d3525923f7a578523a5d09002",
+  "genexpr_sha256": "ee561d4ab43a83a0b21fdf0ff1a58bd2ea493d9a5a7307b68ea5b6804f23b79a",
   "schema_sha256": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
-  "materials_js_sha256": "87c33e260e68feeb371c8245cb799b8f15bd93410e1088d89b025d6f3389c840",
+  "materials_js_sha256": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
   "checks": [
     {
       "name": "Classic carrier pitch at 44.1/48/96 kHz",

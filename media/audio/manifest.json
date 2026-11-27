@@ -49,9 +49,9 @@
     }
   ],
   "source_sha256": {
-    "expanded_core.genexpr": "683ffcdcc6e98a663906f0401879a89a5f1d138d3525923f7a578523a5d09002",
-    "expanded_core.gendsp": "a45e95887e36b5f48b51e0f565e2ceaaf3056f99f4dc7d036745a30a7428f9e5",
-    "oscillator_materials.js": "87c33e260e68feeb371c8245cb799b8f15bd93410e1088d89b025d6f3389c840",
+    "expanded_core.genexpr": "ee561d4ab43a83a0b21fdf0ff1a58bd2ea493d9a5a7307b68ea5b6804f23b79a",
+    "expanded_core.gendsp": "25e338d09c554aed0723aafd6407e9afa02c0e6a47c3aac24bea4e930e1fc113",
+    "oscillator_materials.js": "b5c243c53bdd521d1a26ecff2db74c4d8d93c905a67b4facc8428729a0808437",
     "source/expanded_schema.json": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
     "source/verify_expanded_dsp.py": "bc5b0f8878fe24ae8257eddebdc7934f8da34cbef370ed52f998fd15ad6e383f",
     "source/render_audio_examples.py": "837e8f2fc0cbf871361ba0a2172a01e0a477b31df5e70f6ec3e46e3646692bfc"
@@ -2115,5 +2115,5 @@
       "lossless_wav_sha256": "776c43b75da7f9182c2fe98c629e39f38557941d5c26a9c32bee51fc5b40e3aa"
     }
   ],
-  "elapsed_seconds": 14.098
+  "elapsed_seconds": 12.579
 }

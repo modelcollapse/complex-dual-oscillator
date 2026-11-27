@@ -7,27 +7,31 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 930,
-      "connections": 1067,
-      "named_objects": 297
+      "boxes": 934,
+      "connections": 1071,
+      "named_objects": 297,
+      "expr_tilde_absent": true
     },
     {
       "file": "complex_voice.maxpat",
       "boxes": 29,
       "connections": 14,
-      "named_objects": 0
+      "named_objects": 0,
+      "expr_tilde_absent": true
     },
     {
       "file": "coupled_core.gendsp",
       "boxes": 27,
       "connections": 13,
-      "named_objects": 0
+      "named_objects": 0,
+      "expr_tilde_absent": true
     },
     {
       "file": "legacy_trigger.gendsp",
       "boxes": 4,
       "connections": 3,
-      "named_objects": 0
+      "named_objects": 0,
+      "expr_tilde_absent": true
     }
   ],
   "core_signal_inputs": 6,
@@ -42,6 +46,58 @@
   "threshold_before_pulse_edge_checked": true,
   "legacy_pulse_mode_gate_checked": true,
   "legacy_trigger_conditioner_routes_checked": true,
+  "expr_tilde_absent_in_audited_patches": true,
+  "expr_tilde_absence_scan": {
+    "files_checked": 15,
+    "files": [
+      "Complex_Dual_Oscillator.maxpat",
+      "Expanded_Oscillators.maxpat",
+      "Expanded_Performance.maxpat",
+      "FLUX_ES8.maxpat",
+      "Monitor.maxpat",
+      "Monitor_Strip.maxpat",
+      "complex_voice.maxpat",
+      "coupled_core.gendsp",
+      "expanded_core.gendsp",
+      "flux_input.gendsp",
+      "legacy_trigger.gendsp",
+      "monitor_core.gendsp",
+      "recording_counter.gendsp",
+      "upstream_help/vb.mi.plts~.maxhelp",
+      "upstream_help/vb.mi.wrps~.maxhelp"
+    ],
+    "nested_patchers_checked": true
+  },
+  "legacy_stereo_width": {
+    "signal_topology_checked": true,
+    "width_domain": [
+      0.0,
+      1.0
+    ],
+    "sampled_widths": 1001,
+    "near_equation": "sqrt((1 + width) * 0.5)",
+    "far_equation": "sqrt((1 - width) * 0.5)",
+    "maximum_absolute_equation_error": 0.0,
+    "maximum_equal_power_error": 2.220446049250313e-16,
+    "native_msp_objects": [
+      "+~",
+      "!-~",
+      "*~",
+      "sqrt~"
+    ],
+    "official_references": [
+      "https://docs.cycling74.com/legacy/max8/refpages/plus~",
+      "https://docs.cycling74.com/legacy/max8/refpages/rminus~",
+      "https://docs.cycling74.com/legacy/max8/refpages/times~",
+      "https://docs.cycling74.com/legacy/max8/refpages/sqrt~"
+    ],
+    "regression_mutations_rejected": [
+      "unsupported_expr_tilde",
+      "nested_unsupported_expr_tilde",
+      "incorrect_width_scale",
+      "width_signal_connected_to_constant_inlet"
+    ]
+  },
   "presentation_bounds": {
     "width": 1280.0,
     "height": 900.0,

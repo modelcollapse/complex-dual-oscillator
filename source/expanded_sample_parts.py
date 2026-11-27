@@ -117,6 +117,8 @@ for (spk@S = 0; spk@S < 32; spk@S += 1) {
     if (spSourceIndex@S >= 0 && spSourceIndex@S < 32) {
         spLoIndex@S = max(0, spSourceIndex@S - 1);
         spHiIndex@S = min(31, spSourceIndex@S + 1);
+        // Shared by the stored/live branches and the following blur operation.
+        spNeighbor@S = 0;
         if (spMode@S == 2) {
             spLow@S = peek(spectral@S, spFrameLow@S * 32 + spSourceIndex@S, 0);
             spHigh@S = peek(spectral@S, spFrameHigh@S * 32 + spSourceIndex@S, 0);

@@ -228,7 +228,7 @@ run('Rapid record/stop/PANIC cycles invalidate stale callbacks and release nativ
   return {cycles:300,committed:commits,canceled,max_live_tasks_after_settle:maxLive,max_retained_task_references:maxRetained};
 });
 }catch(e){failure={message:e.message,stack:e.stack};console.error(e.stack);}
-const files=['oscillator_materials.js','expanded_ui.js','source/materials_body.js','source/expanded_ui_body.js','source/verify_materials.cjs','source/verify_expanded_ui.cjs','source/stress_materials.cjs'];
+const files=['oscillator_materials.js','expanded_ui.js','Expanded_Oscillators.maxpat','source/materials_body.js','source/expanded_ui_body.js','source/verify_materials.cjs','source/verify_expanded_ui.cjs','source/stress_materials.cjs'];
 const report={status:failure?'failed':'passed',seed,scope:'Delivered ES5 material math/state and recording UI under reused deterministic Max mocks; native buffer decoder, record~, Gen and Max runtime are not executed.',counts,total_operations:Object.values(counts).reduce((a,b)=>a+b,0),checks,elapsed_seconds:(Date.now()-start)/1000,source_sha256:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')])),native_max:false};
 if(failure)report.failure=failure;
 fs.writeFileSync(path.join(root,'verification_stress_materials.json'),JSON.stringify(report,null,2)+'\n');

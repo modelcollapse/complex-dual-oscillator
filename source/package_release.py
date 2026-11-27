@@ -12,8 +12,8 @@ import zipfile
 from verify_all import bundle_check, source_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.6.0'
-STEM = 'Complex_Dual_Oscillator_v0_6_0'
+VERSION = '0.6.1'
+STEM = 'Complex_Dual_Oscillator_v0_6_1'
 
 
 def digest(data):
