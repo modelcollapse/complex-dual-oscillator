@@ -1,0 +1,205 @@
+{
+  "status": "passed",
+  "scope": "Offline numerical verification of canonical GenExpr equations",
+  "native_max_loaded": false,
+  "gen_compiler_executed": false,
+  "sample_rate": 192000,
+  "source_sha256": "016003247262861c39cd2d5e62fc2a8cbf2b57ce353270555b5402f79fabf48a",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "checks": [
+    {
+      "name": "check_pitch",
+      "status": "passed",
+      "metrics": {
+        "nominal_a_hz": 55,
+        "measured_a_hz": 54.99999999998412,
+        "measured_b_hz": 110.00000000002207,
+        "method": "Interpolated positive zero crossings after 200 ms settling"
+      },
+      "elapsed_seconds": 0.10052764200008824
+    },
+    {
+      "name": "check_tuning",
+      "status": "passed",
+      "metrics": {
+        "cases": [
+          {
+            "input_hz": 110,
+            "ratio": 1.5,
+            "detune_cents": 0,
+            "a_hz": 110.00000000002922,
+            "b_hz": 164.9999999990267,
+            "expected_b_hz": 165.0
+          },
+          {
+            "input_hz": 220,
+            "ratio": 1.5,
+            "detune_cents": 0,
+            "a_hz": 219.99999999774815,
+            "b_hz": 329.9999999955421,
+            "expected_b_hz": 330.0
+          },
+          {
+            "input_hz": 110,
+            "ratio": 0.125,
+            "detune_cents": -50,
+            "a_hz": 110.00000000002922,
+            "b_hz": 13.35856419086612,
+            "expected_b_hz": 13.358564190862081
+          },
+          {
+            "input_hz": 110,
+            "ratio": 8,
+            "detune_cents": 50,
+            "a_hz": 110.00000000002922,
+            "b_hz": 905.7859681348637,
+            "expected_b_hz": 905.785968246273
+          }
+        ]
+      },
+      "elapsed_seconds": 0.34793095600070956
+    },
+    {
+      "name": "check_signed_fm",
+      "status": "passed",
+      "metrics": {
+        "minimum_instantaneous_a_hz": -329.9999941323906,
+        "maximum_instantaneous_a_hz": 549.9999941323911,
+        "fraction_negative_steps": 0.41957577572624644,
+        "phase_step_max_error_cycles": 2.172741153660951e-16
+      },
+      "elapsed_seconds": 0.05558214200027578
+    },
+    {
+      "name": "check_envelopes",
+      "status": "passed",
+      "metrics": {
+        "amplitude_peak_at_velocity_0_7": 0.7000000006183466,
+        "amplitude_sustain": 0.28000000000002295,
+        "modulation_peak": 1.0,
+        "modulation_sustain": 0.19999999999998666,
+        "amplitude_first_release_sample": 0.2799878472222451,
+        "end_release_maximum": 0.0
+      },
+      "elapsed_seconds": 0.049337311000272166
+    },
+    {
+      "name": "check_retrigger",
+      "status": "passed",
+      "metrics": {
+        "keys_retrigger_amplitude_peak": 1.0,
+        "keys_retrigger_modulation_peak": 1.0,
+        "drone_amplitude_deviation": 0.0,
+        "drone_modulation_retrigger_peak": 1.0
+      },
+      "elapsed_seconds": 0.07582212899978913
+    },
+    {
+      "name": "check_pulse_gate",
+      "status": "passed",
+      "metrics": {
+        "period_seconds": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "measured_duty_cycle": 0.25,
+        "input_gate": 0,
+        "input_velocity": 0.2
+      },
+      "elapsed_seconds": 0.17623828599971603
+    },
+    {
+      "name": "check_event_behaviors",
+      "status": "passed",
+      "metrics": {
+        "phase_reset_cases": [
+          {
+            "reset": 0,
+            "phase_a_at_manual_event": 0.5998999999976122,
+            "phase_b_at_manual_event": 0.36124206856763386
+          },
+          {
+            "reset": 1,
+            "phase_a_at_manual_event": 0.0,
+            "phase_b_at_manual_event": 0.0
+          }
+        ],
+        "sync_cases": [
+          {
+            "mode": "hard reset",
+            "events": 22,
+            "maximum_phase_reset_error": 2.220446049250313e-16
+          },
+          {
+            "mode": "direction flip",
+            "events": 22,
+            "reversed_every_event": true
+          }
+        ],
+        "pulse_hit_cases": [
+          {
+            "gate_before_hit": 1,
+            "new_high_gate_seconds": 0.125
+          },
+          {
+            "gate_before_hit": 0,
+            "new_high_gate_seconds": 0.125
+          }
+        ],
+        "release_during_attack": {
+          "level_before_release": 0.007000000006183162,
+          "level_at_release": 0.006992708339477968,
+          "zero_by_ms": 5.1
+        }
+      },
+      "elapsed_seconds": 0.14959629899931315
+    },
+    {
+      "name": "check_stereo",
+      "status": "passed",
+      "metrics": {
+        "mono_bit_identical_from_initial_state": true,
+        "stereo_spread": 0.65,
+        "stereo_difference_rms": 0.17360337600046657,
+        "remaining_channel_difference_after_600ms_return_to_zero": 8.038930632281449e-12,
+        "qualification": "Returning from stereo to mono settles through control smoothing and DC filter memory"
+      },
+      "elapsed_seconds": 0.1148327530008828
+    },
+    {
+      "name": "check_stress",
+      "status": "passed",
+      "metrics": {
+        "cases": 24,
+        "maximum_audio_peak": 0.4931573746394161,
+        "sync_modes": [
+          0,
+          1,
+          2
+        ],
+        "midi_pitch_endpoints": [
+          12,
+          108
+        ],
+        "finite_all_seven_outputs": true,
+        "deterministic_seed": 20261127,
+        "coverage": "Legal endpoint combinations, not an exhaustive parameter-space proof"
+      },
+      "elapsed_seconds": 0.2468464360008511
+    },
+    {
+      "name": "check_performance",
+      "status": "passed",
+      "metrics": {
+        "rendered_seconds": 2,
+        "elapsed_seconds": 0.1149107979999826,
+        "faster_than_realtime_factor": 17.404804725142565,
+        "sample_rate": 192000,
+        "includes_trace_capture": false,
+        "qualification": "Offline generated C++ throughput on this machine; not Max CPU or latency"
+      },
+      "elapsed_seconds": 0.12371489299948735
+    }
+  ]
+}

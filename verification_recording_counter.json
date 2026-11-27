@@ -1,0 +1,39 @@
+{
+  "scope": "Same-source Gen equations in C++; native record~ ramp endpoint convention remains a host check",
+  "source_sha256": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+  "checks": [
+    {
+      "sample_rate": 44100,
+      "passed": true,
+      "checks": [
+        "sync ramp count",
+        "held stop count",
+        "independent epochs",
+        "live clock",
+        "ten-second cap"
+      ]
+    },
+    {
+      "sample_rate": 48000,
+      "passed": true,
+      "checks": [
+        "sync ramp count",
+        "held stop count",
+        "independent epochs",
+        "live clock",
+        "ten-second cap"
+      ]
+    },
+    {
+      "sample_rate": 96000,
+      "passed": true,
+      "checks": [
+        "sync ramp count",
+        "held stop count",
+        "independent epochs",
+        "live clock",
+        "ten-second cap"
+      ]
+    }
+  ]
+}

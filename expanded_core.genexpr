@@ -1,0 +1,1261 @@
+// Original dual-source engine, v0.4.
+// Sources are independently selected. All mutual feedback is one sample old.
+// Runs at the host sample rate. External audio buffers retain their own rate.
+ec_phase(x) {
+    // Tiny negative inputs can round x-floor(x) to exactly 1. Keep [0,1).
+    wrapped = x - floor(x);
+    return wrapped >= 1 ? 0 : wrapped;
+}
+ec_safe(x, bound) {
+    result = 0;
+    if (x == x && abs(x) <= bound) { result = x; }
+    return result;
+}
+ec_blep(p, d) {
+    v = 0;
+    t = 0;
+    w = max(0.0000001, d);
+    if (p < w) { t = p / w; v = 2*t-t*t-1; }
+    else if (p > 1-w) { t=(p-1)/w; v=t*t+2*t+1; }
+    return v;
+}
+ec_blamp(p,d) {
+    v=0; t=0; w=max(0.0000001,d);
+    if (p<w) { t=1-p/w; v=w*t*t*t/3; }
+    else if (p>1-w) { t=1+(p-1)/w; v=w*t*t*t/3; }
+    return v;
+}
+ec_classic(p,d,pw,wave) {
+    result=sin(6.283185307179586*p);
+    if (wave==1) {
+        result=1-4*abs(p-.5)+4*(ec_blamp(p,d)-ec_blamp(ec_phase(p-.5),d));
+    } else if (wave==2) { result=2*p-1-ec_blep(p,d); }
+    else if (wave==3) { result=(p<pw ? 1 : -1)+ec_blep(p,d)-ec_blep(ec_phase(p-pw),d); }
+    return result;
+}
+ec_fold(x,amount,bias) {
+    driven=(x+bias)*(1+2*amount);
+    wrapped=driven+1-4*floor((driven+1)*.25);
+    return 1-abs(wrapped-2);
+}
+Param x_a_model(1,min=0,max=8);
+Param x_a_semitones(0,min=-48,max=48);
+Param x_a_cents(0,min=-100,max=100);
+Param x_a_level(0.65,min=0,max=1);
+Param x_a_pan(-0.25,min=-1,max=1);
+Param x_a_fold(0,min=0,max=4);
+Param x_a_bias(0,min=-0.8,max=0.8);
+Param x_a_wave(0,min=0,max=3);
+Param x_a_pw(0.5,min=0.02,max=0.98);
+Param x_a_position(0,min=0,max=1);
+Param x_a_navigation(0,min=0,max=1);
+Param x_a_row(0,min=0,max=1);
+Param x_a_column(0,min=0,max=1);
+Param x_a_interp(1,min=0,max=1);
+Param x_a_partials(16,min=1,max=32);
+Param x_a_stretch(1,min=0.25,max=3);
+Param x_a_tilt(0,min=-2,max=2);
+Param x_a_odd_even(0,min=-1,max=1);
+Param x_a_voices(4,min=1,max=8);
+Param x_a_ensemble_detune(12,min=0,max=100);
+Param x_a_ensemble_spread(0.6,min=0,max=1);
+Param x_a_ensemble_wave(0,min=0,max=2);
+Param x_a_pd_bend(0,min=-0.95,max=0.95);
+Param x_a_pd_shape(0,min=0,max=2);
+Param x_a_pd_resonance(1,min=1,max=16);
+Param x_a_terrain_surface(0,min=0,max=3);
+Param x_a_terrain_x(0,min=-1,max=1);
+Param x_a_terrain_y(0,min=-1,max=1);
+Param x_a_terrain_radius(0.7,min=0.01,max=2);
+Param x_a_terrain_ratio(1,min=0.125,max=8);
+Param x_a_terrain_warp(0.2,min=0,max=1);
+Param x_a_scan_speed(1,min=0.1,max=8);
+Param x_a_scan_tension(0.25,min=0,max=1);
+Param x_a_scan_damping(0.08,min=0,max=1);
+Param x_a_scan_strike(0.25,min=0,max=1);
+Param x_a_scan_excite(0.7,min=0,max=1);
+Param x_a_scan_input(0,min=0,max=1);
+Param x_a_lfo_rate(0.11,min=0.01,max=40);
+Param x_a_lfo_depth(0,min=-1,max=1);
+Param x_a_lfo_target(1,min=0,max=7);
+Param x_b_model(0,min=0,max=8);
+Param x_b_semitones(0,min=-48,max=48);
+Param x_b_cents(4,min=-100,max=100);
+Param x_b_level(0.4,min=0,max=1);
+Param x_b_pan(0.25,min=-1,max=1);
+Param x_b_fold(0,min=0,max=4);
+Param x_b_bias(0,min=-0.8,max=0.8);
+Param x_b_wave(0,min=0,max=3);
+Param x_b_pw(0.5,min=0.02,max=0.98);
+Param x_b_position(0,min=0,max=1);
+Param x_b_navigation(0,min=0,max=1);
+Param x_b_row(0,min=0,max=1);
+Param x_b_column(0,min=0,max=1);
+Param x_b_interp(1,min=0,max=1);
+Param x_b_partials(16,min=1,max=32);
+Param x_b_stretch(1,min=0.25,max=3);
+Param x_b_tilt(0,min=-2,max=2);
+Param x_b_odd_even(0,min=-1,max=1);
+Param x_b_voices(4,min=1,max=8);
+Param x_b_ensemble_detune(12,min=0,max=100);
+Param x_b_ensemble_spread(0.6,min=0,max=1);
+Param x_b_ensemble_wave(0,min=0,max=2);
+Param x_b_pd_bend(0,min=-0.95,max=0.95);
+Param x_b_pd_shape(0,min=0,max=2);
+Param x_b_pd_resonance(1,min=1,max=16);
+Param x_b_terrain_surface(0,min=0,max=3);
+Param x_b_terrain_x(0,min=-1,max=1);
+Param x_b_terrain_y(0,min=-1,max=1);
+Param x_b_terrain_radius(0.7,min=0.01,max=2);
+Param x_b_terrain_ratio(1,min=0.125,max=8);
+Param x_b_terrain_warp(0.2,min=0,max=1);
+Param x_b_scan_speed(1,min=0.1,max=8);
+Param x_b_scan_tension(0.25,min=0,max=1);
+Param x_b_scan_damping(0.08,min=0,max=1);
+Param x_b_scan_strike(0.25,min=0,max=1);
+Param x_b_scan_excite(0.7,min=0,max=1);
+Param x_b_scan_input(0,min=0,max=1);
+Param x_b_lfo_rate(0.07,min=0.01,max=40);
+Param x_b_lfo_depth(0,min=-1,max=1);
+Param x_b_lfo_target(1,min=0,max=7);
+Param x_ratio(1,min=0.125,max=8);
+Param x_fm_ab(0,min=0,max=4);
+Param x_fm_ba(0,min=0,max=4);
+Param x_pm_ab(0,min=0,max=1);
+Param x_pm_ba(0,min=0,max=1);
+Param x_feedback(0,min=0,max=1);
+Param x_index(0.5,min=0,max=1);
+Param x_sync(0,min=0,max=2);
+Param x_reset(0,min=0,max=1);
+Param x_g1_target(0,min=0,max=10);
+Param x_g2_target(0,min=0,max=10);
+Param x_a_analysis_hz(110,min=20,max=2000);
+Param x_a_spectral_mode(0,min=0,max=2);
+Param x_a_spectral_time(80,min=5,max=2000);
+Param x_a_spectral_scan(0,min=0,max=15);
+Param x_a_spectral_store(0,min=0,max=15);
+Param x_a_spectral_tilt(0,min=-2,max=2);
+Param x_a_spectral_blur(0,min=0,max=1);
+Param x_a_spectral_shift(0,min=-16,max=16);
+Param x_a_grain_position(0.5,min=0,max=1);
+Param x_a_grain_ms(120,min=5,max=1000);
+Param x_a_grain_density(12,min=0.25,max=100);
+Param x_a_grain_pitch(0,min=-36,max=36);
+Param x_a_grain_root(45,min=12,max=108);
+Param x_a_grain_reverse(0,min=0,max=1);
+Param x_a_grain_jitter(0.1,min=0,max=1);
+Param x_a_grain_pitchrand(0,min=0,max=24);
+Param x_a_grain_width(0.6,min=0,max=1);
+Param x_b_analysis_hz(220,min=20,max=2000);
+Param x_b_spectral_mode(0,min=0,max=2);
+Param x_b_spectral_time(80,min=5,max=2000);
+Param x_b_spectral_scan(0,min=0,max=15);
+Param x_b_spectral_store(0,min=0,max=15);
+Param x_b_spectral_tilt(0,min=-2,max=2);
+Param x_b_spectral_blur(0,min=0,max=1);
+Param x_b_spectral_shift(0,min=-16,max=16);
+Param x_b_grain_position(0.5,min=0,max=1);
+Param x_b_grain_ms(120,min=5,max=1000);
+Param x_b_grain_density(12,min=0.25,max=100);
+Param x_b_grain_pitch(0,min=-36,max=36);
+Param x_b_grain_root(57,min=12,max=108);
+Param x_b_grain_reverse(0,min=0,max=1);
+Param x_b_grain_jitter(0.1,min=0,max=1);
+Param x_b_grain_pitchrand(0,min=0,max=24);
+Param x_b_grain_width(0.6,min=0,max=1);
+Param x_a_frames(1,min=1,max=32);
+Param x_b_frames(1,min=1,max=32);
+Param x_ready(0,min=0,max=1);
+Param source_frames_a(0,min=0,max=28800000);
+Param source_sr_a(48000,min=8000,max=384000);
+Param sp_capture_a(0,min=0,max=1000000);
+Param source_frames_b(0,min=0,max=28800000);
+Param source_sr_b(48000,min=8000,max=384000);
+Param sp_capture_b(0,min=0,max=1000000);
+Buffer wtA("wtA");
+Buffer wtB("wtB");
+Buffer partialA("partialA");
+Buffer partialB("partialB");
+Buffer sourceA("sourceA");
+Buffer sourceB("sourceB");
+Buffer spectralA("spectralA");
+Buffer spectralB("spectralB");
+Data bankStateA(32);
+Data scanPosA(32);
+Data scanVelA(32);
+Data scanNextPosA(32);
+Data bankStateB(32);
+Data scanPosB(32);
+Data scanVelB(32);
+Data scanNextPosB(32);
+History h_init(0);
+History h_trigger(0);
+History h_phaseA(0);
+History h_phaseB(0);
+History h_directionB(1);
+History h_modA(0);
+History h_modB(0);
+History h_pmA(0);
+History h_pmB(0);
+History h_dcL(0);
+History h_dcR(0);
+History h_lastL(0);
+History h_lastR(0);
+History h_ready(0);
+History h_material_ready(0);
+History h_modeA(0);
+History h_fadeA(0);
+History h_lfoA(0);
+History h_terrainPYA(0);
+History h_scanClockA(0);
+History h_modeB(0);
+History h_fadeB(0);
+History h_lfoB(0);
+History h_terrainPYB(0);
+History h_scanClockB(0);
+History h_sx_a_semitones(0);
+History h_sx_a_cents(0);
+History h_sx_a_level(0.65);
+History h_sx_a_pan(-0.25);
+History h_sx_a_fold(0);
+History h_sx_a_bias(0);
+History h_sx_a_pw(0.5);
+History h_sx_a_position(0);
+History h_sx_a_row(0);
+History h_sx_a_column(0);
+History h_sx_a_stretch(1);
+History h_sx_a_tilt(0);
+History h_sx_a_odd_even(0);
+History h_sx_a_ensemble_detune(12);
+History h_sx_a_ensemble_spread(0.6);
+History h_sx_a_pd_bend(0);
+History h_sx_a_pd_resonance(1);
+History h_sx_a_terrain_x(0);
+History h_sx_a_terrain_y(0);
+History h_sx_a_terrain_radius(0.7);
+History h_sx_a_terrain_ratio(1);
+History h_sx_a_terrain_warp(0.2);
+History h_sx_a_scan_speed(1);
+History h_sx_a_scan_tension(0.25);
+History h_sx_a_scan_damping(0.08);
+History h_sx_a_scan_strike(0.25);
+History h_sx_a_scan_excite(0.7);
+History h_sx_a_scan_input(0);
+History h_sx_a_lfo_rate(0.11);
+History h_sx_a_lfo_depth(0);
+History h_sx_b_semitones(0);
+History h_sx_b_cents(4);
+History h_sx_b_level(0.4);
+History h_sx_b_pan(0.25);
+History h_sx_b_fold(0);
+History h_sx_b_bias(0);
+History h_sx_b_pw(0.5);
+History h_sx_b_position(0);
+History h_sx_b_row(0);
+History h_sx_b_column(0);
+History h_sx_b_stretch(1);
+History h_sx_b_tilt(0);
+History h_sx_b_odd_even(0);
+History h_sx_b_ensemble_detune(12);
+History h_sx_b_ensemble_spread(0.6);
+History h_sx_b_pd_bend(0);
+History h_sx_b_pd_resonance(1);
+History h_sx_b_terrain_x(0);
+History h_sx_b_terrain_y(0);
+History h_sx_b_terrain_radius(0.7);
+History h_sx_b_terrain_ratio(1);
+History h_sx_b_terrain_warp(0.2);
+History h_sx_b_scan_speed(1);
+History h_sx_b_scan_tension(0.25);
+History h_sx_b_scan_damping(0.08);
+History h_sx_b_scan_strike(0.25);
+History h_sx_b_scan_excite(0.7);
+History h_sx_b_scan_input(0);
+History h_sx_b_lfo_rate(0.07);
+History h_sx_b_lfo_depth(0);
+History h_sx_ratio(1);
+History h_sx_fm_ab(0);
+History h_sx_fm_ba(0);
+History h_sx_pm_ab(0);
+History h_sx_pm_ba(0);
+History h_sx_feedback(0);
+History h_sx_index(0.5);
+History h_sx_a_analysis_hz(110);
+History h_sx_a_spectral_time(80);
+History h_sx_a_spectral_scan(0);
+History h_sx_a_spectral_tilt(0);
+History h_sx_a_spectral_blur(0);
+History h_sx_a_grain_position(0.5);
+History h_sx_a_grain_ms(120);
+History h_sx_a_grain_density(12);
+History h_sx_a_grain_pitch(0);
+History h_sx_a_grain_jitter(0.1);
+History h_sx_a_grain_pitchrand(0);
+History h_sx_a_grain_width(0.6);
+History h_sx_b_analysis_hz(220);
+History h_sx_b_spectral_time(80);
+History h_sx_b_spectral_scan(0);
+History h_sx_b_spectral_tilt(0);
+History h_sx_b_spectral_blur(0);
+History h_sx_b_grain_position(0.5);
+History h_sx_b_grain_ms(120);
+History h_sx_b_grain_density(12);
+History h_sx_b_grain_pitch(0);
+History h_sx_b_grain_jitter(0.1);
+History h_sx_b_grain_pitchrand(0);
+History h_sx_b_grain_width(0.6);
+Data spIA(32);
+Data spQA(32);
+Data spI2A(32);
+Data spQ2A(32);
+Data spMagA(32);
+Data spSmoothA(32);
+Data grPosA(16);
+Data grAgeA(16);
+Data grLengthA(16);
+Data grRatioA(16);
+Data grPanA(16);
+History h_spPhaseA(0);
+History h_spCaptureA(0);
+History h_grClockA(1);
+History h_grSlotA(0);
+History h_grSeedA(12345);
+Data spIB(32);
+Data spQB(32);
+Data spI2B(32);
+Data spQ2B(32);
+Data spMagB(32);
+Data spSmoothB(32);
+Data grPosB(16);
+Data grAgeB(16);
+Data grLengthB(16);
+Data grRatioB(16);
+Data grPanB(16);
+History h_spPhaseB(0);
+History h_spCaptureB(0);
+History h_grClockB(1);
+History h_grSlotB(0);
+History h_grSeedB(56789);
+
+controlAlpha=1-exp(-1/(samplerate*.005));
+ready=x_ready>=.5;
+materialRise=ready && !h_material_ready;
+triggerHigh=in2>.5;
+trigger=triggerHigh && !h_trigger;
+inputA=clamp(ec_safe(in5,100000),-8,8); inputB=clamp(ec_safe(in6,100000),-8,8);
+gesture1=clamp(ec_safe(in3,100000),-1,1); gesture2=clamp(ec_safe(in4,100000),-1,1);
+sx_a_semitones=h_sx_a_semitones+controlAlpha*(clamp(ec_safe(x_a_semitones,100000000),-48,48)-h_sx_a_semitones);
+sx_a_cents=h_sx_a_cents+controlAlpha*(clamp(ec_safe(x_a_cents,100000000),-100,100)-h_sx_a_cents);
+sx_a_level=h_sx_a_level+controlAlpha*(clamp(ec_safe(x_a_level,100000000),0,1)-h_sx_a_level);
+sx_a_pan=h_sx_a_pan+controlAlpha*(clamp(ec_safe(x_a_pan,100000000),-1,1)-h_sx_a_pan);
+sx_a_fold=h_sx_a_fold+controlAlpha*(clamp(ec_safe(x_a_fold,100000000),0,4)-h_sx_a_fold);
+sx_a_bias=h_sx_a_bias+controlAlpha*(clamp(ec_safe(x_a_bias,100000000),-0.8,0.8)-h_sx_a_bias);
+sx_a_pw=h_sx_a_pw+controlAlpha*(clamp(ec_safe(x_a_pw,100000000),0.02,0.98)-h_sx_a_pw);
+sx_a_position=h_sx_a_position+controlAlpha*(clamp(ec_safe(x_a_position,100000000),0,1)-h_sx_a_position);
+sx_a_row=h_sx_a_row+controlAlpha*(clamp(ec_safe(x_a_row,100000000),0,1)-h_sx_a_row);
+sx_a_column=h_sx_a_column+controlAlpha*(clamp(ec_safe(x_a_column,100000000),0,1)-h_sx_a_column);
+sx_a_stretch=h_sx_a_stretch+controlAlpha*(clamp(ec_safe(x_a_stretch,100000000),0.25,3)-h_sx_a_stretch);
+sx_a_tilt=h_sx_a_tilt+controlAlpha*(clamp(ec_safe(x_a_tilt,100000000),-2,2)-h_sx_a_tilt);
+sx_a_odd_even=h_sx_a_odd_even+controlAlpha*(clamp(ec_safe(x_a_odd_even,100000000),-1,1)-h_sx_a_odd_even);
+sx_a_ensemble_detune=h_sx_a_ensemble_detune+controlAlpha*(clamp(ec_safe(x_a_ensemble_detune,100000000),0,100)-h_sx_a_ensemble_detune);
+sx_a_ensemble_spread=h_sx_a_ensemble_spread+controlAlpha*(clamp(ec_safe(x_a_ensemble_spread,100000000),0,1)-h_sx_a_ensemble_spread);
+sx_a_pd_bend=h_sx_a_pd_bend+controlAlpha*(clamp(ec_safe(x_a_pd_bend,100000000),-0.95,0.95)-h_sx_a_pd_bend);
+sx_a_pd_resonance=h_sx_a_pd_resonance+controlAlpha*(clamp(ec_safe(x_a_pd_resonance,100000000),1,16)-h_sx_a_pd_resonance);
+sx_a_terrain_x=h_sx_a_terrain_x+controlAlpha*(clamp(ec_safe(x_a_terrain_x,100000000),-1,1)-h_sx_a_terrain_x);
+sx_a_terrain_y=h_sx_a_terrain_y+controlAlpha*(clamp(ec_safe(x_a_terrain_y,100000000),-1,1)-h_sx_a_terrain_y);
+sx_a_terrain_radius=h_sx_a_terrain_radius+controlAlpha*(clamp(ec_safe(x_a_terrain_radius,100000000),0.01,2)-h_sx_a_terrain_radius);
+sx_a_terrain_ratio=h_sx_a_terrain_ratio+controlAlpha*(clamp(ec_safe(x_a_terrain_ratio,100000000),0.125,8)-h_sx_a_terrain_ratio);
+sx_a_terrain_warp=h_sx_a_terrain_warp+controlAlpha*(clamp(ec_safe(x_a_terrain_warp,100000000),0,1)-h_sx_a_terrain_warp);
+sx_a_scan_speed=h_sx_a_scan_speed+controlAlpha*(clamp(ec_safe(x_a_scan_speed,100000000),0.1,8)-h_sx_a_scan_speed);
+sx_a_scan_tension=h_sx_a_scan_tension+controlAlpha*(clamp(ec_safe(x_a_scan_tension,100000000),0,1)-h_sx_a_scan_tension);
+sx_a_scan_damping=h_sx_a_scan_damping+controlAlpha*(clamp(ec_safe(x_a_scan_damping,100000000),0,1)-h_sx_a_scan_damping);
+sx_a_scan_strike=h_sx_a_scan_strike+controlAlpha*(clamp(ec_safe(x_a_scan_strike,100000000),0,1)-h_sx_a_scan_strike);
+sx_a_scan_excite=h_sx_a_scan_excite+controlAlpha*(clamp(ec_safe(x_a_scan_excite,100000000),0,1)-h_sx_a_scan_excite);
+sx_a_scan_input=h_sx_a_scan_input+controlAlpha*(clamp(ec_safe(x_a_scan_input,100000000),0,1)-h_sx_a_scan_input);
+sx_a_lfo_rate=h_sx_a_lfo_rate+controlAlpha*(clamp(ec_safe(x_a_lfo_rate,100000000),0.01,40)-h_sx_a_lfo_rate);
+sx_a_lfo_depth=h_sx_a_lfo_depth+controlAlpha*(clamp(ec_safe(x_a_lfo_depth,100000000),-1,1)-h_sx_a_lfo_depth);
+sx_b_semitones=h_sx_b_semitones+controlAlpha*(clamp(ec_safe(x_b_semitones,100000000),-48,48)-h_sx_b_semitones);
+sx_b_cents=h_sx_b_cents+controlAlpha*(clamp(ec_safe(x_b_cents,100000000),-100,100)-h_sx_b_cents);
+sx_b_level=h_sx_b_level+controlAlpha*(clamp(ec_safe(x_b_level,100000000),0,1)-h_sx_b_level);
+sx_b_pan=h_sx_b_pan+controlAlpha*(clamp(ec_safe(x_b_pan,100000000),-1,1)-h_sx_b_pan);
+sx_b_fold=h_sx_b_fold+controlAlpha*(clamp(ec_safe(x_b_fold,100000000),0,4)-h_sx_b_fold);
+sx_b_bias=h_sx_b_bias+controlAlpha*(clamp(ec_safe(x_b_bias,100000000),-0.8,0.8)-h_sx_b_bias);
+sx_b_pw=h_sx_b_pw+controlAlpha*(clamp(ec_safe(x_b_pw,100000000),0.02,0.98)-h_sx_b_pw);
+sx_b_position=h_sx_b_position+controlAlpha*(clamp(ec_safe(x_b_position,100000000),0,1)-h_sx_b_position);
+sx_b_row=h_sx_b_row+controlAlpha*(clamp(ec_safe(x_b_row,100000000),0,1)-h_sx_b_row);
+sx_b_column=h_sx_b_column+controlAlpha*(clamp(ec_safe(x_b_column,100000000),0,1)-h_sx_b_column);
+sx_b_stretch=h_sx_b_stretch+controlAlpha*(clamp(ec_safe(x_b_stretch,100000000),0.25,3)-h_sx_b_stretch);
+sx_b_tilt=h_sx_b_tilt+controlAlpha*(clamp(ec_safe(x_b_tilt,100000000),-2,2)-h_sx_b_tilt);
+sx_b_odd_even=h_sx_b_odd_even+controlAlpha*(clamp(ec_safe(x_b_odd_even,100000000),-1,1)-h_sx_b_odd_even);
+sx_b_ensemble_detune=h_sx_b_ensemble_detune+controlAlpha*(clamp(ec_safe(x_b_ensemble_detune,100000000),0,100)-h_sx_b_ensemble_detune);
+sx_b_ensemble_spread=h_sx_b_ensemble_spread+controlAlpha*(clamp(ec_safe(x_b_ensemble_spread,100000000),0,1)-h_sx_b_ensemble_spread);
+sx_b_pd_bend=h_sx_b_pd_bend+controlAlpha*(clamp(ec_safe(x_b_pd_bend,100000000),-0.95,0.95)-h_sx_b_pd_bend);
+sx_b_pd_resonance=h_sx_b_pd_resonance+controlAlpha*(clamp(ec_safe(x_b_pd_resonance,100000000),1,16)-h_sx_b_pd_resonance);
+sx_b_terrain_x=h_sx_b_terrain_x+controlAlpha*(clamp(ec_safe(x_b_terrain_x,100000000),-1,1)-h_sx_b_terrain_x);
+sx_b_terrain_y=h_sx_b_terrain_y+controlAlpha*(clamp(ec_safe(x_b_terrain_y,100000000),-1,1)-h_sx_b_terrain_y);
+sx_b_terrain_radius=h_sx_b_terrain_radius+controlAlpha*(clamp(ec_safe(x_b_terrain_radius,100000000),0.01,2)-h_sx_b_terrain_radius);
+sx_b_terrain_ratio=h_sx_b_terrain_ratio+controlAlpha*(clamp(ec_safe(x_b_terrain_ratio,100000000),0.125,8)-h_sx_b_terrain_ratio);
+sx_b_terrain_warp=h_sx_b_terrain_warp+controlAlpha*(clamp(ec_safe(x_b_terrain_warp,100000000),0,1)-h_sx_b_terrain_warp);
+sx_b_scan_speed=h_sx_b_scan_speed+controlAlpha*(clamp(ec_safe(x_b_scan_speed,100000000),0.1,8)-h_sx_b_scan_speed);
+sx_b_scan_tension=h_sx_b_scan_tension+controlAlpha*(clamp(ec_safe(x_b_scan_tension,100000000),0,1)-h_sx_b_scan_tension);
+sx_b_scan_damping=h_sx_b_scan_damping+controlAlpha*(clamp(ec_safe(x_b_scan_damping,100000000),0,1)-h_sx_b_scan_damping);
+sx_b_scan_strike=h_sx_b_scan_strike+controlAlpha*(clamp(ec_safe(x_b_scan_strike,100000000),0,1)-h_sx_b_scan_strike);
+sx_b_scan_excite=h_sx_b_scan_excite+controlAlpha*(clamp(ec_safe(x_b_scan_excite,100000000),0,1)-h_sx_b_scan_excite);
+sx_b_scan_input=h_sx_b_scan_input+controlAlpha*(clamp(ec_safe(x_b_scan_input,100000000),0,1)-h_sx_b_scan_input);
+sx_b_lfo_rate=h_sx_b_lfo_rate+controlAlpha*(clamp(ec_safe(x_b_lfo_rate,100000000),0.01,40)-h_sx_b_lfo_rate);
+sx_b_lfo_depth=h_sx_b_lfo_depth+controlAlpha*(clamp(ec_safe(x_b_lfo_depth,100000000),-1,1)-h_sx_b_lfo_depth);
+sx_ratio=h_sx_ratio+controlAlpha*(clamp(ec_safe(x_ratio,100000000),0.125,8)-h_sx_ratio);
+sx_fm_ab=h_sx_fm_ab+controlAlpha*(clamp(ec_safe(x_fm_ab,100000000),0,4)-h_sx_fm_ab);
+sx_fm_ba=h_sx_fm_ba+controlAlpha*(clamp(ec_safe(x_fm_ba,100000000),0,4)-h_sx_fm_ba);
+sx_pm_ab=h_sx_pm_ab+controlAlpha*(clamp(ec_safe(x_pm_ab,100000000),0,1)-h_sx_pm_ab);
+sx_pm_ba=h_sx_pm_ba+controlAlpha*(clamp(ec_safe(x_pm_ba,100000000),0,1)-h_sx_pm_ba);
+sx_feedback=h_sx_feedback+controlAlpha*(clamp(ec_safe(x_feedback,100000000),0,1)-h_sx_feedback);
+sx_index=h_sx_index+controlAlpha*(clamp(ec_safe(x_index,100000000),0,1)-h_sx_index);
+sx_a_analysis_hz=h_sx_a_analysis_hz+controlAlpha*(clamp(ec_safe(x_a_analysis_hz,100000000),20,2000)-h_sx_a_analysis_hz);
+sx_a_spectral_time=h_sx_a_spectral_time+controlAlpha*(clamp(ec_safe(x_a_spectral_time,100000000),5,2000)-h_sx_a_spectral_time);
+sx_a_spectral_scan=h_sx_a_spectral_scan+controlAlpha*(clamp(ec_safe(x_a_spectral_scan,100000000),0,15)-h_sx_a_spectral_scan);
+sx_a_spectral_tilt=h_sx_a_spectral_tilt+controlAlpha*(clamp(ec_safe(x_a_spectral_tilt,100000000),-2,2)-h_sx_a_spectral_tilt);
+sx_a_spectral_blur=h_sx_a_spectral_blur+controlAlpha*(clamp(ec_safe(x_a_spectral_blur,100000000),0,1)-h_sx_a_spectral_blur);
+sx_a_grain_position=h_sx_a_grain_position+controlAlpha*(clamp(ec_safe(x_a_grain_position,100000000),0,1)-h_sx_a_grain_position);
+sx_a_grain_ms=h_sx_a_grain_ms+controlAlpha*(clamp(ec_safe(x_a_grain_ms,100000000),5,1000)-h_sx_a_grain_ms);
+sx_a_grain_density=h_sx_a_grain_density+controlAlpha*(clamp(ec_safe(x_a_grain_density,100000000),0.25,100)-h_sx_a_grain_density);
+sx_a_grain_pitch=h_sx_a_grain_pitch+controlAlpha*(clamp(ec_safe(x_a_grain_pitch,100000000),-36,36)-h_sx_a_grain_pitch);
+sx_a_grain_jitter=h_sx_a_grain_jitter+controlAlpha*(clamp(ec_safe(x_a_grain_jitter,100000000),0,1)-h_sx_a_grain_jitter);
+sx_a_grain_pitchrand=h_sx_a_grain_pitchrand+controlAlpha*(clamp(ec_safe(x_a_grain_pitchrand,100000000),0,24)-h_sx_a_grain_pitchrand);
+sx_a_grain_width=h_sx_a_grain_width+controlAlpha*(clamp(ec_safe(x_a_grain_width,100000000),0,1)-h_sx_a_grain_width);
+sx_b_analysis_hz=h_sx_b_analysis_hz+controlAlpha*(clamp(ec_safe(x_b_analysis_hz,100000000),20,2000)-h_sx_b_analysis_hz);
+sx_b_spectral_time=h_sx_b_spectral_time+controlAlpha*(clamp(ec_safe(x_b_spectral_time,100000000),5,2000)-h_sx_b_spectral_time);
+sx_b_spectral_scan=h_sx_b_spectral_scan+controlAlpha*(clamp(ec_safe(x_b_spectral_scan,100000000),0,15)-h_sx_b_spectral_scan);
+sx_b_spectral_tilt=h_sx_b_spectral_tilt+controlAlpha*(clamp(ec_safe(x_b_spectral_tilt,100000000),-2,2)-h_sx_b_spectral_tilt);
+sx_b_spectral_blur=h_sx_b_spectral_blur+controlAlpha*(clamp(ec_safe(x_b_spectral_blur,100000000),0,1)-h_sx_b_spectral_blur);
+sx_b_grain_position=h_sx_b_grain_position+controlAlpha*(clamp(ec_safe(x_b_grain_position,100000000),0,1)-h_sx_b_grain_position);
+sx_b_grain_ms=h_sx_b_grain_ms+controlAlpha*(clamp(ec_safe(x_b_grain_ms,100000000),5,1000)-h_sx_b_grain_ms);
+sx_b_grain_density=h_sx_b_grain_density+controlAlpha*(clamp(ec_safe(x_b_grain_density,100000000),0.25,100)-h_sx_b_grain_density);
+sx_b_grain_pitch=h_sx_b_grain_pitch+controlAlpha*(clamp(ec_safe(x_b_grain_pitch,100000000),-36,36)-h_sx_b_grain_pitch);
+sx_b_grain_jitter=h_sx_b_grain_jitter+controlAlpha*(clamp(ec_safe(x_b_grain_jitter,100000000),0,1)-h_sx_b_grain_jitter);
+sx_b_grain_pitchrand=h_sx_b_grain_pitchrand+controlAlpha*(clamp(ec_safe(x_b_grain_pitchrand,100000000),0,24)-h_sx_b_grain_pitchrand);
+sx_b_grain_width=h_sx_b_grain_width+controlAlpha*(clamp(ec_safe(x_b_grain_width,100000000),0,1)-h_sx_b_grain_width);
+
+lfoA=ec_phase(h_lfoA+sx_a_lfo_rate/samplerate); lfoB=ec_phase(h_lfoB+sx_b_lfo_rate/samplerate);
+motionA=sin(6.283185307179586*lfoA)*sx_a_lfo_depth;
+motionB=sin(6.283185307179586*lfoB)*sx_b_lfo_depth;
+indexMod=(x_g1_target==8 ? gesture1 : 0)+(x_g2_target==8 ? gesture2 : 0);
+index=clamp(sx_index+indexMod,0,1);
+positionModA=(x_a_lfo_target==1 ? motionA : 0)+(x_g1_target==1 ? gesture1 : 0)+(x_g2_target==1 ? gesture2 : 0);
+columnModA=(x_a_lfo_target==2 ? motionA : 0)+(x_g1_target==3 ? gesture1 : 0)+(x_g2_target==3 ? gesture2 : 0);
+shapeModA=(x_a_lfo_target==3 ? motionA : 0)+(x_g1_target==5 ? gesture1 : 0)+(x_g2_target==5 ? gesture2 : 0);
+foldModA=(x_a_lfo_target==4 ? motionA : 0)+(x_g1_target==7 ? gesture1 : 0)+(x_g2_target==7 ? gesture2 : 0);
+panModA=(x_a_lfo_target==5 ? motionA : 0)+(x_g1_target==9 ? gesture1 : 0)+(x_g2_target==9 ? gesture2 : 0);
+pitchModA=(x_a_lfo_target==6 ? motionA : 0);
+wantA=floor(clamp(ec_safe(x_a_model,1000),0,8)+.5);
+modeA=h_modeA; fadeA=h_fadeA; resetA=(trigger && x_reset>=.5) || materialRise;
+if (!h_init) { modeA=wantA; resetA=1; }
+if (wantA!=modeA) {
+    fadeA=max(0,fadeA-1/(samplerate*.008));
+    if (fadeA<=0) { modeA=wantA; resetA=1; }
+} else { fadeA=min(1,fadeA+1/(samplerate*.008)); }
+positionModB=(x_b_lfo_target==1 ? motionB : 0)+(x_g1_target==2 ? gesture1 : 0)+(x_g2_target==2 ? gesture2 : 0);
+columnModB=(x_b_lfo_target==2 ? motionB : 0)+(x_g1_target==4 ? gesture1 : 0)+(x_g2_target==4 ? gesture2 : 0);
+shapeModB=(x_b_lfo_target==3 ? motionB : 0)+(x_g1_target==6 ? gesture1 : 0)+(x_g2_target==6 ? gesture2 : 0);
+foldModB=(x_b_lfo_target==4 ? motionB : 0)+(x_g1_target==7 ? gesture1 : 0)+(x_g2_target==7 ? gesture2 : 0);
+panModB=(x_b_lfo_target==5 ? motionB : 0)+(x_g1_target==9 ? gesture1 : 0)+(x_g2_target==9 ? gesture2 : 0);
+pitchModB=(x_b_lfo_target==6 ? motionB : 0);
+pitchModB=pitchModB+(x_g1_target==10 ? gesture1 : 0)+(x_g2_target==10 ? gesture2 : 0);
+wantB=floor(clamp(ec_safe(x_b_model,1000),0,8)+.5);
+modeB=h_modeB; fadeB=h_fadeB; resetB=(trigger && x_reset>=.5) || materialRise;
+if (!h_init) { modeB=wantB; resetB=1; }
+if (wantB!=modeB) {
+    fadeB=max(0,fadeB-1/(samplerate*.008));
+    if (fadeB<=0) { modeB=wantB; resetB=1; }
+} else { fadeB=min(1,fadeB+1/(samplerate*.008)); }
+
+baseHz=clamp(ec_safe(in1,10000000),.001,samplerate*.45);
+nominalA=baseHz*pow(2,(sx_a_semitones+sx_a_cents*.01+pitchModA*12)/12);
+nominalB=nominalA*sx_ratio*pow(2,(sx_b_semitones+sx_b_cents*.01+pitchModB*12)/12);
+hzA=clamp(nominalA*(1+sx_fm_ba*index*h_modB),-samplerate*.45,samplerate*.45);
+hzB=clamp(nominalB*(1+sx_fm_ab*index*h_modA),-samplerate*.45,samplerate*.45);
+phaseA=h_phaseA+hzA/samplerate;
+wrapA=phaseA<0 || phaseA>=1;
+phaseA=ec_phase(phaseA);
+if (resetA) { phaseA=0; wrapA=0; }
+directionB=h_directionB;
+if (x_sync<1.5) { directionB=1; }
+if (x_sync>=1.5 && wrapA) { directionB=-directionB; }
+hzB=hzB*directionB;
+phaseB=ec_phase(h_phaseB+hzB/samplerate);
+if ((x_sync>=.5 && x_sync<1.5 && wrapA) || resetB) { phaseB=0; resetB=1; }
+pmA=index*(sx_pm_ba*h_modB+.25*sx_feedback*h_modA);
+pmB=index*(sx_pm_ab*h_modA+.25*sx_feedback*h_modB);
+readA=ec_phase(phaseA+pmA); readB=ec_phase(phaseB+pmB);
+widthA=min(.49,max(.0000001,abs(hzA/samplerate+pmA-h_pmA)));
+widthB=min(.49,max(.0000001,abs(hzB/samplerate+pmB-h_pmB)));
+rawA=0; rawAL=0; rawAR=0;
+if (modeA==0) {
+rawA=ec_classic(readA,widthA,clamp(sx_a_pw+shapeModA*.45,.02,.98),floor(clamp(x_a_wave,0,3)+.5));
+rawAL=rawA;rawAR=rawA;
+} else if (modeA==1) {
+wtCountA=floor(clamp(x_a_frames,1,32));
+wtPosA=clamp(sx_a_position+positionModA,0,1)*(wtCountA-1);
+wtXA=clamp(sx_a_column+columnModA,0,1)*7;
+wtYA=clamp(sx_a_row+positionModA,0,1)*3;
+wtBlendA=floor(clamp(x_a_interp,0,1)+.5);
+if (x_a_navigation < .5) {
+    wtF00A=floor(wtPosA); wtF10A=min(wtCountA-1,wtF00A+1);
+    wtF01A=wtF00A; wtF11A=wtF10A;
+    wtFXA=wtBlendA*(wtPosA-wtF00A); wtFYA=0;
+} else {
+    wtIXA=floor(wtXA); wtIYA=floor(wtYA);
+    wtF00A=min(wtCountA-1,wtIYA*8+wtIXA);
+    wtF10A=min(wtCountA-1,wtIYA*8+min(7,wtIXA+1));
+    wtF01A=min(wtCountA-1,min(3,wtIYA+1)*8+wtIXA);
+    wtF11A=min(wtCountA-1,min(3,wtIYA+1)*8+min(7,wtIXA+1));
+    wtFXA=wtBlendA*(wtXA-wtIXA); wtFYA=wtBlendA*(wtYA-wtIYA);
+}
+// Floor selects a table which remains below .45*sr at the top of each
+// transition interval. Crossfade towards the NEXT more restricted table.
+wtMipA=clamp(log2(max(1,2048*abs(hzA)/(samplerate*.45))),0,10);
+wtLoA=floor(wtMipA); wtHiA=min(10,wtLoA+1); wtMFA=wtMipA-wtLoA;
+wtSampleA=readA*2048; wtIA=floor(wtSampleA); wtJA=wtIA+1;
+if (wtJA>=2048) { wtJA=0; }
+wtSFA=wtSampleA-wtIA;
+wtBaseL00A=(wtLoA*32+wtF00A)*2048;
+wtVL00A=peek(wtA,wtBaseL00A+wtIA,0);
+wtVL00A=wtVL00A+(peek(wtA,wtBaseL00A+wtJA,0)-wtVL00A)*wtSFA;
+wtBaseL10A=(wtLoA*32+wtF10A)*2048;
+wtVL10A=peek(wtA,wtBaseL10A+wtIA,0);
+wtVL10A=wtVL10A+(peek(wtA,wtBaseL10A+wtJA,0)-wtVL10A)*wtSFA;
+wtBaseL01A=(wtLoA*32+wtF01A)*2048;
+wtVL01A=peek(wtA,wtBaseL01A+wtIA,0);
+wtVL01A=wtVL01A+(peek(wtA,wtBaseL01A+wtJA,0)-wtVL01A)*wtSFA;
+wtBaseL11A=(wtLoA*32+wtF11A)*2048;
+wtVL11A=peek(wtA,wtBaseL11A+wtIA,0);
+wtVL11A=wtVL11A+(peek(wtA,wtBaseL11A+wtJA,0)-wtVL11A)*wtSFA;
+wtRowL0A=wtVL00A+(wtVL10A-wtVL00A)*wtFXA;
+wtRowL1A=wtVL01A+(wtVL11A-wtVL01A)*wtFXA;
+wtValueLA=wtRowL0A+(wtRowL1A-wtRowL0A)*wtFYA;
+wtBaseH00A=(wtHiA*32+wtF00A)*2048;
+wtVH00A=peek(wtA,wtBaseH00A+wtIA,0);
+wtVH00A=wtVH00A+(peek(wtA,wtBaseH00A+wtJA,0)-wtVH00A)*wtSFA;
+wtBaseH10A=(wtHiA*32+wtF10A)*2048;
+wtVH10A=peek(wtA,wtBaseH10A+wtIA,0);
+wtVH10A=wtVH10A+(peek(wtA,wtBaseH10A+wtJA,0)-wtVH10A)*wtSFA;
+wtBaseH01A=(wtHiA*32+wtF01A)*2048;
+wtVH01A=peek(wtA,wtBaseH01A+wtIA,0);
+wtVH01A=wtVH01A+(peek(wtA,wtBaseH01A+wtJA,0)-wtVH01A)*wtSFA;
+wtBaseH11A=(wtHiA*32+wtF11A)*2048;
+wtVH11A=peek(wtA,wtBaseH11A+wtIA,0);
+wtVH11A=wtVH11A+(peek(wtA,wtBaseH11A+wtJA,0)-wtVH11A)*wtSFA;
+wtRowH0A=wtVH00A+(wtVH10A-wtVH00A)*wtFXA;
+wtRowH1A=wtVH01A+(wtVH11A-wtVH01A)*wtFXA;
+wtValueHA=wtRowH0A+(wtRowH1A-wtRowH0A)*wtFYA;
+rawA=wtValueLA+(wtValueHA-wtValueLA)*wtMFA;
+rawAL=rawA; rawAR=rawA;
+} else if (modeA==2 || modeA==3) {
+bankCountA=modeA==2 ? floor(clamp(x_a_partials+positionModA*31,1,32)) : floor(clamp(x_a_voices+positionModA*7,1,8));
+bankSumA=0; bankLA=0; bankRA=0;
+for (bkA=0; bkA<32; bkA+=1) {
+    if (bkA<bankCountA) {
+        bankRatioA=clamp(ec_safe(peek(partialA,bkA,0),256),.03125,128);
+        bankAmpA=clamp(ec_safe(peek(partialA,bkA,1),8),0,4);
+        bankOffsetA=ec_phase(ec_safe(peek(partialA,bkA,2),100000));
+        bankPanA=clamp(ec_safe(peek(partialA,bkA,3),8),-1,1);
+        if (modeA==2) {
+            bankRatioA=pow(bankRatioA,clamp(sx_a_stretch+columnModA,.25,3));
+            bankAmpA=bankAmpA*pow(bkA+1,clamp(sx_a_tilt+shapeModA*2,-2,2));
+            bankParityA=bkA-2*floor(bkA*.5);
+            bankAmpA=bankAmpA*(bankParityA<.5 ? 1-max(0,sx_a_odd_even) : 1+min(0,sx_a_odd_even));
+        } else {
+            bankSpreadA=bankCountA>1 ? 2*bkA/(bankCountA-1)-1 : 0;
+            bankRatioA=bankRatioA*pow(2,bankSpreadA*clamp(sx_a_ensemble_detune+shapeModA*100,0,100)/1200);
+            bankPanA=clamp(bankPanA+bankSpreadA*clamp(sx_a_ensemble_spread+columnModA,0,1),-1,1);
+        }
+        bankIncA=clamp(hzA*bankRatioA/samplerate,-.49,.49);
+        bankBandA=clamp((.48-abs(hzA*bankRatioA/samplerate))/.03,0,1);
+        bankPhaseA=peek(bankStateA,bkA,0);
+        if (resetA) { bankPhaseA=0; }
+        bankPhaseA=ec_phase(bankPhaseA+bankIncA);
+        bankReadA=ec_phase(bankPhaseA+bankOffsetA+pmA*bankRatioA);
+        bankValueA=sin(6.283185307179586*bankReadA);
+        if (modeA==3) { bankValueA=ec_classic(bankReadA,min(.49,abs(bankIncA)),.5,floor(clamp(x_a_ensemble_wave,0,2)+.5)); }
+        bankWeightA=bankAmpA*bankBandA;
+        bankLA=bankLA+bankValueA*bankWeightA*sqrt((1-bankPanA)*.5);
+        bankRA=bankRA+bankValueA*bankWeightA*sqrt((1+bankPanA)*.5);
+        bankSumA=bankSumA+bankWeightA;
+        poke(bankStateA,bankPhaseA,bkA,0);
+    }
+}
+rawAL=bankLA/max(1,bankSumA);
+rawAR=bankRA/max(1,bankSumA);
+rawA=(rawAL+rawAR)*.5;
+} else if (modeA==4) {
+pdBendA=clamp(sx_a_pd_bend+shapeModA,-.95,.95);
+pdBreakA=.5+.49*pdBendA;
+pdPhaseA=readA<pdBreakA ? .5*readA/pdBreakA : .5+.5*(readA-pdBreakA)/(1-pdBreakA);
+if (x_a_pd_shape>=.5 && x_a_pd_shape<1.5) {
+    pdPhaseA=readA+pdBendA*sin(6.283185307179586*readA)/6.283185307179586;
+}
+rawA=sin(6.283185307179586*pdPhaseA);
+if (x_a_pd_shape>=1.5) {
+    pdResA=min(sx_a_pd_resonance,max(1,samplerate*.40/max(.001,abs(hzA))));
+    rawA=sin(6.283185307179586*pdResA*pdPhaseA)*(.5-.5*cos(6.283185307179586*readA));
+}
+rawAL=rawA; rawAR=rawA;
+} else if (modeA==5) {
+terrainPYA=ec_phase(h_terrainPYA+hzA*sx_a_terrain_ratio/samplerate);
+if (resetA) { terrainPYA=0; }
+terrainRadiusA=clamp(sx_a_terrain_radius+columnModA,.01,2);
+terrainXA=sx_a_terrain_x+positionModA+terrainRadiusA*cos(6.283185307179586*readA);
+terrainYA=sx_a_terrain_y+terrainRadiusA*sin(6.283185307179586*(terrainPYA+pmA*sx_a_terrain_ratio));
+terrainDetailA=1+3*clamp(sx_a_terrain_warp+shapeModA,0,1);
+if (x_a_terrain_surface<.5) {
+    rawA=.5*(sin(3.141592653589793*terrainXA*terrainDetailA)+sin(3.141592653589793*terrainYA));
+} else if (x_a_terrain_surface<1.5) {
+    rawA=sin(3.141592653589793*terrainDetailA*sqrt(terrainXA*terrainXA+terrainYA*terrainYA));
+} else if (x_a_terrain_surface<2.5) {
+    rawA=sin(3.141592653589793*(terrainXA*terrainXA-terrainYA*terrainYA)*terrainDetailA);
+} else {
+    rawA=sin(3.141592653589793*terrainXA*terrainDetailA)*cos(3.141592653589793*terrainYA);
+}
+rawAL=rawA; rawAR=rawA;
+h_terrainPYA=terrainPYA;
+} else if (modeA==6) {
+scanClockA=h_scanClockA+2000/samplerate;
+scanStrikeA=floor(clamp(sx_a_scan_strike+positionModA,0,1)*31+.5);
+if (resetA || trigger) {
+    for (skA=0;skA<32;skA+=1) {
+        scanDistanceA=abs(skA-scanStrikeA); scanDistanceA=min(scanDistanceA,32-scanDistanceA);
+        scanShapeA=exp(-.18*scanDistanceA*scanDistanceA)-.13055;
+        poke(scanPosA,clamp(peek(scanPosA,skA,0)+scanShapeA*sx_a_scan_excite,-2,2),skA,0);
+    }
+}
+if (scanClockA>=1) {
+    scanClockA=ec_phase(scanClockA);
+    scanDtA=clamp(sx_a_scan_speed+columnModA*4,.1,8)/2000;
+    scanKA=100+9900*clamp(sx_a_scan_tension+shapeModA,0,1);
+    scanLossA=exp(-(0.02+10*sx_a_scan_damping)*scanDtA);
+    for (skA=0;skA<32;skA+=1) {
+        scanPrevA=skA-1; if (scanPrevA<0) { scanPrevA=31; }
+        scanNextA=skA+1; if (scanNextA>31) { scanNextA=0; }
+        scanPA=peek(scanPosA,skA,0);
+        scanVA=peek(scanVelA,skA,0);
+        scanForceA=scanKA*(peek(scanPosA,scanPrevA,0)+peek(scanPosA,scanNextA,0)-2.02*scanPA);
+        if (skA==scanStrikeA) { scanForceA=scanForceA+inputA*sx_a_scan_input*500; }
+        scanVA=clamp((scanVA+scanForceA*scanDtA)*scanLossA,-100,100);
+        scanPA=clamp(scanPA+scanVA*scanDtA,-2,2);
+        poke(scanNextPosA,scanPA,skA,0);
+        poke(scanVelA,scanVA,skA,0);
+    }
+    for (skA=0;skA<32;skA+=1) { poke(scanPosA,peek(scanNextPosA,skA,0),skA,0); }
+}
+scanIndexA=readA*32; scanLowA=floor(scanIndexA); scanHighA=scanLowA+1;
+if (scanHighA>31) { scanHighA=0; }
+scanFirstA=peek(scanPosA,scanLowA,0);
+rawA=.5*(scanFirstA+(peek(scanPosA,scanHighA,0)-scanFirstA)*(scanIndexA-scanLowA));
+rawAL=rawA; rawAR=rawA; h_scanClockA=scanClockA;
+} else if (modeA==7) {
+
+spA = 0;
+spNormA = 0;
+spFundA = clamp(sx_a_analysis_hz, 20, min(2000, samplerate * 0.1));
+spAlphaA = 1 - exp(-1 / (samplerate * max(sx_a_spectral_time * 0.001, 2 / spFundA)));
+spSmoothAlphaA = 1 - exp(-1 / (samplerate * 0.01));
+spPhaseA = ec_phase(h_spPhaseA + spFundA / samplerate);
+spModeA = floor(clamp(x_a_spectral_mode, 0, 2) + 0.5);
+spStoreA = floor(clamp(x_a_spectral_store, 0, 15) + 0.5);
+spCaptureNowA = sp_capture_a != h_spCaptureA;
+spFrameA = clamp(sx_a_spectral_scan + positionModA * 15, 0, 15);
+spFrameLowA = floor(spFrameA);
+spFrameHighA = min(15, spFrameLowA + 1);
+spFrameFracA = spFrameA - spFrameLowA;
+for (spkA = 0; spkA < 32; spkA += 1) {
+    spHarmA = spkA + 1;
+    spMagnitudeA = peek(spMagA, spkA, 0);
+    if (spModeA == 0) {
+        spAngleA = 6.283185307179586 * ec_phase(spPhaseA * spHarmA);
+        spIiA = peek(spIA, spkA, 0);
+        spQiA = peek(spQA, spkA, 0);
+        spIiiA = peek(spI2A, spkA, 0);
+        spQiiA = peek(spQ2A, spkA, 0);
+        spIiA = spIiA + spAlphaA * (inputA * cos(spAngleA) - spIiA);
+        spQiA = spQiA + spAlphaA * (inputA * sin(spAngleA) - spQiA);
+        spIiiA = spIiiA + spAlphaA * (spIiA - spIiiA);
+        spQiiA = spQiiA + spAlphaA * (spQiA - spQiiA);
+        spMagnitudeA = 2 * sqrt(spIiiA * spIiiA + spQiiA * spQiiA);
+        if (spFundA * spHarmA >= samplerate * 0.45) { spMagnitudeA = 0; }
+        spMagnitudeA = clamp(spMagnitudeA, 0, 8);
+        poke(spIA, spIiA, spkA, 0);
+        poke(spQA, spQiA, spkA, 0);
+        poke(spI2A, spIiiA, spkA, 0);
+        poke(spQ2A, spQiiA, spkA, 0);
+        poke(spMagA, spMagnitudeA, spkA, 0);
+    }
+    if (spCaptureNowA) { poke(spectralA, spMagnitudeA, spStoreA * 32 + spkA, 0); }
+}
+for (spkA = 0; spkA < 32; spkA += 1) {
+    spSourceIndexA = spkA - floor(clamp(x_a_spectral_shift, -16, 16) + 0.5);
+    spAmplitudeA = 0;
+    if (spSourceIndexA >= 0 && spSourceIndexA < 32) {
+        spLoIndexA = max(0, spSourceIndexA - 1);
+        spHiIndexA = min(31, spSourceIndexA + 1);
+        if (spModeA == 2) {
+            spLowA = peek(spectralA, spFrameLowA * 32 + spSourceIndexA, 0);
+            spHighA = peek(spectralA, spFrameHighA * 32 + spSourceIndexA, 0);
+            spAmplitudeA = spLowA + (spHighA - spLowA) * spFrameFracA;
+            spLeftLowA = peek(spectralA, spFrameLowA * 32 + spLoIndexA, 0);
+            spLeftHighA = peek(spectralA, spFrameHighA * 32 + spLoIndexA, 0);
+            spRightLowA = peek(spectralA, spFrameLowA * 32 + spHiIndexA, 0);
+            spRightHighA = peek(spectralA, spFrameHighA * 32 + spHiIndexA, 0);
+            spNeighborA = 0.5 * (spLeftLowA + (spLeftHighA - spLeftLowA) * spFrameFracA + spRightLowA + (spRightHighA - spRightLowA) * spFrameFracA);
+        } else {
+            spAmplitudeA = peek(spMagA, spSourceIndexA, 0);
+            spNeighborA = 0.5 * (peek(spMagA, spLoIndexA, 0) + peek(spMagA, spHiIndexA, 0));
+        }
+        spAmplitudeA = spAmplitudeA + (spNeighborA - spAmplitudeA) * clamp(sx_a_spectral_blur + columnModA, 0, 1);
+    }
+    if (!(spAmplitudeA >= 0 && spAmplitudeA <= 1000000)) { spAmplitudeA = 0; }
+    spAmplitudeA = clamp(spAmplitudeA, 0, 8) * pow(spkA + 1, clamp(sx_a_spectral_tilt + shapeModA * 2, -2, 2));
+    spOldAmpA = peek(spSmoothA, spkA, 0);
+    spSmoothAmpA = spOldAmpA + spSmoothAlphaA * (spAmplitudeA - spOldAmpA);
+    poke(spSmoothA, spSmoothAmpA, spkA, 0);
+    spFrequencyA = abs(hzA) * (spkA + 1);
+    spBandA = clamp((samplerate * 0.48 - spFrequencyA) / (samplerate * 0.03), 0, 1);
+    spWeightA = spSmoothAmpA * spBandA;
+    spA = spA + spWeightA * sin(6.283185307179586 * ec_phase(readA * (spkA + 1)));
+    spNormA = spNormA + spWeightA;
+}
+spA = spA / max(1, spNormA);
+h_spPhaseA = spPhaseA;
+h_spCaptureA = sp_capture_a;
+rawA=spA;rawAL=rawA;rawAR=rawA;
+} else if (modeA==8) {
+
+grAL = 0;
+grAR = 0;
+grA = 0;
+grWindowSumA = 0;
+grFramesA = min(dim(sourceA), max(0, floor(source_frames_a)));
+grDurationA = max(2, samplerate * clamp(sx_a_grain_ms, 5, 1000) * 0.001);
+grDensityA = min(clamp(sx_a_grain_density * pow(2, shapeModA * 4), 0.25, 100), 15.5 * samplerate / grDurationA);
+grClockA = h_grClockA + grDensityA / samplerate;
+grSlotA = h_grSlotA;
+grSeedA = h_grSeedA;
+grFireA = grClockA >= 1 || trigger;
+if (grFireA) {
+    grClockA = trigger ? 0 : ec_phase(grClockA);
+    grFreeA = -1;
+    for (grFindA = 0; grFindA < 16; grFindA += 1) {
+        grCandidateA = h_grSlotA + grFindA;
+        if (grCandidateA >= 16) { grCandidateA = grCandidateA - 16; }
+        if (grFreeA < 0 && (peek(grLengthA, grCandidateA, 0) <= 1 || peek(grAgeA, grCandidateA, 0) >= peek(grLengthA, grCandidateA, 0))) { grFreeA = grCandidateA; }
+    }
+    if (grFramesA >= 4 && grFreeA >= 0) {
+        grSlotA = grFreeA;
+        grSeedA = grSeedA * 25173 + 13849;
+        grSeedA = grSeedA - 16777216 * floor(grSeedA / 16777216);
+        grR1A = 2 * grSeedA / 16777216 - 1;
+        grSeedA = grSeedA * 25173 + 13849;
+        grSeedA = grSeedA - 16777216 * floor(grSeedA / 16777216);
+        grR2A = 2 * grSeedA / 16777216 - 1;
+        grSeedA = grSeedA * 25173 + 13849;
+        grSeedA = grSeedA - 16777216 * floor(grSeedA / 16777216);
+        grR3A = 2 * grSeedA / 16777216 - 1;
+        grStartA = ec_phase(clamp(sx_a_grain_position + positionModA, 0, 1) + grR1A * clamp(sx_a_grain_jitter, 0, 1) * 0.5) * grFramesA;
+        grPitchFactorA = pow(2, (clamp(sx_a_grain_pitch, -36, 36) + grR2A * clamp(sx_a_grain_pitchrand, 0, 24)) / 12);
+        poke(grPosA, grStartA, grSlotA, 0);
+        poke(grAgeA, 0, grSlotA, 0);
+        poke(grLengthA, grDurationA, grSlotA, 0);
+        poke(grRatioA, grPitchFactorA, grSlotA, 0);
+        poke(grPanA, grR3A * clamp(sx_a_grain_width + columnModA, 0, 1), grSlotA, 0);
+        grSlotA = grSlotA + 1;
+        if (grSlotA >= 16) { grSlotA = 0; }
+    }
+}
+grRootA = 440 * pow(2, (clamp(x_a_grain_root, 12, 108) - 69) / 12);
+grBaseStepA = (hzA / grRootA) * clamp(source_sr_a, 8000, 384000) / samplerate;
+if (x_a_grain_reverse >= 0.5) { grBaseStepA = -grBaseStepA; }
+for (grkA = 0; grkA < 16; grkA += 1) {
+    grLenA = peek(grLengthA, grkA, 0);
+    grAgeNowA = peek(grAgeA, grkA, 0);
+    if (grLenA > 1 && grAgeNowA < grLenA && grFramesA >= 4) {
+        grPosNowA = peek(grPosA, grkA, 0);
+        grPosNowA = grPosNowA - grFramesA * floor(grPosNowA / grFramesA);
+        grIndexA = floor(grPosNowA);
+        grNextA = grIndexA + 1;
+        if (grNextA >= grFramesA) { grNextA = 0; }
+        grFracA = grPosNowA - grIndexA;
+        grSample0A = peek(sourceA, grIndexA, 0);
+        grSample1A = peek(sourceA, grNextA, 0);
+        grSampleA = grSample0A + (grSample1A - grSample0A) * grFracA;
+        if (!(grSampleA >= -1000000 && grSampleA <= 1000000)) { grSampleA = 0; }
+        grWindowA = 0.5 - 0.5 * cos(6.283185307179586 * grAgeNowA / (grLenA - 1));
+        grWindowSumA = grWindowSumA + grWindowA;
+        grPanNowA = clamp(peek(grPanA, grkA, 0), -1, 1);
+        grValueA = clamp(grSampleA, -8, 8) * grWindowA;
+        grAL = grAL + grValueA * sqrt(0.5 * (1 - grPanNowA));
+        grAR = grAR + grValueA * sqrt(0.5 * (1 + grPanNowA));
+        grPosNowA = grPosNowA + grBaseStepA * peek(grRatioA, grkA, 0);
+        poke(grPosA, grPosNowA, grkA, 0);
+        poke(grAgeA, grAgeNowA + 1, grkA, 0);
+    }
+}
+grGainA = 1 / max(1, grWindowSumA);
+grAL = grAL * grGainA;
+grAR = grAR * grGainA;
+grA = (grAL + grAR) * 0.707106781186548;
+h_grClockA = grClockA;
+h_grSlotA = grSlotA;
+h_grSeedA = grSeedA;
+rawA=grA;rawAL=grAL;rawAR=grAR;
+}
+foldA=clamp(sx_a_fold+foldModA*4,0,4);
+foldedAL=ec_fold(clamp(ec_safe(rawAL,10000),-4,4),foldA,sx_a_bias);
+foldedAR=ec_fold(clamp(ec_safe(rawAR,10000),-4,4),foldA,sx_a_bias);
+if (foldA<=.000000001 && abs(sx_a_bias)<=.000000001) {
+    foldedAL=clamp(ec_safe(rawAL,10000),-8,8);
+    foldedAR=clamp(ec_safe(rawAR,10000),-8,8);
+}
+modA=clamp((foldedAL+foldedAR)*.5,-1,1)*fadeA;
+panA=clamp(sx_a_pan+panModA,-1,1);
+levelA=clamp(sx_a_level+(x_a_lfo_target==7 ? motionA : 0),0,1)*fadeA;
+mixAL=foldedAL*levelA*sqrt((1-panA)*.5);
+mixAR=foldedAR*levelA*sqrt((1+panA)*.5);
+rawB=0; rawBL=0; rawBR=0;
+if (modeB==0) {
+rawB=ec_classic(readB,widthB,clamp(sx_b_pw+shapeModB*.45,.02,.98),floor(clamp(x_b_wave,0,3)+.5));
+rawBL=rawB;rawBR=rawB;
+} else if (modeB==1) {
+wtCountB=floor(clamp(x_b_frames,1,32));
+wtPosB=clamp(sx_b_position+positionModB,0,1)*(wtCountB-1);
+wtXB=clamp(sx_b_column+columnModB,0,1)*7;
+wtYB=clamp(sx_b_row+positionModB,0,1)*3;
+wtBlendB=floor(clamp(x_b_interp,0,1)+.5);
+if (x_b_navigation < .5) {
+    wtF00B=floor(wtPosB); wtF10B=min(wtCountB-1,wtF00B+1);
+    wtF01B=wtF00B; wtF11B=wtF10B;
+    wtFXB=wtBlendB*(wtPosB-wtF00B); wtFYB=0;
+} else {
+    wtIXB=floor(wtXB); wtIYB=floor(wtYB);
+    wtF00B=min(wtCountB-1,wtIYB*8+wtIXB);
+    wtF10B=min(wtCountB-1,wtIYB*8+min(7,wtIXB+1));
+    wtF01B=min(wtCountB-1,min(3,wtIYB+1)*8+wtIXB);
+    wtF11B=min(wtCountB-1,min(3,wtIYB+1)*8+min(7,wtIXB+1));
+    wtFXB=wtBlendB*(wtXB-wtIXB); wtFYB=wtBlendB*(wtYB-wtIYB);
+}
+// Floor selects a table which remains below .45*sr at the top of each
+// transition interval. Crossfade towards the NEXT more restricted table.
+wtMipB=clamp(log2(max(1,2048*abs(hzB)/(samplerate*.45))),0,10);
+wtLoB=floor(wtMipB); wtHiB=min(10,wtLoB+1); wtMFB=wtMipB-wtLoB;
+wtSampleB=readB*2048; wtIB=floor(wtSampleB); wtJB=wtIB+1;
+if (wtJB>=2048) { wtJB=0; }
+wtSFB=wtSampleB-wtIB;
+wtBaseL00B=(wtLoB*32+wtF00B)*2048;
+wtVL00B=peek(wtB,wtBaseL00B+wtIB,0);
+wtVL00B=wtVL00B+(peek(wtB,wtBaseL00B+wtJB,0)-wtVL00B)*wtSFB;
+wtBaseL10B=(wtLoB*32+wtF10B)*2048;
+wtVL10B=peek(wtB,wtBaseL10B+wtIB,0);
+wtVL10B=wtVL10B+(peek(wtB,wtBaseL10B+wtJB,0)-wtVL10B)*wtSFB;
+wtBaseL01B=(wtLoB*32+wtF01B)*2048;
+wtVL01B=peek(wtB,wtBaseL01B+wtIB,0);
+wtVL01B=wtVL01B+(peek(wtB,wtBaseL01B+wtJB,0)-wtVL01B)*wtSFB;
+wtBaseL11B=(wtLoB*32+wtF11B)*2048;
+wtVL11B=peek(wtB,wtBaseL11B+wtIB,0);
+wtVL11B=wtVL11B+(peek(wtB,wtBaseL11B+wtJB,0)-wtVL11B)*wtSFB;
+wtRowL0B=wtVL00B+(wtVL10B-wtVL00B)*wtFXB;
+wtRowL1B=wtVL01B+(wtVL11B-wtVL01B)*wtFXB;
+wtValueLB=wtRowL0B+(wtRowL1B-wtRowL0B)*wtFYB;
+wtBaseH00B=(wtHiB*32+wtF00B)*2048;
+wtVH00B=peek(wtB,wtBaseH00B+wtIB,0);
+wtVH00B=wtVH00B+(peek(wtB,wtBaseH00B+wtJB,0)-wtVH00B)*wtSFB;
+wtBaseH10B=(wtHiB*32+wtF10B)*2048;
+wtVH10B=peek(wtB,wtBaseH10B+wtIB,0);
+wtVH10B=wtVH10B+(peek(wtB,wtBaseH10B+wtJB,0)-wtVH10B)*wtSFB;
+wtBaseH01B=(wtHiB*32+wtF01B)*2048;
+wtVH01B=peek(wtB,wtBaseH01B+wtIB,0);
+wtVH01B=wtVH01B+(peek(wtB,wtBaseH01B+wtJB,0)-wtVH01B)*wtSFB;
+wtBaseH11B=(wtHiB*32+wtF11B)*2048;
+wtVH11B=peek(wtB,wtBaseH11B+wtIB,0);
+wtVH11B=wtVH11B+(peek(wtB,wtBaseH11B+wtJB,0)-wtVH11B)*wtSFB;
+wtRowH0B=wtVH00B+(wtVH10B-wtVH00B)*wtFXB;
+wtRowH1B=wtVH01B+(wtVH11B-wtVH01B)*wtFXB;
+wtValueHB=wtRowH0B+(wtRowH1B-wtRowH0B)*wtFYB;
+rawB=wtValueLB+(wtValueHB-wtValueLB)*wtMFB;
+rawBL=rawB; rawBR=rawB;
+} else if (modeB==2 || modeB==3) {
+bankCountB=modeB==2 ? floor(clamp(x_b_partials+positionModB*31,1,32)) : floor(clamp(x_b_voices+positionModB*7,1,8));
+bankSumB=0; bankLB=0; bankRB=0;
+for (bkB=0; bkB<32; bkB+=1) {
+    if (bkB<bankCountB) {
+        bankRatioB=clamp(ec_safe(peek(partialB,bkB,0),256),.03125,128);
+        bankAmpB=clamp(ec_safe(peek(partialB,bkB,1),8),0,4);
+        bankOffsetB=ec_phase(ec_safe(peek(partialB,bkB,2),100000));
+        bankPanB=clamp(ec_safe(peek(partialB,bkB,3),8),-1,1);
+        if (modeB==2) {
+            bankRatioB=pow(bankRatioB,clamp(sx_b_stretch+columnModB,.25,3));
+            bankAmpB=bankAmpB*pow(bkB+1,clamp(sx_b_tilt+shapeModB*2,-2,2));
+            bankParityB=bkB-2*floor(bkB*.5);
+            bankAmpB=bankAmpB*(bankParityB<.5 ? 1-max(0,sx_b_odd_even) : 1+min(0,sx_b_odd_even));
+        } else {
+            bankSpreadB=bankCountB>1 ? 2*bkB/(bankCountB-1)-1 : 0;
+            bankRatioB=bankRatioB*pow(2,bankSpreadB*clamp(sx_b_ensemble_detune+shapeModB*100,0,100)/1200);
+            bankPanB=clamp(bankPanB+bankSpreadB*clamp(sx_b_ensemble_spread+columnModB,0,1),-1,1);
+        }
+        bankIncB=clamp(hzB*bankRatioB/samplerate,-.49,.49);
+        bankBandB=clamp((.48-abs(hzB*bankRatioB/samplerate))/.03,0,1);
+        bankPhaseB=peek(bankStateB,bkB,0);
+        if (resetB) { bankPhaseB=0; }
+        bankPhaseB=ec_phase(bankPhaseB+bankIncB);
+        bankReadB=ec_phase(bankPhaseB+bankOffsetB+pmB*bankRatioB);
+        bankValueB=sin(6.283185307179586*bankReadB);
+        if (modeB==3) { bankValueB=ec_classic(bankReadB,min(.49,abs(bankIncB)),.5,floor(clamp(x_b_ensemble_wave,0,2)+.5)); }
+        bankWeightB=bankAmpB*bankBandB;
+        bankLB=bankLB+bankValueB*bankWeightB*sqrt((1-bankPanB)*.5);
+        bankRB=bankRB+bankValueB*bankWeightB*sqrt((1+bankPanB)*.5);
+        bankSumB=bankSumB+bankWeightB;
+        poke(bankStateB,bankPhaseB,bkB,0);
+    }
+}
+rawBL=bankLB/max(1,bankSumB);
+rawBR=bankRB/max(1,bankSumB);
+rawB=(rawBL+rawBR)*.5;
+} else if (modeB==4) {
+pdBendB=clamp(sx_b_pd_bend+shapeModB,-.95,.95);
+pdBreakB=.5+.49*pdBendB;
+pdPhaseB=readB<pdBreakB ? .5*readB/pdBreakB : .5+.5*(readB-pdBreakB)/(1-pdBreakB);
+if (x_b_pd_shape>=.5 && x_b_pd_shape<1.5) {
+    pdPhaseB=readB+pdBendB*sin(6.283185307179586*readB)/6.283185307179586;
+}
+rawB=sin(6.283185307179586*pdPhaseB);
+if (x_b_pd_shape>=1.5) {
+    pdResB=min(sx_b_pd_resonance,max(1,samplerate*.40/max(.001,abs(hzB))));
+    rawB=sin(6.283185307179586*pdResB*pdPhaseB)*(.5-.5*cos(6.283185307179586*readB));
+}
+rawBL=rawB; rawBR=rawB;
+} else if (modeB==5) {
+terrainPYB=ec_phase(h_terrainPYB+hzB*sx_b_terrain_ratio/samplerate);
+if (resetB) { terrainPYB=0; }
+terrainRadiusB=clamp(sx_b_terrain_radius+columnModB,.01,2);
+terrainXB=sx_b_terrain_x+positionModB+terrainRadiusB*cos(6.283185307179586*readB);
+terrainYB=sx_b_terrain_y+terrainRadiusB*sin(6.283185307179586*(terrainPYB+pmB*sx_b_terrain_ratio));
+terrainDetailB=1+3*clamp(sx_b_terrain_warp+shapeModB,0,1);
+if (x_b_terrain_surface<.5) {
+    rawB=.5*(sin(3.141592653589793*terrainXB*terrainDetailB)+sin(3.141592653589793*terrainYB));
+} else if (x_b_terrain_surface<1.5) {
+    rawB=sin(3.141592653589793*terrainDetailB*sqrt(terrainXB*terrainXB+terrainYB*terrainYB));
+} else if (x_b_terrain_surface<2.5) {
+    rawB=sin(3.141592653589793*(terrainXB*terrainXB-terrainYB*terrainYB)*terrainDetailB);
+} else {
+    rawB=sin(3.141592653589793*terrainXB*terrainDetailB)*cos(3.141592653589793*terrainYB);
+}
+rawBL=rawB; rawBR=rawB;
+h_terrainPYB=terrainPYB;
+} else if (modeB==6) {
+scanClockB=h_scanClockB+2000/samplerate;
+scanStrikeB=floor(clamp(sx_b_scan_strike+positionModB,0,1)*31+.5);
+if (resetB || trigger) {
+    for (skB=0;skB<32;skB+=1) {
+        scanDistanceB=abs(skB-scanStrikeB); scanDistanceB=min(scanDistanceB,32-scanDistanceB);
+        scanShapeB=exp(-.18*scanDistanceB*scanDistanceB)-.13055;
+        poke(scanPosB,clamp(peek(scanPosB,skB,0)+scanShapeB*sx_b_scan_excite,-2,2),skB,0);
+    }
+}
+if (scanClockB>=1) {
+    scanClockB=ec_phase(scanClockB);
+    scanDtB=clamp(sx_b_scan_speed+columnModB*4,.1,8)/2000;
+    scanKB=100+9900*clamp(sx_b_scan_tension+shapeModB,0,1);
+    scanLossB=exp(-(0.02+10*sx_b_scan_damping)*scanDtB);
+    for (skB=0;skB<32;skB+=1) {
+        scanPrevB=skB-1; if (scanPrevB<0) { scanPrevB=31; }
+        scanNextB=skB+1; if (scanNextB>31) { scanNextB=0; }
+        scanPB=peek(scanPosB,skB,0);
+        scanVB=peek(scanVelB,skB,0);
+        scanForceB=scanKB*(peek(scanPosB,scanPrevB,0)+peek(scanPosB,scanNextB,0)-2.02*scanPB);
+        if (skB==scanStrikeB) { scanForceB=scanForceB+inputB*sx_b_scan_input*500; }
+        scanVB=clamp((scanVB+scanForceB*scanDtB)*scanLossB,-100,100);
+        scanPB=clamp(scanPB+scanVB*scanDtB,-2,2);
+        poke(scanNextPosB,scanPB,skB,0);
+        poke(scanVelB,scanVB,skB,0);
+    }
+    for (skB=0;skB<32;skB+=1) { poke(scanPosB,peek(scanNextPosB,skB,0),skB,0); }
+}
+scanIndexB=readB*32; scanLowB=floor(scanIndexB); scanHighB=scanLowB+1;
+if (scanHighB>31) { scanHighB=0; }
+scanFirstB=peek(scanPosB,scanLowB,0);
+rawB=.5*(scanFirstB+(peek(scanPosB,scanHighB,0)-scanFirstB)*(scanIndexB-scanLowB));
+rawBL=rawB; rawBR=rawB; h_scanClockB=scanClockB;
+} else if (modeB==7) {
+
+spB = 0;
+spNormB = 0;
+spFundB = clamp(sx_b_analysis_hz, 20, min(2000, samplerate * 0.1));
+spAlphaB = 1 - exp(-1 / (samplerate * max(sx_b_spectral_time * 0.001, 2 / spFundB)));
+spSmoothAlphaB = 1 - exp(-1 / (samplerate * 0.01));
+spPhaseB = ec_phase(h_spPhaseB + spFundB / samplerate);
+spModeB = floor(clamp(x_b_spectral_mode, 0, 2) + 0.5);
+spStoreB = floor(clamp(x_b_spectral_store, 0, 15) + 0.5);
+spCaptureNowB = sp_capture_b != h_spCaptureB;
+spFrameB = clamp(sx_b_spectral_scan + positionModB * 15, 0, 15);
+spFrameLowB = floor(spFrameB);
+spFrameHighB = min(15, spFrameLowB + 1);
+spFrameFracB = spFrameB - spFrameLowB;
+for (spkB = 0; spkB < 32; spkB += 1) {
+    spHarmB = spkB + 1;
+    spMagnitudeB = peek(spMagB, spkB, 0);
+    if (spModeB == 0) {
+        spAngleB = 6.283185307179586 * ec_phase(spPhaseB * spHarmB);
+        spIiB = peek(spIB, spkB, 0);
+        spQiB = peek(spQB, spkB, 0);
+        spIiiB = peek(spI2B, spkB, 0);
+        spQiiB = peek(spQ2B, spkB, 0);
+        spIiB = spIiB + spAlphaB * (inputB * cos(spAngleB) - spIiB);
+        spQiB = spQiB + spAlphaB * (inputB * sin(spAngleB) - spQiB);
+        spIiiB = spIiiB + spAlphaB * (spIiB - spIiiB);
+        spQiiB = spQiiB + spAlphaB * (spQiB - spQiiB);
+        spMagnitudeB = 2 * sqrt(spIiiB * spIiiB + spQiiB * spQiiB);
+        if (spFundB * spHarmB >= samplerate * 0.45) { spMagnitudeB = 0; }
+        spMagnitudeB = clamp(spMagnitudeB, 0, 8);
+        poke(spIB, spIiB, spkB, 0);
+        poke(spQB, spQiB, spkB, 0);
+        poke(spI2B, spIiiB, spkB, 0);
+        poke(spQ2B, spQiiB, spkB, 0);
+        poke(spMagB, spMagnitudeB, spkB, 0);
+    }
+    if (spCaptureNowB) { poke(spectralB, spMagnitudeB, spStoreB * 32 + spkB, 0); }
+}
+for (spkB = 0; spkB < 32; spkB += 1) {
+    spSourceIndexB = spkB - floor(clamp(x_b_spectral_shift, -16, 16) + 0.5);
+    spAmplitudeB = 0;
+    if (spSourceIndexB >= 0 && spSourceIndexB < 32) {
+        spLoIndexB = max(0, spSourceIndexB - 1);
+        spHiIndexB = min(31, spSourceIndexB + 1);
+        if (spModeB == 2) {
+            spLowB = peek(spectralB, spFrameLowB * 32 + spSourceIndexB, 0);
+            spHighB = peek(spectralB, spFrameHighB * 32 + spSourceIndexB, 0);
+            spAmplitudeB = spLowB + (spHighB - spLowB) * spFrameFracB;
+            spLeftLowB = peek(spectralB, spFrameLowB * 32 + spLoIndexB, 0);
+            spLeftHighB = peek(spectralB, spFrameHighB * 32 + spLoIndexB, 0);
+            spRightLowB = peek(spectralB, spFrameLowB * 32 + spHiIndexB, 0);
+            spRightHighB = peek(spectralB, spFrameHighB * 32 + spHiIndexB, 0);
+            spNeighborB = 0.5 * (spLeftLowB + (spLeftHighB - spLeftLowB) * spFrameFracB + spRightLowB + (spRightHighB - spRightLowB) * spFrameFracB);
+        } else {
+            spAmplitudeB = peek(spMagB, spSourceIndexB, 0);
+            spNeighborB = 0.5 * (peek(spMagB, spLoIndexB, 0) + peek(spMagB, spHiIndexB, 0));
+        }
+        spAmplitudeB = spAmplitudeB + (spNeighborB - spAmplitudeB) * clamp(sx_b_spectral_blur + columnModB, 0, 1);
+    }
+    if (!(spAmplitudeB >= 0 && spAmplitudeB <= 1000000)) { spAmplitudeB = 0; }
+    spAmplitudeB = clamp(spAmplitudeB, 0, 8) * pow(spkB + 1, clamp(sx_b_spectral_tilt + shapeModB * 2, -2, 2));
+    spOldAmpB = peek(spSmoothB, spkB, 0);
+    spSmoothAmpB = spOldAmpB + spSmoothAlphaB * (spAmplitudeB - spOldAmpB);
+    poke(spSmoothB, spSmoothAmpB, spkB, 0);
+    spFrequencyB = abs(hzB) * (spkB + 1);
+    spBandB = clamp((samplerate * 0.48 - spFrequencyB) / (samplerate * 0.03), 0, 1);
+    spWeightB = spSmoothAmpB * spBandB;
+    spB = spB + spWeightB * sin(6.283185307179586 * ec_phase(readB * (spkB + 1)));
+    spNormB = spNormB + spWeightB;
+}
+spB = spB / max(1, spNormB);
+h_spPhaseB = spPhaseB;
+h_spCaptureB = sp_capture_b;
+rawB=spB;rawBL=rawB;rawBR=rawB;
+} else if (modeB==8) {
+
+grBL = 0;
+grBR = 0;
+grB = 0;
+grWindowSumB = 0;
+grFramesB = min(dim(sourceB), max(0, floor(source_frames_b)));
+grDurationB = max(2, samplerate * clamp(sx_b_grain_ms, 5, 1000) * 0.001);
+grDensityB = min(clamp(sx_b_grain_density * pow(2, shapeModB * 4), 0.25, 100), 15.5 * samplerate / grDurationB);
+grClockB = h_grClockB + grDensityB / samplerate;
+grSlotB = h_grSlotB;
+grSeedB = h_grSeedB;
+grFireB = grClockB >= 1 || trigger;
+if (grFireB) {
+    grClockB = trigger ? 0 : ec_phase(grClockB);
+    grFreeB = -1;
+    for (grFindB = 0; grFindB < 16; grFindB += 1) {
+        grCandidateB = h_grSlotB + grFindB;
+        if (grCandidateB >= 16) { grCandidateB = grCandidateB - 16; }
+        if (grFreeB < 0 && (peek(grLengthB, grCandidateB, 0) <= 1 || peek(grAgeB, grCandidateB, 0) >= peek(grLengthB, grCandidateB, 0))) { grFreeB = grCandidateB; }
+    }
+    if (grFramesB >= 4 && grFreeB >= 0) {
+        grSlotB = grFreeB;
+        grSeedB = grSeedB * 25173 + 13849;
+        grSeedB = grSeedB - 16777216 * floor(grSeedB / 16777216);
+        grR1B = 2 * grSeedB / 16777216 - 1;
+        grSeedB = grSeedB * 25173 + 13849;
+        grSeedB = grSeedB - 16777216 * floor(grSeedB / 16777216);
+        grR2B = 2 * grSeedB / 16777216 - 1;
+        grSeedB = grSeedB * 25173 + 13849;
+        grSeedB = grSeedB - 16777216 * floor(grSeedB / 16777216);
+        grR3B = 2 * grSeedB / 16777216 - 1;
+        grStartB = ec_phase(clamp(sx_b_grain_position + positionModB, 0, 1) + grR1B * clamp(sx_b_grain_jitter, 0, 1) * 0.5) * grFramesB;
+        grPitchFactorB = pow(2, (clamp(sx_b_grain_pitch, -36, 36) + grR2B * clamp(sx_b_grain_pitchrand, 0, 24)) / 12);
+        poke(grPosB, grStartB, grSlotB, 0);
+        poke(grAgeB, 0, grSlotB, 0);
+        poke(grLengthB, grDurationB, grSlotB, 0);
+        poke(grRatioB, grPitchFactorB, grSlotB, 0);
+        poke(grPanB, grR3B * clamp(sx_b_grain_width + columnModB, 0, 1), grSlotB, 0);
+        grSlotB = grSlotB + 1;
+        if (grSlotB >= 16) { grSlotB = 0; }
+    }
+}
+grRootB = 440 * pow(2, (clamp(x_b_grain_root, 12, 108) - 69) / 12);
+grBaseStepB = (hzB / grRootB) * clamp(source_sr_b, 8000, 384000) / samplerate;
+if (x_b_grain_reverse >= 0.5) { grBaseStepB = -grBaseStepB; }
+for (grkB = 0; grkB < 16; grkB += 1) {
+    grLenB = peek(grLengthB, grkB, 0);
+    grAgeNowB = peek(grAgeB, grkB, 0);
+    if (grLenB > 1 && grAgeNowB < grLenB && grFramesB >= 4) {
+        grPosNowB = peek(grPosB, grkB, 0);
+        grPosNowB = grPosNowB - grFramesB * floor(grPosNowB / grFramesB);
+        grIndexB = floor(grPosNowB);
+        grNextB = grIndexB + 1;
+        if (grNextB >= grFramesB) { grNextB = 0; }
+        grFracB = grPosNowB - grIndexB;
+        grSample0B = peek(sourceB, grIndexB, 0);
+        grSample1B = peek(sourceB, grNextB, 0);
+        grSampleB = grSample0B + (grSample1B - grSample0B) * grFracB;
+        if (!(grSampleB >= -1000000 && grSampleB <= 1000000)) { grSampleB = 0; }
+        grWindowB = 0.5 - 0.5 * cos(6.283185307179586 * grAgeNowB / (grLenB - 1));
+        grWindowSumB = grWindowSumB + grWindowB;
+        grPanNowB = clamp(peek(grPanB, grkB, 0), -1, 1);
+        grValueB = clamp(grSampleB, -8, 8) * grWindowB;
+        grBL = grBL + grValueB * sqrt(0.5 * (1 - grPanNowB));
+        grBR = grBR + grValueB * sqrt(0.5 * (1 + grPanNowB));
+        grPosNowB = grPosNowB + grBaseStepB * peek(grRatioB, grkB, 0);
+        poke(grPosB, grPosNowB, grkB, 0);
+        poke(grAgeB, grAgeNowB + 1, grkB, 0);
+    }
+}
+grGainB = 1 / max(1, grWindowSumB);
+grBL = grBL * grGainB;
+grBR = grBR * grGainB;
+grB = (grBL + grBR) * 0.707106781186548;
+h_grClockB = grClockB;
+h_grSlotB = grSlotB;
+h_grSeedB = grSeedB;
+rawB=grB;rawBL=grBL;rawBR=grBR;
+}
+foldB=clamp(sx_b_fold+foldModB*4,0,4);
+foldedBL=ec_fold(clamp(ec_safe(rawBL,10000),-4,4),foldB,sx_b_bias);
+foldedBR=ec_fold(clamp(ec_safe(rawBR,10000),-4,4),foldB,sx_b_bias);
+if (foldB<=.000000001 && abs(sx_b_bias)<=.000000001) {
+    foldedBL=clamp(ec_safe(rawBL,10000),-8,8);
+    foldedBR=clamp(ec_safe(rawBR,10000),-8,8);
+}
+modB=clamp((foldedBL+foldedBR)*.5,-1,1)*fadeB;
+panB=clamp(sx_b_pan+panModB,-1,1);
+levelB=clamp(sx_b_level+(x_b_lfo_target==7 ? motionB : 0),0,1)*fadeB;
+mixBL=foldedBL*levelB*sqrt((1-panB)*.5);
+mixBR=foldedBR*levelB*sqrt((1+panB)*.5);
+
+preL=.5*(mixAL+mixBL); preR=.5*(mixAR+mixBR);
+dcCoefficient=exp(-6.283185307179586*5/samplerate);
+dcL=preL-h_lastL+dcCoefficient*h_dcL;
+dcR=preR-h_lastR+dcCoefficient*h_dcR;
+readyGain=h_ready+controlAlpha*((ready ? 1 : 0)-h_ready);
+out1=clamp(ec_safe(dcL,1000),-2,2)*readyGain;
+out2=clamp(ec_safe(dcR,1000),-2,2)*readyGain;
+out3=modA*readyGain;out4=modB*readyGain;
+out5=sin(6.283185307179586*phaseA)*readyGain;
+out6=sin(6.283185307179586*phaseB)*readyGain;
+// STATE COMMITS: cross-feedback reads the preceding sample until here.
+h_phaseA=phaseA;h_phaseB=phaseB;h_pmA=pmA;h_pmB=pmB;
+h_modA=modA;h_modB=modB;h_directionB=directionB;
+h_modeA=modeA;h_modeB=modeB;h_fadeA=fadeA;h_fadeB=fadeB;
+h_lfoA=lfoA;h_lfoB=lfoB;h_ready=readyGain;
+h_material_ready=ready;
+h_trigger=triggerHigh;h_init=1;
+h_lastL=preL;h_lastR=preR;h_dcL=ec_safe(dcL,1000);h_dcR=ec_safe(dcR,1000);
+h_sx_a_semitones=sx_a_semitones;
+h_sx_a_cents=sx_a_cents;
+h_sx_a_level=sx_a_level;
+h_sx_a_pan=sx_a_pan;
+h_sx_a_fold=sx_a_fold;
+h_sx_a_bias=sx_a_bias;
+h_sx_a_pw=sx_a_pw;
+h_sx_a_position=sx_a_position;
+h_sx_a_row=sx_a_row;
+h_sx_a_column=sx_a_column;
+h_sx_a_stretch=sx_a_stretch;
+h_sx_a_tilt=sx_a_tilt;
+h_sx_a_odd_even=sx_a_odd_even;
+h_sx_a_ensemble_detune=sx_a_ensemble_detune;
+h_sx_a_ensemble_spread=sx_a_ensemble_spread;
+h_sx_a_pd_bend=sx_a_pd_bend;
+h_sx_a_pd_resonance=sx_a_pd_resonance;
+h_sx_a_terrain_x=sx_a_terrain_x;
+h_sx_a_terrain_y=sx_a_terrain_y;
+h_sx_a_terrain_radius=sx_a_terrain_radius;
+h_sx_a_terrain_ratio=sx_a_terrain_ratio;
+h_sx_a_terrain_warp=sx_a_terrain_warp;
+h_sx_a_scan_speed=sx_a_scan_speed;
+h_sx_a_scan_tension=sx_a_scan_tension;
+h_sx_a_scan_damping=sx_a_scan_damping;
+h_sx_a_scan_strike=sx_a_scan_strike;
+h_sx_a_scan_excite=sx_a_scan_excite;
+h_sx_a_scan_input=sx_a_scan_input;
+h_sx_a_lfo_rate=sx_a_lfo_rate;
+h_sx_a_lfo_depth=sx_a_lfo_depth;
+h_sx_b_semitones=sx_b_semitones;
+h_sx_b_cents=sx_b_cents;
+h_sx_b_level=sx_b_level;
+h_sx_b_pan=sx_b_pan;
+h_sx_b_fold=sx_b_fold;
+h_sx_b_bias=sx_b_bias;
+h_sx_b_pw=sx_b_pw;
+h_sx_b_position=sx_b_position;
+h_sx_b_row=sx_b_row;
+h_sx_b_column=sx_b_column;
+h_sx_b_stretch=sx_b_stretch;
+h_sx_b_tilt=sx_b_tilt;
+h_sx_b_odd_even=sx_b_odd_even;
+h_sx_b_ensemble_detune=sx_b_ensemble_detune;
+h_sx_b_ensemble_spread=sx_b_ensemble_spread;
+h_sx_b_pd_bend=sx_b_pd_bend;
+h_sx_b_pd_resonance=sx_b_pd_resonance;
+h_sx_b_terrain_x=sx_b_terrain_x;
+h_sx_b_terrain_y=sx_b_terrain_y;
+h_sx_b_terrain_radius=sx_b_terrain_radius;
+h_sx_b_terrain_ratio=sx_b_terrain_ratio;
+h_sx_b_terrain_warp=sx_b_terrain_warp;
+h_sx_b_scan_speed=sx_b_scan_speed;
+h_sx_b_scan_tension=sx_b_scan_tension;
+h_sx_b_scan_damping=sx_b_scan_damping;
+h_sx_b_scan_strike=sx_b_scan_strike;
+h_sx_b_scan_excite=sx_b_scan_excite;
+h_sx_b_scan_input=sx_b_scan_input;
+h_sx_b_lfo_rate=sx_b_lfo_rate;
+h_sx_b_lfo_depth=sx_b_lfo_depth;
+h_sx_ratio=sx_ratio;
+h_sx_fm_ab=sx_fm_ab;
+h_sx_fm_ba=sx_fm_ba;
+h_sx_pm_ab=sx_pm_ab;
+h_sx_pm_ba=sx_pm_ba;
+h_sx_feedback=sx_feedback;
+h_sx_index=sx_index;
+h_sx_a_analysis_hz=sx_a_analysis_hz;
+h_sx_a_spectral_time=sx_a_spectral_time;
+h_sx_a_spectral_scan=sx_a_spectral_scan;
+h_sx_a_spectral_tilt=sx_a_spectral_tilt;
+h_sx_a_spectral_blur=sx_a_spectral_blur;
+h_sx_a_grain_position=sx_a_grain_position;
+h_sx_a_grain_ms=sx_a_grain_ms;
+h_sx_a_grain_density=sx_a_grain_density;
+h_sx_a_grain_pitch=sx_a_grain_pitch;
+h_sx_a_grain_jitter=sx_a_grain_jitter;
+h_sx_a_grain_pitchrand=sx_a_grain_pitchrand;
+h_sx_a_grain_width=sx_a_grain_width;
+h_sx_b_analysis_hz=sx_b_analysis_hz;
+h_sx_b_spectral_time=sx_b_spectral_time;
+h_sx_b_spectral_scan=sx_b_spectral_scan;
+h_sx_b_spectral_tilt=sx_b_spectral_tilt;
+h_sx_b_spectral_blur=sx_b_spectral_blur;
+h_sx_b_grain_position=sx_b_grain_position;
+h_sx_b_grain_ms=sx_b_grain_ms;
+h_sx_b_grain_density=sx_b_grain_density;
+h_sx_b_grain_pitch=sx_b_grain_pitch;
+h_sx_b_grain_jitter=sx_b_grain_jitter;
+h_sx_b_grain_pitchrand=sx_b_grain_pitchrand;
+h_sx_b_grain_width=sx_b_grain_width;

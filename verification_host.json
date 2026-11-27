@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "scope": "Static serialized patch graph, file consistency, parameter routes, and documented integration syntax only.",
+  "native_max_loaded": false,
+  "gen_compiler_executed": false,
+  "audio_device_tested": false,
+  "patches": [
+    {
+      "file": "Complex_Dual_Oscillator.maxpat",
+      "boxes": 930,
+      "connections": 1067,
+      "named_objects": 297
+    },
+    {
+      "file": "complex_voice.maxpat",
+      "boxes": 29,
+      "connections": 14,
+      "named_objects": 0
+    },
+    {
+      "file": "coupled_core.gendsp",
+      "boxes": 27,
+      "connections": 13,
+      "named_objects": 0
+    },
+    {
+      "file": "legacy_trigger.gendsp",
+      "boxes": 4,
+      "connections": 3,
+      "named_objects": 0
+    }
+  ],
+  "core_signal_inputs": 6,
+  "core_signal_outputs": 7,
+  "core_parameters": 45,
+  "documented_oversampling_factor": 4,
+  "connected_parameter_routes_checked": true,
+  "controller_gate_trigger_velocity_routes_checked": true,
+  "manual_cv_signal_selection_topology_checked": true,
+  "cv_core_velocity_is_unity": true,
+  "cv_gesture_signal_inputs_checked": true,
+  "threshold_before_pulse_edge_checked": true,
+  "legacy_pulse_mode_gate_checked": true,
+  "legacy_trigger_conditioner_routes_checked": true,
+  "presentation_bounds": {
+    "width": 1280.0,
+    "height": 900.0,
+    "objects_checked": 171
+  },
+  "initial_page_visibility_checked": true,
+  "interactive_controls_do_not_overlap": true,
+  "interactive_control_counts_by_page": {
+    "0": 50,
+    "1": 37,
+    "2": 52,
+    "3": 25
+  },
+  "foreground_ui_rectangles_do_not_overlap": true,
+  "foreground_object_counts_by_page": {
+    "0": 83,
+    "1": 67,
+    "2": 92,
+    "3": 44
+  },
+  "registered_page_object_counts": {
+    "0": 44,
+    "1": 27,
+    "2": 55,
+    "3": 1
+  },
+  "requires_native_verification": [
+    "GenExpr compilation in Max",
+    "External initialization and search-path resolution",
+    "Presentation rendering and native dialogs",
+    "Poly~ resampling and event-threshold behavior",
+    "Audio-driver latency, levels, CPU, and listening checks"
+  ]
+}

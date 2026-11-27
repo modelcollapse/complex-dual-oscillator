@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "scope": "Static graph topology, message connections, interface order, parameter routing, and presentation bounds. No Max/MSP or Gen runtime was executed.",
+  "native_max_loaded": false,
+  "gen_compiler_executed": false,
+  "audio_device_tested": false,
+  "patches": [
+    {
+      "file": "Complex_Dual_Oscillator.maxpat",
+      "boxes": 930,
+      "connections": 1067,
+      "named_objects": 297
+    },
+    {
+      "file": "FLUX_ES8.maxpat",
+      "boxes": 195,
+      "connections": 151,
+      "named_objects": 75
+    },
+    {
+      "file": "flux_input.gendsp",
+      "boxes": 17,
+      "connections": 16,
+      "named_objects": 0
+    }
+  ],
+  "abstraction_outlet_order": [
+    "midi_note",
+    "expression",
+    "gate",
+    "retrigger",
+    "gesture1",
+    "gesture2",
+    "active"
+  ],
+  "adc_logical_channel_argument_order": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "adc_channel_message_order": [
+    "ch_pitch",
+    "ch_vel",
+    "ch_g1",
+    "ch_g2"
+  ],
+  "controller_outlet_routes_checked": [
+    "gen_params",
+    "status",
+    "core_target_params",
+    "mute_bang",
+    "adc_channel_list"
+  ],
+  "scoped_main_abstraction_buses_checked": true,
+  "ordered_meter_pack_arguments": [
+    "raw_pitch",
+    "raw_vel",
+    "raw_g1",
+    "raw_g2",
+    "live_note",
+    "live_vel",
+    "live_gate",
+    "live_g1",
+    "live_g2",
+    "live_active",
+    "sample_counter"
+  ],
+  "cold_pack_inlets_filled_before_hot_inlet": true,
+  "plaits_baseline_note_zero_and_semitone_signal_checked": true,
+  "plaits_b_interval_and_cents_signal_addition_checked": true,
+  "plaits_level_input_disabled_and_timbre_morph_unity_checked": true,
+  "plaits_two_gesture_target_maps": [
+    {
+      "engine": "A",
+      "parameter": "Harmonics",
+      "single_target": 8,
+      "both_target": 14,
+      "gesture_inputs": [
+        1,
+        2
+      ],
+      "lfo_retained": true
+    },
+    {
+      "engine": "A",
+      "parameter": "Timbre",
+      "single_target": 9,
+      "both_target": 15,
+      "gesture_inputs": [
+        1,
+        2
+      ],
+      "lfo_retained": true
+    },
+    {
+      "engine": "A",
+      "parameter": "Morph",
+      "single_target": 10,
+      "both_target": 16,
+      "gesture_inputs": [
+        1,
+        2
+      ],
+      "lfo_retained": true
+    },
+    {
+      "engine": "B",
+      "parameter": "Harmonics",
+      "single_target": 11,
+      "both_target": 14,
+      "gesture_inputs": [
+        1,
+        2
+      ],
+      "lfo_retained": true
+    },
+    {
+      "engine": "B",
+      "parameter": "Timbre",
+      "single_target": 12,
+      "both_target": 15,
+      "gesture_inputs": [
+        1,
+        2
+      ],
+      "lfo_retained": true
+    },
+    {
+      "engine": "B",
+      "parameter": "Morph",
+      "single_target": 13,
+      "both_target": 16,
+      "gesture_inputs": [
+        1,
+        2
+      ],
+      "lfo_retained": true
+    }
+  ],
+  "core_and_legacy_share_selected_trigger": true,
+  "core_velocity_unity_under_flux_checked": true,
+  "one_common_expression_gain_per_output_checked": true,
+  "hardware_settings_excluded_from_sound_parameters": true,
+  "manual_note_hold_hit_context_hooks_present": true,
+  "source_transition_review": {
+    "parent_play_fade_ms": 35,
+    "physical_switch_delay_ms": 50,
+    "enable_settle_after_actual_flush_ms": 10,
+    "mute_before_physical_switch": true,
+    "queued_parameter_channel_target_order_preserved": true,
+    "capture_frames_reset_on_physical_adc_remap": true,
+    "pending_adc_remap_capture_rejected": true,
+    "scope": "Reviewed JS source and serialized host routes; scheduler mocks are covered by the separate controller verification, and native DSP timing remains untested."
+  },
+  "hardware_window_geometry": {
+    "width": 1160,
+    "height": 842,
+    "presentation_objects": 112,
+    "nonoverlapping_foreground_objects": 107
+  },
+  "input_sha256": {
+    "Complex_Dual_Oscillator.maxpat": "0e6c26e4d554c2d85c2675ad022c5c723d4a9cf20245506195a6382e15da81f0",
+    "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+    "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+    "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+    "oscillator_presets.js": "8a42c755b48d89dd46a2714f3351d73a749be3dc00803c61c9d8d4c33e62cb77"
+  },
+  "requires_native_verification": [
+    "Gen compilation and external initialization",
+    "Max Audio I/O mapping to the physical ES-8 analogue jacks",
+    "ADC calibration, pitch tracking, gate thresholds, and live VEL response",
+    "Plaits external control-block and trigger behavior",
+    "Source-change transients and playback mute behavior",
+    "Native presentation rendering and file dialogs"
+  ]
+}

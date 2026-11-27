@@ -1,0 +1,74 @@
+{
+  "scope": "Deterministic mocked Max UI/material callbacks and serialized graph; native record~ and Max UI not executed",
+  "checks": [
+    {
+      "name": "record start requires advancing DSP and rejects a queued previous count",
+      "passed": true
+    },
+    {
+      "name": "constant sample-rate snapshots do not prove live DSP or allow spectral capture",
+      "passed": true
+    },
+    {
+      "name": "STOP cancels a pending recording start without a later restart",
+      "passed": true
+    },
+    {
+      "name": "sample-rate changes cancel recording and invalidate a pending stop commit",
+      "passed": true
+    },
+    {
+      "name": "short recording gets its true final counter even before the first UI tick",
+      "passed": true
+    },
+    {
+      "name": "full buffers stop automatically and PANIC prevents later material commit",
+      "passed": true
+    },
+    {
+      "name": "parent cancel notification stops a pending start without a PANIC return loop",
+      "passed": true
+    },
+    {
+      "name": "parent cancel stops active recorder and invalidates a pending stop commit idempotently",
+      "passed": true
+    },
+    {
+      "name": "spectral capture requires the selected method and moving audio clock",
+      "passed": true
+    },
+    {
+      "name": "method controls accurately disable unsupported or inactive operations",
+      "passed": true
+    },
+    {
+      "name": "source/file dialogs preserve their side and ignore canceled stale results",
+      "passed": true
+    },
+    {
+      "name": "UI edits are forwarded to authoritative host and page groups stay independent",
+      "passed": true
+    },
+    {
+      "name": "direct editor navigation selects the material side before showing its page without changing sound or recording",
+      "passed": true
+    },
+    {
+      "name": "a table dialog retains its original target after another editor is selected",
+      "passed": true
+    },
+    {
+      "name": "all four shared LFO destinations match their actual menu indices",
+      "passed": true
+    },
+    {
+      "name": "record sync, clock/epoch snapshot ordering, staging callbacks and sample metadata are wired",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "expanded_ui.js": "dcdf81358e855a62dab88ee5cfc3bb738fc9a21fba5801e4f787a113c828cacb",
+    "Expanded_Oscillators.maxpat": "49473cda3bf2cadaf027c0f6dbb52bbfc96c8fc6073536dd9ed0f2c54ce6e861",
+    "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b"
+  }
+}

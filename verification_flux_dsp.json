@@ -1,0 +1,243 @@
+{
+  "scope": "Offline mechanical execution of actual flux_input.genexpr equations",
+  "native_max_loaded": false,
+  "gen_compiler_executed": false,
+  "hardware_connected": false,
+  "source_sha256": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+  "checks": [
+    {
+      "name": "check_source_container",
+      "status": "passed",
+      "metrics": {
+        "editable_and_embedded_code_identical": true,
+        "inputs": 4,
+        "outputs": 12
+      }
+    },
+    {
+      "name": "check_calibrated_pitch",
+      "status": "passed",
+      "metrics": {
+        "cases": [
+          {
+            "sample_rate": 44100,
+            "calibration_scale": 117.64705882352943,
+            "raw_references": [
+              0.137,
+              0.239
+            ]
+          },
+          {
+            "sample_rate": 44100,
+            "calibration_scale": -117.64705882352943,
+            "raw_references": [
+              0.239,
+              0.137
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "calibration_scale": 117.64705882352943,
+            "raw_references": [
+              0.137,
+              0.239
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "calibration_scale": -117.64705882352943,
+            "raw_references": [
+              0.239,
+              0.137
+            ]
+          },
+          {
+            "sample_rate": 96000,
+            "calibration_scale": 117.64705882352943,
+            "raw_references": [
+              0.137,
+              0.239
+            ]
+          },
+          {
+            "sample_rate": 96000,
+            "calibration_scale": -117.64705882352943,
+            "raw_references": [
+              0.239,
+              0.137
+            ]
+          }
+        ],
+        "fractional_pitch_retained": true,
+        "transpose_semitones_checked": [
+          7.25,
+          -7.25
+        ],
+        "pitch_output_clamp": [
+          0,
+          120
+        ],
+        "raw_adc_clamp": [
+          -1,
+          1
+        ],
+        "qualification": "The DSP accepts measured calibration coefficients; the UI capture process is tested separately."
+      }
+    },
+    {
+      "name": "check_pitch_smoothing",
+      "status": "passed",
+      "metrics": {
+        "cases": [
+          {
+            "sample_rate": 44100,
+            "samples": 441,
+            "note_after_one_time_constant": 55.58544670594273
+          },
+          {
+            "sample_rate": 48000,
+            "samples": 480,
+            "note_after_one_time_constant": 55.5854467059427
+          },
+          {
+            "sample_rate": 96000,
+            "samples": 960,
+            "note_after_one_time_constant": 55.58544670594254
+          }
+        ],
+        "zero_slew_is_immediate": true
+      }
+    },
+    {
+      "name": "check_gesture_normalization_and_depth",
+      "status": "passed",
+      "metrics": {
+        "asymmetric_bipolar_center": true,
+        "unipolar_center_ignored": true,
+        "signed_depths": [
+          -0.6,
+          0.4,
+          0.3,
+          -0.8
+        ],
+        "continuous_distinct_values": 1001,
+        "two_independent_contributions_sum_as_expected": true
+      }
+    },
+    {
+      "name": "check_gesture_smoothing",
+      "status": "passed",
+      "metrics": {
+        "cases": [
+          {
+            "sample_rate": 44100,
+            "positive_end": 0.6321205588285689,
+            "negative_end": -0.9816843611112656
+          },
+          {
+            "sample_rate": 48000,
+            "positive_end": 0.6321205588285473,
+            "negative_end": -0.9816843611112659
+          },
+          {
+            "sample_rate": 96000,
+            "positive_end": 0.6321205588285278,
+            "negative_end": -0.9816843611112652
+          }
+        ]
+      }
+    },
+    {
+      "name": "check_velocity_curve_and_smoothing",
+      "status": "passed",
+      "metrics": {
+        "curve_cases": [
+          {
+            "curve": 0.25,
+            "midpoint_expression": 0.8408964152537145
+          },
+          {
+            "curve": 0.5,
+            "midpoint_expression": 0.7071067811865476
+          },
+          {
+            "curve": 1.0,
+            "midpoint_expression": 0.5
+          },
+          {
+            "curve": 2.0,
+            "midpoint_expression": 0.25
+          },
+          {
+            "curve": 4.0,
+            "midpoint_expression": 0.0625
+          }
+        ],
+        "zero_slew_is_immediate": true,
+        "positive_slew_attack_release_monotonic": true,
+        "smoothing_rates": [
+          44100,
+          48000,
+          96000
+        ]
+      }
+    },
+    {
+      "name": "check_gate_hysteresis",
+      "status": "passed",
+      "metrics": {
+        "rates": [
+          44100,
+          48000,
+          96000
+        ],
+        "expression_curves": [
+          0.25,
+          4.0
+        ],
+        "trigger_sample_indices": [
+          5,
+          13
+        ],
+        "between_threshold_chatter": false,
+        "exact_on_off_thresholds_checked": true
+      }
+    },
+    {
+      "name": "check_source_and_calibration_gating",
+      "status": "passed",
+      "metrics": {
+        "inactive_gate_trigger_gestures_zero": true,
+        "expression_and_raw_normalized_meters_remain_live": true,
+        "activation_with_held_vel_produces_one_trigger": true,
+        "calibration_reactivation_produces_one_trigger": true
+      }
+    },
+    {
+      "name": "check_counter",
+      "status": "passed",
+      "metrics": {
+        "increments_while_source_inactive": true,
+        "wrap_modulus": 1000000000,
+        "qualification": "Reference History seeded near wrap for this boundary test; no native Gen state injection."
+      }
+    },
+    {
+      "name": "check_nonfinite_adc_and_parameter_extremes",
+      "status": "passed",
+      "metrics": {
+        "parameter_and_sample_rate_cases": 81,
+        "rates": [
+          44100,
+          48000,
+          96000
+        ],
+        "all_twelve_outputs_finite": true,
+        "nan_becomes_zero": true,
+        "infinities_and_huge_values_clamped": true,
+        "qualification": "Invalid relationships between individual parameters are rejected by the UI; here only numerical containment is asserted."
+      }
+    }
+  ],
+  "status": "passed"
+}

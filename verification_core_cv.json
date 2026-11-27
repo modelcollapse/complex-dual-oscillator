@@ -1,0 +1,65 @@
+{
+  "scope": "Offline mechanical reference of core CV routing",
+  "native_max_loaded": false,
+  "gen_compiler_executed": false,
+  "source_sha256": "016003247262861c39cd2d5e62fc2a8cbf2b57ce353270555b5402f79fabf48a",
+  "checks": [
+    {
+      "name": "check_destination_mapping",
+      "status": "passed",
+      "metrics": {
+        "target_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "routes_checked": 2,
+        "plaits_ids_8_through_16_leave_core_unmodulated": true
+      }
+    },
+    {
+      "name": "check_summing_and_clamps",
+      "status": "passed",
+      "metrics": {
+        "same_destination_addition": true,
+        "opposite_signed_routes_cancel": true,
+        "overlapping_shared_and_single_fold_routes": true,
+        "upper_and_lower_limits": true
+      }
+    },
+    {
+      "name": "check_continuous_response",
+      "status": "passed",
+      "metrics": {
+        "unique_second_half_values": 24000,
+        "expected_ramp_lag": 0.0007979350987628067,
+        "measured_ramp_lag": 0.0007979350987619288,
+        "smoothing_time_constant_ms": 1.0
+      }
+    },
+    {
+      "name": "check_route_symmetry_and_disabled",
+      "status": "passed",
+      "metrics": {
+        "swapping_routes_and_inputs_is_sample_identical": true,
+        "off_and_plaits_only_routes_ignore_core_inputs": true
+      }
+    }
+  ],
+  "baseline_comparison": "Not run; provide --baseline pointing to v0.2.1 to compare all seven output streams.",
+  "status": "passed"
+}

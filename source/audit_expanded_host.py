@@ -1,0 +1,100 @@
+"""Check the saved v0.5 host graph, direct UI embedding and expanded layouts."""
+import hashlib,json,re
+from pathlib import Path
+from audit_host import audit_patch, graph_helpers, SignalGraph
+ROOT=Path(__file__).resolve().parents[1]
+def read(name):return json.loads((ROOT/name).read_text())['patcher']
+def named(p):return {b['box']['varname']:b['box'] for b in p['boxes'] if b['box'].get('varname')}
+def rectangle_overlap(a,b):
+    x,y,w,h=a;u,v,k,l=b
+    return min(x+w,u+k)>max(x,u) and min(y+h,v+l)>max(y,v)
+def run():
+    files=['Complex_Dual_Oscillator.maxpat','Expanded_Oscillators.maxpat','expanded_core.gendsp','Monitor.maxpat','monitor_core.gendsp','recording_counter.gendsp','Expanded_Performance.maxpat','Monitor_Strip.maxpat']
+    patches=[audit_patch(ROOT/f) for f in files]
+    main=read(files[0]);expanded=read(files[1]);mn=named(main);en=named(expanded)
+    mg=SignalGraph(main);eg=SignalGraph(expanded)
+    assert mn['expanded_engine']['text']=='Expanded_Oscillators #0'
+    assert len([b for b in mg.boxes.values() if b.get('text')=='Expanded_Oscillators #0'])==1
+    performance=read('Expanded_Performance.maxpat');pg=SignalGraph(performance);pn=named(performance)
+    for name,filename,size in [('expanded_performance','Expanded_Performance.maxpat',[1240,440]),('monitor_strip','Monitor_Strip.maxpat',[730,90])]:
+        assert mn[name]['maxclass']=='bpatcher' and mn[name]['name']==filename
+        assert mn[name]['args']==['#0'] and mn[name]['embed']==0
+        assert mn[name]['presentation_rect'][2:]==size and read(filename)['rect'][2:]==size
+        assert read(filename)['openinpresentation']==1
+    assert not any(b['maxclass'] in ('inlet','outlet') for b in pg.boxes.values())
+    assert not any(re.match(r'^(gen~|poly~|buffer~|record~|adc~|dac~|groove~)(?: |$)',b.get('text','')) for b in pg.boxes.values())
+    command_order=mn['editor_open_order']
+    assert command_order['text']=='t b l' and mg.direct(mn['editor_request']['id'],command_order['id'])
+    commands=mg.chain(command_order['id'],['prepend open_editor','s #0-expanded-editor-command'],outlet=1)
+    assert len(commands)==1
+    opening=mg.chain(command_order['id'],['open','pcontrol'])
+    assert len(opening)==1 and mg.direct(opening[0],mn['expanded_engine']['id'])
+    editor_receive=next(b for b in eg.boxes.values() if b.get('text')=='r #1-expanded-editor-command')
+    assert eg.direct(editor_receive['id'],en['expanded_ui']['id'])
+    assert mn['expanded_engine']['numinlets']==4 and mn['expanded_engine']['numoutlets']==6
+    assert en['expanded_gen']['numinlets']==6 and en['expanded_gen']['numoutlets']==6
+    ex=mn['expanded_engine']['id'];ge=en['expanded_gen']['id']
+    core=mn['coupled_engine']['id'];flux=mg.bridge_outputs(mn['flux_bridge']['id'],7)
+    assert mg.signal_input(ex)==mg.signal_input(core)
+    assert mg.signal_input(ex,1)==(mn['legacy_trigger']['id'],0)
+    assert mg.signal_input(ex,2)==flux[4] and mg.signal_input(ex,3)==flux[5]
+    for side,inlet in [('a',4),('b',5)]:assert eg.signal_input(ge,inlet)==(en['analysis_selector_'+side]['id'],0)
+    spec=json.loads((ROOT/'source/expanded_schema.json').read_text())
+    sound=json.loads((ROOT/'instrument_spec.json').read_text())
+    gen_code=(ROOT/'expanded_core.genexpr').read_text()
+    params=set(re.findall(r'\bParam\s+(\w+)\s*\(',gen_code))
+    assert params==set(spec['schema'])|set(spec['runtime_parameters'])
+    send=next(b for b in mg.boxes.values() if b.get('text')=='s #0-expanded-params')
+    for key in spec['schema']:
+        assert key in mn and key in en
+        assert 'ui_'+key in pn
+        assert pg.following(pn['ui_'+key]['id'],'prepend param '+key)
+        assert key in sound['schema']
+        routes=mg.following(mn[key]['id'],'prepend '+key)
+        assert len(routes)==1 and mg.direct(routes[0]['id'],send['id'])
+        assert eg.following(en[key]['id'],'prepend param '+key)
+    for name in spec['buffers']:
+        assert en['buffer_'+name]['text'].startswith('buffer~ #1-'+name+' ')
+        bindings=[b for b in eg.boxes.values() if b.get('text')=='loadmess '+name+' #1-'+name]
+        assert len(bindings)==1 and eg.direct(bindings[0]['id'],ge)
+    assert set(spec['runtime_parameters']).isdisjoint(sound['schema'])
+    assert mn['monitor']['text']=='Monitor #0'
+    assert len([b for b in mg.boxes.values() if b.get('text')=='Monitor #0'])==1
+    assert mg.signal_input(mn['monitor']['id'],0)==mg.signal_input(mn['audio_out']['id'],0)
+    assert mg.signal_input(mn['monitor']['id'],1)==mg.signal_input(mn['audio_out']['id'],1)
+    for side in range(2):assert mg.signal_input(mn['monitor_strip']['id'],side)==mg.signal_input(mn['audio_out']['id'],side)
+    monitor_request=next(b for b in mg.boxes.values() if b.get('text')=='r #0-monitor-open')
+    opening=mg.chain(monitor_request['id'],['open','pcontrol'])
+    assert len(opening)==1 and mg.direct(opening[0],mn['monitor']['id'])
+    for side in range(2):
+        clip=mg.signal_input(mn['audio_out']['id'],side)
+        assert mg.signal_input(mn['monitor']['id'],2+side)==mg.signal_input(clip[0])
+    js=(ROOT/'expanded_ui.js').read_text()
+    groups=json.loads(re.search(r'var pageGroups=(\{.*\});\n',js).group(1))
+    grouped={n for names in groups.values() for n in names}
+    ui=[b['box'] for b in expanded['boxes'] if b['box'].get('presentation')]
+    width,height=expanded['rect'][2:]
+    for b in ui:
+        x,y,w,h=b['presentation_rect'];assert x>=0 and y>=0 and x+w<=width and y+h<=height,b.get('varname')
+    contexts=[]
+    for a in range(9):
+        for b in range(9):contexts.append((0,a,b))
+    contexts.extend([(1,0,0),(2,0,0),(3,0,0)])
+    counts=[]
+    for page,a,b in contexts:
+        allowed=set(groups['page'+str(page)])
+        if page==0:allowed.update(groups['model_a_'+str(a)]);allowed.update(groups['model_b_'+str(b)])
+        visible=[x for x in ui if x['maxclass']!='panel' and (x.get('varname') not in grouped or x.get('varname') in allowed)]
+        for i,x in enumerate(visible):
+            for y in visible[i+1:]:
+                assert not rectangle_overlap(x['presentation_rect'],y['presentation_rect']),(page,a,b,x.get('varname',x['id']),y.get('varname',y['id']))
+        counts.append(len(visible))
+    return {'status':'passed','scope':'Serialized patch wiring, embedded UI-only performance/monitor panels, ordered direct editor opening, instance-scoped buffers, all parameter routes, passive monitor taps, and 84 companion presentation contexts; not native Max execution.',
+        'patches':patches,'expanded_sound_parameters':len(spec['schema']),'runtime_parameters':len(spec['runtime_parameters']),
+        'source_modes':spec['modes'],'independent_source_pairs_checked':81,'presentation_contexts_checked':len(contexts),
+        'all_visible_foreground_rectangles_nonoverlapping':True,'monitor_uses_actual_output_and_pre_guard_taps':True,
+        'numeric_host_state_matches_expanded_ui':True,'runtime_buffer_sizes_excluded_from_sound_knobs':True,
+        'main_expanded_ui_only':True,'main_monitor_passive':True,'editor_side_selected_before_open':True,
+        'source_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files+['expanded_ui.js','oscillator_presets.js','performance_ui.js','monitor_strip.js','monitor.js']}}
+if __name__=='__main__':
+    result=run();(ROOT/'verification_expanded_host.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

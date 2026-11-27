@@ -1,0 +1,60 @@
+{
+  "format": "dual-oscillator/materials-verification-1",
+  "source_sha256": "87c33e260e68feeb371c8245cb799b8f15bd93410e1088d89b025d6f3389c840",
+  "checks": [
+    {
+      "name": "FFT roundtrip and spectral rejection execute the delivered math",
+      "passed": true
+    },
+    {
+      "name": "Daubechies D4 synthesis preserves energy of orthonormal coefficients",
+      "passed": true
+    },
+    {
+      "name": "Factory initialization yields original finite normalized tables with exact layout",
+      "passed": true
+    },
+    {
+      "name": "All three mathematical bases are finite and distinguishable",
+      "passed": true
+    },
+    {
+      "name": "Model fields and external references reject atomically",
+      "passed": true
+    },
+    {
+      "name": "Current Gen-written spectral captures survive subsequent wavetable editing",
+      "passed": true
+    },
+    {
+      "name": "Frame count and reordering update DSP and visible source state",
+      "passed": true
+    },
+    {
+      "name": "Wavetable import requires exact frame layout and preserves old bank on mismatch",
+      "passed": true
+    },
+    {
+      "name": "Source import averages stereo, honors source sample rate and keeps exact length",
+      "passed": true
+    },
+    {
+      "name": "Recording uses isolated staging and measured sample count",
+      "passed": true
+    },
+    {
+      "name": "Portable WAV sidecars preserve sample values and relative references",
+      "passed": true
+    },
+    {
+      "name": "An asynchronous source change aborts restoration before playable buffers change",
+      "passed": true
+    },
+    {
+      "name": "Spectral capture destination precedes monotonic capture counter",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "native_max": false
+}

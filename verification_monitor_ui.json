@@ -1,0 +1,37 @@
+{
+  "verification": "mocked controller and serialized patch graph; native fzero~ not run",
+  "source_sha256": {
+    "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+    "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410"
+  },
+  "checks": [
+    {
+      "name": "frequency is measured and note names/reference use correct tuning",
+      "passed": true
+    },
+    {
+      "name": "stability requires sufficient level and changing tones do not claim stable",
+      "passed": true
+    },
+    {
+      "name": "stale pitch and DSP stop cannot leave a live-looking estimate",
+      "passed": true
+    },
+    {
+      "name": "source changes flush old analysis before accepting new pitch",
+      "passed": true
+    },
+    {
+      "name": "numeric meters label RMS, sample peaks, DC, and guard sample counts",
+      "passed": true
+    },
+    {
+      "name": "measurement tasks clean up on reload/deletion",
+      "passed": true
+    },
+    {
+      "name": "serialized graph preserves actual output measurement and correct fzero outlets",
+      "passed": true
+    }
+  ]
+}

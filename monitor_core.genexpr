@@ -1,0 +1,76 @@
+// Four audio inputs: final L/R, before final clip guard L/R.
+// RMS is an exponentially weighted 100 ms measurement. Peaks are sample
+// peaks, not inter-sample true peaks. Pre-guard peaks and clip sample counts
+// hold until the reset counter changes. This patch does not alter the audio.
+Param reset_count(0, min=0, max=1000000);
+History h_reset(0);
+History h_clock(0);
+History h_bad(0);
+History h_ol_sq(0);
+History h_ol_peak(0);
+History h_orr_sq(0);
+History h_orr_peak(0);
+History h_pl_sq(0);
+History h_pl_peak(0);
+History h_pr_sq(0);
+History h_pr_peak(0);
+History h_ol_dc(0);
+History h_orr_dc(0);
+History h_clip_l(0);
+History h_clip_r(0);
+reset_now = reset_count != h_reset;
+bad = reset_now ? 0 : h_bad;
+ol = in1;
+if (!(ol >= -1000000 && ol <= 1000000)) { ol = 0; bad = bad + 1; }
+orr = in2;
+if (!(orr >= -1000000 && orr <= 1000000)) { orr = 0; bad = bad + 1; }
+pl = in3;
+if (!(pl >= -1000000 && pl <= 1000000)) { pl = 0; bad = bad + 1; }
+pr = in4;
+if (!(pr >= -1000000 && pr <= 1000000)) { pr = 0; bad = bad + 1; }
+rms_alpha = 1 - exp(-1 / (samplerate * 0.1));
+peak_decay = exp(-1 / (samplerate * 0.3));
+dc_alpha = 1 - exp(-1 / samplerate);
+ol_sq = max(0, h_ol_sq + rms_alpha * (ol * ol - h_ol_sq));
+ol_peak = max(abs(ol), h_ol_peak * peak_decay);
+orr_sq = max(0, h_orr_sq + rms_alpha * (orr * orr - h_orr_sq));
+orr_peak = max(abs(orr), h_orr_peak * peak_decay);
+pl_sq = max(0, h_pl_sq + rms_alpha * (pl * pl - h_pl_sq));
+pl_peak = max(abs(pl), reset_now ? 0 : h_pl_peak);
+pr_sq = max(0, h_pr_sq + rms_alpha * (pr * pr - h_pr_sq));
+pr_peak = max(abs(pr), reset_now ? 0 : h_pr_peak);
+ol_dc = h_ol_dc + dc_alpha * (ol - h_ol_dc);
+orr_dc = h_orr_dc + dc_alpha * (orr - h_orr_dc);
+clip_l = (reset_now ? 0 : h_clip_l) + (abs(pl) > 0.98);
+clip_r = (reset_now ? 0 : h_clip_r) + (abs(pr) > 0.98);
+clock = h_clock + 1;
+if (clock >= 16777216) { clock = 0; }
+out1 = sqrt(ol_sq);
+out2 = sqrt(orr_sq);
+out3 = ol_peak;
+out4 = orr_peak;
+out5 = sqrt(pl_sq);
+out6 = sqrt(pr_sq);
+out7 = pl_peak;
+out8 = pr_peak;
+out9 = ol_dc;
+out10 = orr_dc;
+out11 = min(1000000000, clip_l);
+out12 = min(1000000000, clip_r);
+out13 = clock;
+out14 = bad;
+h_ol_sq = ol_sq;
+h_ol_peak = ol_peak;
+h_orr_sq = orr_sq;
+h_orr_peak = orr_peak;
+h_pl_sq = pl_sq;
+h_pl_peak = pl_peak;
+h_pr_sq = pr_sq;
+h_pr_peak = pr_peak;
+h_ol_dc = ol_dc;
+h_orr_dc = orr_dc;
+h_clip_l = clip_l;
+h_clip_r = clip_r;
+h_clock = clock;
+h_bad = bad;
+h_reset = reset_count;

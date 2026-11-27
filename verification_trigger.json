@@ -1,0 +1,146 @@
+{
+  "status": "passed",
+  "scope": "Same-source scalar C++ event simulation",
+  "gen_compiler_executed": false,
+  "native_poly_resampling_executed": false,
+  "source_sha256": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+  "check_groups": 15,
+  "checks": [
+    {
+      "sample_rate": 44100,
+      "case": "Manual plus delayed reset-clock edge",
+      "delays_ms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "passed"
+    },
+    {
+      "sample_rate": 44100,
+      "case": "HIT while pulse gate already high",
+      "status": "passed"
+    },
+    {
+      "sample_rate": 44100,
+      "case": "Rapid distinct manual events",
+      "manual_spacing_ms": [
+        0,
+        1,
+        2,
+        4,
+        7
+      ],
+      "status": "passed"
+    },
+    {
+      "sample_rate": 44100,
+      "case": "Ordinary 8Hz clock",
+      "expected_events": 9,
+      "status": "passed"
+    },
+    {
+      "sample_rate": 44100,
+      "case": "Clock resumes after holdoff",
+      "status": "passed"
+    },
+    {
+      "sample_rate": 48000,
+      "case": "Manual plus delayed reset-clock edge",
+      "delays_ms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "passed"
+    },
+    {
+      "sample_rate": 48000,
+      "case": "HIT while pulse gate already high",
+      "status": "passed"
+    },
+    {
+      "sample_rate": 48000,
+      "case": "Rapid distinct manual events",
+      "manual_spacing_ms": [
+        0,
+        1,
+        2,
+        4,
+        7
+      ],
+      "status": "passed"
+    },
+    {
+      "sample_rate": 48000,
+      "case": "Ordinary 8Hz clock",
+      "expected_events": 9,
+      "status": "passed"
+    },
+    {
+      "sample_rate": 48000,
+      "case": "Clock resumes after holdoff",
+      "status": "passed"
+    },
+    {
+      "sample_rate": 96000,
+      "case": "Manual plus delayed reset-clock edge",
+      "delays_ms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "passed"
+    },
+    {
+      "sample_rate": 96000,
+      "case": "HIT while pulse gate already high",
+      "status": "passed"
+    },
+    {
+      "sample_rate": 96000,
+      "case": "Rapid distinct manual events",
+      "manual_spacing_ms": [
+        0,
+        1,
+        2,
+        4,
+        7
+      ],
+      "status": "passed"
+    },
+    {
+      "sample_rate": 96000,
+      "case": "Ordinary 8Hz clock",
+      "expected_events": 9,
+      "status": "passed"
+    },
+    {
+      "sample_rate": 96000,
+      "case": "Clock resumes after holdoff",
+      "status": "passed"
+    }
+  ],
+  "remaining_boundary": "Native manual-click-to-returned-gate latency must remain within 10 ms; measure in Max at target audio settings."
+}

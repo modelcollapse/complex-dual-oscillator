@@ -1,0 +1,156 @@
+"""Audit retained control context, preset compatibility and unchanged dependencies.
+
+This checks serialized metadata and connections. It does not render Max widgets
+or execute Max/Gen. Runtime context transitions are tested by the controller's
+existing deterministic mock harness.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from audit_host import graph_helpers
+
+
+# These assets remain frozen from v0.2. Core CV additions are verified separately
+# against v0.2.1 with zero CV; their source hashes intentionally changed in v0.3.
+V020_HASHES = {
+    'legacy_trigger.genexpr': 'cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9',
+    'legacy_trigger.gendsp': '3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7',
+    'Offline_Reference_Demo.wav': 'a16476b7988650c2f84a3afaa950df2d4f78d525f081f959ee2a31ef5bd44a12',
+}
+V020_SOUND_STATE_HASH = '51a17036905b1a3a5f903048d4ae99d0d4b6cb9e4fa0a7686579ccd297aa4e18'
+SOUND_FIELDS = ['schema', 'defaults', 'factories', 'legacy_parameters',
+                'core_parameters', 'log_parameters']
+MODEL_NAMES = ['Virtual analog', 'Waveshaping', 'Two-operator FM',
+               'Granular formant', 'Harmonic oscillator', 'Wavetable', 'Chord',
+               'Speech', 'Swarm', 'Filtered noise', 'Particle noise',
+               'Inharmonic string', 'Modal resonator', 'Bass drum', 'Snare', 'Hi-hat']
+
+
+def inside(child, parent):
+    x, y, w, h = child
+    a, b, c, d = parent
+    return x >= a and y >= b and x+w <= a+c and y+h <= b+d
+
+
+def audit(root: Path):
+    patch = json.loads((root/'Complex_Dual_Oscillator.maxpat').read_text())['patcher']
+    boxes, _, direct, following, _ = graph_helpers(patch)
+    named = {b['varname']: b for b in boxes.values() if b.get('varname')}
+    spec = json.loads((root/'instrument_spec.json').read_text())
+    pages = json.loads((root/'parameter_schema.json').read_text())['pages']
+    controller = named['controller']
+
+    # A dropdown changing the sound is insufficient: it must also reach the
+    # context refresh, or its functional labels/activity will become stale.
+    callbacks = ['a_model', 'b_model', 'c_wave_a', 'c_wave_b',
+                 'c_lfo1_target', 'c_lfo2_target']
+    for name in callbacks:
+        routes = following(named[name]['id'], 'prepend ui_changed')
+        assert any(direct(r['id'], controller['id']) for r in routes), \
+            f'No context callback from {name}'
+    for name, method in [('engine', 'engine_changed'), ('mode', 'mode_changed')]:
+        routes = following(named[name]['id'], 'prepend '+method)
+        assert any(direct(r['id'], controller['id']) for r in routes)
+
+    expected = {
+        '0': ['core_a_pw_note', 'core_b_pw_note', 'core_scope_note'],
+        '1': ['core_motion_note'],
+        '2': ['a_harmonics_label', 'a_timbre_label', 'a_morph_label',
+              'b_harmonics_label', 'b_timbre_label', 'b_morph_label',
+              'a_aux_note', 'b_aux_note', 'plaits_decay_note'],
+    }
+    labels_checked = 0
+    for page, names in expected.items():
+        for name in names:
+            assert name in named and named[name]['maxclass'] == 'comment', name
+            assert name in pages[page], f'Context label {name} not registered on page {page}'
+            labels_checked += 1
+    assert named['pulse_rate_note']['maxclass'] == 'comment'
+    assert all('pulse_rate_note' not in names for names in pages.values())
+
+    # Stable parameter names remain available for old presets and automation;
+    # explanatory captions are separate comment objects.
+    for side in ['a', 'b']:
+        for parameter in ['harmonics', 'timbre', 'morph']:
+            key = side+'_'+parameter
+            b = named[key]
+            assert b['maxclass'] == 'live.dial'
+            attrs = b['saved_attribute_attributes']['valueof']
+            assert attrs['parameter_longname'] == key
+            assert attrs['parameter_shortname'].lower() == parameter
+            assert spec['schema'][key] == [0, 1, 0]
+
+    models = json.loads((root/'source/plaits_models.json').read_text())['models']
+    assert [m['index'] for m in models] == list(range(16)), 'Original model index coverage changed'
+    assert [m['name'] for m in models] == MODEL_NAMES
+    for model in models:
+        for parameter in ['harmonics', 'timbre', 'morph']:
+            assert model['labels'][parameter].strip()
+            assert len(model['labels'][parameter]) <= 20, 'Caption exceeds intended UI budget'
+            assert model['help'][parameter].strip()
+        assert model['aux_label'].strip() and len(model['aux_label']) <= 40
+        assert model['aux_help'].strip()
+
+    # Verify the corrected shared controls are inside explicit shared panels.
+    shared_controls = {'core_shared_panel': ['c_stereo', 'c_reset'],
+                       'plaits_shared_panel': ['decay']}
+    for panel, names in shared_controls.items():
+        assert named[panel]['maxclass'] == 'panel'
+        for name in names:
+            assert inside(named[name]['presentation_rect'], named[panel]['presentation_rect']), \
+                f'{name} is outside its shared section'
+
+    digest = lambda data: hashlib.sha256(data).hexdigest()
+    checked = {}
+    for name, expected_hash in V020_HASHES.items():
+        actual = digest((root/name).read_bytes())
+        assert actual == expected_hash, f'Unchanged baseline asset differs: {name}'
+        checked[name] = actual
+    # Project v0.4 back to the complete v0.2 sound contract. The new engine and
+    # controls are intentional additions; every original meaning must survive.
+    original_keys=spec['v2_parameters']
+    sound_state = {name: spec[name] for name in SOUND_FIELDS}
+    sound_state['schema']={key:spec['schema'][key] for key in original_keys}
+    sound_state['schema']['engine']=[0,1,1]
+    sound_state['defaults']={key:spec['defaults'][key] for key in original_keys}
+    sound_state['factories']=spec['factories'][:10]
+    sound_state['log_parameters']=[key for key in spec['log_parameters'] if key in original_keys]
+    state_hash = digest(json.dumps(sound_state, sort_keys=True, separators=(',', ':')).encode())
+    assert state_hash == V020_SOUND_STATE_HASH, 'Original sound parameter meanings/defaults/factories changed'
+    dependencies = json.loads((root/'dependency_manifest.json').read_text())['files']
+    for item in dependencies:
+        data = (root/item['path']).read_bytes()
+        assert len(data) == item['size_bytes']
+        assert digest(data) == item['sha256'], item['path']
+
+    return {
+        'status': 'passed',
+        'scope': 'Serialized UI context, original model metadata, shared placement, retained v0.2 sound contract and unchanged legacy assets/dependencies.',
+        'native_max_executed': False,
+        'native_presentation_rendered': False,
+        'direct_context_callbacks': callbacks,
+        'page_registered_context_labels': labels_checked,
+        'common_context_label': 'pulse_rate_note',
+        'plaits_models': len(models),
+        'stable_plaits_parameter_names_and_ranges': True,
+        'shared_control_regions': shared_controls,
+        'unchanged_from_v020': checked,
+        'sound_schema_defaults_factories_hash': state_hash,
+        'dependency_hashes_verified': len(dependencies),
+        'runtime_verification': 'See source/controller_validation.json for mocked context transitions and preservation of parameter values.',
+        'remaining_boundary': 'Native text rendering, disabled appearance, tooltip presentation, and actual Max execution remain unverified.',
+    }
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    report = audit(args.root)
+    text = json.dumps(report, indent=2)+'\n'
+    if args.output:
+        args.output.write_text(text)
+    print(text)

@@ -1,0 +1,283 @@
+{
+  "source_url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/manual/",
+  "supporting_sources": [
+    "https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/downloads/plaits_quickstart.pdf",
+    "https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/",
+    "https://github.com/pichenettes/eurorack/blob/master/plaits/dsp/engine/bass_drum_engine.cc",
+    "https://github.com/pichenettes/eurorack/blob/master/plaits/dsp/engine/snare_drum_engine.cc",
+    "https://github.com/pichenettes/eurorack/blob/master/plaits/dsp/engine/hi_hat_engine.cc",
+    "https://github.com/pichenettes/eurorack/blob/master/plaits/dsp/drums/analog_bass_drum.h",
+    "https://github.com/pichenettes/eurorack/blob/master/plaits/dsp/drums/synthetic_bass_drum.h",
+    "https://github.com/pichenettes/eurorack/blob/master/plaits/dsp/drums/analog_snare_drum.h",
+    "https://github.com/pichenettes/eurorack/blob/master/plaits/dsp/drums/synthetic_snare_drum.h",
+    "https://github.com/pichenettes/eurorack/blob/master/plaits/dsp/drums/hi_hat.h"
+  ],
+  "models": [
+    {
+      "index": 0,
+      "name": "Virtual analog",
+      "labels": {
+        "harmonics": "Internal detune",
+        "timbre": "Pulse / sync shape",
+        "morph": "Saw / notch shape"
+      },
+      "help": {
+        "harmonics": "Detunes the two waves inside this Plaits model.",
+        "timbre": "Moves from pulse width into hard-sync shaping.",
+        "morph": "Moves through triangle, saw, and a widening notch."
+      },
+      "aux_label": "AUX: synced waveform pair",
+      "aux_help": "Two synced waves; Harmonics detunes and Morph shapes them."
+    },
+    {
+      "index": 1,
+      "name": "Waveshaping",
+      "labels": {
+        "harmonics": "Shaper curve",
+        "timbre": "Fold amount",
+        "morph": "Asymmetry"
+      },
+      "help": {
+        "harmonics": "Selects the waveshaping curve.",
+        "timbre": "Sets folding intensity.",
+        "morph": "Changes the source triangle symmetry."
+      },
+      "aux_label": "AUX: alternate folding",
+      "aux_help": "Uses a different folding curve."
+    },
+    {
+      "index": 2,
+      "name": "Two-operator FM",
+      "labels": {
+        "harmonics": "Operator ratio",
+        "timbre": "FM depth",
+        "morph": "Feedback path"
+      },
+      "help": {
+        "harmonics": "Sets the frequency relationship between operators.",
+        "timbre": "Sets the phase-modulation depth.",
+        "morph": "Changes feedback strength and routing around the midpoint."
+      },
+      "aux_label": "AUX: sub-oscillator",
+      "aux_help": "Provides the model's sub-oscillator output."
+    },
+    {
+      "index": 3,
+      "name": "Granular formant",
+      "labels": {
+        "harmonics": "Formant ratio",
+        "timbre": "Formant frequency",
+        "morph": "Window shape"
+      },
+      "help": {
+        "harmonics": "Sets formant ratio; AUX uses this for filter response.",
+        "timbre": "Sets the formant frequency.",
+        "morph": "Changes formant width and the enclosing window shape."
+      },
+      "aux_label": "AUX: filtered-wave variant",
+      "aux_help": "Windowed-sine filter simulation; Harmonics changes filter response."
+    },
+    {
+      "index": 4,
+      "name": "Harmonic oscillator",
+      "labels": {
+        "harmonics": "Spectrum ripples",
+        "timbre": "Peak harmonic",
+        "morph": "Peak shape"
+      },
+      "help": {
+        "harmonics": "Varies the number of peaks shaping the harmonic spectrum.",
+        "timbre": "Moves emphasis along the harmonics.",
+        "morph": "Changes peaks from broad to narrow."
+      },
+      "aux_label": "AUX: organ partials",
+      "aux_help": "Restricts the spectrum to organ drawbar harmonics."
+    },
+    {
+      "index": 5,
+      "name": "Wavetable",
+      "labels": {
+        "harmonics": "Bank / interp.",
+        "timbre": "Table row",
+        "morph": "Table column"
+      },
+      "help": {
+        "harmonics": "Chooses the bank and smooth or stepped traversal.",
+        "timbre": "Selects the row within the bank.",
+        "morph": "Selects the column within the bank."
+      },
+      "aux_label": "AUX: reduced-bit waveform",
+      "aux_help": "Provides a five-bit version of the waveform."
+    },
+    {
+      "index": 6,
+      "name": "Chord",
+      "labels": {
+        "harmonics": "Chord type",
+        "timbre": "Inversion / shift",
+        "morph": "Waveform family"
+      },
+      "help": {
+        "harmonics": "Selects the chord.",
+        "timbre": "Changes inversion and transposition.",
+        "morph": "Moves through string/organ tones and wavetable shapes."
+      },
+      "aux_label": "AUX: chord root",
+      "aux_help": "Isolates the chord's root note."
+    },
+    {
+      "index": 7,
+      "name": "Speech",
+      "labels": {
+        "harmonics": "Voice / word bank",
+        "timbre": "Vocal character",
+        "morph": "Phoneme / segment"
+      },
+      "help": {
+        "harmonics": "Selects speech synthesis family, then word banks.",
+        "timbre": "Changes formants or the emulated LPC clock character.",
+        "morph": "Selects a phoneme or word segment."
+      },
+      "aux_label": "AUX: unfiltered voice source",
+      "aux_help": "Provides the vocal excitation before filtering."
+    },
+    {
+      "index": 8,
+      "name": "Swarm",
+      "labels": {
+        "harmonics": "Pitch scatter",
+        "timbre": "Grain density",
+        "morph": "Length / overlap"
+      },
+      "help": {
+        "harmonics": "Randomizes the grains' pitches.",
+        "timbre": "Sets the number of grains over time.",
+        "morph": "Changes grain duration and overlap."
+      },
+      "aux_label": "AUX: sine-wave swarm",
+      "aux_help": "Uses sine grains instead of saw grains."
+    },
+    {
+      "index": 9,
+      "name": "Filtered noise",
+      "labels": {
+        "harmonics": "Filter response",
+        "timbre": "Noise clock",
+        "morph": "Resonance"
+      },
+      "help": {
+        "harmonics": "Moves filter response; on AUX, changes band-pass spacing.",
+        "timbre": "Sets the noise generator's clock rate.",
+        "morph": "Sets the filter's resonant emphasis."
+      },
+      "aux_label": "AUX: dual band-pass noise",
+      "aux_help": "Harmonics changes the spacing between two band-pass filters."
+    },
+    {
+      "index": 10,
+      "name": "Particle noise",
+      "labels": {
+        "harmonics": "Pitch scatter",
+        "timbre": "Particle density",
+        "morph": "Filter / resonance"
+      },
+      "help": {
+        "harmonics": "Randomizes the processing frequencies.",
+        "timbre": "Sets the dust-event density.",
+        "morph": "Moves from all-pass reverberation into resonant band-pass filtering."
+      },
+      "aux_label": "AUX: unprocessed dust",
+      "aux_help": "Provides the dust impulses before the filters."
+    },
+    {
+      "index": 11,
+      "name": "Inharmonic string",
+      "labels": {
+        "harmonics": "Inharmonicity",
+        "timbre": "Exciter tone",
+        "morph": "String decay"
+      },
+      "help": {
+        "harmonics": "Changes the string's departure from harmonic tuning.",
+        "timbre": "Controls excitation brightness and continuous dust density.",
+        "morph": "Sets the string's energy-loss time."
+      },
+      "aux_label": "AUX: excitation signal",
+      "aux_help": "Provides the source exciting the string."
+    },
+    {
+      "index": 12,
+      "name": "Modal resonator",
+      "labels": {
+        "harmonics": "Material",
+        "timbre": "Exciter tone",
+        "morph": "Resonance decay"
+      },
+      "help": {
+        "harmonics": "Changes the resonator's material character.",
+        "timbre": "Controls excitation brightness and continuous dust density.",
+        "morph": "Sets how quickly the resonances lose energy."
+      },
+      "aux_label": "AUX: excitation signal",
+      "aux_help": "Provides the source exciting the resonator."
+    },
+    {
+      "index": 13,
+      "name": "Bass drum",
+      "labels": {
+        "harmonics": "Attack / drive",
+        "timbre": "Brightness",
+        "morph": "Drum decay"
+      },
+      "help": {
+        "harmonics": "Changes attack sharpness and overdrive.",
+        "timbre": "Changes the drum's brightness.",
+        "morph": "Sets model decay; in Drone, controls the sustained level."
+      },
+      "aux_label": "AUX: alternate kick",
+      "aux_help": "Provides the alternate synthesized kick model."
+    },
+    {
+      "index": 14,
+      "name": "Snare",
+      "labels": {
+        "harmonics": "Tone / noise",
+        "timbre": "Shell tone",
+        "morph": "Drum decay"
+      },
+      "help": {
+        "harmonics": "Balances pitched drum tone against noise.",
+        "timbre": "Balances the shell's resonant modes.",
+        "morph": "Sets model decay; in Drone, controls the sustained level."
+      },
+      "aux_label": "AUX: alternate snare",
+      "aux_help": "Provides the alternate synthesized snare model."
+    },
+    {
+      "index": 15,
+      "name": "Hi-hat",
+      "labels": {
+        "harmonics": "Metal / noise",
+        "timbre": "High-pass cutoff",
+        "morph": "Hat decay"
+      },
+      "help": {
+        "harmonics": "Balances metallic tone against filtered noise.",
+        "timbre": "Sets the high-pass cutoff.",
+        "morph": "Sets model decay; in Drone, controls the sustained level."
+      },
+      "aux_label": "AUX: alternate metallic noise",
+      "aux_help": "Uses ring-modulated square-wave pairs for the metallic tone."
+    }
+  ],
+  "drum_source_blobs": {
+    "plaits/dsp/engine/bass_drum_engine.cc": "c1284bcc76f458b897ebcd25aadc84cae2bfdd1e",
+    "plaits/dsp/engine/snare_drum_engine.cc": "1bcf76c99e658f083908c46bf4c047c4015a8932",
+    "plaits/dsp/engine/hi_hat_engine.cc": "3d876e6cb6074d5c6f275b595c7066970d027da2",
+    "plaits/dsp/drums/analog_bass_drum.h": "317ba9060c8390bbca5023873c4a0e061396321b",
+    "plaits/dsp/drums/synthetic_bass_drum.h": "4e982806ee582d770944d659d7d895c963b7d2af",
+    "plaits/dsp/drums/analog_snare_drum.h": "c4acf6688c0bf144a4fc189f1b681a3a5e5da565",
+    "plaits/dsp/drums/synthetic_snare_drum.h": "d6f7c1e151644c2a5552a899d64b833eaa034387",
+    "plaits/dsp/drums/hi_hat.h": "ae494f961e25a7f8244cfcfe20bf656d9ff83201"
+  }
+}

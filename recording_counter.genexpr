@@ -1,0 +1,15 @@
+// Inputs are native record~ sync ramps, not parallel manual flags.
+History countA(0); History countB(0); History prevA(0); History prevB(0);
+History epochA(0); History epochB(0); History clock(0);
+pa = clamp(in1, 0, 1); pb = clamp(in2, 0, 1);
+ga = pa > 0; gb = pb > 0;
+startA = ga && !prevA; startB = gb && !prevB;
+ca = startA ? 0 : countA; cb = startB ? 0 : countB;
+if (ga) { ca = min(samplerate * 10, max(ca, floor(pa * samplerate * 10 + 0.5) + 1)); }
+if (gb) { cb = min(samplerate * 10, max(cb, floor(pb * samplerate * 10 + 0.5) + 1)); }
+ea = epochA + startA; eb = epochB + startB;
+if (ea >= 1000000) { ea = 0; } if (eb >= 1000000) { eb = 0; }
+clk = clock + 1; if (clk >= 16777216) { clk = 0; }
+out1 = ca; out2 = cb; out3 = ga; out4 = gb; out5 = samplerate;
+out6 = clk; out7 = ea; out8 = eb;
+countA = ca; countB = cb; prevA = ga; prevB = gb; epochA = ea; epochB = eb; clock = clk;

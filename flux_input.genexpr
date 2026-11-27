@@ -1,0 +1,107 @@
+// FLUX raw ADC conditioning, host sample rate. Original implementation.
+// Inputs: raw pitch, raw VEL, raw gesture 1, raw gesture 2.
+// No assumed 0V note. Calibration coefficients are measured by two captures.
+fx_alpha(ms, rate) {
+    return ms <= 0 ? 1 : 1 - exp(-1 / (0.001 * ms * rate));
+}
+fx_gesture(x, low, center, high, bipolar) {
+    value = (x - low) / max(0.000001, high - low);
+    if (bipolar > 0.5) {
+        if (x >= center) {
+            value = (x - center) / max(0.000001, high - center);
+        } else {
+            value = (x - center) / max(0.000001, center - low);
+        }
+        value = clamp(value, -1, 1);
+    } else {
+        value = clamp(value, 0, 1);
+    }
+    return value;
+}
+Param pitch_slew_ms(1, min=0, max=100);
+Param transpose(0, min=-48, max=48);
+Param vel_min(0, min=-1, max=1);
+Param vel_max(0.8, min=-1, max=1);
+Param vel_curve(1, min=0.25, max=4);
+Param vel_slew_ms(5, min=0, max=200);
+Param gate_on(0.04, min=0, max=1);
+Param gate_off(0.02, min=0, max=1);
+Param g1_min(-0.5, min=-1, max=1);
+Param g1_center(0, min=-1, max=1);
+Param g1_max(0.5, min=-1, max=1);
+Param g1_bipolar(1, min=0, max=1);
+Param g1_depth(0.5, min=-1, max=1);
+Param g1_slew_ms(5, min=0, max=200);
+Param g2_min(-0.5, min=-1, max=1);
+Param g2_center(0, min=-1, max=1);
+Param g2_max(0.5, min=-1, max=1);
+Param g2_bipolar(1, min=0, max=1);
+Param g2_depth(0.5, min=-1, max=1);
+Param g2_slew_ms(5, min=0, max=200);
+Param cal_valid(0, min=0, max=1);
+Param pitch_scale(120, min=-1000, max=1000);
+Param pitch_offset(0, min=-1200, max=1200);
+Param cv_enable(0, min=0, max=1);
+History h_initialized(0);
+History h_note(48);
+History h_expression(0);
+History h_g1(0);
+History h_g2(0);
+History h_gate(0);
+History h_counter(0);
+
+// NaN inputs become zero; infinities and out-of-range samples are bounded.
+raw_pitch = in1 == in1 ? clamp(in1, -1, 1) : 0;
+raw_vel = in2 == in2 ? clamp(in2, -1, 1) : 0;
+raw_g1 = in3 == in3 ? clamp(in3, -1, 1) : 0;
+raw_g2 = in4 == in4 ? clamp(in4, -1, 1) : 0;
+active = cv_enable > 0.5 && cal_valid > 0.5;
+unclamped_note = pitch_offset + pitch_scale * raw_pitch + transpose;
+target_note = clamp(unclamped_note, 0, 120);
+note = h_note + (target_note - h_note) * fx_alpha(pitch_slew_ms, samplerate);
+if (!h_initialized) {
+    note = target_note;
+}
+velocity_linear = clamp((raw_vel - vel_min) / max(0.000001, vel_max - vel_min), 0, 1);
+expression_target = pow(velocity_linear, vel_curve);
+expression = h_expression + (expression_target - h_expression) * fx_alpha(vel_slew_ms, samplerate);
+g1_normalized = fx_gesture(raw_g1, g1_min, g1_center, g1_max, g1_bipolar);
+g2_normalized = fx_gesture(raw_g2, g2_min, g2_center, g2_max, g2_bipolar);
+g1 = h_g1 + (g1_normalized * g1_depth - h_g1) * fx_alpha(g1_slew_ms, samplerate);
+g2 = h_g2 + (g2_normalized * g2_depth - h_g2) * fx_alpha(g2_slew_ms, samplerate);
+
+// Hysteresis uses linear VEL, independently of the response curve and smoothing.
+gate = h_gate;
+if (!active) {
+    gate = 0;
+} else if (velocity_linear >= gate_on) {
+    gate = 1;
+} else if (velocity_linear <= gate_off) {
+    gate = 0;
+}
+retrigger = gate > 0.5 && h_gate < 0.5;
+counter = h_counter + 1;
+if (counter >= 1000000000) {
+    counter = 0;
+}
+out1 = note;
+out2 = clamp(expression, 0, 1);
+out3 = gate;
+out4 = retrigger;
+out5 = g1 * active;
+out6 = g2 * active;
+out7 = active;
+out8 = counter;
+out9 = velocity_linear;
+out10 = g1_normalized;
+out11 = g2_normalized;
+out12 = unclamped_note;
+
+// STATE COMMITS: History values refer to the preceding sample above this block.
+h_initialized = 1;
+h_note = note;
+h_expression = expression;
+h_g1 = g1;
+h_g2 = g2;
+h_gate = gate;
+h_counter = counter;

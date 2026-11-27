@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "scope": "Deterministic Max-control API mocks with seeded hostile scheduling; no native Max, audio or UI execution.",
+  "seed": 1812799526,
+  "operations": 24358,
+  "counts": {
+    "mixed_rounds": 320,
+    "midi_events": 10000,
+    "material_rounds": 120,
+    "material_load_requests": 160,
+    "scene_morph_requests": 2002,
+    "decoder_quarantine_rounds": 80,
+    "isolated_instruments": 4,
+    "interleaved_instance_rounds": 600
+  },
+  "max_live_task_peers": 2,
+  "checks": [
+    {
+      "name": "Rapid preset, engine, mode, source and live-knob storms retain the latest accepted target",
+      "passed": true,
+      "operations": 7170,
+      "rounds": 320,
+      "live_parameters": 196
+    },
+    {
+      "name": "Ten thousand MIDI, HIT, HOLD, input-switch and PANIC events never leave a stuck gate or stale hit",
+      "passed": true,
+      "operations": 10001,
+      "events": 10000,
+      "reference_model": "Independent channel/pitch note stack, manual gate and 120 ms HIT deadline"
+    },
+    {
+      "name": "Overlapping material loads retain numeric gating, latest edits, failure rollback and newer requests",
+      "passed": true,
+      "operations": 1040,
+      "rounds": 120,
+      "load_requests": 160,
+      "failed_obsolete_requests_do_not_cancel_newer_targets": true
+    },
+    {
+      "name": "Rapid scene boundary crossings settle at exact endpoints with the corresponding material",
+      "passed": true,
+      "operations": 4002,
+      "morph_requests": 2002,
+      "exact_endpoints": true
+    },
+    {
+      "name": "Material timeout recovers output duck and later controls without resuming PLAY",
+      "passed": true,
+      "operations": 65,
+      "simulated_stall_seconds": 31.5
+    },
+    {
+      "name": "Synchronous decoder quarantine rejection rolls back each target and permits recovery",
+      "passed": true,
+      "operations": 240,
+      "rounds": 80,
+      "synchronous_restore_throws": 80
+    },
+    {
+      "name": "Four instrument instances stay isolated and stale callbacks cannot survive reinitialization/deletion",
+      "passed": true,
+      "operations": 1840,
+      "instruments": 4,
+      "rounds": 600
+    },
+    {
+      "name": "Every retained main sound control reaches live_edit and Expanded remains on the proxy route",
+      "passed": true,
+      "operations": 0,
+      "main_live_callbacks": 71,
+      "expanded_proxy_route_preserved": true
+    }
+  ],
+  "fixes_verified": [
+    "Pending discrete A/B edits merge without dropping the second selection.",
+    "Continuous knobs, engine/mode and newer MIDI pitch survive older queued commits.",
+    "An obsolete failed material restore cannot discard a newer valid factory/material request."
+  ],
+  "limits": [
+    "The material-manager API is modeled; real file decoding and native Max task scheduling require native verification.",
+    "This measures control-state correctness, not CPU, audible clicks or native memory use."
+  ],
+  "source_sha256": {
+    "oscillator_presets.js": "8a42c755b48d89dd46a2714f3351d73a749be3dc00803c61c9d8d4c33e62cb77",
+    "instrument_spec.json": "435a23e60b20eb350303defa11e3d679b132b1852583c7c250e03b7fc41ce0d9",
+    "Complex_Dual_Oscillator.maxpat": "0e6c26e4d554c2d85c2675ad022c5c723d4a9cf20245506195a6382e15da81f0",
+    "source/controller_body.js": "9459e923d2127844ec36582f8291d0f80344744878ab4e398b64b3ee4669e50c",
+    "source/validate_controller.cjs": "eb24a01705c3770acda741e208900e2b7da898b1dddbfb78135f7139b10cc92b",
+    "source/stress_controller.cjs": "ed3ff7568b5bed5886a389d514c34b8f1cda695f4a19a905b30224fcc5403359"
+  }
+}

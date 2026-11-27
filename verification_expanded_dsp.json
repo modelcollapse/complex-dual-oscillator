@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "verification": "same-source C++ numerical reference; not native Max/Gen execution",
+  "genexpr_sha256": "683ffcdcc6e98a663906f0401879a89a5f1d138d3525923f7a578523a5d09002",
+  "schema_sha256": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb",
+  "materials_js_sha256": "87c33e260e68feeb371c8245cb799b8f15bd93410e1088d89b025d6f3389c840",
+  "checks": [
+    {
+      "name": "Classic carrier pitch at 44.1/48/96 kHz",
+      "passed": true,
+      "cases": [
+        {
+          "sample_rate": 44100,
+          "frequency_hz": 220.0
+        },
+        {
+          "sample_rate": 48000,
+          "frequency_hz": 220.0
+        },
+        {
+          "sample_rate": 96000,
+          "frequency_hz": 220.0
+        }
+      ]
+    },
+    {
+      "name": "Wavetable frame selection changes harmonic content",
+      "passed": true,
+      "dominant_hz": 440.0
+    },
+    {
+      "name": "Wavetable smooth frame interpolation",
+      "passed": true,
+      "harmonic_2_to_1": 0.9999976479688604
+    },
+    {
+      "name": "Wavetable high pitch chooses restricted mip",
+      "passed": true,
+      "minimum_mip": 8.888968687611257
+    },
+    {
+      "name": "Additive editable ratio and phase buffer",
+      "passed": true,
+      "dominant_hz": 330.0
+    },
+    {
+      "name": "Ensemble custom intervals and stereo distribution",
+      "passed": true,
+      "component_amplitudes": [
+        948.6439081236268,
+        1050.9707960511569,
+        1050.9707360761477,
+        948.6438129145248
+      ]
+    },
+    {
+      "name": "Phase distortion introduces controlled harmonics",
+      "passed": true,
+      "second_to_fundamental": 0.33026554012974524
+    },
+    {
+      "name": "Wave terrain produces finite nonconstant signal",
+      "passed": true,
+      "rms": 0.5014059406587298
+    },
+    {
+      "name": "Scanned physical state is excited and evolves",
+      "passed": true,
+      "peak": 0.25427815392858627
+    },
+    {
+      "name": "Signed cross FM traverses zero without nonfinite output",
+      "passed": true,
+      "minimum_hz": -191.18232103717662
+    },
+    {
+      "name": "Mixed-source stress and invalid input containment",
+      "passed": true,
+      "cases": [
+        {
+          "A": 0,
+          "B": 8,
+          "finite": true,
+          "peak": 0.9999999559668885
+        },
+        {
+          "A": 1,
+          "B": 7,
+          "finite": true,
+          "peak": 0.9999996567385443
+        },
+        {
+          "A": 2,
+          "B": 3,
+          "finite": true,
+          "peak": 0.9997942884791131
+        },
+        {
+          "A": 4,
+          "B": 5,
+          "finite": true,
+          "peak": 0.9999999417499748
+        },
+        {
+          "A": 6,
+          "B": 6,
+          "finite": true,
+          "peak": 0.9999378452444974
+        }
+      ]
+    },
+    {
+      "name": "Unready materials mute all outputs",
+      "passed": true
+    },
+    {
+      "name": "Delivered JS factory tables play through the actual Gen reader",
+      "passed": true,
+      "frequency_hz": 110.0,
+      "peak": 0.9499999880790546
+    },
+    {
+      "name": "Factory final frame agrees between linear and grid navigation",
+      "passed": true,
+      "maximum_difference": 0.0
+    }
+  ],
+  "check_count": 14
+}

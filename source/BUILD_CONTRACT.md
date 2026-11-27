@@ -1,0 +1,111 @@
+# v0.6.0 integration
+
+The main patch is `Complex_Dual_Oscillator.maxpat`; the saved sound identifier remains `dual-oscillator/3`. Every original sound control also sends `live_edit <parameter> <value>` to the main controller. These notifications merge accepted edits into pending transitions and are ignored during controller-owned writes. Expanded edits use their existing validated proxy route. The source generators remain authoritative.
+
+# v0.5 interface integration
+
+Expanded_Performance.maxpat is a UI-only bpatcher (1240×440), with parent #0 passed as child #1. It proxies edits through expanded-edit and reflects accepted expanded-params. Expanded_Oscillators remains the sole DSP/material/recording owner. Direct editor commands select kind and source side before pcontrol opens that existing companion.
+
+Monitor_Strip.maxpat is a passive 730×90 bpatcher with final L/R taps. Its displays mirror the existing Monitor controller; one fzero~ and one measurement Gen remain. Shared amplitude controls are common to all main pages. Engine selection uses buttons; Core Motion applies only to Coupled. Main startup sends init 10, choosing the existing Expanded wavetable/sine factory; existing default parameter meanings and all saved sound formats remain unchanged.
+
+The original core parameter declarations below remain authoritative for generation.
+
+# v0.4 integration additions
+
+The retained v0.3 contract below still defines the original core and hardware connection. Version 0.4 adds engine2 (Expanded sources), page3,196 total numeric sound parameters, and preset format dual-oscillator/3. All original71 parameter meanings survive; imports of versions1 and2 fill the125 new defaults.
+
+Expanded_Oscillators #0 accepts Hz, the shared conditioned trigger, and two gesture signals. It supplies six outputs: stereoL/R, sourceA/B and actual carrierA/B. The parent applies its existing shared amplitude envelope once and FLUX expression once. The window owns the eight instance-scoped material buffers and selects loaded/live audio for the final two Gen inputs. Expanded_core runs at base rate.
+
+The parent stores each x_ sound parameter in a named hidden number box. Companion edits travel through #parent-expanded-edit and the parent's validated controller. Authoritative values return through #parent-expanded-params to the Gen instance and the companion's silent UI reflection. Runtime material dimensions/readiness and source metadata never enter numeric sound state.
+
+Monitor #0 receives actual finaloutputL/R, preguardL/R, sourceA/B and expanded carrierA/B. It is read-only with respect to audio. Original engine carrier diagnostic inputs are zero; synthetic reference tones are not substituted for a measurement.
+
+Source buffer edits mute PLAY before commit and never restart it. A saved sound includes current and scene material records. The controller validates numeric and material states, waits for asynchronous restoration success, then commits numeric state. Source audio is saved as portable relative WAV sidecars. Material differences during scene morph are midpoint replacements with playback muted, not waveform crossfades.
+
+See expanded_schema.json, MATERIALS_CONTRACT.md, MONITOR_CONTRACT.md and EXPANDED_DSP_NOTES.md for the new exact interfaces. The generators remain authoritative.
+
+---
+
+# v0.3 build contract
+
+The generators are the editable source of the shipped Max/Gen/JavaScript files. The inherited sound contract below remains stable. The v0.3 hardware extension is defined in `flux_contract.json`, `flux_dsp_contract.json`, `core_parameter_contract.json`, and `FLUX_CONTROLLER_NOTES.md`.
+
+## Sound sources and shared host
+
+Main patch: Complex_Dual_Oscillator.maxpat. The two-Plaits -> Warps path is selectable engine 1. The coupled core is engine 0, loaded via poly~ complex_voice 1 up 4 @resampling 1 @args #0. The voice receives parameters on r #1-core-params; parent sends to s #0-core-params. Sound Params use the names below; runtime cv_target1/cv_target2 are separate. Messages mode and pulse_rate also reach the core. poly~ has six signal inputs: base frequency Hz, selected gate, selected retrigger impulse, normalized velocity, gesture 1, gesture 2. Seven signal outputs: final stereo L, final stereo R, oscillator A diagnostic mono, oscillator B diagnostic mono, amplitude envelope including velocity, modulation envelope, effective amplitude gate. Final L/R already include amplitude articulation; diagnostics can be pre-envelope. Under FLUX, velocity is unity and VEL applies once after the parent engine mix. Host uses output7 rising edges only in Pulse mode to excite Plaits. Keys/HIT or FLUX gate onset uses the separate selected retrigger stream. The base-rate legacy_trigger conditioner prioritizes that stream and suppresses returned clock edges for 10 ms afterward, avoiding a delayed duplicate from a Pulse reset.
+
+## FLUX extension
+
+`FLUX_ES8 #0` is a separate settings-window abstraction. Its seven signal outlets, ordered left to right, are calibrated MIDI pitch, continuous VEL, gate, retrigger, signed/depth-scaled gesture 1, gesture 2, and actual active state. Parent chooses manual or CV pitch/gate/trigger using that active signal, supplies unity core velocity under FLUX, and applies VEL once after engine selection. Plaits uses `note 0.` plus a semitone-domain pitch signal; B adds interval/cents in the signal path. Two gesture targets also sum with the existing Plaits H/T/M LFO signals.
+
+The hardware controller sends core targets through `#1-core-params`, Plaits targets through `#1-flux-targets`, source metadata through `#1-flux-source`, and playback mute through `#1-flux-mute`. `#1` resolves the parent instance's `#0`. Hardware source/calibration/settings never enter the 71-parameter sound format. Changes affecting physical routing are staged after playback fades; see `FLUX_CONTROLLER_NOTES.md` for timing and task cancellation.
+
+## Core parameter names, ranges, defaults
+
+Each line: name, min, max, default; int names explicitly marked.
+
+- c_wave_a, 0, 3, 0 (int: sine, triangle, saw, pulse)
+- c_wave_b, 0, 3, 0 (int)
+- c_pw_a, 0.05, 0.95, 0.5
+- c_pw_b, 0.05, 0.95, 0.5
+- c_fold_a, 0, 4, 0
+- c_fold_b, 0, 4, 0
+- c_bias_a, -0.8, 0.8, 0
+- c_bias_b, -0.8, 0.8, 0
+- c_sub_a, 0, 1, 0
+- c_sub_b, 0, 1, 0
+- c_level_a, 0, 1, 0.7
+- c_level_b, 0, 1, 0.5
+- c_ratio, 0.125, 8, 2
+- c_detune, -50, 50, 0 (cents)
+- c_mod_a, 0, 2, 0 (int: sine, waveform before fold, folded waveform)
+- c_mod_b, 0, 2, 0 (int)
+- c_fm_ab, 0, 4, 0 (linear FM A -> B, deviation normalized to B nominal frequency)
+- c_fm_ba, 0, 4, 0 (linear FM B -> A, deviation normalized to A nominal frequency)
+- c_pm_ab, 0, 1, 0 (phase-modulation cycles A -> B)
+- c_pm_ba, 0, 1, 0 (phase-modulation cycles B -> A)
+- c_feedback, 0, 1, 0 (self-PM amount, implementation scaling documented)
+- c_index, 0, 1, 1 (shared interaction depth)
+- c_sync, 0, 2, 0 (int: off, B hard-reset by A, B flip by A)
+- c_reset, 0, 1, 0 (int: free-running / reset phases on retrigger)
+- c_stereo, 0, 1, 0 (stereo fold difference, zero gives mono with identical channels)
+- c_attack, 1, 2000, 10 (milliseconds)
+- c_decay, 5, 5000, 250
+- c_sustain, 0, 1, 0.75
+- c_release, 5, 8000, 350
+- c_mattack, 1, 2000, 5
+- c_mdecay, 5, 5000, 300
+- c_msustain, 0, 1, 0
+- c_mrelease, 5, 8000, 250
+- c_env_fm, -1, 1, 0 (modulation envelope to shared interaction depth; clamp result 0..1)
+- c_env_fold, -4, 4, 0 (modulation envelope added to both fold amounts)
+- c_lfo1_rate, 0.01, 20, 0.13
+- c_lfo2_rate, 0.01, 20, 0.07
+- c_lfo1_depth, -1, 1, 0
+- c_lfo2_depth, -1, 1, 0
+- c_lfo1_target, 0, 5, 0 (int: off, interaction index, folding, pulse width, stereo fold difference, B detune)
+- c_lfo2_target, 0, 5, 0 (int)
+- mode, 0, 2, 0 (int: drone, keys, pulse)
+- pulse_rate, 0.1, 8, 2
+
+Mode 0 forces amplitude gate high and ignores keyboard velocity (level 1); mode 1 follows gate/velocity signal inputs; mode 2 uses an internal gate pulse at pulse_rate (25% duty) and velocity 1. Trigger input restarts envelopes and optionally phase; pulse-mode rising events also retrigger. Drone retriggers should restart only the modulation envelope, avoiding amplitude dips during continuous MIDI pitch changes. All oscillators continue while silent. Root final gain/mute is separate.
+
+## Host and controller parameters
+
+Retain all 29 v0.1 sound parameters under their original names, plus all c_ parameters and engine [0,1,int] default 0. mode and pulse_rate are shared. note extends to MIDI 12..108. Master/play/view/page/factory/morph-position/keyboard state are excluded from sound snapshots. Core parameter updates go from each control through prepend <name> to s #0-core-params. Base note is converted to Hz by the host and passed as input 1.
+
+Controller outlets: 0 preset duck envelope (0 or 1), 1 status string, 2 held gate (0/1), 3 retrigger bang, 4 velocity (0..1). MIDI handler receives midi pitch velocity channel. It sets the note UI before velocity/gate/retrigger. Monophonic last-note priority, held-note stack, repeated notes handled without permanent latch; note-off restores prior held note or releases gate. panic clears held notes, gate and manual latch. Manual gate is a named UI gate control routed to manual_gate. hit makes one short gate with an explicit release Task; note-offs/panic/new events cancel stale release Tasks. No action may silently enable playback.
+
+Controller functions for root wiring: init(), factory(index), save_to(path atoms), load_from(path atoms), capture_scene(index 0/1), morph(value 0..1), midi(pitch,velocity,channel), manual_gate(0/1), hit(), panic(), page(index), register_page(index, varnames...), engine_changed(0/1), algorithm_changed(value), mode_changed(value).
+
+UI pages 0 core, 1 envelopes/motion, 2 Plaits/Warps. Page 0 selects engine 0; page 2 selects engine 1; page 1 preserves the selected engine. engine_changed updates relevant tab states and pages. register_page receives all presentation-object varnames for hiding/showing. Use Maxobj hidden property, preserve presentation placement. Prevent UI recursion with guards and set messages. Controls tab_core/tab_motion/tab_plaits, status, factory, play, master, view, gate, scene_morph exist. Avoid unknown method errors during startup. Only capture scene state after complete validated presets. JSON format dual-oscillator/2 stores full parameters and optional scene_a/scene_b; import v1 by filling new defaults and choosing legacy engine. Validate whole input and scenes before mutating any state. Reject oversized/non-numeric presets; clamp ranges.
+
+Morph continuous synthesis controls, use log interpolation for ratio/time/rate positive parameters, semitone interpolation for note, and deliberate midpoint switching with a brief output duck for discrete model/engine/mode changes. Never interpolate model IDs fractionally. Master level/playback remain unchanged. Cancel stale Tasks; avoid retriggering for every morph tick.
+
+## Boundaries
+
+This is an original implementation, not an exact named hardware emulation. Fourfold oversampling and waveform discontinuity correction reduce aliasing, but do not establish alias-free FM/PM/folding/sync. No native Max runtime is available in this Linux environment; label offline reference and structural verification accurately. No new wavetable editor, spectral capture, or fully independent polyphonic bank is promised in v0.2.
+
+## v0.2.1 control presentation
+
+The sound schema and DSP remain unchanged. Model-specific captions are separate named comments, populated from source/plaits_models.json. Original parameter names stay stable. The host routes model, core waveform, and core LFO destination edits through ui_changed. Engine, mode, preset, and morph handlers also refresh the context after complete parameter changes. Shared core stereo/reset and Plaits LPG decay have explicit shared panels. Control activity must change display/mouse access only, preserving sound values and emitting no note triggers or playback changes. Drum Morph captions follow Drone versus triggered mode.

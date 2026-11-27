@@ -1,0 +1,937 @@
+/* Deterministic control-layer verification. Does not execute Max or generate audio. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = process.argv[2] || path.resolve(__dirname, '..');
+const specification = JSON.parse(fs.readFileSync(path.join(root, 'instrument_spec.json'), 'utf8'));
+const source = fs.readFileSync(path.join(root, 'oscillator_presets.js'), 'utf8');
+const legacy = JSON.parse(fs.readFileSync(path.join(root, 'source', 'legacy_spec.json'), 'utf8'));
+const modelMetadata = JSON.parse(fs.readFileSync(path.join(root, 'source', 'plaits_models.json'), 'utf8'));
+const plain = value => JSON.parse(JSON.stringify(value));
+const clone = plain;
+const tests = [];
+function test(name, body) {
+    body();
+    tests.push(name);
+}
+function near(actual, expected, label, tolerance = 1e-10) {
+    assert(Math.abs(actual - expected) <= tolerance, `${label}: ${actual} != ${expected}`);
+}
+
+function instrument() {
+    const values = clone(specification.defaults);
+    Object.assign(values, {play:1, master:-9, view:1, gate:0, factory:0,
+                          scene_morph:0, tab_core:1, tab_motion:0, tab_plaits:0, tab_expanded:0, shape_anchor:0, hit_button:0});
+    const named = Object.create(null);
+    const labels = Object.create(null);
+    const contextInputs = new Set(['a_model', 'b_model', 'c_wave_a', 'c_wave_b',
+                                  'c_lfo1_target', 'c_lfo2_target']);
+    const contextLabels = new Set(['a_harmonics_label', 'a_timbre_label', 'a_morph_label',
+                                  'b_harmonics_label', 'b_timbre_label', 'b_morph_label',
+                                  'a_aux_note', 'b_aux_note', 'core_a_pw_note', 'core_b_pw_note',
+                                  'core_scope_note', 'plaits_decay_note', 'core_motion_note',
+                                  'pulse_rate_note', 'performance_source']);
+    const events = [];
+    const files = Object.create(null);
+    const tasks = [];
+    let now = 0, sequence = 0;
+    let context;
+    function event(data) { events.push({at:now, ...data}); }
+    function addObject(name, initial = 0) {
+        if (!(name in values)) values[name] = initial;
+        named[name] = {
+            hidden: false,
+            attributes: {active:1, ignoreclick:0},
+            message(type, value, ...rest) {
+                if (type === 'sendbox') {
+                    this.attributes[value] = rest.length === 1 ? rest[0] : rest;
+                    event({kind:'metadata', name, type, attribute:value, values:rest});
+                    return;
+                }
+                if (type === 'active' || type === 'textcolor') {
+                    this.attributes[type] = rest.length ? [value, ...rest] : value;
+                    event({kind:'metadata', name, type, values:[value, ...rest]});
+                    return;
+                }
+                if (type === 'set' && contextLabels.has(name)) {
+                    labels[name] = String(value);
+                    event({kind:'label', name, value:String(value)});
+                    return;
+                }
+                assert(['set', 'int', 'float'].includes(type), 'Unexpected UI message: ' + type);
+                values[name] = value;
+                event({kind:'control', name, type, value});
+                // Model UI callback recursion: 'set' is silent; int/float emit.
+                if (type !== 'set' && context) {
+                    if (specification.v2_parameters.includes(name)) context.live_edit(name, value);
+                    if (name === 'engine') context.engine_changed(value);
+                    if (name === 'mode') context.mode_changed(value);
+                    if (name === 'algorithm') context.algorithm_changed(value);
+                    if (name === 'gate') context.manual_gate(value);
+                    if (contextInputs.has(name)) context.ui_changed(value);
+                }
+            },
+            getvalueof() { return values[name]; }
+        };
+    }
+    Object.keys(values).forEach(name => addObject(name));
+    for (const name of contextLabels) addObject(name, '');
+    class MockTask {
+        constructor(fn, scope) {
+            this.fn = fn;
+            this.scope = scope;
+            this.cancelled = false;
+            this.freed = false;
+            this.order = ++sequence;
+            tasks.push(this);
+        }
+        schedule(delay) {
+            assert(!this.freed, 'A freed Task was reused');
+            this.cancelled = false;
+            this.due = now + delay;
+        }
+        cancel() { this.cancelled = true; }
+        freepeer() { this.freed = true; }
+        get valid() { return !this.freed; }
+    }
+    function advance(amount) {
+        const end = now + amount;
+        let count = 0;
+        while (true) {
+            const ready = tasks.filter(t => !t.cancelled && !t.fired && t.due <= end)
+                               .sort((a, b) => a.due - b.due || a.order - b.order)[0];
+            if (!ready) break;
+            now = ready.due;
+            ready.fired = true;
+            ready.fn.call(ready.scope);
+            assert(++count < 1000, 'Unexpected scheduled Task loop');
+        }
+        now = end;
+    }
+    function flush() {
+        for (let i = 0; i < 100; i++) {
+            const pending = tasks.filter(t => !t.cancelled && !t.fired && t.due !== undefined);
+            if (!pending.length) return;
+            advance(Math.max(...pending.map(t => t.due)) - now);
+        }
+        throw new Error('Tasks did not settle');
+    }
+    class MockFile {
+        constructor(name, mode) {
+            this.name = name;
+            this.mode = mode;
+            this.isopen = mode === 'write' || name in files;
+        }
+        get eof() { return (files[this.name] || '').length; }
+        set eof(size) { files[this.name] = (files[this.name] || '').slice(0, size); }
+        writestring(content) { files[this.name] = content; }
+        readstring(size) { return files[this.name].slice(0, size); }
+        close() { this.isopen = false; }
+    }
+    context = {
+        patcher: {getnamed:name => named[name]},
+        Task: MockTask, File: MockFile,
+        arrayfromargs:args => Array.from(args),
+        outlet:(outlet, value) => event({kind:'outlet', outlet, value}),
+        error:message => { throw new Error(message); }
+    };
+    vm.createContext(context);
+    vm.runInContext(source, context, {filename:'oscillator_presets.js'});
+    const result = {
+        c:context, values, named, labels, events, files, tasks, advance, flush, addObject,
+        get now() { return now; },
+        clear() { events.length = 0; },
+        last(outlet) { return events.filter(e => e.kind === 'outlet' && e.outlet === outlet).at(-1)?.value; },
+        outputs(outlet) { return events.filter(e => e.kind === 'outlet' && e.outlet === outlet).map(e => e.value); },
+        state() { return plain(context.capture()); },
+        scenes() { return plain({a:context.sceneA, b:context.sceneB}); },
+        initialize(startupFactory) { context.init(startupFactory); flush(); events.length = 0; return this; },
+        document(values = this.state(), scenes = this.scenes()) {
+            return {format:specification.format, engine_models:16, parameters:values,
+                    scene_a:scenes.a, scene_b:scenes.b};
+        },
+        loadDocument(document, filename = 'test.json') {
+            files[filename] = JSON.stringify(document);
+            context.load_from(filename);
+        }
+    };
+    return result;
+}
+
+test('Main launch opens Expanded muted while retained factories and sound defaults stay compatible', () => {
+    const h=instrument().initialize(specification.startup_factory);
+    assert.equal(specification.startup_factory,10);
+    assert.equal(h.values.engine,2);assert.equal(h.c.currentPage,3);
+    assert.equal(h.values.x_a_model,1);assert.equal(h.values.x_b_model,0);
+    assert.equal(h.values.play,0);assert.equal(h.values.master,-18);
+    assert.deepEqual(h.state(),plain(h.c.factoryValues(10)));
+    assert.equal(h.values.tab_expanded,1);assert.equal(h.values.tab_core,0);assert.equal(h.values.tab_plaits,0);
+    assert.equal(h.named.tab_motion.hidden,true);
+    h.c.page(0);assert.equal(h.values.engine,0);assert.equal(h.values.tab_core,1);
+    assert.equal(h.named.tab_motion.hidden,false);
+    h.c.page(1);assert.equal(h.values.engine,0);assert.equal(h.values.tab_core,1);assert.equal(h.values.tab_motion,1);
+    h.c.factory(6);h.flush();assert.equal(h.values.engine,1);assert.equal(h.values.tab_plaits,1);assert.equal(h.values.tab_core,0);assert.equal(h.c.currentPage,2);
+    h.c.page(0);h.c.page(1);h.c.factory(10);h.flush();assert.equal(h.values.engine,2);assert.equal(h.c.currentPage,3);
+});
+
+test('Latest live edits and MIDI survive the pending preset/model transition without losing other edits', () => {
+    const h=instrument().initialize(10);
+    h.c.expanded_edit('x_a_model',8);const deadline=h.c.applyTask;
+    h.c.expanded_edit('x_b_model',7);h.c.expanded_edit('x_a_level',.123);
+    h.c.expanded_edit('x_a_model',1);h.c.expanded_edit('x_a_model',8);
+    assert.equal(h.c.applyTask,deadline);assert.equal(h.values.x_a_model,1);assert.equal(h.values.x_b_model,0);
+    const pending=plain(h.c.pendingValues);h.c.expanded_edit('x_a_model',NaN);h.c.live_edit('note',Infinity);
+    assert.deepEqual(plain(h.c.pendingValues),pending,'Rejected edits changed the valid pending target');
+    h.flush();assert.equal(h.values.x_a_model,8);assert.equal(h.values.x_b_model,7);assert.equal(h.values.x_a_level,.123);
+    h.c.factory(0);h.c.page(3);h.named.mode.message('int',1);h.named.c_attack.message('float',321);h.c.midi(75,100,1);
+    h.flush();assert.equal(h.values.engine,2);assert.equal(h.c.currentPage,3);assert.equal(h.values.mode,1);
+    assert.equal(h.values.c_attack,321);assert.equal(h.values.note,75);assert.equal(h.c.currentNote().pitch,75);assert.equal(h.last(2),1);
+    assert.equal(h.c.transitionPhase,'idle');assert.equal(h.last(0),1);
+    h.c.panic();assert.equal(h.last(2),0);
+});
+
+test('Schema, defaults and all factories contain valid complete sound states', () => {
+    const h = instrument().initialize();
+    assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length);
+    assert.equal(specification.core_parameters.length, 41);
+    assert.equal(specification.factories.length, 18);
+    assert.deepEqual(h.state(), specification.defaults);
+    assert.equal(h.values.play, 0);
+    assert.equal(h.values.master, -18);
+    assert.equal(h.values.view, 0);
+    for (const name of specification.excluded_from_presets) assert(!(name in h.state()), name);
+    for (let index = 0; index < specification.factories.length; index++) {
+        h.values.play = index % 2;
+        h.values.master = -23;
+        h.values.view = 1;
+        h.c.factory(index);
+        h.flush();
+        assert.deepEqual(h.state(), plain(h.c.factoryValues(index)));
+        assert.equal(h.values.play, index % 2);
+        assert.equal(h.values.master, -23);
+        assert.equal(h.values.view, 1);
+        for (const [key, [low, high, integer]] of Object.entries(specification.schema)) {
+            const value = h.values[key];
+            assert(Number.isFinite(value) && value >= low && value <= high, key);
+            if (integer) assert(Number.isInteger(value), key);
+        }
+    }
+});
+
+test('MIDI applies note, velocity and gate before retrigger; note-off retains release velocity', () => {
+    const h = instrument().initialize();
+    h.c.midi(60, 95, 1);
+    const musical = h.events.filter(e => e.kind === 'control' && e.name === 'note' || e.kind === 'outlet' && e.outlet >= 2);
+    assert.deepEqual(musical.map(e => e.kind === 'control' ? 'note' : e.outlet), ['note', 4, 2, 3]);
+    assert.equal(h.values.note, 60);
+    near(h.last(4), 95 / 127, 'MIDI velocity');
+    assert.equal(h.last(2), 1);
+    assert.equal(h.last(3), 'bang');
+    h.clear();
+    h.c.midi(60, 0, 1);
+    assert.equal(h.last(2), 0);
+    assert.deepEqual(h.outputs(4), [], 'Note-off must not zero velocity during the release');
+    near(h.c.lastVelocity, 95 / 127, 'Release velocity');
+    assert.equal(h.values.play, 0);
+});
+
+test('Last-note stack restores pitch and velocity across MIDI channels without a stuck gate', () => {
+    const h = instrument().initialize();
+    h.c.midi(60, 80, 1);
+    h.c.midi(67, 110, 1);
+    h.c.midi(60, 50, 2);
+    assert.equal(h.values.note, 60);
+    assert.equal(h.c.heldNotes.length, 3);
+    h.c.midi(60, 0, 2);
+    assert.equal(h.values.note, 67);
+    near(h.last(4), 110 / 127, 'Restored top-note velocity');
+    h.clear();
+    h.c.midi(60, 0, 1);
+    assert.equal(h.values.note, 67);
+    assert.deepEqual(h.outputs(3), [], 'Releasing a non-top note must not retrigger');
+    assert.equal(h.last(2), 1);
+    h.c.midi(67, 0, 1);
+    assert.equal(h.last(2), 0);
+    assert.equal(h.c.heldNotes.length, 0);
+});
+
+test('Repeated notes, unrelated note-offs, invalid MIDI and extreme pitches have bounded behavior', () => {
+    const h = instrument().initialize();
+    h.c.midi(64, 80, 1);
+    h.c.midi(64, 100, 1);
+    assert.equal(h.c.heldNotes.length, 1);
+    h.c.midi(64, 0, 2);
+    assert.equal(h.c.heldNotes.length, 1);
+    assert.equal(h.last(2), 1);
+    h.c.midi(64, 0, 1);
+    assert.equal(h.last(2), 0);
+    h.clear();
+    for (const note of [[-1,90,1], [128,90,1], [60,128,1], [60,90,17], [60,90,0], [NaN,90,1]]) h.c.midi(...note);
+    assert.equal(h.events.length, 0);
+    h.c.midi(0, 127, 1);
+    assert.equal(h.values.note, 12);
+    h.c.midi(127, 127, 1);
+    assert.equal(h.values.note, 108);
+    h.c.midi(127, 0, 1);
+    assert.equal(h.values.note, 12);
+    h.c.midi(0, 0, 1);
+    assert.equal(h.last(2), 0);
+});
+
+test('Manual gate and held notes combine without dropping an active key', () => {
+    const h = instrument().initialize();
+    h.c.manual_gate(1);
+    assert.equal(h.last(2), 1);
+    assert.equal(h.values.gate, 1);
+    assert.equal(h.last(4), 1);
+    h.c.midi(62, 60, 1);
+    h.c.manual_gate(0);
+    assert.equal(h.last(2), 1, 'Held key must survive manual gate release');
+    h.c.manual_gate(1);
+    h.c.midi(62, 0, 1);
+    assert.equal(h.last(2), 1, 'Manual gate must survive the final note-off');
+    h.c.manual_gate(0);
+    assert.equal(h.last(2), 0);
+    assert.equal(h.values.play, 0);
+});
+
+test('HIT releases after 120 ms, preserves velocity and survives overlap with active notes', () => {
+    const h = instrument().initialize();
+    h.c.hit();
+    assert.equal(h.last(2), 1);
+    h.advance(119);
+    assert.equal(h.last(2), 1);
+    h.advance(1);
+    assert.equal(h.last(2), 0);
+    assert.equal(h.c.lastVelocity, 1);
+    h.c.midi(67, 70, 1);
+    h.clear();
+    h.c.hit();
+    assert.deepEqual(h.outputs(4), [], 'HIT must preserve the velocity of a held note');
+    h.advance(120);
+    assert.equal(h.last(2), 1, 'HIT timeout must not release a held note');
+    h.c.midi(67, 0, 1);
+    assert.equal(h.last(2), 0);
+    near(h.c.lastVelocity, 70 / 127, 'HIT/keyboard release velocity');
+});
+
+test('Repeated HIT, MIDI, manual gate, mode changes and PANIC invalidate stale release Tasks', () => {
+    const h = instrument().initialize();
+    h.c.hit();
+    const stale = h.c.hitTask;
+    h.advance(50);
+    h.c.hit();
+    h.advance(70);
+    assert.equal(h.last(2), 1, 'First HIT timeout released the second HIT');
+    stale.fn.call(stale.scope); // Simulate a callback already queued before cancellation.
+    assert.equal(h.last(2), 1);
+    h.c.midi(72, 90, 1);
+    h.advance(200);
+    assert.equal(h.last(2), 1);
+    h.c.hit();
+    h.c.manual_gate(1);
+    h.c.midi(72, 0, 1);
+    h.advance(200);
+    assert.equal(h.last(2), 1);
+    h.c.panic();
+    assert.equal(h.last(2), 0);
+    assert.equal(h.values.gate, 0);
+    assert.equal(h.c.heldNotes.length, 0);
+    h.c.hit();
+    const modeStale = h.c.hitTask;
+    h.c.mode_changed(2);
+    assert.equal(h.last(2), 0);
+    h.c.manual_gate(1);
+    modeStale.fn.call(modeStale.scope);
+    assert.equal(h.last(2), 1);
+    h.c.hit();
+    const panicStale = h.c.hitTask;
+    h.c.panic();
+    panicStale.fn.call(panicStale.scope);
+    assert.equal(h.last(2), 0);
+    assert.equal(h.values.play, 0);
+});
+
+test('Engine pages hide complete groups and Core Motion stays within the coupled engine', () => {
+    const h = instrument().initialize();
+    for (const name of ['core_knob', 'core_label', 'motion_knob', 'legacy_knob']) h.addObject(name);
+    h.c.register_page(0, 'core_knob', 'core_label');
+    h.c.register_page(1, 'motion_knob');
+    h.c.register_page(2, 'legacy_knob');
+    assert.equal(h.named.core_knob.hidden, false);
+    assert.equal(h.named.motion_knob.hidden, true);
+    h.c.page(2);
+    assert.equal(h.values.engine, 1);
+    assert.equal(h.named.core_label.hidden, true);
+    assert.equal(h.named.legacy_knob.hidden, false);
+    h.c.page(1);
+    assert.equal(h.values.engine, 1, 'Core Motion request changed the selected engine');
+    assert.equal(h.named.motion_knob.hidden, true);
+    assert.equal(h.c.currentPage, 2);
+    h.named.engine.message('int', 0);
+    assert.equal(h.c.currentPage, 0);
+    h.c.page(1);
+    assert.equal(h.named.motion_knob.hidden, false);
+    assert.equal(h.c.currentPage, 1);
+    assert.equal(h.values.tab_motion, 1);
+    h.c.factory(6);
+    h.flush();
+    assert.equal(h.values.engine, 1);
+    assert.equal(h.c.currentPage, 2, 'Loading a Plaits preset must reveal its playing controls');
+    h.c.page(0);
+    assert.equal(h.values.engine, 0);
+    h.named.engine.message('int', 1);
+    assert.equal(h.c.currentPage, 2);
+    assert.equal(h.values.tab_plaits, 1);
+    assert.equal(h.values.tab_core, 0);
+    h.c.algorithm_changed(3.4);
+    assert.equal(h.values.shape_anchor, 7);
+    h.c.algorithm_changed(3);
+    assert.equal(h.values.shape_anchor, 3);
+});
+
+test('Scene endpoints are exact, continuous morphs use logarithmic rates and semitone pitch', () => {
+    const h = instrument().initialize();
+    Object.assign(h.values, {c_ratio:0.25, c_attack:2, c_lfo1_rate:0.02, note:24, c_fold_a:0.25});
+    h.c.capture_scene(0);
+    const a = h.state();
+    Object.assign(h.values, {c_ratio:4, c_attack:200, c_lfo1_rate:2, note:84, c_fold_a:3.25});
+    h.c.capture_scene(1);
+    const b = h.state();
+    h.values.play = 1;
+    h.values.master = -27;
+    h.clear();
+    h.c.morph(0);
+    assert.deepEqual(h.state(), a);
+    h.c.morph(0.5);
+    near(h.values.c_ratio, 1, 'Log ratio');
+    near(h.values.c_attack, 20, 'Log attack');
+    near(h.values.c_lfo1_rate, 0.2, 'Log LFO rate');
+    near(h.values.note, 54, 'Semitone pitch');
+    near(h.values.c_fold_a, 1.75, 'Linear fold');
+    assert.deepEqual(h.outputs(0), [], 'Continuous-only morph unnecessarily ducked the output');
+    assert.deepEqual(h.outputs(3), [], 'Morph must not retrigger envelopes for each tick');
+    h.c.morph(1);
+    assert.deepEqual(h.state(), b);
+    assert.equal(h.values.play, 1);
+    assert.equal(h.values.master, -27);
+});
+
+test('Discrete scene changes switch only at midpoint under a bounded output duck', () => {
+    const h = instrument().initialize();
+    h.c.capture_scene(0);
+    const a = h.state();
+    Object.assign(h.values, {a_model:15, b_model:12, c_wave_a:3, c_mod_a:2,
+                           c_sync:2, c_reset:1, c_lfo1_target:5, mode:2, engine:1, c_fold_a:4});
+    h.c.capture_scene(1);
+    const b = h.state();
+    h.c.morph(0);
+    h.flush();
+    h.clear();
+    h.c.morph(0.49);
+    assert.deepEqual(h.outputs(0), []);
+    for (const [name, bounds] of Object.entries(specification.schema)) if (bounds[2]) assert.equal(h.values[name], a[name]);
+    h.c.morph(0.5);
+    assert.equal(h.last(0), 0);
+    assert.equal(h.values.a_model, a.a_model, 'Discrete switch occurred before the fade-out');
+    h.advance(24);
+    assert.equal(h.values.a_model, a.a_model);
+    h.advance(1);
+    for (const [name, bounds] of Object.entries(specification.schema)) if (bounds[2]) assert.equal(h.values[name], b[name]);
+    h.advance(25);
+    assert.equal(h.last(0), 1);
+    for (let i = 0; i <= 100; i++) {
+        h.c.morph(i / 100);
+        h.advance(5);
+        for (const [name, bounds] of Object.entries(specification.schema)) if (bounds[2]) assert(Number.isInteger(h.values[name]), name);
+    }
+    h.flush();
+    assert.deepEqual(h.state(), b);
+    assert.deepEqual(h.outputs(3), [], 'Scene switches caused unexpected note retriggers');
+    assert.equal(h.last(0), 1);
+});
+
+test('Fast preset and morph requests use the latest state without leaving output muted', () => {
+    const h = instrument().initialize();
+    h.c.factory(0);
+    const firstTask = h.c.applyTask;
+    h.advance(10);
+    h.c.factory(4);
+    h.advance(15);
+    assert.equal(h.values.mode, 1, 'A newer preset failed to replace a waiting preset');
+    h.c.factory(3);
+    assert.equal(h.values.c_sync, 1, 'A preset during settle should commit while already ducked');
+    h.advance(25);
+    assert.equal(h.last(0), 1);
+    const stable = h.state();
+    firstTask.fn.call(firstTask.scope);
+    assert.deepEqual(h.state(), stable, 'A stale apply Task changed the state');
+    h.c.capture_scene(1);
+    h.c.factory(0); h.flush();
+    h.c.capture_scene(0);
+    h.clear();
+    for (let step = 0; step < 30; step++) {
+        h.c.morph(0.55 + step / 100);
+        h.advance(3);
+    }
+    assert(h.outputs(0).includes(1), 'Continuous slider updates starved the duck release');
+    assert.equal(h.c.transitionPhase, 'idle');
+    assert.equal(h.values.play, 0);
+});
+
+test('Capture/save while a sound is awaiting commit cannot snapshot a partial state', () => {
+    const h = instrument().initialize();
+    const scenes = h.scenes();
+    h.c.factory(4);
+    h.c.capture_scene(0);
+    assert.deepEqual(h.scenes(), scenes);
+    assert.match(h.last(1), /still being applied/);
+    h.c.save_to('pending.json');
+    assert(!('pending.json' in h.files));
+    h.advance(25);
+    h.c.capture_scene(0);
+    assert.deepEqual(h.scenes().a, h.state(), 'A fully committed preset should be capturable during fade-in');
+    h.flush();
+});
+
+test('Saved sounds round-trip both complete scenes and preserve session playback settings', () => {
+    const h = instrument().initialize();
+    h.c.factory(2); h.flush(); h.c.capture_scene(0);
+    h.c.factory(8); h.flush(); h.c.capture_scene(1);
+    const state = h.state(), scenes = h.scenes();
+    h.values.play = 1; h.values.master = -31; h.values.view = 1;
+    h.c.save_to('/tmp/my sound', 'with spaces.json');
+    const saved = JSON.parse(h.files['/tmp/my sound with spaces.json']);
+    assert.deepEqual(saved.parameters, state);
+    assert.deepEqual(saved.scene_a, scenes.a);
+    assert.deepEqual(saved.scene_b, scenes.b);
+    for (const name of specification.excluded_from_presets) assert(!(name in saved.parameters));
+    h.c.factory(0); h.flush(); h.c.capture_scene(0);
+    h.c.load_from('/tmp/my sound', 'with spaces.json');
+    h.flush();
+    assert.deepEqual(h.state(), state);
+    assert.deepEqual(h.scenes(), scenes);
+    assert.equal(h.values.play, 1); assert.equal(h.values.master, -31); assert.equal(h.values.view, 1);
+});
+
+test('All invalid parameter/scene files reject atomically before ducking or state mutation', () => {
+    const h = instrument().initialize();
+    const before = h.state(), scenes = h.scenes();
+    const invalid = [];
+    let document = h.document(); delete document.parameters.c_ratio; invalid.push(document);
+    document = h.document(); document.parameters.a_model = '5'; invalid.push(document);
+    document = h.document(); document.parameters.c_ratio = null; invalid.push(document);
+    document = h.document(); document.scene_a.c_attack = '100'; document.parameters.note = 90; invalid.push(document);
+    document = h.document(); delete document.scene_b.mode; document.parameters.note = 90; invalid.push(document);
+    document = h.document(); document.scene_a = []; invalid.push(document);
+    document = h.document(); document.format = 'something-else'; invalid.push(document);
+    document = h.document(); document.engine_models = 24; invalid.push(document);
+    for (const document of invalid) {
+        h.clear(); h.loadDocument(document); h.flush();
+        assert.deepEqual(h.state(), before);
+        assert.deepEqual(h.scenes(), scenes);
+        assert.deepEqual(h.outputs(0), [], 'Invalid file altered the output duck');
+        assert.match(h.last(1), /^Load failed:/);
+    }
+    h.files['huge.json'] = ' '.repeat(67108865);
+    h.c.load_from('huge.json'); h.flush();
+    assert.match(h.last(1), /too large/);
+    h.files['broken.json'] = '{nope';
+    h.c.load_from('broken.json'); h.flush();
+    assert.deepEqual(h.state(), before);
+    assert.deepEqual(h.scenes(), scenes);
+    document = h.document(); document.parameters.c_ratio = Infinity;
+    assert.throws(() => h.c.decodePreset(document), /Invalid numeric/);
+    document.parameters.c_ratio = NaN;
+    assert.throws(() => h.c.decodePreset(document), /Invalid numeric/);
+});
+
+test('Valid values clamp to limits, extra session keys are ignored and failed preflight is atomic', () => {
+    const h = instrument().initialize();
+    h.values.play = 1; h.values.master = -29;
+    const document = h.document();
+    Object.assign(document.parameters, {note:1000, c_wave_a:2.7, c_ratio:-100, a_model:100,
+                                       b_model:-4, play:0, master:0, gate:1, scene_morph:1});
+    h.loadDocument(document); h.flush();
+    assert.equal(h.values.note, 108);
+    assert.equal(h.values.c_wave_a, 3);
+    assert.equal(h.values.c_ratio, 0.125);
+    assert.equal(h.values.a_model, 15);
+    assert.equal(h.values.b_model, 0);
+    assert.equal(h.values.play, 1);
+    assert.equal(h.values.master, -29);
+    assert.equal(h.values.gate, 0);
+    const before = h.state(), scenes = h.scenes(), saved = h.named.c_ratio;
+    delete h.named.c_ratio;
+    h.clear(); h.loadDocument(document); h.flush();
+    h.named.c_ratio = saved;
+    assert.deepEqual(h.state(), before);
+    assert.deepEqual(h.scenes(), scenes);
+    assert.deepEqual(h.outputs(0), []);
+    assert.match(h.last(1), /Missing control/);
+});
+
+test('Version 1 import restores all legacy values, fills core defaults and selects legacy engine', () => {
+    const h = instrument().initialize();
+    h.values.play = 1; h.values.master = -25;
+    const values = {...legacy.base, ...legacy.factories[3].values};
+    h.loadDocument({format:'dual-oscillator/1', engine_models:16, parameters:values}); h.flush();
+    for (const name of specification.legacy_parameters) assert.equal(h.values[name], values[name], name);
+    for (const name of specification.core_parameters) assert.equal(h.values[name], specification.defaults[name], name);
+    assert.equal(h.values.engine, 1);
+    assert.equal(h.c.currentPage, 2);
+    assert.deepEqual(h.scenes(), {a:null,b:null});
+    assert.equal(h.values.play, 1); assert.equal(h.values.master, -25);
+    const before = h.state();
+    delete values.a_model;
+    h.loadDocument({format:'dual-oscillator/1', parameters:values}); h.flush();
+    assert.deepEqual(h.state(), before);
+});
+
+test('New valid actions supersede pending loads atomically; rejected loads preserve the valid pending action', () => {
+    const h = instrument().initialize();
+    const scenes = h.scenes();
+    const document = h.document();
+    document.parameters.note = 75;
+    document.scene_a.note = 80;
+    h.loadDocument(document);
+    const invalid = h.document({...specification.defaults});
+    invalid.scene_b.c_ratio = 'invalid';
+    h.loadDocument(invalid);
+    h.flush();
+    assert.equal(h.values.note, 75);
+    assert.equal(h.c.sceneA.note, 80);
+    h.loadDocument(document);
+    h.c.factory(4);
+    h.flush();
+    assert.deepEqual(h.state(), plain(h.c.factoryValues(4)));
+    assert.equal(h.c.sceneA.note, 80, 'Superseded pending load should leave already-existing scenes intact');
+    assert.notDeepEqual(h.scenes(), scenes);
+    assert.equal(h.last(0), 1);
+});
+
+test('Deleting the controller invalidates scheduled HIT and preset callbacks', () => {
+    const h = instrument().initialize();
+    h.c.hit();
+    const hit = h.c.hitTask;
+    h.c.factory(4);
+    const apply = h.c.applyTask;
+    h.c.notifydeleted();
+    h.clear();
+    hit.fn.call(hit.scope);
+    apply.fn.call(apply.scope);
+    h.flush();
+    assert.equal(h.events.length, 0);
+});
+
+test('Every completed or canceled native Task is explicitly freed', () => {
+    const h = instrument().initialize();
+    for (let i = 0; i < 20; i++) {
+        h.c.hit();
+        h.advance(i % 2 ? 120 : 20);
+        h.c.factory(i % specification.factories.length);
+        h.advance(50);
+    }
+    h.flush();
+    assert(h.tasks.length > 40);
+    for (const task of h.tasks) assert.equal(task.freed, true, 'A native Task peer remained allocated');
+});
+
+test('Model labels and hints update independently for all sixteen models without changing macro values', () => {
+    const h = instrument().initialize();
+    h.named.mode.message('int', 2);
+    h.named.a_harmonics.message('float', 0.13);
+    h.named.a_timbre.message('float', 0.27);
+    h.named.a_morph.message('float', 0.41);
+    h.named.b_harmonics.message('float', 0.58);
+    h.named.b_timbre.message('float', 0.69);
+    h.named.b_morph.message('float', 0.83);
+    const macroNames = ['a_harmonics','a_timbre','a_morph','b_harmonics','b_timbre','b_morph'];
+    const before = macroNames.map(k => h.values[k]);
+    h.clear();
+    for (let index = 0; index < 16; index++) {
+        h.named.a_model.message('int', index);
+        h.named.b_model.message('int', 15 - index);
+        for (const [side, selected] of [['a',index], ['b',15-index]]) {
+            const model = modelMetadata.models[selected];
+            for (const parameter of ['harmonics','timbre','morph']) {
+                assert.equal(h.labels[side+'_'+parameter+'_label'], model.labels[parameter]);
+                assert(h.named[side+'_'+parameter].attributes.hint.includes(model.help[parameter]));
+            }
+            assert.equal(h.labels[side+'_aux_note'], model.aux_label);
+            assert(h.named[side+'_aux'].attributes.annotation.includes(model.aux_help));
+        }
+        assert.deepEqual(macroNames.map(k => h.values[k]), before);
+    }
+    assert.deepEqual(h.outputs(3), [], 'Model caption changes triggered a note');
+    assert.deepEqual(h.outputs(0), [], 'Model caption changes changed output gain');
+    for (const drum of [13,14,15]) {
+        h.named.a_model.message('int', drum);
+        h.named.mode.message('int', 0);
+        assert.equal(h.labels.a_morph_label, 'Sustained level');
+        h.named.mode.message('int', 1);
+        assert.equal(h.labels.a_morph_label, modelMetadata.models[drum].labels.morph);
+    }
+});
+
+test('Inactive controls retain values and restore activity when waveform, mode or engine changes', () => {
+    const h = instrument().initialize();
+    assert.equal(h.named.c_pw_a.attributes.active, 0);
+    assert.equal(h.named.c_pw_b.attributes.active, 0);
+    assert.equal(h.named.pulse_rate.attributes.ignoreclick, 1);
+    assert.equal(h.named.c_lfo1_depth.attributes.active, 0);
+    assert.equal(h.named.c_lfo1_rate.attributes.active, 1);
+    const before = h.state();
+    h.clear(); h.c.ui_changed();
+    assert.deepEqual(h.state(), before, 'Metadata refresh changed sound values');
+    assert.equal(h.events.length, 0, 'Unchanged metadata was needlessly resent');
+    h.named.c_pw_a.message('float', 0.73); // Programmatic writes work while inactive.
+    h.named.c_wave_a.message('int', 3);
+    assert.equal(h.named.c_pw_a.attributes.active, 1);
+    assert.equal(h.named.c_pw_b.attributes.active, 0);
+    assert.equal(h.values.c_pw_a, 0.73);
+    h.named.c_wave_a.message('int', 2);
+    assert.equal(h.named.c_pw_a.attributes.active, 0);
+    assert.equal(h.values.c_pw_a, 0.73);
+    h.named.c_lfo1_target.message('int', 2);
+    assert.equal(h.named.c_lfo1_depth.attributes.active, 1);
+    h.named.c_lfo1_depth.message('float', -0.6);
+    h.c.page(2);
+    for (const name of ['c_mattack','c_mdecay','c_msustain','c_mrelease','c_env_fm','c_env_fold',
+                        'c_lfo1_rate','c_lfo1_depth','c_lfo2_rate','c_lfo2_depth']) {
+        assert.equal(h.named[name].attributes.active, 0, name);
+    }
+    assert.equal(h.named.c_lfo1_target.attributes.ignoreclick, 1);
+    assert.equal(h.named.c_attack.attributes.active, 1, 'Shared amplitude envelope became inactive');
+    h.c.page(1);
+    assert.equal(h.named.c_mattack.attributes.active, 0, 'Core Motion request changed the engine context');
+    assert.equal(h.c.currentPage, 2);
+    h.named.engine.message('int', 0);
+    assert.equal(h.c.currentPage, 0);
+    h.c.page(1);
+    assert.equal(h.c.currentPage, 1);
+    assert.equal(h.named.c_mattack.attributes.active, 1);
+    assert.equal(h.named.c_lfo1_depth.attributes.active, 1);
+    assert.equal(h.named.c_lfo2_depth.attributes.active, 0);
+    assert.equal(h.named.c_lfo1_target.attributes.ignoreclick, 0);
+    assert.equal(h.values.c_lfo1_depth, -0.6);
+    h.named.mode.message('int', 2);
+    assert.equal(h.named.pulse_rate.attributes.ignoreclick, 0);
+    h.named.mode.message('int', 1);
+    assert.equal(h.named.pulse_rate.attributes.ignoreclick, 1);
+});
+
+test('Shared Plaits decay identifies the applicable instance and never replaces model-owned decay', () => {
+    const h = instrument().initialize();
+    h.c.page(2);
+    h.named.mode.message('int', 2);
+    h.named.decay.message('float', 0.77);
+    h.named.a_model.message('int', 0);
+    h.named.b_model.message('int', 15);
+    assert.equal(h.named.decay.attributes.active, 1);
+    assert.match(h.labels.plaits_decay_note, /A only/);
+    assert.match(h.labels.plaits_decay_note, /B decay uses MORPH/);
+    h.named.a_model.message('int', 11);
+    h.named.b_model.message('int', 5);
+    assert.equal(h.named.decay.attributes.active, 1);
+    assert.match(h.labels.plaits_decay_note, /B only/);
+    h.named.a_model.message('int', 0);
+    assert.match(h.labels.plaits_decay_note, /A \+ B/);
+    h.named.a_model.message('int', 11);
+    h.named.b_model.message('int', 15);
+    assert.equal(h.named.decay.attributes.active, 0);
+    assert.match(h.labels.plaits_decay_note, /Model-specific MORPH/);
+    h.named.b_model.message('int', 5);
+    h.named.mode.message('int', 1);
+    assert.equal(h.named.decay.attributes.active, 0);
+    assert.match(h.labels.plaits_decay_note, /Pulse mode only/);
+    h.named.mode.message('int', 2);
+    assert.equal(h.named.decay.attributes.active, 1);
+    h.c.page(0);
+    assert.equal(h.named.decay.attributes.active, 0);
+    assert.equal(h.values.decay, 0.77);
+    assert(h.labels.plaits_decay_note.length <= 60);
+});
+
+test('Factory, file and midpoint scene commits refresh captions and activity from the committed state', () => {
+    const h = instrument().initialize();
+    const a = {...specification.defaults, a_model:2, b_model:5, c_wave_a:3,
+               c_wave_b:0, engine:1, mode:2};
+    const b = {...specification.defaults, a_model:13, b_model:12, c_wave_a:0,
+               c_wave_b:3, engine:0, mode:1};
+    h.loadDocument({format:'dual-oscillator/2',engine_models:16,parameters:a,scene_a:a,scene_b:b});
+    h.flush();
+    assert.equal(h.labels.a_timbre_label, 'FM depth');
+    assert.equal(h.labels.b_timbre_label, 'Table row');
+    assert.equal(h.named.c_pw_a.attributes.active, 1);
+    assert.equal(h.named.c_mattack.attributes.active, 0);
+    assert.equal(h.named.decay.attributes.active, 1);
+    h.c.factory(3); h.flush();
+    assert.equal(h.labels.a_harmonics_label, modelMetadata.models[0].labels.harmonics);
+    assert.equal(h.named.c_pw_b.attributes.active, 1);
+    assert.equal(h.named.c_mattack.attributes.active, 1);
+    h.c.morph(0); h.flush();
+    assert.deepEqual(h.state(), a);
+    h.c.morph(0.49);
+    assert.equal(h.labels.a_timbre_label, 'FM depth');
+    h.c.morph(0.5);
+    h.advance(24);
+    assert.equal(h.labels.a_timbre_label, 'FM depth', 'Caption changed before the discrete sound state');
+    h.advance(1);
+    assert.equal(h.labels.a_timbre_label, modelMetadata.models[13].labels.timbre);
+    assert.equal(h.labels.b_morph_label, modelMetadata.models[12].labels.morph);
+    assert.equal(h.named.c_pw_a.attributes.active, 0);
+    assert.equal(h.named.c_pw_b.attributes.active, 1);
+    assert.equal(h.named.c_mattack.attributes.active, 1);
+    assert.equal(h.named.decay.attributes.active, 0);
+    h.flush(); h.c.morph(1); h.flush();
+    assert.deepEqual(h.state(), b);
+});
+
+test('FLUX source clears stale notes and blocks MIDI, HOLD and HIT until returning to Manual/MIDI', () => {
+    const h = instrument().initialize();
+    h.c.midi(60,100,1); h.c.hit();
+    h.c.external_input(1);
+    assert.equal(h.last(2),0);
+    assert.equal(h.c.heldNotes.length,0);
+    assert.equal(h.values.gate,0);
+    assert.equal(h.named.note.attributes.ignoreclick,1);
+    assert.equal(h.named.gate.attributes.ignoreclick,1);
+    assert.equal(h.named.hit_button.attributes.ignoreclick,1);
+    assert.match(h.labels.performance_source,/FLUX/);
+    const current=h.state();
+    h.clear();
+    h.c.midi(72,127,2); h.c.manual_gate(1); h.c.hit(); h.advance(200);
+    assert.deepEqual(h.outputs(3),[]);
+    assert.deepEqual(h.state(),current);
+    assert.equal(h.c.heldNotes.length,0);
+    h.c.external_input(0);
+    assert.equal(h.named.note.attributes.ignoreclick,0);
+    assert.equal(h.named.hit_button.attributes.ignoreclick,0);
+    h.clear(); h.c.midi(67,80,1);
+    assert.equal(h.values.note,67);
+    assert.equal(h.last(2),1);
+    assert.equal(h.last(3),'bang');
+    assert.equal(h.values.play,0);
+});
+
+test('Sound loads, scenes, engines and panic preserve selected external input without capturing it', () => {
+    const h=instrument().initialize();
+    h.c.external_input(1);
+    h.c.factory(6); h.flush(); h.c.capture_scene(0);
+    h.c.factory(2); h.flush(); h.c.capture_scene(1);
+    h.c.morph(.7); h.flush();
+    assert.equal(h.c.externalInput,true);
+    assert.equal(h.named.note.attributes.ignoreclick,1);
+    h.c.save_to('sound.json');
+    const saved=JSON.parse(h.files['sound.json']);
+    assert(!('external_input' in saved.parameters));
+    assert(!('cv_target1' in saved.parameters));
+    assert.equal(Object.keys(saved.parameters).length,Object.keys(specification.schema).length);
+    h.c.load_from('sound.json'); h.flush(); h.c.panic();
+    assert.equal(h.c.externalInput,true);
+    assert.equal(h.named.gate.attributes.ignoreclick,1);
+    assert.equal(h.values.play,0);
+});
+
+function attachMaterialManager(h, initial={tag:'initial'}) {
+    let material=plain(initial);const calls=[];
+    const g={busy:0,restore_status:'idle',restore_error:'',fail:false,
+        snapshot(){if(this.busy)throw Error('busy');return JSON.stringify(material);},
+        validate_state(text){const d=JSON.parse(text);calls.push(['validate',d.tag]);return typeof d.tag==='string'&&d.tag!=='invalid'?'':'invalid material';},
+        resolve_state(text,filename){calls.push(['resolve',filename]);return text;},
+        prepare_save(filename,text,label){calls.push(['save',filename,label]);return text;},
+        restore_state(text){calls.push(['restore',JSON.parse(text).tag]);this.busy=1;this.restore_status='pending';this.restore_error='';
+            h.c.scheduleOnce(()=>{this.busy=0;if(this.fail){this.restore_status='error';this.restore_error='decoder failed';}
+                else{material=JSON.parse(text);this.restore_status='success';}h.c.materials_changed(1);},100);}
+    };
+    h.c.Global=function(){return g;};h.c.jsarguments=['oscillator_presets.js','test'];h.c.materials_changed(1);
+    return {g,calls,get current(){return material;},edit(v){material=plain(v);h.c.materials_changed(1);}};
+}
+test('Version 2 imports its 71 controls and fills all expanded defaults',()=>{
+    const h=instrument().initialize(),old={};for(const k of specification.v2_parameters)old[k]=specification.defaults[k];
+    old.engine=1;old.a_model=5;old.c_ratio=3;
+    h.loadDocument({format:'dual-oscillator/2',parameters:old,scene_a:old,scene_b:old});h.flush();
+    for(const k of specification.v2_parameters)assert.equal(h.values[k],old[k]);
+    for(const k of specification.expanded_parameters)assert.equal(h.values[k],specification.defaults[k]);
+    assert.equal(h.c.currentPage,2);
+});
+test('Expanded page, discrete edits and remote performance controls preserve shared behavior',()=>{
+    const h=instrument().initialize();h.addObject('expanded_widget');h.c.register_page(3,'expanded_widget');
+    const namedMessages=[];h.c.jsarguments=['oscillator_presets.js','panic-test'];h.c.messnamed=(...args)=>namedMessages.push(args);
+    h.c.page(3);assert.equal(h.values.engine,2);assert.equal(h.c.currentPage,3);assert.equal(h.named.expanded_widget.hidden,false);
+    h.c.page(1);assert.equal(h.values.engine,2);assert.equal(h.c.currentPage,3);assert.equal(h.named.expanded_widget.hidden,false);
+    const before=h.values.x_a_model;h.c.expanded_edit('x_a_model',8);assert.equal(h.values.x_a_model,before);
+    h.advance(25);assert.equal(h.values.x_a_model,8);h.flush();
+    h.c.expanded_edit('x_a_pan',0.45);assert.equal(h.values.x_a_pan,0.45);
+    h.c.expanded_command('toggle_play');assert.equal(h.values.play,1);
+    h.c.expanded_command('hit');assert.equal(h.last(2),1);
+    h.c.expanded_command('panic');assert.equal(h.values.play,0);assert.equal(h.last(2),0);
+    assert.deepEqual(namedMessages,[['panic-test-expanded-cancel-recording','bang']]);
+});
+test('Material restore finishes before numeric preset commit and never restarts PLAY',()=>{
+    const h=instrument().initialize(),m=attachMaterialManager(h);h.values.play=1;const before=h.state();
+    const d=h.document();d.parameters.note=83;d.parameters.engine=2;d.materials={tag:'new'};
+    h.loadDocument(d);h.advance(25);assert.equal(m.g.busy,1);assert.throws(()=>h.state(),/being applied/);
+    assert.equal(h.values.note,before.note);assert.equal(h.values.engine,before.engine);assert.equal(h.values.play,0);
+    h.advance(75);assert.equal(h.values.note,before.note);h.flush();
+    assert.equal(h.values.note,83);assert.equal(h.values.engine,2);assert.equal(m.current.tag,'new');assert.equal(h.values.play,0);
+    assert.equal(m.calls.filter(c=>c[0]==='restore').length,1);
+});
+test('Invalid scene materials and asynchronous decoder failure preserve numeric state',()=>{
+    const h=instrument().initialize(),m=attachMaterialManager(h),before=h.state();
+    let d=h.document();d.parameters.note=91;d.materials={tag:'new'};d.scene_materials_b={tag:'invalid'};
+    h.clear();h.loadDocument(d);h.flush();assert.deepEqual(h.state(),before);assert.equal(m.calls.filter(c=>c[0]==='restore').length,0);
+    assert.equal(h.events.filter(e=>e.kind==='outlet'&&e.outlet===0).length,0);
+    m.g.fail=true;d=h.document();d.parameters.note=91;d.materials={tag:'validButUnreadable'};
+    h.loadDocument(d);h.flush();assert.deepEqual(h.state(),before);assert.match(h.last(1),/decoder failed/);assert.equal(h.values.play,0);
+});
+test('A quarantined material decoder can reject synchronously without stranding the transition or scenes',()=>{
+    const h=instrument().initialize(10),m=attachMaterialManager(h),before=h.state(),scenes=h.scenes();
+    const restore=m.g.restore_state;
+    m.g.restore_status='error';m.g.restore_error='decoder timed out';
+    m.g.restore_state=function(){throw Error('Wait for the timed-out wavetable decoder callback to finish');};
+    const d=h.document(plain(h.c.factoryValues(17)));d.materials={tag:'uncached'};h.values.play=1;
+    h.loadDocument(d);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);
+    assert.equal(h.c.transitionPhase,'idle');assert.equal(h.c.pendingValues,null);assert.equal(h.c.materialRestoreSignature,null);
+    assert.equal(h.c.applyTask,null);assert.equal(h.c.releaseTask,null);assert.equal(h.last(0),1);assert.equal(h.values.play,0);
+    assert.equal(h.tasks.filter(t=>t.valid).length,0);assert.equal(m.current.tag,'initial');assert.match(h.last(1),/timed-out wavetable decoder/);
+    // An available numeric-only preset remains usable while the decoder is quarantined.
+    h.c.factory(0);h.flush();assert.deepEqual(h.state(),plain(h.c.factoryValues(0)));
+    m.g.restore_state=restore;h.loadDocument(d);h.flush();assert.deepEqual(h.state(),d.parameters);
+    assert.equal(m.current.tag,'uncached');assert.equal(h.values.play,0);
+});
+test('New requests during material loading commit only the newest numeric state',()=>{
+    const h=instrument().initialize(),m=attachMaterialManager(h),d=h.document();d.parameters.note=79;d.materials={tag:'loaded'};
+    h.loadDocument(d);h.advance(25);h.c.factory(0);h.flush();assert.deepEqual(h.state(),specification.defaults);
+    assert.equal(m.current.tag,'loaded');assert.equal(h.c.transitionPhase,'idle');
+    h.c.factory(10);h.flush();m.g.fail=true;d.materials={tag:'willFail'};
+    h.loadDocument(d);h.advance(25);h.c.factory(0);h.flush();assert.deepEqual(h.state(),specification.defaults);
+    assert.equal(m.current.tag,'loaded');assert.equal(h.c.transitionPhase,'idle');assert.equal(h.values.play,0);
+});
+test('Save preflights states before sidecars and persists current plus both scene materials',()=>{
+    const h=instrument().initialize(),m=attachMaterialManager(h);
+    h.c.capture_scene(0);m.edit({tag:'sceneB'});h.c.capture_scene(1);m.edit({tag:'current'});
+    h.c.save_to('/tmp/material sound.json');const d=JSON.parse(h.files['/tmp/material sound.json']);
+    assert.equal(d.format,'dual-oscillator/3');assert.equal(d.materials.tag,'current');assert.equal(d.scene_materials_a.tag,'initial');assert.equal(d.scene_materials_b.tag,'sceneB');
+    assert.deepEqual(m.calls.filter(c=>c[0]==='save').map(c=>c[2]),['sound','sceneA','sceneB']);
+    m.calls.length=0;h.c.sceneB.note=NaN;h.c.save_to('bad.json');assert(!('bad.json' in h.files));assert.equal(m.calls.filter(c=>c[0]==='save').length,0);
+});
+test('Scene material changes happen at midpoint once with playback muted during replacement',()=>{
+    const h=instrument().initialize(),m=attachMaterialManager(h);
+    h.c.capture_scene(0);m.edit({tag:'other'});h.values.note=72;h.c.capture_scene(1);
+    h.c.morph(0);h.flush();assert.equal(m.current.tag,'initial');m.calls.length=0;h.values.play=1;
+    h.c.morph(0.49);assert.equal(m.calls.filter(c=>c[0]==='restore').length,0);
+    h.c.morph(0.5);h.advance(25);assert.equal(h.values.play,0);h.flush();assert.equal(m.current.tag,'other');
+    h.c.morph(0.7);h.flush();assert.equal(m.calls.filter(c=>c[0]==='restore').length,1);
+});
+
+console.log(JSON.stringify({status:'passed',
+    scope:'Deterministic Node VM mocks of Max js, Task, named UI objects and File; no native Max or audio execution',
+    parameters:Object.keys(specification.schema).length,
+    factories:specification.factories.length,
+    test_groups:tests.length,
+    source_sha256:Object.fromEntries(['oscillator_presets.js','instrument_spec.json','source/validate_controller.cjs'].map(f=>[f,require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')])),
+    tests
+}, null, 2));

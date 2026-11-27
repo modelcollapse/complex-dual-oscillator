@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="934" viewBox="0 0 1280 934">
+<title>Complex Dual Oscillator v0.6.0 layout preview</title>
+<desc>Illustration from serialized patch rectangles and controller state. Native Max rendering is not verified. Audio is stopped and displays contain no invented measurements.</desc>
+<rect x="0" y="0" width="1280" height="934" rx="0" fill="#0e1114"/>
+<rect x="20" y="650" width="396" height="90" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="23" y="16" font-family="DejaVu Sans, sans-serif" font-size="25" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">COMPLEX DUAL OSCILLATOR</text>
+<text x="25" y="53" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">A + B · sound shaping, articulation and measurement · v0.6.0</text>
+<rect x="668" y="22" width="132" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="734" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">FLUX / ES-8</text>
+<rect x="812" y="22" width="110" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="867" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">PLAY</text>
+<rect x="934" y="22" width="80" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="974" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">HIT</text>
+<rect x="1026" y="22" width="132" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="1092" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">AUDIO SETTINGS</text>
+<rect x="1170" y="22" width="90" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="1215" y="30.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">PANIC</text>
+<text x="25" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">STARTING SOUND</text>
+<text x="529" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">PLAY MODE</text>
+<text x="689" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">NOTE</text>
+<text x="885" y="77" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">PULSE HZ</text>
+<rect x="24" y="94" width="260" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="31" y="101" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">11  Editable wavetable + sine</text>
+<polyline points="268,105 273,110 278,105" fill="none" stroke="#bae66e" stroke-width="1"/>
+<rect x="296" y="92" width="100" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="346" y="100.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">SAVE SOUND</text>
+<rect x="408" y="92" width="100" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="458" y="100.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">LOAD SOUND</text>
+<rect x="528" y="94" width="144" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="535" y="101" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Drone</text>
+<polyline points="656,105 661,110 666,105" fill="none" stroke="#bae66e" stroke-width="1"/>
+<rect x="688" y="94" width="72" height="28" rx="2" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="696" y="100" font-family="DejaVu Sans, sans-serif" font-size="14" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">48</text>
+<rect x="772" y="92" width="88" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="816" y="100.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">HOLD</text>
+<rect x="884" y="94" width="80" height="28" rx="2" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="892" y="100" font-family="DejaVu Sans, sans-serif" font-size="14" text-anchor="start" dominant-baseline="hanging" fill="#738087">2</text>
+<text x="875" y="126" font-family="DejaVu Sans, sans-serif" font-size="9" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Pulse mode only</text>
+<text x="983" y="87" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Input: Manual / MIDI · last held note takes priority</text>
+<rect x="20" y="152" width="130" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="85" y="160.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">COUPLED</text>
+<rect x="162" y="152" width="148" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="236" y="160.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">PLAITS / WARPS</text>
+<rect x="322" y="152" width="160" height="32" rx="6" fill="#bae66e" stroke="#38424a" stroke-width="1"/>
+<text x="402" y="160.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#0e1114">EXPANDED</text>
+<rect x="700" y="152" width="144" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="772" y="160.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">STORE SCENE A</text>
+<rect x="856" y="152" width="144" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="928" y="160.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">STORE SCENE B</text>
+<text x="1056" y="130" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Scene A → B</text>
+<circle cx="1056" cy="160" r="15" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="1056,160 1046.81,169.192" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="1056" y="180" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="1117" y="152" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Store two sounds.</text>
+<text x="1117" y="165.09" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Morph between scenes.</text>
+<rect x="20" y="200" width="462" height="440" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<rect x="494" y="200" width="462" height="440" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<rect x="968" y="200" width="292" height="440" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="33" y="210" font-family="DejaVu Sans, sans-serif" font-size="16" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">OSCILLATOR A</text>
+<rect x="32" y="234" width="438" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="39" y="241" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Additive</text>
+<polyline points="454,245 459,250 464,245" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="66.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Pair st</text>
+<circle cx="66.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="66.5,297 66.5,287" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="66.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="139.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Cents</text>
+<circle cx="139.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="139.5,297 139.5,287" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="139.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="212.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Level</text>
+<circle cx="212.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="212.5,297 218.994,289.396" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="212.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.65</text>
+<text x="285.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Pan</text>
+<circle cx="285.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="285.5,297 279.944,288.685" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="285.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">-0.25</text>
+<text x="358.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Fold</text>
+<circle cx="358.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="358.5,297 351.429,304.071" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="358.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="431.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Bias</text>
+<circle cx="431.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="431.5,297 431.5,287" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="431.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="33" y="334" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">METHOD CONTROLS</text>
+<text x="33" y="352" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Partial count</text>
+<rect x="32" y="372" width="142" height="28" rx="2" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="40" y="378.5" font-family="DejaVu Sans, sans-serif" font-size="13" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">16</text>
+<text x="249" y="350" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Ratio stretch</text>
+<circle cx="249" cy="377" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="249,377 240.223,372.208" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="249" y="392" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">1</text>
+<text x="395" y="350" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Spectral tilt</text>
+<circle cx="395" cy="377" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="395,377 395,367" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="395" y="392" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="103" y="412" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Odd / even</text>
+<circle cx="103" cy="439" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="103,439 103,429" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="103" y="454" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="103" y="538" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">LFO rate Hz</text>
+<circle cx="103" cy="565" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="103,565 95.8461,571.987" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="103" y="578" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.11</text>
+<text x="249" y="538" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">LFO amount</text>
+<circle cx="249" cy="565" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="249,565 254.556,556.685" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="249" y="578" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.25</text>
+<text x="325" y="540" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">LFO → Partial count</text>
+<rect x="324" y="560" width="142" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="331" y="567.5" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Position / row</text>
+<polyline points="450,571 455,576 460,571" fill="none" stroke="#bae66e" stroke-width="1"/>
+<rect x="32" y="602" width="180" height="28" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="122" y="609.455" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">EDIT PARTIALS</text>
+<text x="225" y="604" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Edit ratios, amplitudes, phases and pan.</text>
+<text x="507" y="210" font-family="DejaVu Sans, sans-serif" font-size="16" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">OSCILLATOR B</text>
+<rect x="506" y="234" width="438" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="513" y="241" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Ensemble</text>
+<polyline points="928,245 933,250 938,245" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="540.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Interval st</text>
+<circle cx="540.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="540.5,297 540.5,287" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="540.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="613.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Cents</text>
+<circle cx="613.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="613.5,297 614.441,287.044" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="613.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">4</text>
+<text x="686.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Level</text>
+<circle cx="686.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="686.5,297 681.96,288.09" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="686.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.4</text>
+<text x="759.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Pan</text>
+<circle cx="759.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="759.5,297 765.056,288.685" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="759.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.25</text>
+<text x="832.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Fold</text>
+<circle cx="832.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="832.5,297 825.429,304.071" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="832.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="905.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Bias</text>
+<circle cx="905.5" cy="297" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="905.5,297 905.5,287" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="905.5" y="310" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="507" y="334" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">METHOD CONTROLS</text>
+<text x="507" y="352" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Voice count</text>
+<rect x="506" y="372" width="142" height="28" rx="2" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="514" y="378.5" font-family="DejaVu Sans, sans-serif" font-size="13" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">4</text>
+<text x="723" y="350" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Detune cents</text>
+<circle cx="723" cy="377" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="723,377 713.241,379.181" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="723" y="392" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">12</text>
+<text x="869" y="350" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Stereo spread</text>
+<circle cx="869" cy="377" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="869,377 873.54,368.09" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="869" y="392" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.6</text>
+<text x="507" y="414" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Voice waveform</text>
+<rect x="506" y="434" width="142" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="513" y="441.5" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Sine</text>
+<polyline points="632,445 637,450 642,445" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="577" y="538" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">LFO rate Hz</text>
+<circle cx="577" cy="565" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="577,565 569.879,572.021" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="577" y="578" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.07</text>
+<text x="723" y="538" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">LFO amount</text>
+<circle cx="723" cy="565" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="723,565 723,555" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="723" y="578" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="799" y="540" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">LFO → Voice count</text>
+<rect x="798" y="560" width="142" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="805" y="567.5" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Position / row</text>
+<polyline points="924,571 929,576 934,571" fill="none" stroke="#bae66e" stroke-width="1"/>
+<rect x="506" y="602" width="180" height="28" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="596" y="609.455" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">EDIT VOICES</text>
+<text x="699" y="604" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Uses the first eight partial-bank rows.</text>
+<text x="981" y="210" font-family="DejaVu Sans, sans-serif" font-size="16" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">INTERACTION</text>
+<text x="1023" y="244" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">B / A ratio</text>
+<circle cx="1023" cy="271" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="1023,271 1013.34,273.588" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="1023" y="286" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">1</text>
+<text x="1114" y="244" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">FM / PM index</text>
+<circle cx="1114" cy="271" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="1114,271 1114,261" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="1114" y="286" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.5</text>
+<text x="1205" y="244" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Self PM</text>
+<circle cx="1205" cy="271" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="1205,271 1197.93,278.071" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="1205" y="286" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="1043" y="310" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">FM A → B</text>
+<circle cx="1043" cy="337" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="1043,337 1035.93,344.071" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="1043" y="352" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="1185" y="310" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">FM B → A</text>
+<circle cx="1185" cy="337" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="1185,337 1177.93,344.071" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="1185" y="352" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="1043" y="372" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">PM A → B</text>
+<circle cx="1043" cy="399" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="1043,399 1035.93,406.071" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="1043" y="414" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="1185" y="372" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">PM B → A</text>
+<circle cx="1185" cy="399" r="12" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="1185,399 1177.93,406.071" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="1185" y="414" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0</text>
+<text x="981" y="440" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Sync</text>
+<rect x="980" y="460" width="268" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="987" y="467.5" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Free-running</text>
+<polyline points="1232,471 1237,476 1242,471" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="981" y="496" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Phase on trigger</text>
+<rect x="980" y="516" width="268" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="987" y="523.5" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Free-running</text>
+<polyline points="1232,527 1237,532 1242,527" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="981" y="552" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Gesture 1</text>
+<rect x="980" y="572" width="126" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="987" y="579.5" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Off</text>
+<polyline points="1090,583 1095,588 1100,583" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="1123" y="552" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Gesture 2</text>
+<rect x="1122" y="572" width="126" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="1129" y="579.5" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Off</text>
+<polyline points="1232,583 1237,588 1242,583" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="981" y="610" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Source levels do not reduce modulation.</text>
+<text x="33" y="656" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">AMPLITUDE · KEYS / PULSE</text>
+<text x="69" y="675" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Attack ms</text>
+<circle cx="69" cy="705" r="15" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="69,705 59.6147,713.995" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="69" y="721" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">10</text>
+<text x="167" y="675" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Decay ms</text>
+<circle cx="167" cy="705" r="15" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="167,705 155.946,711.842" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="167" y="721" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">250</text>
+<text x="265" y="675" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Sustain</text>
+<circle cx="265" cy="705" r="15" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="265,705 277.01,700.025" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="265" y="721" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">0.75</text>
+<text x="363" y="675" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Release ms</text>
+<circle cx="363" cy="705" r="15" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="363,705 352.141,712.147" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="363" y="721" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">350</text>
+<text x="476" y="665" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">Master dB</text>
+<circle cx="476" cy="695" r="15" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="476,695 486.517,687.359" fill="none" stroke="#bae66e" stroke-width="2"/>
+<text x="476" y="719" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">-18</text>
+<rect x="530" y="650" width="730" height="90" rx="8" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="539" y="657" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">MEASURED PITCH</text>
+<rect x="538" y="678" width="172" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="545" y="685" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Output L</text>
+<polyline points="694,689 699,694 704,689" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="539" y="716" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">A4 = 440.0 Hz</text>
+<text x="723" y="676" font-family="DejaVu Sans, sans-serif" font-size="28" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">—</text>
+<text x="791" y="673" font-family="DejaVu Sans, sans-serif" font-size="15" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">No estimate</text>
+<text x="791" y="697" font-family="DejaVu Sans, sans-serif" font-size="14" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">— cents</text>
+<text x="723" y="725" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Waiting for audio</text>
+<text x="927" y="657" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">OUTPUT PEAK / RMS</text>
+<text x="927" y="673" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">L</text>
+<rect x="942" y="675" width="86" height="13" rx="1" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="947.733,676 947.733,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="953.467,676 953.467,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="959.2,676 959.2,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="964.933,676 964.933,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="970.667,676 970.667,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="976.4,676 976.4,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="982.133,676 982.133,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="987.867,676 987.867,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="993.6,676 993.6,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="999.333,676 999.333,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="1005.07,676 1005.07,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="1010.8,676 1010.8,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="1016.53,676 1016.53,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="1022.27,676 1022.27,687" fill="none" stroke="#0e1114" stroke-width="1"/>
+<text x="1037" y="674" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">−∞ dBFS</text>
+<text x="927" y="698" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">R</text>
+<rect x="942" y="700" width="86" height="13" rx="1" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="947.733,701 947.733,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="953.467,701 953.467,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="959.2,701 959.2,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="964.933,701 964.933,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="970.667,701 970.667,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="976.4,701 976.4,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="982.133,701 982.133,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="987.867,701 987.867,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="993.6,701 993.6,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="999.333,701 999.333,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="1005.07,701 1005.07,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="1010.8,701 1010.8,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="1016.53,701 1016.53,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<polyline points="1022.27,701 1022.27,712" fill="none" stroke="#0e1114" stroke-width="1"/>
+<text x="1037" y="699" font-family="DejaVu Sans, sans-serif" font-size="11" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">−∞ dBFS</text>
+<text x="927" y="725" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Guard clear</text>
+<rect x="1156" y="658" width="96" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="1204" y="666.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">DETAILS</text>
+<rect x="1156" y="693" width="96" height="32" rx="6" fill="#38424a" stroke="#38424a" stroke-width="1"/>
+<text x="1204" y="701.86" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="hanging" fill="#edf2f2">RESET</text>
+<text x="25" y="752" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">WAVEFORM</text>
+<rect x="142" y="744" width="202" height="28" rx="3" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<text x="149" y="751" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">Mix</text>
+<polyline points="328,755 333,760 338,755" fill="none" stroke="#bae66e" stroke-width="1"/>
+<text x="825" y="752" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#bae66e">SPECTRUM</text>
+<rect x="20" y="778" width="780" height="66" rx="1" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="117.5,778 117.5,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="215,778 215,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="312.5,778 312.5,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="410,778 410,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="507.5,778 507.5,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="605,778 605,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="702.5,778 702.5,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="20,794.5 800,794.5" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="20,811 800,811" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="20,827.5 800,827.5" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<rect x="820" y="778" width="440" height="66" rx="1" fill="#181c21" stroke="#38424a" stroke-width="1"/>
+<polyline points="875,778 875,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="930,778 930,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="985,778 985,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="1040,778 1040,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="1095,778 1095,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="1150,778 1150,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="1205,778 1205,844" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="820,794.5 1260,794.5" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="820,811 1260,811" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<polyline points="820,827.5 1260,827.5" fill="none" stroke="#24292e" stroke-width="0.5"/>
+<text x="25" y="856" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#edf2f2">11 Editable wavetable + sine — Drone.</text>
+<text x="821" y="856" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Plaits / Warps: Émilie Gillet · ports: Volker Böhm</text>
+<text x="25" y="882" font-family="DejaVu Sans, sans-serif" font-size="10" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">v0.6.0 · main playing surface · editors open for the selected source</text>
+<polyline points="0,900 1280,900" fill="none" stroke="#38424a" stroke-width="1"/>
+<text x="20" y="910" font-family="DejaVu Sans, sans-serif" font-size="12" text-anchor="start" dominant-baseline="hanging" fill="#9cabb2">Layout preview from patch data; native Max rendering not verified.</text>
+</svg>

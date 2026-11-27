@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "Deterministic Node VM mocks of Max js, Task, File and named UI controls; no native Max, DSP or hardware execution",
+  "settings": 28,
+  "test_groups": 14,
+  "tests": [
+    "Defaults initialize every setting with calibration and hardware source off, and mute without auto-PLAY",
+    "Source enable needs calibration, mutes first, holds routing for 50 ms, then enables after a further 10 ms",
+    "Two measured notes produce correct offset and slope while preserving fractional notes, slides, and reversed polarity",
+    "Captures require enough advancing DSP frames; repeated counters and old histories cannot fake freshness",
+    "Moving or clipped pitch is rejected; unrelated movement does not obstruct a stable pitch capture",
+    "Degenerate note intervals, too-small raw spans, and implausible scales leave the previous calibration intact",
+    "Invalid values and cross-field settings reject atomically, restore UI, and preserve an enabled source",
+    "Live controls preserve enable; mapping/range/target edits mute; pitch-channel edits invalidate calibration and captures",
+    "Input captures use the selected raw channel, accept moving gestures, enforce ranges, and respect bipolar centers",
+    "Complete hardware JSON round-trips calibrated and uncalibrated settings with source and playback off",
+    "Malformed, oversized, incomplete, extra-key, and invalid calibration files leave all working state untouched",
+    "Rapid source changes, settings loads, deletion, and init cancel stale Tasks and free native peers",
+    "An enabled zero-VEL source remains physically intact through the mute hold; queued edits flush in order before a separately timed enable",
+    "Meter order matches the contract, displays update silently, unchanged status is not spammed, and history is bounded"
+  ]
+}

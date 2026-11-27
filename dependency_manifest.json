@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "package": "Dual_Oscillator_v0_2_1",
+  "archive": {
+    "filename": "vb.mi-objects.zip",
+    "download_url": "https://vboehm.net/maxobjects/vb.mi-objects.zip",
+    "author_downloads_page": "https://vboehm.net/downloads/",
+    "sha256": "3ebc02cfdfa0873fd95bb3b719f78013dc86819593095870f9c42dc5c38dc106",
+    "source_repo": "https://github.com/v7b1/vb.mi-dev",
+    "source_commit_for_API_review_only": "cd3a5c99f054fbba98168a1f0f57736398be3c3f",
+    "binary_build_source_commit": "Not established",
+    "package_version_metadata": "0.0.1"
+  },
+  "architecture": {
+    "macOS": [
+      "x86_64",
+      "arm64"
+    ],
+    "Windows": [
+      "x86_64"
+    ]
+  },
+  "windows_imports": {
+    "vb.mi.plts~.mxe64": [
+      "MaxAPI.dll",
+      "MaxAudio.dll",
+      "KERNEL32.dll"
+    ],
+    "vb.mi.wrps~.mxe64": [
+      "MaxAPI.dll",
+      "MaxAudio.dll",
+      "KERNEL32.dll"
+    ]
+  },
+  "plaits_engine_count": 16,
+  "plaits_engine_names": [
+    "Virtual analog",
+    "Waveshaping",
+    "Two-operator FM",
+    "Granular formant",
+    "Harmonic oscillator",
+    "Wavetable",
+    "Chord",
+    "Speech",
+    "Swarm",
+    "Filtered noise",
+    "Particle noise",
+    "Inharmonic string",
+    "Modal resonator",
+    "Bass drum",
+    "Snare drum",
+    "Hi-hat"
+  ],
+  "license": "MIT; exact original distribution notice included",
+  "extraction": {
+    "whitelist_only": true,
+    "symlinks_rejected": true,
+    "path_traversal_rejected": true,
+    "archive_bytes_verified_after_copy": true,
+    "source_bundle_contents_preserved": true
+  },
+  "files": [
+    {
+      "path": "THIRD_PARTY.md",
+      "source": "Generated provenance record from inspected archive and author references",
+      "size_bytes": 3622,
+      "sha256": "7cb93702efc388eef8713b3c2df637efe251800d31bec3fa959e4db853ab8ed2"
+    },
+    {
+      "path": "licenses/Volker_Boehm-wrapper-header.txt",
+      "source": "Original header from inspected plaits.cpp; same MIT notice and authorship as the binary package license",
+      "size_bytes": 1185,
+      "sha256": "ff6e4c63aecd2c5c714ee87e26ee00f6019a58443bbb2748f66d2934b9181926"
+    },
+    {
+      "path": "licenses/vb.mi-objects-License.md",
+      "archive_entry": "vb.mi-objects/License.md",
+      "size_bytes": 1306,
+      "sha256": "03f5d1ccc328fc866d47f8e96000f543c3723259c2132003457f29ef6c19051f",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        22
+      ]
+    },
+    {
+      "path": "upstream_help/vb.mi.plts~.maxhelp",
+      "archive_entry": "vb.mi-objects/help/vb.mi.plts~.maxhelp",
+      "size_bytes": 86862,
+      "sha256": "a635feab2fc8e99171f73e4e601115ecd7e8218e40caa26b88b90aaed4913208",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        28
+      ]
+    },
+    {
+      "path": "upstream_help/vb.mi.wrps~.maxhelp",
+      "archive_entry": "vb.mi-objects/help/vb.mi.wrps~.maxhelp",
+      "size_bytes": 46296,
+      "sha256": "49410da9acd6328a39e140b38a4d756e1c71c566367791e183af2447b6c3da64",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        28
+      ]
+    },
+    {
+      "path": "vb.mi.plts~.mxe64",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.plts~.mxe64",
+      "size_bytes": 472576,
+      "sha256": "80df31c286dbebb5bfde87a5e72c00e601413ea179f3ac71c40e6a5be220830c",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        34,
+        48
+      ]
+    },
+    {
+      "path": "vb.mi.plts~.mxo/Contents/Info.plist",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.plts~.mxo/Contents/Info.plist",
+      "size_bytes": 1671,
+      "sha256": "8c1b30a2486bc16194f12d694d3670a98b7b10c691afdc7ddf107dc015f98a12",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        24
+      ]
+    },
+    {
+      "path": "vb.mi.plts~.mxo/Contents/MacOS/vb.mi.plts~",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.plts~.mxo/Contents/MacOS/vb.mi.plts~",
+      "size_bytes": 636880,
+      "sha256": "2f40fc1619cd801af89ebb5e28cf698d3473ceb53f5e3266c4f1e5a3300284d7",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        24
+      ]
+    },
+    {
+      "path": "vb.mi.plts~.mxo/Contents/PkgInfo",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.plts~.mxo/Contents/PkgInfo",
+      "size_bytes": 8,
+      "sha256": "f933f35cf41671d7c640020ff549715065a75300b818a935d55464ae224c0b8a",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        24
+      ]
+    },
+    {
+      "path": "vb.mi.plts~.mxo/Contents/_CodeSignature/CodeResources",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.plts~.mxo/Contents/_CodeSignature/CodeResources",
+      "size_bytes": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        24
+      ]
+    },
+    {
+      "path": "vb.mi.wrps~.mxe64",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.wrps~.mxe64",
+      "size_bytes": 225280,
+      "sha256": "0407a2214c4d4be03f00d96474ede00a15ed3dd6b0de75b110ae6e4b0e58dad3",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        34,
+        48
+      ]
+    },
+    {
+      "path": "vb.mi.wrps~.mxo/Contents/Info.plist",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.wrps~.mxo/Contents/Info.plist",
+      "size_bytes": 1671,
+      "sha256": "edec15ad41ee52a23741781734f0722a881a5e1978fa24700156dcf6b8eb9c89",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        28
+      ]
+    },
+    {
+      "path": "vb.mi.wrps~.mxo/Contents/MacOS/vb.mi.wrps~",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.wrps~.mxo/Contents/MacOS/vb.mi.wrps~",
+      "size_bytes": 360032,
+      "sha256": "30fd5bc08bbe3d309c308f39f9750c8f65d88b3eb017cccfb76be4ba3fbd066a",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        28
+      ]
+    },
+    {
+      "path": "vb.mi.wrps~.mxo/Contents/PkgInfo",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.wrps~.mxo/Contents/PkgInfo",
+      "size_bytes": 8,
+      "sha256": "f933f35cf41671d7c640020ff549715065a75300b818a935d55464ae224c0b8a",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        28
+      ]
+    },
+    {
+      "path": "vb.mi.wrps~.mxo/Contents/_CodeSignature/CodeResources",
+      "archive_entry": "vb.mi-objects/externals/vb.mi.wrps~.mxo/Contents/_CodeSignature/CodeResources",
+      "size_bytes": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+      "mode": "0o664",
+      "archive_timestamp_local": [
+        2022,
+        3,
+        22,
+        6,
+        35,
+        28
+      ]
+    }
+  ]
+}

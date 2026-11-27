@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "Serialized UI context, original model metadata, shared placement, retained v0.2 sound contract and unchanged legacy assets/dependencies.",
+  "native_max_executed": false,
+  "native_presentation_rendered": false,
+  "direct_context_callbacks": [
+    "a_model",
+    "b_model",
+    "c_wave_a",
+    "c_wave_b",
+    "c_lfo1_target",
+    "c_lfo2_target"
+  ],
+  "page_registered_context_labels": 13,
+  "common_context_label": "pulse_rate_note",
+  "plaits_models": 16,
+  "stable_plaits_parameter_names_and_ranges": true,
+  "shared_control_regions": {
+    "core_shared_panel": [
+      "c_stereo",
+      "c_reset"
+    ],
+    "plaits_shared_panel": [
+      "decay"
+    ]
+  },
+  "unchanged_from_v020": {
+    "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+    "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+    "Offline_Reference_Demo.wav": "a16476b7988650c2f84a3afaa950df2d4f78d525f081f959ee2a31ef5bd44a12"
+  },
+  "sound_schema_defaults_factories_hash": "51a17036905b1a3a5f903048d4ae99d0d4b6cb9e4fa0a7686579ccd297aa4e18",
+  "dependency_hashes_verified": 15,
+  "runtime_verification": "See source/controller_validation.json for mocked context transitions and preservation of parameter values.",
+  "remaining_boundary": "Native text rendering, disabled appearance, tooltip presentation, and actual Max execution remain unverified."
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.pytest_cache/
+*.log
+
+# Keep personal sounds and recordings outside the distributed factory files.
+user_sounds/
+user_recordings/

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "scope": "UI-only proxy behavior, exact parent bus messages, and serialized geometry for all 81 source pairs; native Max rendering not executed.",
+  "parameters": 125,
+  "model_pairs": 81,
+  "presentation_size": [
+    1240,
+    440
+  ],
+  "no_additional_dsp": true,
+  "checks": [
+    {
+      "name": "All 125 proxy parameters route to the parent and accepted values reflect silently",
+      "passed": true
+    },
+    {
+      "name": "Initialization preserves values already accepted before the panel initialized",
+      "passed": true
+    },
+    {
+      "name": "All 81 source pairs expose only their method controls with no foreground overlaps",
+      "passed": true
+    },
+    {
+      "name": "Discrete model selection changes visibility only after authoritative reflection",
+      "passed": true
+    },
+    {
+      "name": "Contextual editor actions choose exact source side without changing sound state",
+      "passed": true
+    },
+    {
+      "name": "Inactive pulse, wavetable, phase-distortion, spectral and granular controls are accurate",
+      "passed": true
+    },
+    {
+      "name": "LFO targets 4 through 7 correctly mean Fold, Pan, Pitch and Level on both sources",
+      "passed": true
+    },
+    {
+      "name": "Method-specific LFO destinations become inactive only when the route is unavailable",
+      "passed": true
+    },
+    {
+      "name": "Serialized patch has no DSP, buffers or inlet/outlet boundary and connects every proxy",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
+    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
+    "source/expanded_schema.json": "943e02d70ffd35f9b4c3770bba064bb96fd3bf9135d21fd59a77430c73b495cb"
+  }
+}

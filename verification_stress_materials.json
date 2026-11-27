@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "seed": 1369956866,
+  "scope": "Delivered ES5 material math/state and recording UI under reused deterministic Max mocks; native buffer decoder, record~, Gen and Max runtime are not executed.",
+  "counts": {
+    "material_edits": 120,
+    "busy_rejections": 120,
+    "table_imports": 4,
+    "invalid_inputs": 69,
+    "source_imports": 5,
+    "recording_transactions": 60,
+    "portable_restores": 8,
+    "failed_restores": 16,
+    "decoder_timeouts": 24,
+    "quarantine_rejections": 32,
+    "ui_record_cycles": 300
+  },
+  "total_operations": 758,
+  "checks": [
+    {
+      "name": "Repeated partial and waveform edits reject competing work and preserve Gen spectra",
+      "passed": true,
+      "completed_edits": 120,
+      "rejected_competing_edits": 120,
+      "live_native_tasks": 0
+    },
+    {
+      "name": "Wavetable frame/count boundaries and exact-shape import validation",
+      "passed": true,
+      "valid_layouts": 4,
+      "maximum_input_samples_per_channel": 524288,
+      "maximum_frames": 32
+    },
+    {
+      "name": "Corrupt metadata and malformed states cannot replace current playable material",
+      "passed": true,
+      "malformed_files": 9,
+      "malformed_state_attempts": 50
+    },
+    {
+      "name": "Source import length, channel averaging and nonfinite containment across rates",
+      "passed": true,
+      "sample_rates": [
+        8000,
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "long_source_capped_at_frames": 1920000
+    },
+    {
+      "name": "Repeated measured recordings, invalid short takes, cancellation and full buffers",
+      "passed": true,
+      "committed": 30,
+      "canceled": 10,
+      "invalid_or_changed_rate": 20,
+      "minimum_committed_frames": 2,
+      "full_buffer_frames": 1920000
+    },
+    {
+      "name": "Portable sidecars round-trip both sources and spectral frames after relocation",
+      "passed": true,
+      "relocated_dual_source_restores": 8
+    },
+    {
+      "name": "Repeated asynchronous decoder changes abort before playable buffers change",
+      "passed": true,
+      "failed_staged_restores": 16,
+      "failed_first_source": 8,
+      "failed_second_source_after_first_staged": 8,
+      "playable_sources_preserved": true
+    },
+    {
+      "name": "Timed-out decoders reject reuse until late callbacks drain without changing current sound",
+      "passed": true,
+      "import_timeouts": 16,
+      "restore_timeouts": 8,
+      "late_callbacks_drained": 24,
+      "blocked_reuses": 32,
+      "independent_decoder_operations": 16,
+      "partial_restores_exposed": 0
+    },
+    {
+      "name": "Rapid record/stop/PANIC cycles invalidate stale callbacks and release native Tasks",
+      "passed": true,
+      "cycles": 300,
+      "committed": 120,
+      "canceled": 180,
+      "max_live_tasks_after_settle": 0,
+      "max_retained_task_references": 0
+    }
+  ],
+  "elapsed_seconds": 16.678,
+  "source_sha256": {
+    "oscillator_materials.js": "87c33e260e68feeb371c8245cb799b8f15bd93410e1088d89b025d6f3389c840",
+    "expanded_ui.js": "dcdf81358e855a62dab88ee5cfc3bb738fc9a21fba5801e4f787a113c828cacb",
+    "source/materials_body.js": "87c33e260e68feeb371c8245cb799b8f15bd93410e1088d89b025d6f3389c840",
+    "source/expanded_ui_body.js": "2d28401c48e5b203734d348124cb018b448ab7ea15fb5db52deb42a3c5fc0cd6",
+    "source/verify_materials.cjs": "6b43cbcb47243cfce51ee1ee35302cd6c20ec054a9d3877f0352174834cc154b",
+    "source/verify_expanded_ui.cjs": "e42c9670c6eb341e8f8241efb8f93e1812c7e55b609ce4ad43ddcb183ed8a20e",
+    "source/stress_materials.cjs": "a431038c16a42ce1ae4ddeac35c40fcf906aef45db898d8a3e1e6b00175806ee"
+  },
+  "native_max": false
+}

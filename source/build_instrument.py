@@ -1,0 +1,595 @@
+"""Build the v0.6.0 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
+import json
+from pathlib import Path
+from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = json.loads((ROOT / 'instrument_spec.json').read_text())
+MODELS = json.loads((ROOT / 'source/plaits_models.json').read_text())['models']
+p = Patch()
+controls = {}
+pages = {0: [], 1: [], 2: [], 3: []}
+
+def dial(key, title, x, y, w=76, h=64):
+    lo, hi, integer = SPEC['schema'][key]
+    obj = p.dial(key, title, x, y, lo, hi, SPEC['defaults'][key], 1, w, h)
+    controls[key] = obj
+    return obj
+
+def menu(key, labels, x, y, w):
+    obj = p.menu(key, labels, x, y, w)
+    controls[key] = obj
+    return obj
+
+def number(key, x, y, w=80):
+    lo, hi, integer = SPEC['schema'][key]
+    obj = p.box('number' if integer else 'flonum', [x, y, w, 28],
+                ins=1, outs=2, types=['int' if integer else 'float', 'bang'],
+                ui=True, varname=key, minimum=lo, maximum=hi,
+                bgcolor=PANEL, textcolor=FG, fontsize=14, parameter_enable=0)
+    controls[key] = obj
+    return obj
+
+def finish_page(start, page):
+    for entry in p.boxes[start:]:
+        box = entry['box']
+        if not box.get('presentation'): continue
+        name = box.setdefault('varname', f"page{page}_{box['id']}")
+        box['hidden'] = 0 if page == 3 else 1
+        pages[page].append(name)
+
+def send_to(source, prefix, dest, outlet=0):
+    obj = p.obj('prepend ' + prefix)
+    p.wire(source, obj, so=outlet)
+    p.wire(obj, dest)
+    return obj
+
+def hint(obj, text):
+    box = next(entry['box'] for entry in p.boxes if entry['box']['id'] == obj)
+    box.update(hint=text, annotation=text)
+    return obj
+
+def signal_out(source, outlet):
+    obj = p.obj('*~ 1.', ins=2, types=['signal'])
+    p.wire(source, obj, so=outlet)
+    return obj
+
+def xfade(a, b, weight):
+    return p.binary('+~', p.binary('*~', a, p.unary('!-~ 1.', weight)),
+                    p.binary('*~', b, weight))
+
+# Common header and performance controls.
+p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
+p.label('A + B · sound shaping, articulation and measurement · v0.6.0', 24, 51, 610, 20, 12, MUTED)
+flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
+play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='MUTE')
+hit = p.button('HIT', 934, 22, 80, 'hit_button')
+settings = p.button('AUDIO SETTINGS', 1026, 22, 132, 'audio_settings')
+panic = p.button('PANIC',1170,22,90,'panic_button')
+
+for text,x,w in [('STARTING SOUND',24,260),('PLAY MODE',528,144),('NOTE',688,72),('PULSE HZ',884,80)]:
+    p.label(text,x,75,w,14,10,MUTED)
+factory = p.menu('factory', [f['name'] for f in SPEC['factories']],24,94,260)
+save = p.button('SAVE SOUND',296,92,100,'save_button')
+load = p.button('LOAD SOUND',408,92,100,'load_button')
+# Engine buttons are the sole visible selector; retain the numeric preset value.
+controls['engine']=p.box('number',ins=1,outs=2,types=['int','bang'],varname='engine',minimum=0,maximum=2,parameter_enable=0)
+menu('mode',['Drone','Keys','Pulse'],528,94,144)
+number('note',688,94,72)
+gate_button = p.button('HOLD',772,92,88,'gate',toggle=True,on='RELEASE')
+number('pulse_rate',884,94,80)
+p.label('Pulse mode only',874,124,100,16,9,MUTED,varname='pulse_rate_note')
+p.label('Input: Manual / MIDI · last held note takes priority',982,85,278,44,11,MUTED,varname='performance_source')
+
+tabs = [p.button('COUPLED',20,152,130,'tab_core',toggle=True),
+        p.button('CORE MOTION',494,152,152,'tab_motion',toggle=True),
+        p.button('PLAITS / WARPS',162,152,148,'tab_plaits',toggle=True),
+        p.button('EXPANDED',322,152,160,'tab_expanded',toggle=True)]
+next(e['box'] for e in p.boxes if e['box']['id']==tabs[1])['hidden']=1
+cap_a = p.button('STORE SCENE A',700,152,144,'capture_a')
+cap_b = p.button('STORE SCENE B',856,152,144,'capture_b')
+morph = p.dial('scene_morph','Scene A → B',1012,130,0,1,0,1,88,64)
+p.label('Store two sounds.\nMorph between scenes.',1116,150,144,40,11,MUTED)
+
+# Page 0: oscillator cores and their relationships.
+start = len(p.boxes)
+for x in [20,400]: p.panel(x,218,360,256)
+p.panel(780,218,360,330)
+p.panel(20,486,740,62,varname='core_shared_panel')
+for name,x,title in [('a',20,'OSCILLATOR A'),('b',400,'OSCILLATOR B')]:
+    p.label(title,x+20,232,146,24,15,ACCENT)
+    if name == 'a':
+        p.label('Pitch follows selected input',x+180,237,164,18,10,MUTED)
+    else:
+        p.label('B CENTS',x+174,237,64,16,10,MUTED)
+        hint(number('c_detune',x+246,230,94),'B detune in cents, added to the B/A ratio.')
+    p.label('WAVEFORM',x+20,264,154,14,10,MUTED)
+    p.label('OUTGOING MOD WAVE',x+190,264,150,14,10,MUTED)
+    menu('c_wave_'+name,['Sine','Triangle','Saw','Pulse'],x+20,284,160)
+    hint(menu('c_mod_'+name,['Sine','Raw waveform','Folded'],x+190,284,150),
+         'Chooses the signal this core sends to the other core for FM and PM. Audio level does not reduce this signal.')
+    for suffix,title,dx in [('pw','Pulse width',26),('fold','Fold',136),('bias','Bias',246)]:
+        dial('c_'+suffix+'_'+name,title,x+dx,320,h=62)
+    hint(dial('c_sub_'+name,'Sine sub mix',x+26,392,h=62),
+         'Blends a half-frequency sine with this core: equal carrier/sub at 1. Increasing the blend also reduces the relative carrier level.')
+    hint(dial('c_level_'+name,'Audio level',x+136,392,h=62),
+         'Sets audible level only. This core continues modulating the other core at zero audio level.')
+    if name=='b':
+        hint(dial('c_ratio','B / A ratio',x+246,392,h=62),
+             'B nominal frequency divided by A nominal frequency, before cents detuning.')
+    p.label('Pulse width is inactive for this waveform.',x+20,456,320,18,10,MUTED,
+            varname='core_'+name+'_pw_note')
+p.label('PHASE ON TRIGGER · BOTH CORES',40,492,248,16,10,MUTED)
+hint(menu('c_reset',['Free-running phases','Restart both phases'],40,516,248),
+     'When enabled, notes, HIT and Pulse gate rises reset both oscillator phases.')
+hint(dial('c_stereo','Stereo fold',308,490,w=96,h=54),
+     'Changes opposing left/right fold offsets for both A and B. This changes stereo timbre rather than panning.')
+p.label('Shared by A + B\nStereo fold shapes both; phase reset restarts both.',428,495,314,44,11,MUTED)
+p.label('INTERACTION',800,232,300,24,15,ACCENT)
+p.label('SYNCHRONIZATION',800,264,300,14,10,MUTED)
+menu('c_sync',['Free-running','A resets B','A reverses B'],800,284,320)
+for key,title,x,y in [('c_fm_ab','FM A → B',806,326),('c_fm_ba','FM B → A',916,326),
+                      ('c_index','FM/PM index',1026,326),('c_pm_ab','PM A → B',806,400),
+                      ('c_pm_ba','PM B → A',916,400),('c_feedback','Self-PM',1026,400)]:
+    dial(key,title,x,y)
+hint(controls['c_feedback'],'Self-phase modulation of both cores. Each uses its own previous folded sample; the shared FM/PM index scales the amount.')
+hint(controls['c_index'],'Scales cross-FM, cross-PM and self-PM for both cores. Does not scale sync or folding. Positive envelope modulation needs room below 1.')
+p.label('FM/PM index scales both directions and self-PM.\nPositive envelope movement needs room below 1.',800,476,320,60,11,MUTED,
+        varname='core_scope_note')
+finish_page(start,0)
+
+# Page 1: Core-only timbre and motion. Shared amplitude stays visible below.
+start=len(p.boxes)
+for x in [20,400,780]: p.panel(x,218,360,330)
+p.label('CORE TIMBRE ENVELOPE',40,232,320,24,15,ACCENT)
+p.label('Core timbre and LFOs affect A + B',40,263,320,22,10,MUTED,varname='core_motion_note')
+for i,(end,title) in enumerate([('attack','Attack ms'),('decay','Decay ms'),('sustain','Sustain'),('release','Release ms')]):
+    dial('c_m'+end,title,30+86*i,302,w=82,h=68)
+hint(dial('c_env_fm','Env → index',46,405,w=92),'Adds the timbre envelope to the shared FM/PM index. Positive modulation can clip when the base index is already 1.')
+hint(dial('c_env_fold','Env → folds',156,405,w=92),'Adds the same signed envelope amount to the fold settings of both A and B.')
+p.label('Signed amounts\nmove up or down.',266,414,98,48,11,MUTED)
+p.label('The timbre envelope follows note triggers\nand the Pulse clock.',40,490,320,42,11,MUTED)
+targets=['Off','FM/PM index · both','Fold · both','Pulse width · both','Stereo fold · both','B detune']
+for n,x in [(1,400),(2,780)]:
+    p.label('CORE LFO '+str(n),x+20,232,320,24,15,ACCENT)
+    p.label('One destination, with a signed amount',x+20,269,320,20,11,MUTED)
+    dial(f'c_lfo{n}_rate','Rate Hz',x+34,309,w=108,h=78)
+    dial(f'c_lfo{n}_depth','Amount',x+204,309,w=108,h=78)
+    p.label('DESTINATION',x+20,416,320,18,10,MUTED)
+    menu(f'c_lfo{n}_target',targets,x+20,443,320)
+    p.label('Expanded sources have their own A/B motion\ncontrols on the Expanded playing surface.',x+20,490,320,42,11,MUTED)
+finish_page(start,1)
+
+# Page 2: the complete existing macro-engine path, now using shared MIDI/envelope.
+start=len(p.boxes)
+models=['Virtual analog','Waveshaping','Two-operator FM','Granular formant','Harmonic oscillator',
+        'Wavetable','Chord','Speech','Swarm','Filtered noise','Particle noise','Inharmonic string',
+        'Modal resonator','Bass drum','Snare','Hi-hat']
+for x in [20,400,780]: p.panel(x,218,360,230)
+for x in [20,400]: p.panel(x,450,360,98)
+p.panel(780,450,360,98,varname='plaits_shared_panel')
+for name,x,title in [('a',20,'PLAITS A'),('b',400,'PLAITS B')]:
+    p.label(title,x+20,230,136,22,15,ACCENT)
+    if name == 'a':
+        p.label('Pitch follows selected input',x+166,236,178,16,10,MUTED)
+    else:
+        p.label('B SEMITONES',x+164,224,82,14,9,MUTED)
+        p.label('B CENTS',x+254,224,82,14,9,MUTED)
+        hint(number('interval',x+164,240,82),'B pitch offset from A, in semitones.')
+        hint(number('detune',x+254,240,82),'Additional B pitch offset in cents.')
+    menu(name+'_model',models,x+20,272,320)
+    model=MODELS[int(SPEC['defaults'][name+'_model'])]
+    for i,label in enumerate(['Harmonics','Timbre','Morph']):
+        key=label.lower()
+        p.label(model['labels'][key],x+14+110*i,304,108,28,11,FG,
+                varname=name+'_'+key+'_label',textjustification=1)
+        hint(dial(name+'_'+key,label,x+26+110*i,333,h=54),model['help'][key])
+    hint(dial(name+'_aux','OUT / AUX',x+246,390,w=90,h=54),'Blends this model\'s main output with its alternate output. AUX is not a stereo channel.')
+    p.label(model['aux_label'],x+20,396,202,42,11,MUTED,varname=name+'_aux_note')
+p.label('WARPS',800,230,300,22,15,ACCENT)
+shape_anchor=p.menu('shape_anchor',['Crossfade','Wavefold','Analog ring','Digital ring','XOR','Comparator','Vocoder','Continuous setting'],800,272,320)
+p.label('Processes the Plaits A + B signals',800,305,320,20,10,MUTED)
+dial('algorithm','Algorithm',806,333,h=54)
+dial('shape_timbre','Shape',916,333,h=54)
+dial('wet','Processed',1026,333,h=54)
+dial('drive_a','Drive A',806,390,h=54)
+dial('drive_b','Drive B',916,390,h=54)
+p.label('6–8: vocoder\nvariation',1024,403,110,35,10,MUTED)
+for name,x in [('a',20),('b',400)]:
+    p.label('PLAITS '+name.upper()+' MOTION',x+20,459,320,18,11,ACCENT)
+    dial(name+'_rate','Rate Hz',x+26,482,h=58)
+    dial(name+'_depth','Depth',x+136,482,h=58)
+    p.label('DESTINATION',x+232,481,110,14,9,MUTED)
+    menu(name+'_target',['Harmonics','Timbre','Morph'],x+232,505,110)
+p.label('SHARED MIX',800,457,108,20,11,ACCENT)
+p.label('LPG decay: Pulse mode only',910,455,210,30,10,MUTED,varname='plaits_decay_note')
+dial('balance','Dry A / B',806,490,h=54)
+dial('width','Dry width',916,490,h=54)
+hint(dial('decay','LPG decay',1026,490,h=54),
+     'Shared Plaits internal LPG/envelope duration. Used by continuous models in Pulse mode. Physical and drum models use their own Morph decay.')
+finish_page(start,2)
+
+# Expanded performance is directly visible. This bpatcher contains UI only;
+# the existing Expanded_Oscillators instance remains the sole DSP/material owner.
+start=len(p.boxes)
+expanded_performance=p.box('bpatcher',[20,200,1240,440],ins=0,outs=0,ui=True,
+    varname='expanded_performance',name='Expanded_Performance.maxpat',args=['#0'],
+    embed=0,offset=[0.,0.],border=0,clickthrough=0,enablehscroll=0,enablevscroll=0)
+finish_page(start,3)
+
+# Hidden host values are the authoritative preset state. The companion UI
+# reflects these values without feeding its set messages back into the host.
+for key in SPEC['expanded_parameters']:
+    lo,hi,integer=SPEC['schema'][key]
+    controls[key]=p.box('number' if integer else 'flonum',ins=1,outs=2,
+        types=['int' if integer else 'float','bang'],varname=key,
+        minimum=lo,maximum=hi,parameter_enable=0)
+
+# Common articulation and measured output: no navigation required.
+p.panel(20,650,396,90,varname='amplitude_panel')
+p.label('AMPLITUDE · KEYS / PULSE',32,654,366,16,10,ACCENT)
+for i,(end,title) in enumerate([('attack','Attack ms'),('decay','Decay ms'),('sustain','Sustain'),('release','Release ms')]):
+    hint(dial('c_'+end,title,24+98*i,675,w=90,h=60),
+         'Shared amplitude envelope for the selected engine. Keys and Pulse use this envelope; Drone sustains continuously.')
+master=p.dial('master','Master dB',434,665,-60,0,-18,4,84,68)
+monitor_strip=p.box('bpatcher',[530,650,730,90],ins=2,outs=0,ui=True,
+    varname='monitor_strip',name='Monitor_Strip.maxpat',args=['#0'],
+    embed=0,offset=[0.,0.],border=0,clickthrough=0,enablehscroll=0,enablevscroll=0)
+p.label('WAVEFORM',24,750,112,18,10,ACCENT)
+view=p.menu('view',['Mix','Source A','Source B','Warps','Amp + expression','Timbre envelope'],142,744,202)
+p.label('SPECTRUM',824,750,200,18,10,ACCENT)
+scope=p.box('scope~',[20,778,780,66],ins=2,outs=0,ui=True,varname='scope',
+            bufsize=256,calccount=8,range=[-1.1,1.1],bgcolor=PANEL,fgcolor=ACCENT,gridcolor=EDGE)
+spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='spectrum',
+               bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
+status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
+p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
+p.label('v0.6.0 · main playing surface · editors open for the selected source',24,880,1236,16,10,MUTED)
+
+assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
+
+# Controller and the coupled DSP voice.
+ctrl=p.obj('js oscillator_presets.js #0',outs=5,types=['','','','bang','float'],varname='controller')
+for key in SPEC['v2_parameters']:
+    send_to(controls[key],'live_edit '+key,ctrl)
+flux=p.obj('FLUX_ES8 #0',ins=1,outs=7,types=['signal']*7,varname='flux_bridge')
+flux_out=[signal_out(flux,i) for i in range(7)]
+flux_active=flux_out[6]
+flux_open=p.msg('open')
+flux_control=p.obj('pcontrol')
+p.wire(flux_button,flux_open); p.wire(flux_open,flux_control); p.wire(flux_control,flux)
+flux_source=p.obj('r #0-flux-source',ins=0)
+send_to(flux_source,'external_input',ctrl)
+flux_mute=p.obj('r #0-flux-mute',ins=0)
+flux_stop=p.msg('0'); p.wire(flux_mute,flux_stop); p.wire(flux_stop,play)
+flux_targets=p.obj('r #0-flux-targets',ins=0)
+flux_target_route=p.obj('route cv_target1 cv_target2',outs=3,types=['','',''])
+p.wire(flux_targets,flux_target_route)
+core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=6,outs=7,types=['signal']*7,varname='coupled_engine')
+core_out=[signal_out(core,i) for i in range(7)]
+core_send=p.obj('s #0-core-params',outs=0)
+for key in SPEC['core_parameters']+['mode','pulse_rate']:
+    send_to(controls[key],key,core_send)
+freq=p.obj('mtof')
+p.wire(controls['note'],freq)
+freq_sig=p.smooth(freq,130.81278265,5)
+cv_hz=p.unary('mtof~',flux_out[0])
+selected_hz=xfade(freq_sig,cv_hz,flux_active)
+p.wire(selected_hz,core)
+manual_note=p.smooth(controls['note'],48.,5)
+selected_note=xfade(manual_note,flux_out[0],flux_active)
+held_gate=p.obj('sig~ 0.',types=['signal'])
+p.wire(ctrl,held_gate,so=2)
+selected_gate=xfade(held_gate,flux_out[2],flux_active)
+p.wire(selected_gate,core,di=1)
+click=p.obj('click~',types=['signal'])
+p.wire(ctrl,click,so=3)
+selected_trigger=xfade(click,flux_out[3],flux_active)
+p.wire(selected_trigger,core,di=2)
+velocity=p.obj('sig~ 1.',types=['signal'])
+p.wire(ctrl,velocity,so=4)
+unity=p.obj('sig~ 1.',types=['signal'])
+selected_velocity=xfade(velocity,unity,flux_active)
+p.wire(selected_velocity,core,di=3)
+p.wire(flux_out[4],core,di=4)
+p.wire(flux_out[5],core,di=5)
+# VEL is a separate common gain, including Drone and Pulse. Under FLUX, the
+# core receives velocity 1 so Keys does not apply the same expression twice.
+expression=xfade(unity,flux_out[1],flux_active)
+
+notein=p.obj('notein',outs=3,types=['int']*3)
+notes=p.obj('pack 0 0 1',ins=3)
+for i in range(3): p.wire(notein,notes,so=i,di=i)
+send_to(notes,'midi',ctrl)
+send_to(gate_button,'manual_gate',ctrl)
+for button,command in [(hit,'hit'),(panic,'panic'),(cap_a,'capture_scene 0'),(cap_b,'capture_scene 1')]:
+    msg=p.msg(command)
+    p.wire(button,msg)
+    p.wire(msg,ctrl)
+mute_msg=p.msg('0')
+p.wire(panic,mute_msg)
+p.wire(mute_msg,play)
+send_to(morph,'morph',ctrl)
+send_to(controls['engine'],'engine_changed',ctrl)
+send_to(controls['mode'],'mode_changed',ctrl)
+send_to(controls['algorithm'],'algorithm_changed',ctrl)
+for key in ['a_model','b_model','c_wave_a','c_wave_b','c_lfo1_target','c_lfo2_target']:
+    send_to(controls[key],'ui_changed',ctrl)
+for i,tab in enumerate(tabs):
+    msg=p.msg('page '+str(i))
+    p.wire(tab,msg)
+    p.wire(msg,ctrl)
+
+# Plaits / Warps remain the author's unmodified external binaries.
+engines={}
+for name in ['a','b']:
+    e=p.obj('vb.mi.plts~ @engine 0',ins=8,outs=3,types=['signal','signal',''],varname='engine_'+name)
+    engines[name]=e
+    for key,message in [('model','engine'),('harmonics','harmonics'),('timbre','timbre'),('morph','morph')]:
+        send_to(controls[name+'_'+key],message,e)
+    for text in ['note 0.','freq_mod 0.','timbre_mod 1.','morph_mod 1.','lpg_colour 0.5']:
+        p.wire(p.obj('loadmess '+text),e)
+    for inlet in [4,5]: p.wire(p.obj('loadmess 1'),e,di=inlet)
+    p.wire(p.obj('loadmess 0'),e,di=7)
+    send_to(controls['decay'],'decay',e)
+    # Continuous models sustain with the shared ADSR in Keys mode; physical/
+    # percussion models keep their own excitation. Pulse excites all models.
+    mode_model=p.obj('pak 0 0',ins=2)
+    p.wire(controls['mode'],mode_model)
+    p.wire(controls[name+'_model'],mode_model,di=1)
+    unpack=p.obj('unpack i i',outs=2,types=['int','int'])
+    p.wire(mode_model,unpack)
+    enabled=p.obj('expr ($i1 == 2) || (($i1 == 1) && ($i2 >= 11))',ins=2)
+    p.wire(unpack,enabled)
+    p.wire(unpack,enabled,so=1,di=1)
+    p.wire(enabled,e,di=6)
+
+# vb.mi.plts~ pitch SIGNAL is a semitone offset, not a voltage. With note 0
+# the absolute MIDI-note signal is the played pitch. B's musical offsets stay.
+p.wire(selected_note,engines['a'],di=1)
+b_interval=p.smooth(controls['interval'],SPEC['defaults']['interval'],5)
+b_cents=p.unary('*~ 0.01',p.smooth(controls['detune'],SPEC['defaults']['detune'],5))
+b_pitch=p.binary('+~',selected_note,p.binary('+~',b_interval,b_cents))
+p.wire(b_pitch,engines['b'],di=1)
+
+# Threshold the resampled gate BEFORE detecting its edge, preventing ringing
+# and interpolation samples from creating repeated Plaits excitation pulses.
+threshold=p.obj('>~ 0.5',ins=2,types=['signal'])
+p.wire(core_out[6],threshold)
+gate_delta=p.unary('delta~',threshold)
+edge=p.obj('>~ 0.',ins=2,types=['signal'])
+p.wire(gate_delta,edge)
+pulse_on=p.obj('== 2',ins=2)
+p.wire(controls['mode'],pulse_on)
+pulse_mul=p.obj('*~ 0.',ins=2,types=['signal'])
+p.wire(edge,pulse_mul)
+p.wire(pulse_on,pulse_mul,di=1)
+# A manual hit also resets the core Pulse clock. Its returned gate edge arrives
+# after resampling, so suppress that second clock event for 10 ms. Separate
+# manual events retain priority and are not subject to the clock holdoff.
+trigger=p.obj('gen~ legacy_trigger',ins=2,types=['signal'],varname='legacy_trigger')
+p.wire(selected_trigger,trigger)
+p.wire(pulse_mul,trigger,di=1)
+for e in engines.values(): p.wire(trigger,e,di=6)
+
+warps=p.obj('vb.mi.wrps~',ins=6,outs=2,types=['signal','signal'],varname='warps')
+for text in ['osc_shape 0','level1 0.6','level2 0.6','easteregg 0','bypass 0']:
+    p.wire(p.obj('loadmess '+text),warps)
+for key,message in [('algorithm','algo'),('shape_timbre','timbre'),('drive_a','level1'),('drive_b','level2')]:
+    send_to(controls[key],message,warps)
+anchor=p.obj('sel 7',outs=2,types=['bang',''])
+p.wire(shape_anchor,anchor)
+p.wire(anchor,controls['algorithm'],so=1)
+
+for name in ['a','b']:
+    rate=p.smooth(controls[name+'_rate'],0.1)
+    lfo=p.obj('cycle~',ins=2,types=['signal'])
+    p.wire(rate,lfo)
+    motion=p.binary('*~',lfo,p.smooth(controls[name+'_depth'],0.))
+    for target,inlet in [(0,3),(1,4),(2,5)]:
+        eq=p.obj('== '+str(target),ins=2)
+        p.wire(controls[name+'_target'],eq)
+        routed=p.binary('*~',motion,p.smooth(eq,0.))
+        # Each of the two hardware gestures is additive to this LFO. Target
+        # IDs 8..13 address one Plaits instance; 14..16 address both.
+        destination=8+(0 if name=='a' else 3)+target
+        both=14+target
+        contributions=[routed]
+        for g in range(2):
+            match=p.obj(f'expr ($i1 == {destination}) || ($i1 == {both})')
+            p.wire(flux_target_route,match,so=g)
+            contributions.append(p.binary('*~',flux_out[4+g],p.smooth(match,0.,10)))
+        combined=p.binary('+~',p.binary('+~',contributions[0],contributions[1]),contributions[2])
+        p.wire(combined,engines[name],di=inlet)
+
+sources={}
+for name in ['a','b']:
+    main=signal_out(engines[name],0)
+    aux=signal_out(engines[name],1)
+    sources[name]=xfade(main,aux,p.smooth(controls[name+'_aux'],0.))
+p.wire(sources['a'],warps)
+p.wire(sources['b'],warps,di=1)
+
+balance=p.smooth(controls['balance'],0.5)
+dry_a=p.binary('*~',sources['a'],p.unary('!-~ 1.',balance))
+dry_b=p.binary('*~',sources['b'],balance)
+width=p.smooth(controls['width'],0.55)
+near=p.unary('expr~ sqrt((1. + $v1) * 0.5)',width)
+far=p.unary('expr~ sqrt((1. - $v1) * 0.5)',width)
+dry_l=p.binary('+~',p.binary('*~',dry_a,near),p.binary('*~',dry_b,far))
+dry_r=p.binary('+~',p.binary('*~',dry_a,far),p.binary('*~',dry_b,near))
+dry_l=p.unary('delay~ 128 59',dry_l)
+dry_r=p.unary('delay~ 128 59',dry_r)
+wet=p.smooth(controls['wet'],0.65)
+warps_scaled=p.unary('*~ 0.70710678',warps)
+legacy_l=xfade(dry_l,warps_scaled,wet)
+legacy_r=xfade(dry_r,warps_scaled,wet)
+legacy_l=p.binary('*~',legacy_l,core_out[4])
+legacy_r=p.binary('*~',legacy_r,core_out[4])
+
+legacy_selected=p.obj('== 1',ins=2); p.wire(controls['engine'],legacy_selected)
+engine_mix=p.smooth(legacy_selected,0.,25)
+mix_l=xfade(core_out[0],legacy_l,engine_mix)
+mix_r=xfade(core_out[1],legacy_r,engine_mix)
+
+expanded=p.obj('Expanded_Oscillators #0',ins=4,outs=6,types=['signal']*6,varname='expanded_engine')
+expanded_out=[signal_out(expanded,i) for i in range(6)]
+for i,source in enumerate([selected_hz,trigger,flux_out[4],flux_out[5]]): p.wire(source,expanded,di=i)
+expanded_send=p.obj('s #0-expanded-params',outs=0)
+for key in SPEC['expanded_parameters']: send_to(controls[key],key,expanded_send)
+expanded_edits=p.obj('r #0-expanded-edit',ins=0); send_to(expanded_edits,'expanded_edit',ctrl)
+expanded_commands=p.obj('r #0-expanded-host-command',ins=0); send_to(expanded_commands,'expanded_command',ctrl)
+material_edits=p.obj('r #0-expanded-ui',ins=0); send_to(material_edits,'material_param',ctrl)
+material_ready=p.obj('r #0-material-ready',ins=0); send_to(material_ready,'materials_changed',ctrl)
+expanded_mute=p.obj('r #0-expanded-mute',ins=0)
+expanded_stop=p.msg('0'); p.wire(expanded_mute,expanded_stop); p.wire(expanded_stop,play)
+# Select the requested editor and source before bringing its existing window forward.
+editor_request=p.obj('r #0-expanded-editor',ins=0,varname='editor_request')
+editor_order=p.obj('t b l',outs=2,types=['bang','list'],varname='editor_open_order')
+p.wire(editor_request,editor_order)
+editor_send=p.obj('s #0-expanded-editor-command',outs=0)
+send_to(editor_order,'open_editor',editor_send,outlet=1)
+expanded_open=p.msg('open'); expanded_pcontrol=p.obj('pcontrol')
+p.wire(editor_order,expanded_open); p.wire(expanded_open,expanded_pcontrol); p.wire(expanded_pcontrol,expanded)
+expanded_on=p.obj('== 2',ins=2); p.wire(controls['engine'],expanded_on)
+expanded_weight=p.smooth(expanded_on,0.,25)
+expanded_l=p.binary('*~',expanded_out[0],core_out[4])
+expanded_r=p.binary('*~',expanded_out[1],core_out[4])
+mix_l=xfade(mix_l,expanded_l,expanded_weight)
+mix_r=xfade(mix_r,expanded_r,expanded_weight)
+mix_l=p.binary('*~',mix_l,expression)
+mix_r=p.binary('*~',mix_r,expression)
+
+# Global master, sound-change duck, and explicit output guard.
+db=p.obj('dbtoa')
+p.wire(master,db)
+gain=p.smooth(db,0.12589254,30)
+run=p.smooth(play,0.,35)
+duck=p.smooth(ctrl,1.,15)
+total=p.binary('*~',p.binary('*~',gain,run),duck)
+preclip_l=p.binary('*~',mix_l,total)
+preclip_r=p.binary('*~',mix_r,total)
+out_l=p.unary('clip~ -0.98 0.98',preclip_l)
+out_r=p.unary('clip~ -0.98 0.98',preclip_r)
+dac=p.obj('dac~ 1 2',ins=2,outs=0,varname='audio_out')
+p.wire(out_l,dac)
+p.wire(out_r,dac,di=1)
+on=p.obj('sel 1',outs=2,types=['bang',''])
+p.wire(play,on)
+start_dsp=p.msg('start')
+p.wire(on,start_dsp)
+p.wire(start_dsp,dac)
+open_audio=p.msg('open')
+p.wire(settings,open_audio)
+p.wire(open_audio,dac)
+
+mono=p.unary('*~ 0.5',p.binary('+~',mix_l,mix_r))
+diag_a=xfade(core_out[2],sources['a'],engine_mix)
+diag_b=xfade(core_out[3],sources['b'],engine_mix)
+diag_a=xfade(diag_a,expanded_out[2],expanded_weight)
+diag_b=xfade(diag_b,expanded_out[3],expanded_weight)
+monitor=p.obj('Monitor #0',ins=8,outs=0,varname='monitor')
+for i,source in enumerate([out_l,out_r,preclip_l,preclip_r,diag_a,diag_b,
+                           p.binary('*~',expanded_out[4],expanded_weight),
+                           p.binary('*~',expanded_out[5],expanded_weight)]): p.wire(source,monitor,di=i)
+monitor_request=p.obj('r #0-monitor-open',ins=0)
+monitor_open=p.msg('open'); monitor_control=p.obj('pcontrol')
+p.wire(monitor_request,monitor_open); p.wire(monitor_open,monitor_control); p.wire(monitor_control,monitor)
+p.wire(out_l,monitor_strip);p.wire(out_r,monitor_strip,di=1)
+expected=p.obj('snapshot~ 50',types=['float']); p.wire(selected_hz,expected)
+expected_send=p.obj('s #0-monitor-expected',outs=0); p.wire(expected,expected_send)
+selector=p.obj('selector~ 6 1',ins=7,types=['signal'])
+view_plus=p.obj('+ 1',ins=2)
+p.wire(view,view_plus)
+p.wire(view_plus,selector)
+amp_with_expression=p.binary('*~',core_out[4],expression)
+for i,src in enumerate([mono,diag_a,diag_b,warps,amp_with_expression,core_out[5]],1): p.wire(src,selector,di=i)
+p.wire(selector,scope)
+p.wire(selector,spectrum)
+
+# File dialogs and explicit initialization order.
+send_to(factory,'factory',ctrl)
+save_dialog=p.obj('savedialog',outs=2,types=['','bang'])
+load_dialog=p.obj('opendialog',outs=2,types=['','bang'])
+p.wire(save,save_dialog)
+p.wire(load,load_dialog)
+send_to(save_dialog,'save_to',ctrl)
+send_to(load_dialog,'load_from',ctrl)
+status_set=p.obj('prepend set')
+p.wire(ctrl,status_set,so=1)
+p.wire(status_set,status)
+loadbang=p.obj('loadbang')
+defer=p.obj('deferlow')
+wait=p.obj('delay 80',ins=2)
+order=p.obj('t b b b b b',outs=5,types=['bang']*5)
+p.wire(loadbang,defer)
+p.wire(defer,wait)
+p.wire(wait,order)
+for i in range(4):
+    reg=p.msg('register_page '+str(i)+' '+' '.join(pages[i]))
+    p.wire(order,reg,so=4-i)
+    p.wire(reg,ctrl)
+initialize=p.msg('init '+str(SPEC['startup_factory']))
+p.wire(order,initialize)
+p.wire(initialize,ctrl)
+
+patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architecture='x64',modernui=1),
+             classnamespace='box',rect=[40.,40.,1280.,900.],openinpresentation=1,
+             default_fontsize=12.,default_fontface=0,default_fontname='Arial',
+             gridonopen=0,gridsize=[15.,15.],gridsnaponopen=0,
+             bgcolor=BG,editing_bgcolor=BG,locked_bgcolor=BG,
+             enablehscroll=0,enablevscroll=1,boxes=p.boxes,lines=p.lines,
+             dependency_cache=[{'name':'oscillator_presets.js','bootpath':'.','type':'TEXT','implicit':1},
+                               {'name':'complex_voice.maxpat','bootpath':'.','type':'JSON','implicit':1},
+                               {'name':'coupled_core.gendsp','bootpath':'.','type':'gDSP','implicit':1},
+                               {'name':'legacy_trigger.gendsp','bootpath':'.','type':'gDSP','implicit':1},
+                               {'name':'FLUX_ES8.maxpat','bootpath':'.','type':'JSON','implicit':1},
+                               {'name':'Expanded_Oscillators.maxpat','bootpath':'.','type':'JSON','implicit':1},
+                               {'name':'Expanded_Performance.maxpat','bootpath':'.','type':'JSON','implicit':1},
+                               {'name':'Monitor.maxpat','bootpath':'.','type':'JSON','implicit':1},
+                               {'name':'Monitor_Strip.maxpat','bootpath':'.','type':'JSON','implicit':1},
+                               {'name':'vb.mi.plts~.mxo','type':'iLaX'},
+                               {'name':'vb.mi.wrps~.mxo','type':'iLaX'}],autosave=0)
+(ROOT/'Complex_Dual_Oscillator.maxpat').write_text(json.dumps({'patcher':patcher},indent=2)+'\n')
+(ROOT/'parameter_schema.json').write_text(json.dumps(dict(schema=SPEC['format'],model_count=16,
+    controls=list(controls),excluded_from_presets=SPEC['excluded_from_presets'],
+    hardware_settings='dual-oscillator-flux/1',
+    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':6,'FLUX_ES8':1},
+    external_outputs={'vb.mi.plts~':3,'vb.mi.wrps~':2,'poly~ complex_voice':7},
+    pages=pages,initial_page=3,startup_factory=SPEC['startup_factory'],
+    common_amplitude_controls=['c_attack','c_decay','c_sustain','c_release']),indent=2)+'\n')
+print(f'Built {len(p.boxes)} boxes, {len(p.lines)} patch cords, {len(controls)} sound parameters.')
+
+# Base-rate event conditioner, kept as both editable text and a Gen patch.
+trigger_code = '''// Input 1: manual/MIDI click. Input 2: returned Pulse gate edge.
+// Manual events take priority; only clock edges have a 10 ms holdoff after one.
+History h_manual(0);
+History h_clock(0);
+History h_clock_holdoff(0);
+manual_high = in1 > 0.5;
+clock_high = in2 > 0.5;
+manual_event = manual_high && !h_manual;
+clock_event = clock_high && !h_clock;
+clock_holdoff = max(0, h_clock_holdoff - 1);
+event = manual_event || (clock_event && clock_holdoff <= 0);
+if (manual_event) {
+    clock_holdoff = ceil(0.010 * samplerate);
+}
+out1 = event;
+h_manual = manual_high;
+h_clock = clock_high;
+h_clock_holdoff = clock_holdoff;
+'''
+g = Patch()
+gin_a = g.obj('in 1',ins=0,types=[''],rect=[30,30,60,22])
+gin_b = g.obj('in 2',ins=0,types=[''],rect=[210,30,60,22])
+gcode = g.box('codebox',[30,90,680,330],ins=2,outs=1,types=[''],code=trigger_code,
+              fontname='Menlo',fontsize=11)
+gout = g.obj('out 1',outs=0,rect=[30,450,60,22])
+g.wire(gin_a,gcode)
+g.wire(gin_b,gcode,di=1)
+g.wire(gcode,gout)
+(ROOT/'legacy_trigger.genexpr').write_text(trigger_code)
+(ROOT/'legacy_trigger.gendsp').write_text(json.dumps({'patcher':dict(
+    fileversion=1,appversion=patcher['appversion'],classnamespace='dsp.gen',
+    rect=[0,0,760,510],boxes=g.boxes,lines=g.lines)},indent=2)+'\n')

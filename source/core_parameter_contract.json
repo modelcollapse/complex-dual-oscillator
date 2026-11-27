@@ -1,0 +1,347 @@
+{
+  "sample_rate": "internal poly~ rate",
+  "inputs": [
+    "frequency_hz",
+    "gate",
+    "retrigger",
+    "velocity",
+    "gesture_1_with_depth",
+    "gesture_2_with_depth"
+  ],
+  "outputs": [
+    "left",
+    "right",
+    "oscillator_a",
+    "oscillator_b",
+    "amplitude_envelope_with_velocity",
+    "modulation_envelope",
+    "effective_gate"
+  ],
+  "parameters": {
+    "c_wave_a": {
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "integer": true
+    },
+    "c_wave_b": {
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "integer": true
+    },
+    "c_pw_a": {
+      "min": 0.05,
+      "max": 0.95,
+      "default": 0.5,
+      "integer": false
+    },
+    "c_pw_b": {
+      "min": 0.05,
+      "max": 0.95,
+      "default": 0.5,
+      "integer": false
+    },
+    "c_fold_a": {
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "integer": false
+    },
+    "c_fold_b": {
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "integer": false
+    },
+    "c_bias_a": {
+      "min": -0.8,
+      "max": 0.8,
+      "default": 0,
+      "integer": false
+    },
+    "c_bias_b": {
+      "min": -0.8,
+      "max": 0.8,
+      "default": 0,
+      "integer": false
+    },
+    "c_sub_a": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_sub_b": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_level_a": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "integer": false
+    },
+    "c_level_b": {
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "integer": false
+    },
+    "c_ratio": {
+      "min": 0.125,
+      "max": 8,
+      "default": 2,
+      "integer": false
+    },
+    "c_detune": {
+      "min": -50,
+      "max": 50,
+      "default": 0,
+      "integer": false
+    },
+    "c_mod_a": {
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "integer": true
+    },
+    "c_mod_b": {
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "integer": true
+    },
+    "c_fm_ab": {
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "integer": false
+    },
+    "c_fm_ba": {
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "integer": false
+    },
+    "c_pm_ab": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_pm_ba": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_feedback": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_index": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": false
+    },
+    "c_sync": {
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "integer": true
+    },
+    "c_reset": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": true
+    },
+    "c_stereo": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_attack": {
+      "min": 1,
+      "max": 2000,
+      "default": 10,
+      "integer": false
+    },
+    "c_decay": {
+      "min": 5,
+      "max": 5000,
+      "default": 250,
+      "integer": false
+    },
+    "c_sustain": {
+      "min": 0,
+      "max": 1,
+      "default": 0.75,
+      "integer": false
+    },
+    "c_release": {
+      "min": 5,
+      "max": 8000,
+      "default": 350,
+      "integer": false
+    },
+    "c_mattack": {
+      "min": 1,
+      "max": 2000,
+      "default": 5,
+      "integer": false
+    },
+    "c_mdecay": {
+      "min": 5,
+      "max": 5000,
+      "default": 300,
+      "integer": false
+    },
+    "c_msustain": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_mrelease": {
+      "min": 5,
+      "max": 8000,
+      "default": 250,
+      "integer": false
+    },
+    "c_env_fm": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_env_fold": {
+      "min": -4,
+      "max": 4,
+      "default": 0,
+      "integer": false
+    },
+    "c_lfo1_rate": {
+      "min": 0.01,
+      "max": 20,
+      "default": 0.13,
+      "integer": false
+    },
+    "c_lfo2_rate": {
+      "min": 0.01,
+      "max": 20,
+      "default": 0.07,
+      "integer": false
+    },
+    "c_lfo1_depth": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_lfo2_depth": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "c_lfo1_target": {
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "integer": true
+    },
+    "c_lfo2_target": {
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "integer": true
+    },
+    "mode": {
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "integer": true
+    },
+    "pulse_rate": {
+      "min": 0.1,
+      "max": 8,
+      "default": 2,
+      "integer": false
+    }
+  },
+  "runtime_parameters": {
+    "cv_target1": {
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "integer": true
+    },
+    "cv_target2": {
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "integer": true
+    }
+  },
+  "gesture_targets": {
+    "0": "Off",
+    "1": "FM/PM index",
+    "2": "Fold A+B",
+    "3": "Fold A",
+    "4": "Fold B",
+    "5": "Pulse width A+B",
+    "6": "Stereo fold",
+    "7": "B detune",
+    "8-16": "Plaits destinations handled by host"
+  },
+  "traces": [
+    "phase_a",
+    "phase_b",
+    "phase2_a",
+    "phase2_b",
+    "inc_a",
+    "inc_b",
+    "freq_a",
+    "freq_b",
+    "nominal_a",
+    "nominal_b",
+    "effective_index",
+    "effective_gate",
+    "amp_level",
+    "amp_value",
+    "amp_state",
+    "mod_level",
+    "mod_state",
+    "trigger_event",
+    "gate_rise",
+    "wrap_a",
+    "sync_event",
+    "direction_b",
+    "pulse_phase",
+    "effective_fold_a",
+    "effective_fold_b",
+    "effective_pw_a",
+    "effective_pw_b",
+    "effective_stereo",
+    "velocity_value",
+    "pm_a",
+    "pm_b",
+    "gesture1",
+    "gesture2",
+    "cv_index",
+    "cv_fold_a",
+    "cv_fold_b",
+    "cv_pw",
+    "cv_stereo",
+    "cv_detune",
+    "effective_base_detune"
+  ]
+}

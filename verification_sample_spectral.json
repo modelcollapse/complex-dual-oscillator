@@ -1,0 +1,66 @@
+{
+  "source_sha256": "31b2819df308d271c7a2bf0496c6fa8b631c578a2b091de0c00de1817e0e5b97",
+  "verification": "same GenExpr equations mechanically translated to C++; not native Max",
+  "checks": [
+    {
+      "name": "harmonic amplitudes and independent resynthesis pitch",
+      "passed": true,
+      "partial1": 0.699998062600628,
+      "partial2": 0.19686590549494967,
+      "output_hz": 220.0
+    },
+    {
+      "name": "hold freezes analysis and capture stores selected slot",
+      "passed": true
+    },
+    {
+      "name": "stored spectrum interpolation",
+      "passed": true,
+      "partial1": 0.40000000000001334,
+      "partial2": 0.3999999999999867
+    },
+    {
+      "name": "nonfinite stored spectrum containment",
+      "passed": true
+    },
+    {
+      "name": "granular sample-rate and transpose 44100",
+      "passed": true,
+      "fundamental_hz": 220.0,
+      "octave_hz": 440.0
+    },
+    {
+      "name": "granular sample-rate and transpose 48000",
+      "passed": true,
+      "fundamental_hz": 220.0,
+      "octave_hz": 440.0
+    },
+    {
+      "name": "granular sample-rate and transpose 96000",
+      "passed": true,
+      "fundamental_hz": 220.0,
+      "octave_hz": 440.0
+    },
+    {
+      "name": "grain pool and actual-overlap normalization",
+      "passed": true,
+      "maximum": 0.6674733621249574,
+      "active_grains": 15
+    },
+    {
+      "name": "grain forward and reverse read direction",
+      "passed": true
+    },
+    {
+      "name": "missing and nonfinite sample source containment",
+      "passed": true
+    },
+    {
+      "name": "bundled source root tuning follows the played pitch",
+      "passed": true,
+      "source_hz": 110,
+      "played_hz": 220,
+      "output_hz": 220.0
+    }
+  ]
+}

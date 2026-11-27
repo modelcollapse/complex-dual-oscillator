@@ -1,0 +1,118 @@
+"""Generate the versioned controller specification and Max ES5 controller."""
+from pathlib import Path
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+legacy = json.loads((ROOT / 'source/legacy_spec.json').read_text())
+model_metadata = json.loads((ROOT / 'source/plaits_models.json').read_text())
+models = model_metadata['models']
+assert len(models) == 16 and [m['index'] for m in models] == list(range(16))
+schema = dict(legacy['schema'])
+defaults = dict(legacy['base'])
+schema['note'] = [12, 108, 0]
+schema['engine'] = [0, 2, 1]
+defaults['engine'] = 0
+text = (ROOT / 'source/BUILD_CONTRACT.md').read_text()
+core = []
+for match in re.finditer(r'^- (c_\w+), ([\d.-]+), ([\d.-]+), ([\d.-]+)(.*)$', text, re.M):
+    key, low, high, default, desc = match.groups()
+    schema[key] = [float(low), float(high), 1 if '(int' in desc else 0]
+    defaults[key] = float(default)
+    core.append(key)
+
+factories = [
+    {'name': '01  Clean coupled pair', 'values': {}},
+    {'name': '02  Through-zero pair', 'values': {
+        'c_ratio': 2, 'c_fm_ba': 1.6, 'c_fm_ab': 0.14, 'c_level_b': 0.2,
+        'c_index': 0.75, 'c_fold_a': 0.08, 'c_lfo1_target': 1,
+        'c_lfo1_depth': 0.12, 'c_lfo1_rate': 0.09}},
+    {'name': '03  Phase and fold', 'values': {
+        'c_ratio': 1.5, 'c_wave_b': 1, 'c_pm_ab': 0.13, 'c_pm_ba': 0.07,
+        'c_fold_a': 0.55, 'c_fold_b': 0.35, 'c_feedback': 0.08,
+        'c_index': 0.6, 'c_stereo': 0.45, 'c_lfo1_target': 2,
+        'c_lfo1_depth': 0.12, 'c_lfo1_rate': 0.1}},
+    {'name': '04  Sync and pulse', 'values': {
+        'c_wave_a': 2, 'c_wave_b': 3, 'c_ratio': 1.5, 'c_sync': 1,
+        'c_pw_b': 0.32, 'c_fold_b': 0.15, 'c_level_a': 0.25,
+        'c_level_b': 0.65, 'c_lfo1_target': 3, 'c_lfo1_depth': 0.35,
+        'c_lfo1_rate': 0.19}},
+    {'name': '05  Keys — FM envelope', 'values': {
+        'mode': 1, 'c_ratio': 2, 'c_fm_ba': 1.5, 'c_level_b': 0.12,
+        'c_index': 0.08, 'c_env_fm': 0.8, 'c_env_fold': 0.25,
+        'c_attack': 4, 'c_decay': 350, 'c_sustain': 0.25, 'c_release': 700,
+        'c_mattack': 1, 'c_mdecay': 420, 'c_msustain': 0, 'c_mrelease': 350,
+        'c_reset': 1}},
+    {'name': '06  Slow stereo folds', 'values': {
+        'c_wave_a': 1, 'c_wave_b': 0, 'c_ratio': 1, 'c_detune': 5,
+        'c_fold_a': 0.8, 'c_fold_b': 0.45, 'c_stereo': 0.8,
+        'c_sub_a': 0.14, 'c_lfo1_target': 2, 'c_lfo1_depth': 0.18,
+        'c_lfo1_rate': 0.05, 'c_lfo2_target': 4, 'c_lfo2_depth': 0.2,
+        'c_lfo2_rate': 0.03}},
+]
+for old_index, name in [(1, '07  Plaits — wavetable motion'),
+                        (3, '08  Plaits — string + resonator'),
+                        (4, '09  Plaits — speech + ring'),
+                        (5, '10  Plaits — percussion pair')]:
+    values = dict(legacy['factories'][old_index]['values'])
+    values['engine'] = 1
+    factories.append({'name': name, 'values': values})
+
+v2_parameters = list(schema)
+expanded = json.loads((ROOT / 'source/expanded_schema.json').read_text())
+schema.update(expanded['schema'])
+defaults.update(expanded['defaults'])
+factories += [
+    {'name':'11  Editable wavetable + sine', 'values':{'engine':2,'x_a_model':1,'x_b_model':0,'x_a_lfo_depth':0.25}},
+    {'name':'12  Additive spectrum', 'values':{'engine':2,'x_a_model':2,'x_b_level':0,'x_a_partials':24,'x_a_tilt':-0.4}},
+    {'name':'13  Eight-voice ensemble', 'values':{'engine':2,'x_a_model':3,'x_a_voices':8,'x_b_level':0,'x_a_ensemble_detune':18}},
+    {'name':'14  Phase distortion + FM', 'values':{'engine':2,'x_a_model':4,'x_b_model':0,'x_a_pd_bend':0.55,'x_fm_ba':0.3,'x_b_level':0.15}},
+    {'name':'15  Wave terrain', 'values':{'engine':2,'x_a_model':5,'x_b_level':0,'x_a_lfo_target':3,'x_a_lfo_depth':0.3}},
+    {'name':'16  Scanned string', 'values':{'engine':2,'x_a_model':6,'x_b_level':0,'mode':2,'pulse_rate':0.8}},
+    {'name':'17  Spectral capture', 'values':{'engine':2,'x_a_model':7,'x_b_level':0}},
+    {'name':'18  Recorded grains', 'values':{'engine':2,'x_a_model':8,'x_a_grain_root':45,'x_b_level':0}},
+]
+log_parameters = ['c_ratio', 'c_attack', 'c_decay', 'c_release', 'c_mattack',
+                  'c_mdecay', 'c_mrelease', 'c_lfo1_rate', 'c_lfo2_rate',
+                  'pulse_rate', 'a_rate', 'b_rate'] + expanded['log_parameters']
+spec = {
+    'format': 'dual-oscillator/3', 'version': '0.6.0', 'startup_factory': 10,
+    'schema': schema, 'defaults': defaults, 'factories': factories,
+    'legacy_parameters': list(legacy['schema']), 'core_parameters': core,
+    'v2_parameters': v2_parameters, 'expanded_parameters': list(expanded['schema']),
+    'log_parameters': log_parameters,
+    'excluded_from_presets': ['play', 'master', 'view', 'page', 'factory',
+                              'scene_morph', 'gate', 'keyboard_state', 'external_input', 'flux_hardware_settings'],
+    'hardware_settings_format': 'dual-oscillator-flux/1',
+    'controller_outlets': ['preset_duck', 'status', 'held_gate', 'retrigger', 'velocity'],
+    'controller_note_priority': 'monophonic last-note priority, keyed by MIDI channel and pitch',
+    'scene_switch_policy': 'continuous interpolation; discrete midpoint switch with short output duck',
+    'control_context': {
+        'model_labels': 'source/plaits_models.json',
+        'model_count': 16,
+        'preserves_v2_parameter_meanings': True,
+        'ui_changed_inputs': ['a_model', 'b_model', 'c_wave_a', 'c_wave_b',
+                              'c_lfo1_target', 'c_lfo2_target'],
+    },
+}
+(ROOT / 'instrument_spec.json').write_text(json.dumps(spec, ensure_ascii=False, indent=2)+'\n')
+
+template = ROOT / 'source/controller_body.js'
+if template.exists():
+    header = '''/* Complex Dual Oscillator v0.6.0 controller.
+ * Copyright (c) 2026 Bryan Abdul Collins. MIT; see LICENSE_HOST.txt.
+ * Generated by source/build_controller.py from instrument_spec and controller_body.js.
+ * Legacy Max js / ES5 compatible. All audio synthesis runs outside this script.
+ */
+autowatch = 1;
+inlets = 1;
+outlets = 5;
+'''
+    for name, value in [('schema', schema), ('base', defaults), ('factories', factories),
+                        ('legacyParameters', list(legacy['schema'])),
+                        ('logParameters', log_parameters), ('plaitsModels', models),
+                        ('v2Parameters', v2_parameters)]:
+        header += 'var '+name+' = '+json.dumps(value, ensure_ascii=False, separators=(',', ':'))+';\n'
+    (ROOT / 'oscillator_presets.js').write_text(header+'\n'+template.read_text())
+print(json.dumps({'parameters':len(schema),'core_parameters':len(core),'factories':len(factories),
+                  'spec':str(ROOT/'instrument_spec.json'),'controller':template.exists()}))

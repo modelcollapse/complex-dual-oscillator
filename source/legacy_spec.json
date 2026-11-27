@@ -1,0 +1,307 @@
+{
+  "schema": {
+    "mode": [
+      0,
+      2,
+      1
+    ],
+    "note": [
+      24,
+      96,
+      0
+    ],
+    "a_model": [
+      0,
+      15,
+      1
+    ],
+    "b_model": [
+      0,
+      15,
+      1
+    ],
+    "a_harmonics": [
+      0,
+      1,
+      0
+    ],
+    "a_timbre": [
+      0,
+      1,
+      0
+    ],
+    "a_morph": [
+      0,
+      1,
+      0
+    ],
+    "b_harmonics": [
+      0,
+      1,
+      0
+    ],
+    "b_timbre": [
+      0,
+      1,
+      0
+    ],
+    "b_morph": [
+      0,
+      1,
+      0
+    ],
+    "a_aux": [
+      0,
+      1,
+      0
+    ],
+    "b_aux": [
+      0,
+      1,
+      0
+    ],
+    "interval": [
+      -24,
+      24,
+      0
+    ],
+    "detune": [
+      -50,
+      50,
+      0
+    ],
+    "decay": [
+      0,
+      1,
+      0
+    ],
+    "pulse_rate": [
+      0.1,
+      8,
+      0
+    ],
+    "algorithm": [
+      0,
+      8,
+      0
+    ],
+    "shape_timbre": [
+      0,
+      1,
+      0
+    ],
+    "wet": [
+      0,
+      1,
+      0
+    ],
+    "drive_a": [
+      0,
+      1,
+      0
+    ],
+    "drive_b": [
+      0,
+      1,
+      0
+    ],
+    "a_rate": [
+      0.01,
+      10,
+      0
+    ],
+    "b_rate": [
+      0.01,
+      10,
+      0
+    ],
+    "a_depth": [
+      0,
+      0.8,
+      0
+    ],
+    "b_depth": [
+      0,
+      0.8,
+      0
+    ],
+    "a_target": [
+      0,
+      2,
+      1
+    ],
+    "b_target": [
+      0,
+      2,
+      1
+    ],
+    "balance": [
+      0,
+      1,
+      0
+    ],
+    "width": [
+      0,
+      1,
+      0
+    ]
+  },
+  "base": {
+    "mode": 0,
+    "note": 48,
+    "a_model": 0,
+    "a_harmonics": 0.3,
+    "a_timbre": 0.37,
+    "a_morph": 0.42,
+    "b_model": 1,
+    "b_harmonics": 0.22,
+    "b_timbre": 0.34,
+    "b_morph": 0.38,
+    "a_aux": 0,
+    "b_aux": 0,
+    "interval": 7,
+    "detune": 3,
+    "decay": 0.55,
+    "pulse_rate": 2,
+    "algorithm": 1,
+    "shape_timbre": 0.45,
+    "wet": 0.65,
+    "drive_a": 0.6,
+    "drive_b": 0.6,
+    "a_rate": 0.11,
+    "b_rate": 0.07,
+    "a_depth": 0.13,
+    "b_depth": 0.16,
+    "a_target": 1,
+    "b_target": 2,
+    "balance": 0.5,
+    "width": 0.55
+  },
+  "factories": [
+    {
+      "name": "Folded pair",
+      "values": {}
+    },
+    {
+      "name": "Wavetable motion",
+      "values": {
+        "a_model": 5,
+        "b_model": 5,
+        "a_harmonics": 0.31,
+        "b_harmonics": 0.58,
+        "a_timbre": 0.26,
+        "b_timbre": 0.49,
+        "a_morph": 0.38,
+        "b_morph": 0.52,
+        "interval": 0,
+        "detune": 7,
+        "algorithm": 0,
+        "wet": 0.12,
+        "a_rate": 0.06,
+        "b_rate": 0.04,
+        "a_depth": 0.22,
+        "b_depth": 0.19,
+        "a_target": 1,
+        "b_target": 2,
+        "width": 0.9
+      }
+    },
+    {
+      "name": "FM + harmonics",
+      "values": {
+        "a_model": 2,
+        "b_model": 4,
+        "a_harmonics": 0.35,
+        "a_timbre": 0.28,
+        "a_morph": 0.18,
+        "b_harmonics": 0.22,
+        "b_timbre": 0.4,
+        "b_morph": 0.28,
+        "interval": 12,
+        "detune": 0,
+        "algorithm": 3,
+        "shape_timbre": 0.4,
+        "wet": 0.45,
+        "a_rate": 0.16,
+        "b_rate": 0.09,
+        "a_depth": 0.12,
+        "b_depth": 0.1,
+        "width": 0.35
+      }
+    },
+    {
+      "name": "String + resonator",
+      "values": {
+        "mode": 2,
+        "note": 48,
+        "a_model": 11,
+        "b_model": 12,
+        "a_harmonics": 0.24,
+        "a_timbre": 0.65,
+        "a_morph": 0.6,
+        "b_harmonics": 0.33,
+        "b_timbre": 0.62,
+        "b_morph": 0.56,
+        "interval": 7,
+        "detune": 0,
+        "algorithm": 1,
+        "wet": 0.08,
+        "pulse_rate": 1.2,
+        "decay": 0.8,
+        "a_depth": 0.04,
+        "b_depth": 0.06,
+        "width": 0.8
+      }
+    },
+    {
+      "name": "Speech + ring",
+      "values": {
+        "a_model": 7,
+        "b_model": 0,
+        "a_harmonics": 0.43,
+        "a_timbre": 0.5,
+        "a_morph": 0.4,
+        "b_harmonics": 0.05,
+        "b_timbre": 0.1,
+        "b_morph": 0.15,
+        "interval": -12,
+        "detune": 0,
+        "algorithm": 2,
+        "shape_timbre": 0.35,
+        "wet": 0.55,
+        "a_rate": 0.08,
+        "a_depth": 0.23,
+        "b_depth": 0.02,
+        "a_target": 2,
+        "width": 0.25
+      }
+    },
+    {
+      "name": "Percussion pair",
+      "values": {
+        "mode": 2,
+        "note": 36,
+        "a_model": 13,
+        "b_model": 14,
+        "a_harmonics": 0.35,
+        "a_timbre": 0.32,
+        "a_morph": 0.25,
+        "b_harmonics": 0.4,
+        "b_timbre": 0.5,
+        "b_morph": 0.32,
+        "interval": 12,
+        "detune": 0,
+        "algorithm": 1,
+        "shape_timbre": 0.2,
+        "wet": 0.12,
+        "drive_a": 0.45,
+        "drive_b": 0.4,
+        "pulse_rate": 2.2,
+        "decay": 0.32,
+        "a_depth": 0.03,
+        "b_depth": 0.04,
+        "width": 0.4
+      }
+    }
+  ]
+}
