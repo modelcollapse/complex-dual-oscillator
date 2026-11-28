@@ -154,7 +154,7 @@ def offline_evidence(report, allow_environment_blocked, native):
     for relative, expected in hashes.items():
         source = ROOT / relative
         assert source.is_file() and digest(source.read_bytes()) == expected, f'Blocked DSP evidence is stale: {relative}'
-    return {'status': 'incomplete', 'passed': 34, 'total': 35,
+    return {'status': 'incomplete', 'passed': 36, 'total': 37,
             'environment_blocked': [{'suite': 'DSP stress', 'reason': stress['reason'], 'cases_executed': 0,
                                      'report': 'verification_stress_dsp.json'}]}
 
@@ -163,7 +163,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=ROOT / 'dist' / (STEM + '.zip'))
     parser.add_argument('--allow-environment-blocked', action='store_true',
-                        help='Allow only the disclosed macOS UBSan loader block after 34 other suites and current native UX checks pass.')
+                        help='Allow only the disclosed macOS UBSan loader block after 36 other suites and current native UX checks pass.')
     args = parser.parse_args()
     output = args.output.resolve()
     for relative in NATIVE_SCREENSHOTS:

@@ -1,0 +1,1704 @@
+{
+  "native": true,
+  "status": "passed",
+  "version": "0.8.0",
+  "date": "2026-11-28",
+  "max_version": "9.2.1",
+  "platform": "macOS",
+  "checks": [
+    {
+      "name": "Native startup is Drone and stopped",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 1
+    },
+    {
+      "name": "Native navigation preserves wave and partial drafts",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 2
+    },
+    {
+      "name": "Apply enters update without starting stopped playback",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 3
+    },
+    {
+      "name": "Apply from stopped remains stopped and clears only its draft",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 4
+    },
+    {
+      "name": "Apply and Listen waits for completed buffers",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 5
+    },
+    {
+      "name": "Apply and Listen starts native playback only after success",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 6
+    },
+    {
+      "name": "Native edited waveform reaches guarded audio output",
+      "passed": true,
+      "details": {
+        "peak": 0.03059525415301323
+      },
+      "origin": "full_r5",
+      "origin_check_number": 7
+    },
+    {
+      "name": "Apply while playing temporarily mutes",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 8
+    },
+    {
+      "name": "Apply restores previously playing transport",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 9
+    },
+    {
+      "name": "Local Stop during update cancels pending playback",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 10
+    },
+    {
+      "name": "Panic during update cancels pending playback",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 11
+    },
+    {
+      "name": "Native material Undo restores an earlier committed waveform",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 12
+    },
+    {
+      "name": "Native material Redo restores the exact applied material",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 13
+    },
+    {
+      "name": "Native sound edit creates numeric Undo history",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 14
+    },
+    {
+      "name": "Native Undo sound restores knob value without replacing material",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 15
+    },
+    {
+      "name": "Partial Apply and Listen uses the same successful transport flow",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 16
+    },
+    {
+      "name": "Local Play Stop reflects authoritative playback state",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 17
+    },
+    {
+      "name": "Unfinished drawing survives page navigation",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 18
+    },
+    {
+      "name": "Material history is available natively",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 19
+    },
+    {
+      "name": "Native Save Sound atomically writes a complete material document beyond the Max string limit",
+      "passed": true,
+      "details": {
+        "bytes": 1119326,
+        "path": "/private/tmp/dualosc080native/native_roundtrip.json",
+        "token": "mx0gnpne-2lbx73-1"
+      },
+      "origin": "full_r5",
+      "origin_check_number": 20
+    },
+    {
+      "name": "Fresh native sound restore has no cached audio sources",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 21
+    },
+    {
+      "name": "Native Load Sound restores large JSON, numeric controls and applied materials",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 22
+    },
+    {
+      "name": "Loading applied sound keeps unfinished wave drafts",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 23
+    },
+    {
+      "name": "Native Load and Listen reads the full audio source into the bounded staging buffer",
+      "passed": true,
+      "details": {
+        "frames": 48000,
+        "sample_rate": 48000
+      },
+      "origin": "full_r5",
+      "origin_check_number": 24
+    },
+    {
+      "name": "Native wavetable import reads and commits all four source frames",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 25
+    },
+    {
+      "name": "All 18 native factory recalls choose 14 Drone and four Pulse defaults, never Keys or autoplay",
+      "passed": true,
+      "details": {
+        "modes": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "origin": "full_r5",
+      "origin_check_number": 26
+    },
+    {
+      "name": "Pulse preset 5 produces repeated native gates and nonzero guarded audio without MIDI",
+      "passed": true,
+      "details": {
+        "preset": 5,
+        "pulse_hz": 2,
+        "gate_edges": 5,
+        "high_fraction": 0.23674242424242425,
+        "audio_peak": 0.02328396402299404
+      },
+      "origin": "full_r5",
+      "origin_check_number": 27
+    },
+    {
+      "name": "Pulse preset 8 produces repeated native gates and nonzero guarded audio without MIDI",
+      "passed": true,
+      "details": {
+        "preset": 8,
+        "pulse_hz": 1.2,
+        "gate_edges": 3,
+        "high_fraction": 0.23674242424242425,
+        "audio_peak": 0.021874556317925453
+      },
+      "origin": "full_r5",
+      "origin_check_number": 28
+    },
+    {
+      "name": "Pulse preset 10 produces repeated native gates and nonzero guarded audio without MIDI",
+      "passed": true,
+      "details": {
+        "preset": 10,
+        "pulse_hz": 2.2,
+        "gate_edges": 6,
+        "high_fraction": 0.2582623106060606,
+        "audio_peak": 0.021680733188986778
+      },
+      "origin": "full_r5",
+      "origin_check_number": 29
+    },
+    {
+      "name": "Pulse preset 16 produces repeated native gates and nonzero guarded audio without MIDI",
+      "passed": true,
+      "details": {
+        "preset": 16,
+        "pulse_hz": 0.8,
+        "gate_edges": 2,
+        "high_fraction": 0.23674242424242425,
+        "audio_peak": 0.008501975797116756
+      },
+      "origin": "full_r5",
+      "origin_check_number": 30
+    },
+    {
+      "name": "Keys MIDI remains a manual note gate and HOLD option",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 31
+    },
+    {
+      "name": "Native saved user sound retains Keys MIDI rather than adopting a factory mode",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 32
+    },
+    {
+      "name": "Native Global Motion exposes all 54 accepted proxies",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 33
+    },
+    {
+      "name": "Native existing factories keep all eight routes off",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 34
+    },
+    {
+      "name": "Native Global Motion query reflects authoritative settings without starting playback",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 35
+    },
+    {
+      "name": "Native panel accepts multiple destinations and separate signed percentage amounts",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 36
+    },
+    {
+      "name": "Native DSP modulation leaves saved base knobs unchanged",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 37
+    },
+    {
+      "name": "Native shared LFO waveform 0 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 0,
+        "max_error": 1.8219148187337275e-07,
+        "max_step": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 38
+    },
+    {
+      "name": "Native shared LFO waveform 1 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 1,
+        "max_error": 1.1920928955078125e-07,
+        "max_step": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 39
+    },
+    {
+      "name": "Native shared LFO waveform 2 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 2,
+        "max_error": 5.960464477539063e-08,
+        "max_step": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 40
+    },
+    {
+      "name": "Native shared LFO waveform 3 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 3,
+        "max_error": 5.960464477539063e-08,
+        "max_step": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 41
+    },
+    {
+      "name": "Native shared LFO waveform 4 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 4,
+        "max_error": 0,
+        "max_step": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 42
+    },
+    {
+      "name": "Native shared LFO waveform 5 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 5,
+        "max_error": 0,
+        "max_step": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 43
+    },
+    {
+      "name": "Native shared LFO waveform 6 follows its recorded DSP phase",
+      "passed": true,
+      "details": {
+        "waveform": 6,
+        "max_error": 0,
+        "max_step": 1.3232231140136719e-05
+      },
+      "origin": "full_r5",
+      "origin_check_number": 44
+    },
+    {
+      "name": "Native tempo sync runs quarter-note cycles at 120 BPM",
+      "passed": true,
+      "details": {
+        "measured_hz": 1.9999999924477898
+      },
+      "origin": "full_r5",
+      "origin_check_number": 45
+    },
+    {
+      "name": "Native meters reflect actual shared DSP phase and output",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 46
+    },
+    {
+      "name": "Native engine 0 produces guarded audio with simultaneous shared LFO routes",
+      "passed": true,
+      "details": {
+        "engine": 0,
+        "peak": 0.030439678579568863
+      },
+      "origin": "full_r5",
+      "origin_check_number": 47
+    },
+    {
+      "name": "Native engine 1 produces guarded audio with simultaneous shared LFO routes",
+      "passed": true,
+      "details": {
+        "engine": 1,
+        "peak": 0.030285703018307686
+      },
+      "origin": "full_r5",
+      "origin_check_number": 48
+    },
+    {
+      "name": "Native engine 2 produces guarded audio with simultaneous shared LFO routes",
+      "passed": true,
+      "details": {
+        "engine": 2,
+        "peak": 0.039944976568222046
+      },
+      "origin": "full_r5",
+      "origin_check_number": 49
+    },
+    {
+      "name": "Native v5 Save Load preserves the full route matrix and separate amounts",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 50
+    },
+    {
+      "name": "Native v3 user sound imports with its saved Keys mode and all new routes disabled",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 51
+    },
+    {
+      "name": "Native starter bank exposes eight distinct editable frames on both sides",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 52
+    },
+    {
+      "name": "Native thumbnail selection preserves unfinished edits and audible base position",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 53
+    },
+    {
+      "name": "New factory 19 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "19  Drone \u2014 Full-bank slow sweep",
+        "mode": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 54
+    },
+    {
+      "name": "New factory 19 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "19  Drone \u2014 Full-bank slow sweep",
+        "mode": 0,
+        "peak": 0.032582078129053116,
+        "rms": 0.018385082563575718
+      },
+      "origin": "full_r5",
+      "origin_check_number": 55
+    },
+    {
+      "name": "New factory 20 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "20  Drone \u2014 Harmonic tides",
+        "mode": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 56
+    },
+    {
+      "name": "New factory 20 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "20  Drone \u2014 Harmonic tides",
+        "mode": 0,
+        "peak": 0.011788396164774895,
+        "rms": 0.005570328288784571
+      },
+      "origin": "full_r5",
+      "origin_check_number": 57
+    },
+    {
+      "name": "New factory 21 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "21  Drone \u2014 Stereo breathing",
+        "mode": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 58
+    },
+    {
+      "name": "New factory 21 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "21  Drone \u2014 Stereo breathing",
+        "mode": 0,
+        "peak": 0.029211580753326416,
+        "rms": 0.015225363655066585
+      },
+      "origin": "full_r5",
+      "origin_check_number": 59
+    },
+    {
+      "name": "New factory 22 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "22  Drone \u2014 Orbit drift",
+        "mode": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 60
+    },
+    {
+      "name": "New factory 22 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "22  Drone \u2014 Orbit drift",
+        "mode": 0,
+        "peak": 0.02891377918422222,
+        "rms": 0.011003680004129279
+      },
+      "origin": "full_r5",
+      "origin_check_number": 61
+    },
+    {
+      "name": "New factory 23 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "23  Drone \u2014 Soft grain cloud",
+        "mode": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 62
+    },
+    {
+      "name": "New factory 23 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "23  Drone \u2014 Soft grain cloud",
+        "mode": 0,
+        "peak": 0.012482001446187496,
+        "rms": 0.004925533998902061
+      },
+      "origin": "full_r5",
+      "origin_check_number": 63
+    },
+    {
+      "name": "New factory 24 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "24  Drone \u2014 Spectral shimmer",
+        "mode": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 64
+    },
+    {
+      "name": "New factory 24 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "24  Drone \u2014 Spectral shimmer",
+        "mode": 0,
+        "peak": 0.015139100141823292,
+        "rms": 0.0061894545295440185
+      },
+      "origin": "full_r5",
+      "origin_check_number": 65
+    },
+    {
+      "name": "New factory 25 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "25  Pulse \u2014 Wavetable pluck",
+        "mode": 2
+      },
+      "origin": "full_r5",
+      "origin_check_number": 66
+    },
+    {
+      "name": "New factory 25 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "25  Pulse \u2014 Wavetable pluck",
+        "mode": 2,
+        "peak": 0.030002612620592117,
+        "rms": 0.005064519683130874
+      },
+      "origin": "full_r5",
+      "origin_check_number": 67
+    },
+    {
+      "name": "New factory 26 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "26  Pulse \u2014 Metallic envelope",
+        "mode": 2
+      },
+      "origin": "full_r5",
+      "origin_check_number": 68
+    },
+    {
+      "name": "New factory 26 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "26  Pulse \u2014 Metallic envelope",
+        "mode": 2,
+        "peak": 0.02417151629924774,
+        "rms": 0.006506840415550857
+      },
+      "origin": "full_r5",
+      "origin_check_number": 69
+    },
+    {
+      "name": "New factory 27 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "27  Pulse \u2014 Bouncing scanned string",
+        "mode": 2
+      },
+      "origin": "full_r5",
+      "origin_check_number": 70
+    },
+    {
+      "name": "New factory 27 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "27  Pulse \u2014 Bouncing scanned string",
+        "mode": 2,
+        "peak": 0.010251123458147049,
+        "rms": 0.0010574425444579095
+      },
+      "origin": "full_r5",
+      "origin_check_number": 71
+    },
+    {
+      "name": "New factory 28 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "28  Pulse \u2014 Grain pitch drop",
+        "mode": 2
+      },
+      "origin": "full_r5",
+      "origin_check_number": 72
+    },
+    {
+      "name": "New factory 28 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "28  Pulse \u2014 Grain pitch drop",
+        "mode": 2,
+        "peak": 0.01111105177551508,
+        "rms": 0.002034804304081114
+      },
+      "origin": "full_r5",
+      "origin_check_number": 73
+    },
+    {
+      "name": "New factory 29 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "29  Pulse \u2014 Resonant window",
+        "mode": 2
+      },
+      "origin": "full_r5",
+      "origin_check_number": 74
+    },
+    {
+      "name": "New factory 29 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "29  Pulse \u2014 Resonant window",
+        "mode": 2,
+        "peak": 0.031542323529720306,
+        "rms": 0.0045179776282548165
+      },
+      "origin": "full_r5",
+      "origin_check_number": 75
+    },
+    {
+      "name": "New factory 30 recalls its intended mode with transport stopped",
+      "passed": true,
+      "details": {
+        "name": "30  Drone \u2014 Quiet interval ensemble",
+        "mode": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 76
+    },
+    {
+      "name": "New factory 30 produces finite guarded native audio",
+      "passed": true,
+      "details": {
+        "name": "30  Drone \u2014 Quiet interval ensemble",
+        "mode": 0,
+        "peak": 0.02142726257443428,
+        "rms": 0.006213441099157894
+      },
+      "origin": "full_r5",
+      "origin_check_number": 77
+    },
+    {
+      "name": "Native two assignable ADSRs reach independent sustained levels on actual source outputs",
+      "passed": true,
+      "details": {
+        "envelope1": 0.25,
+        "envelope2": 0.6000000238418579
+      },
+      "origin": "full_r5",
+      "origin_check_number": 78
+    },
+    {
+      "name": "Native range indicators use accepted base and actual envelope snapshots without writing the knob",
+      "passed": true,
+      "details": {
+        "range_low": 0.30000000000000004,
+        "range_high": 0.9,
+        "current": 0.465,
+        "base": 0.4
+      },
+      "origin": "full_r5",
+      "origin_check_number": 79
+    },
+    {
+      "name": "Native route and global bypass change guarded audio while retaining stored assignments and amounts",
+      "passed": true,
+      "details": {
+        "both_rms": 0.007757309930549757,
+        "row_bypassed_rms": 0.005670897365290129,
+        "all_bypassed_rms": 0.006672939646520338
+      },
+      "origin": "full_r5",
+      "origin_check_number": 80
+    },
+    {
+      "name": "Native assignable envelopes release to zero after the key gate falls",
+      "passed": true,
+      "details": {
+        "envelope1": 0,
+        "envelope2": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 81
+    },
+    {
+      "name": "Native frame preview hears the selected unfinished draft while the saved table position scans elsewhere",
+      "passed": true,
+      "details": {
+        "preview_frame": 0,
+        "saved_position": 1,
+        "mip_sample_error": 2.9795629741258267e-08,
+        "audio_peak": 0.04184350371360779,
+        "stereo_error": 0
+      },
+      "origin": "full_r5",
+      "origin_check_number": 82
+    },
+    {
+      "name": "Native completed preview restores stopped transport and preserves all applied sound and unfinished edits",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 83
+    },
+    {
+      "name": "Native completed frame preview restores previously playing transport",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 84
+    },
+    {
+      "name": "Native Stop during frame preview preparation prevents delayed autoplay and resume",
+      "passed": true,
+      "details": null,
+      "origin": "full_r5",
+      "origin_check_number": 85
+    },
+    {
+      "name": "Native manual workspace save commits complete sound, audio references, selection and unfinished drafts",
+      "passed": true,
+      "details": {
+        "path": "/private/tmp/dualosc080native/recovery-r5/session-mx0gnpnf-4b4n/autosave-b.json",
+        "token": "mx0gnpne-2lbx73-5"
+      },
+      "origin": "full_r5",
+      "origin_check_number": 86
+    },
+    {
+      "name": "Native fresh-session filesystem discovery finds the completed previous workspace",
+      "passed": true,
+      "details": {
+        "previous": "/private/tmp/dualosc080native/recovery-r5/session-mx0gnpnf-4b4n/autosave-b.json",
+        "current_session": "/private/tmp/dualosc080native/recovery-r5/session-native080-reopen-mx0grwja"
+      },
+      "origin": "full_r5",
+      "origin_check_number": 87
+    },
+    {
+      "name": "Native recovery preserves the newer workspace in a separate completed checkpoint",
+      "passed": true,
+      "details": {
+        "preserved_path": "/private/tmp/dualosc080native/recovery-r5/session-native080-reopen-mx0grwja/autosave-a.json"
+      },
+      "origin": "full_r5",
+      "origin_check_number": 88
+    },
+    {
+      "name": "Native workspace recovery restores sound, exact draft values and selection with playback stopped",
+      "passed": true,
+      "details": {
+        "recovered_path": "/private/tmp/dualosc080native/recovery-r5/session-mx0gnpnf-4b4n/autosave-b.json",
+        "playing": 0,
+        "transport_stopped": true,
+        "numeric_parameters_match": true,
+        "selection_matches": true,
+        "numeric_differences": [],
+        "draft_values_and_keys_match": true,
+        "current_only_partial_removed": true,
+        "expected_draft_values": {
+          "waves": {
+            "0:0": [
+              0.2274475750307258,
+              0.2441061058605454,
+              0.2580832998524233,
+              0.269413701887702,
+              0.2781820693465423,
+              0.28452074230417873,
+              0.28860600268339026,
+              0.29065350304619747,
+              0.2909128657970712,
+              0.2896615714734203,
+              0.2871982701293794,
+              0.2838356622442365,
+              0.2798931048384088,
+              0.27568910435757343,
+              0.27153386026234383,
+              0.2677220220854587,
+              0.2645258180164674,
+              0.26218870494732816,
+              0.2609196785372942,
+              0.2608883674784047,
+              0.26222101907524775,
+              0.2649974638641143,
+              0.26924912570714044,
+              0.27495812106762607,
+              0.2820574674956878,
+              0.2904323972415174,
+              0.29992274788897505,
+              0.31032637848535266,
+              0.3214035373410425,
+              0.3328820869685716,
+              0.3444634729724388,
+              0.3558293074935609,
+              0.36664842440599965,
+              0.3765842531494353,
+              0.38530235108211397,
+              0.3924779307074535,
+              0.39780321813983965,
+              0.4009944827313611,
+              0.40179858480455033,
+              0.3999988987748314,
+              0.3954204823767418,
+              0.38793437893958177,
+              0.37746095833980253,
+              0.3639722229849815,
+              0.3474930275091435,
+              0.32810118429841695,
+              0.30592645101233584,
+              0.2811484203991681,
+              0.2539933564012239,
+              0.2247300432953397,
+              0.19366473592235262,
+              0.1611353184662277,
+              0.12750479632861372,
+              0.09315426003825439,
+              0.05847547152538424,
+              0.023863231232525615,
+              -0.01029231075119095,
+              -0.04361323515694595,
+              -0.0757411635942847,
+              -0.10634414205734256,
+              -0.13512295097839713,
+              -0.16181670734489564,
+              -0.18620763971919285,
+              -0.20812493489771636,
+              -0.2274475750307257,
+              -0.24410610586054532,
+              -0.2580832998524233,
+              -0.2694137018877019,
+              -0.2781820693465424,
+              -0.2845207423041788,
+              -0.2886060026833902,
+              -0.2906535030461975,
+              -0.2909128657970712,
+              -0.28966157147342014,
+              -0.28719827012937926,
+              -0.28383566224423656,
+              -0.2798931048384087,
+              -0.2756891043575733,
+              -0.2715338602623439,
+              -0.26772202208545876,
+              -0.2645258180164674,
+              -0.262188704947328,
+              -0.2609196785372941,
+              -0.26088836747840477,
+              -0.26222101907524775,
+              -0.2649974638641143,
+              -0.26924912570714044,
+              -0.27495812106762596,
+              -0.2820574674956878,
+              -0.2904323972415174,
+              -0.29992274788897505,
+              -0.3103263784853527,
+              -0.3214035373410424,
+              -0.3328820869685716,
+              -0.3444634729724387,
+              -0.35582930749356106,
+              -0.36664842440599965,
+              -0.3765842531494352,
+              -0.38530235108211425,
+              -0.39247793070745357,
+              -0.39780321813983965,
+              -0.40099448273136107,
+              -0.4017985848045505,
+              -0.3999988987748316,
+              -0.3954204823767419,
+              -0.3879343789395818,
+              -0.37746095833980264,
+              -0.36397222298498166,
+              -0.3474930275091437,
+              -0.3281011842984172,
+              -0.305926451012336,
+              -0.2811484203991683,
+              -0.253993356401224,
+              -0.22473004329534005,
+              -0.193664735922353,
+              -0.16113531846622767,
+              -0.12750479632861406,
+              -0.09315426003825462,
+              -0.05847547152538429,
+              -0.02386323123252604,
+              0.010292310751190534,
+              0.04361323515694603,
+              0.07574116359428444,
+              0.10634414205734234,
+              0.1351229509783968,
+              0.16181670734489523,
+              0.18620763971919285,
+              0.20812493489771614
+            ]
+          },
+          "partials": {}
+        },
+        "actual_draft_values": {
+          "waves": {
+            "0:0": [
+              0.2274475750307258,
+              0.2441061058605454,
+              0.2580832998524233,
+              0.269413701887702,
+              0.2781820693465423,
+              0.28452074230417873,
+              0.28860600268339026,
+              0.29065350304619747,
+              0.2909128657970712,
+              0.2896615714734203,
+              0.2871982701293794,
+              0.2838356622442365,
+              0.2798931048384088,
+              0.27568910435757343,
+              0.27153386026234383,
+              0.2677220220854587,
+              0.2645258180164674,
+              0.26218870494732816,
+              0.2609196785372942,
+              0.2608883674784047,
+              0.26222101907524775,
+              0.2649974638641143,
+              0.26924912570714044,
+              0.27495812106762607,
+              0.2820574674956878,
+              0.2904323972415174,
+              0.29992274788897505,
+              0.31032637848535266,
+              0.3214035373410425,
+              0.3328820869685716,
+              0.3444634729724388,
+              0.3558293074935609,
+              0.36664842440599965,
+              0.3765842531494353,
+              0.38530235108211397,
+              0.3924779307074535,
+              0.39780321813983965,
+              0.4009944827313611,
+              0.40179858480455033,
+              0.3999988987748314,
+              0.3954204823767418,
+              0.38793437893958177,
+              0.37746095833980253,
+              0.3639722229849815,
+              0.3474930275091435,
+              0.32810118429841695,
+              0.30592645101233584,
+              0.2811484203991681,
+              0.2539933564012239,
+              0.2247300432953397,
+              0.19366473592235262,
+              0.1611353184662277,
+              0.12750479632861372,
+              0.09315426003825439,
+              0.05847547152538424,
+              0.023863231232525615,
+              -0.01029231075119095,
+              -0.04361323515694595,
+              -0.0757411635942847,
+              -0.10634414205734256,
+              -0.13512295097839713,
+              -0.16181670734489564,
+              -0.18620763971919285,
+              -0.20812493489771636,
+              -0.2274475750307257,
+              -0.24410610586054532,
+              -0.2580832998524233,
+              -0.2694137018877019,
+              -0.2781820693465424,
+              -0.2845207423041788,
+              -0.2886060026833902,
+              -0.2906535030461975,
+              -0.2909128657970712,
+              -0.28966157147342014,
+              -0.28719827012937926,
+              -0.28383566224423656,
+              -0.2798931048384087,
+              -0.2756891043575733,
+              -0.2715338602623439,
+              -0.26772202208545876,
+              -0.2645258180164674,
+              -0.262188704947328,
+              -0.2609196785372941,
+              -0.26088836747840477,
+              -0.26222101907524775,
+              -0.2649974638641143,
+              -0.26924912570714044,
+              -0.27495812106762596,
+              -0.2820574674956878,
+              -0.2904323972415174,
+              -0.29992274788897505,
+              -0.3103263784853527,
+              -0.3214035373410424,
+              -0.3328820869685716,
+              -0.3444634729724387,
+              -0.35582930749356106,
+              -0.36664842440599965,
+              -0.3765842531494352,
+              -0.38530235108211425,
+              -0.39247793070745357,
+              -0.39780321813983965,
+              -0.40099448273136107,
+              -0.4017985848045505,
+              -0.3999988987748316,
+              -0.3954204823767419,
+              -0.3879343789395818,
+              -0.37746095833980264,
+              -0.36397222298498166,
+              -0.3474930275091437,
+              -0.3281011842984172,
+              -0.305926451012336,
+              -0.2811484203991683,
+              -0.253993356401224,
+              -0.22473004329534005,
+              -0.193664735922353,
+              -0.16113531846622767,
+              -0.12750479632861406,
+              -0.09315426003825462,
+              -0.05847547152538429,
+              -0.02386323123252604,
+              0.010292310751190534,
+              0.04361323515694603,
+              0.07574116359428444,
+              0.10634414205734234,
+              0.1351229509783968,
+              0.16181670734489523,
+              0.18620763971919285,
+              0.20812493489771614
+            ]
+          },
+          "partials": {}
+        },
+        "expected_selection": {
+          "side": 0,
+          "frame": 0,
+          "partial": 0,
+          "editorPage": 2,
+          "editorKind": "waves",
+          "parentPage": 3
+        },
+        "actual_selection": {
+          "side": 0,
+          "frame": 0,
+          "partial": 0,
+          "editorPage": 2,
+          "editorKind": "waves",
+          "parentPage": 3
+        }
+      },
+      "origin": "full_r5",
+      "origin_check_number": 89
+    },
+    {
+      "name": "Core Keys / HOLD off starts with its saved engine, Keys mode, no held note and stopped transport",
+      "passed": true,
+      "details": {
+        "engine": 0,
+        "mode": 1,
+        "hold": false,
+        "held_notes": 0
+      },
+      "origin": "keys_preview_r5",
+      "origin_check_number": 1
+    },
+    {
+      "name": "Core Keys / HOLD off previews centered nonzero guarded stereo while saved engine and mode remain unchanged",
+      "passed": true,
+      "details": {
+        "audio": {
+          "peak": 0.04184350371360779,
+          "rms": 0.02945956827230539,
+          "stereo_error": 0,
+          "finite": true
+        },
+        "during": {
+          "engine": 0,
+          "mode": 1,
+          "hold": false,
+          "preview_active": true
+        },
+        "changed_parameters": []
+      },
+      "origin": "keys_preview_r5",
+      "origin_check_number": 2
+    },
+    {
+      "name": "Core Keys / HOLD off preview leaves applied material and unfinished drafts untouched",
+      "passed": true,
+      "details": null,
+      "origin": "keys_preview_r5",
+      "origin_check_number": 3
+    },
+    {
+      "name": "Core Keys / HOLD off Stop wins over the delayed preview completion and preserves all base parameters",
+      "passed": true,
+      "details": {
+        "playing": 0,
+        "active": false,
+        "preparing": false,
+        "changed_parameters": []
+      },
+      "origin": "keys_preview_r5",
+      "origin_check_number": 4
+    },
+    {
+      "name": "Core Keys / HOLD off remains silent after Stop",
+      "passed": true,
+      "details": {
+        "audio": {
+          "peak": 0,
+          "rms": 0,
+          "stereo_error": 0,
+          "finite": true
+        }
+      },
+      "origin": "keys_preview_r5",
+      "origin_check_number": 5
+    },
+    {
+      "name": "Expanded Keys / HOLD off starts with its saved engine, Keys mode, no held note and stopped transport",
+      "passed": true,
+      "details": {
+        "engine": 2,
+        "mode": 1,
+        "hold": false,
+        "held_notes": 0
+      },
+      "origin": "keys_preview_r5",
+      "origin_check_number": 6
+    },
+    {
+      "name": "Expanded Keys / HOLD off previews centered nonzero guarded stereo while saved engine and mode remain unchanged",
+      "passed": true,
+      "details": {
+        "audio": {
+          "peak": 0.04184350371360779,
+          "rms": 0.02946685561322367,
+          "stereo_error": 0,
+          "finite": true
+        },
+        "during": {
+          "engine": 2,
+          "mode": 1,
+          "hold": false,
+          "preview_active": true
+        },
+        "changed_parameters": []
+      },
+      "origin": "keys_preview_r5",
+      "origin_check_number": 7
+    },
+    {
+      "name": "Expanded Keys / HOLD off preview leaves applied material and unfinished drafts untouched",
+      "passed": true,
+      "details": null,
+      "origin": "keys_preview_r5",
+      "origin_check_number": 8
+    },
+    {
+      "name": "Expanded Keys / HOLD off Stop wins over the delayed preview completion and preserves all base parameters",
+      "passed": true,
+      "details": {
+        "playing": 0,
+        "active": false,
+        "preparing": false,
+        "changed_parameters": []
+      },
+      "origin": "keys_preview_r5",
+      "origin_check_number": 9
+    },
+    {
+      "name": "Expanded Keys / HOLD off remains silent after Stop",
+      "passed": true,
+      "details": {
+        "audio": {
+          "peak": 0,
+          "rms": 0,
+          "stereo_error": 0,
+          "finite": true
+        }
+      },
+      "origin": "keys_preview_r5",
+      "origin_check_number": 10
+    }
+  ],
+  "automatic_checks_passed": 99,
+  "started_at": 1795873417480,
+  "finished_at": 1795873730676,
+  "instance_prefix": "uxcheck080r5",
+  "isolated": true,
+  "native_ui_rendered": true,
+  "speakers_muted": true,
+  "native_output_audio_captured": true,
+  "scope": "99 automated native Max checks: 89 in the full isolated R5 host and 10 additional Keys/HOLD-off preview checks on that same current fixture. Coverage includes material drafts/history/transport, portable saves and fresh source decoding, all 30 factory modes and guarded audio, seven LFO waveforms, synchronized rates, simultaneous routes across the three engines, assignable ADSRs and bypass, exact selected-draft preview with prior-state restoration/cancellation, and explicit workspace recovery with preserved current work, exact draft keys/values and stopped playback. Added preview checks cover Core and Expanded Keys mode without held notes or HOLD. Two speaker routes are multiplied by zero; eight real DSP signals are captured. This is signal/control verification, not perceptual listening, all destination/model combinations, full application crash/relaunch, sustained real-time CPU or hardware testing.",
+  "instance_isolation_scope": "Private uxcheck080r5 namespace, fresh aliased runtime filenames and isolated recovery-r5 directory. The fixture is a transformed copy of the production host; no multi-instance production claim.",
+  "fixture_transformations": [
+    "Runtime source filenames and internal references are replaced with private Native_080_r5 aliases; JS autowatch is disabled. Transformed JS/CJS/GenExpr bytes were checked against the declared source transform before binding.",
+    "Patch dependency caches are cleared, gen~/abstraction references use aliases, and the main #0 namespace is replaced with uxcheck080r5.",
+    "The two DAC signal routes receive test-only zero multipliers. Private records capture guarded L/R, LFO1/LFO2, their phases, and Envelope1/Envelope2; extra gate/mono captures and scheduler test controls are added.",
+    "The workspace service receives an explicit temporary recovery root. The additional preview helper controls and samples the existing R5 host; it does not create a separate synthesis engine."
+  ],
+  "initial_and_final_global_dsp_state": "The additional native helper restored preset19, stopped playback and global DSP off. Visual capture and final window cleanup are recorded separately.",
+  "record_channels": [
+    "guarded_L",
+    "guarded_R",
+    "LFO1",
+    "LFO2",
+    "phase1",
+    "phase2",
+    "Envelope1",
+    "Envelope2"
+  ],
+  "source_sha256": {
+    "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+    "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+    "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+    "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+    "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+    "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+    "Expanded_Performance.maxpat": "fd74f5c43676edb9c9fc81a666793be1d3712843fbae961860249165f86b550a",
+    "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+    "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
+    "frame_audition.js": "da8e3fbbf15eb96d994e50d72d11ccd302a1cfb50c944ea7f4f808449a2c4bcb",
+    "performance_ui.js": "71312580b2faea23b652d3759a53c3e970259f2ce9da0159751ee9b267ec2b1c",
+    "global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",
+    "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
+    "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+    "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+    "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+    "workspace_recovery.js": "6d31c2fdb7ad8fe77436ba35cb66fd97a88fcb2222ba20c6497f97098bafcb79",
+    "global_motion_ui.js": "fcfc000ed5f7058c9c64636c8bd6e06c9a09338d833805fa13f2f8865074418f",
+    "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
+    "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+    "oscillator_presets.js": "be5c6b83c886d23369d1ef9936a1756bb51bcdec5ddc994156336e93c7dd8e3b",
+    "global_motion_badge.js": "dde0533db79df9f755cdce732b14020873d31cda5a6003d2b2c41cf5bf7d6369",
+    "global_motion_indicators.js": "8ccc204a01a36fcdf1cab9414d31852b4d2fbc8910d836c690c029e0243a2965",
+    "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+    "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
+    "expanded_ui.js": "ee15dc1491956c5f90a483274b8936adee657192e207a90a77cf8d4fd62d1f3f",
+    "complex_voice.maxpat": "c3da6cd4e75abe4cdd09bdc174df4af3da4f3afe62126a7f4c3bc2fae6bd4d17",
+    "global_motion_range.js": "803c38ffbac514a3114d8c93608dd20c16ce596babbec09900d5bc2605184733",
+    "Complex_Dual_Oscillator.maxpat": "a155ec2397fe6d5f356b2f480548bf6cecd77625955175d1c67456e58187c9fb",
+    "expanded_core_v061.genexpr": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
+    "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+    "coupled_core.genexpr": "317062ce58d891dd69a1cf1be7e8f537781ba21b6fca10b6351d4ea0850981e8",
+    "Expanded_Oscillators_v061.maxpat": "7ec9a8024c679a863bcc04e59fa44976e9ddbb97c81f515ca0912332e8f6d351",
+    "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+    "coupled_core.gendsp": "708dfd2e89f92b2c77a20af4df761dcd89a99593b1fe4b001e7708ec2e485382",
+    "expanded_core_v061.gendsp": "bd4e7b013a585abe1ee27979f93044b9f71dd18213355f49d685b8886b0a265b",
+    "Global_Motion.maxpat": "1a9f27269f1787452fac777ebb2366309b964c5cee11a6fc792a51c56aeaa7e1"
+  },
+  "fixture_aliases": {
+    "oscillator_materials_v061.js": "Native_080_r5_oscillator_materials_v061.js",
+    "save_bundle_store.cjs": "Native_080_r5_save_bundle_store.cjs",
+    "monitor_core.genexpr": "Native_080_r5_monitor_core.genexpr",
+    "recording_counter.genexpr": "Native_080_r5_recording_counter.genexpr",
+    "monitor_strip.js": "Native_080_r5_monitor_strip.js",
+    "recording_counter.gendsp": "Native_080_r5_recording_counter.gendsp",
+    "flux_settings.js": "Native_080_r5_flux_settings.js",
+    "Expanded_Performance.maxpat": "Native_080_r5_Performance.maxpat",
+    "legacy_trigger.gendsp": "Native_080_r5_legacy_trigger.gendsp",
+    "Monitor.maxpat": "Native_080_r5_Monitor.maxpat",
+    "frame_audition.js": "Native_080_r5_frame_audition.js",
+    "performance_ui.js": "Native_080_r5_performance_ui.js",
+    "global_lfo.genexpr": "Native_080_r5_global_lfo.genexpr",
+    "save_bundle_node.js": "Native_080_r5_save_bundle_node.js",
+    "flux_input.gendsp": "Native_080_r5_flux_input.gendsp",
+    "legacy_trigger.genexpr": "Native_080_r5_legacy_trigger.genexpr",
+    "monitor.js": "Native_080_r5_monitor.js",
+    "workspace_recovery.js": "Native_080_r5_workspace_recovery.js",
+    "global_motion_ui.js": "Native_080_r5_global_motion_ui.js",
+    "monitor_core.gendsp": "Native_080_r5_monitor_core.gendsp",
+    "Monitor_Strip.maxpat": "Native_080_r5_Monitor_Strip.maxpat",
+    "oscillator_presets.js": "Native_080_r5_oscillator_presets.js",
+    "global_motion_badge.js": "Native_080_r5_global_motion_badge.js",
+    "global_motion_indicators.js": "Native_080_r5_global_motion_indicators.js",
+    "flux_input.genexpr": "Native_080_r5_flux_input.genexpr",
+    "global_lfo.gendsp": "Native_080_r5_global_lfo.gendsp",
+    "expanded_ui.js": "Native_080_r5_expanded_ui.js",
+    "complex_voice.maxpat": "Native_080_r5_voice.maxpat",
+    "global_motion_range.js": "Native_080_r5_global_motion_range.js",
+    "Complex_Dual_Oscillator.maxpat": "Native_080_r5_Review.maxpat",
+    "expanded_core_v061.genexpr": "Native_080_r5_expanded_core_v061.genexpr",
+    "wave_bank_thumbnails.js": "Native_080_r5_wave_bank_thumbnails.js",
+    "global_motion_meter.js": "Native_080_r5_global_motion_meter.js",
+    "FLUX_ES8.maxpat": "Native_080_r5_FLUX_ES8.maxpat",
+    "coupled_core.genexpr": "Native_080_r5_coupled_core.genexpr",
+    "Expanded_Oscillators_v061.maxpat": "Native_080_r5_Editor.maxpat",
+    "workspace_paths.cjs": "Native_080_r5_workspace_paths.cjs",
+    "coupled_core.gendsp": "Native_080_r5_coupled_core.gendsp",
+    "expanded_core_v061.gendsp": "Native_080_r5_expanded_core_v061.gendsp",
+    "Global_Motion.maxpat": "Native_080_r5_Global_Motion.maxpat"
+  },
+  "fixture_runtime_sha256": {
+    "Native_080_r5_oscillator_materials_v061.js": "42ac44b8f7dab78f180ad1696fe5ff31a73af8b1f7f757956e45cb689295589a",
+    "Native_080_r5_save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+    "Native_080_r5_monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+    "Native_080_r5_recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+    "Native_080_r5_monitor_strip.js": "9f9f9831eeb38d5af965f38e748ff13159cdf09f2e9f938650a89f31fc33577f",
+    "Native_080_r5_recording_counter.gendsp": "3eb80213545946b89ea535b0a392fd710a73f32b67a3695ffeb64b117935a6b5",
+    "Native_080_r5_flux_settings.js": "bf271a85d035a2491c072de76fc93e0f8411d6f74cb828f313dd8b5ac60b7f19",
+    "Native_080_r5_Performance.maxpat": "73b59ee081fd2b1e806ce1dfe2074b5afe89c95422d297650c36251f17597389",
+    "Native_080_r5_legacy_trigger.gendsp": "0421b44abe6ae3fb28391cbf8188be6c5af4a657a4be02b50c4f95b7a23cc776",
+    "Native_080_r5_Monitor.maxpat": "8f8850356f500d844be5543d9d79f3cee4bcf2ced5269080ea0acbf8c8a32f80",
+    "Native_080_r5_frame_audition.js": "f836def9b29b7797ee9e172c4b708a0b0543150674451cedebf481c28e374db1",
+    "Native_080_r5_performance_ui.js": "d87055c6d9d2c52a70da38e934e36fbd2cf72ba23b460ee0a53a829f27764ec5",
+    "Native_080_r5_global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",
+    "Native_080_r5_save_bundle_node.js": "e48a142ac79e46f5637ae2aa4fe4de50ab8ce96b6700014901808a53942bede7",
+    "Native_080_r5_flux_input.gendsp": "c6591e308f44f2293ddbaf071d7c480f1f073638867da37a21e3fffb592e9bcb",
+    "Native_080_r5_legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+    "Native_080_r5_monitor.js": "dacc005eadb88d32f73910624cfef82b2948480943279733e090993dc28fca41",
+    "Native_080_r5_workspace_recovery.js": "2a12dcd0ea865f27aeb945c58df1ed0bd19afc82b354419f0ded3d882e9788f5",
+    "Native_080_r5_global_motion_ui.js": "8b08ad49b8169ac47b5e863208122705133b98ae4930c50f840d6ec946d280ef",
+    "Native_080_r5_monitor_core.gendsp": "f8ef17f6bc11f59fffd1b01cf0d0a2d9af10e17cd9dde253da4712e4c1e62657",
+    "Native_080_r5_Monitor_Strip.maxpat": "ba54f195cbcc35f2033d2c23998dfc531785e294d5e7f227006f735e701ee27d",
+    "Native_080_r5_oscillator_presets.js": "a3764713a81263e28de42e2e72baf95f63cada81bf4c3f01bedb5d21164e074c",
+    "Native_080_r5_global_motion_badge.js": "277b138a8102863e5403a156450f34825a50e09d0b5cb409d11272bf5940cc48",
+    "Native_080_r5_global_motion_indicators.js": "a7c193d5957b997228e64a848c7b16cb364507e7a329518efdb14ca179cf823b",
+    "Native_080_r5_flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+    "Native_080_r5_global_lfo.gendsp": "75f231fcd7ee8ed36a873a70f66fe7c88b2bbf84c442529eaf76828d4cb0483d",
+    "Native_080_r5_expanded_ui.js": "0c6ea632624defaf0095f522a002d0341c95dfadc5fa69182de93626d93571ec",
+    "Native_080_r5_voice.maxpat": "fb2e61a5f1f8c124e3a310d01880300963bd6284be3e644196b3c9f31e90d7c3",
+    "Native_080_r5_global_motion_range.js": "450bb689ac8f597ae355c7f26e6bfb3a22c41644919acfb99df2c0830cdd00f4",
+    "Native_080_r5_Review.maxpat": "f43cba90338ed10ee93d6a3b4ba09911545caa0f2a7178ef541bf91db9f6004e",
+    "Native_080_r5_expanded_core_v061.genexpr": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6",
+    "Native_080_r5_wave_bank_thumbnails.js": "167ef5c23f0072c99ed44e667be0e88e022beed604e53dc88ce8432f2f674739",
+    "Native_080_r5_global_motion_meter.js": "ea7dde5bbb18594f63b6958d3c7b4754e96802e43fba0f951d2c3f377a3ee25b",
+    "Native_080_r5_FLUX_ES8.maxpat": "f01ab1f8361caa7d48c17fc5f81c869d0f97d92fb1b3bda9fdf7352112779bd3",
+    "Native_080_r5_coupled_core.genexpr": "317062ce58d891dd69a1cf1be7e8f537781ba21b6fca10b6351d4ea0850981e8",
+    "Native_080_r5_Editor.maxpat": "197a8b28e196650e35df38f5fd6cd9b5427eddbaea0c411a44e97e52598b67ee",
+    "Native_080_r5_workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+    "Native_080_r5_coupled_core.gendsp": "a1ed163f7c0c1aa14f63b596e99cda6d51806b8ca6cbaac8e38996e0afd7440a",
+    "Native_080_r5_expanded_core_v061.gendsp": "809dc4d14834258ff166e8741a5f1461cb623d73030e5678b42abe35bbd53c08",
+    "Native_080_r5_Global_Motion.maxpat": "a2ef39025644ff3096a483bb8595e5eeb08a2c3e1033812a4ac4f1af22075ce7",
+    "Native_080_r5_suite.js": "171d95e95534d97fe903a3e51f15804fcbcec7908dabb51eff3aac1a7c26ebdc",
+    "native_080_r5_keys_preview_check.js": "ab7d270a2643ddfc1e322ce3b2e8a3033d26c504dfa7cf66620a32c7d9343fc2",
+    "Native_080_r5_Keys_Preview_Check.maxpat": "c5fc8dc6e36250e68c8929be75f789cf401023b74dcbad2f5242530f146199be",
+    "build_native_fixture.py": "33d61ae7fc4c4ef19d5ae4e2c7dde5bdfd2879d05e80bd813de601ad1b523a86",
+    "fixture_provenance.json": "c57694c3f51ce2c4bcddbc8d2e819ec7e559dafbf49f0429a99dcabb984bc65f",
+    "instrument_spec.json": "81d400c863c6fe9af55c7802a1037e9b7077756b4551e41ab742a735d899703f",
+    "parameter_schema.json": "887c7bf03562fa1becc2c0b07e4fd046ff46317e9624fe78e1b454131ccbfe33",
+    "native_080_factory_spec.json": "015b458b632f8143326ee23b6923304bef48ae2b5be4076c2c6fb6de0188ab74"
+  },
+  "fixture_main_sha256": "f43cba90338ed10ee93d6a3b4ba09911545caa0f2a7178ef541bf91db9f6004e",
+  "fixture_provenance": {
+    "namespace": "uxcheck080r5",
+    "fixture": "/Users/bryanabdul/Documents/Codex/2026-11-27/i-ve-hit-the-limit-of/work/native_080/Native_080_r5_Review.maxpat",
+    "runtime_directory": "/private/tmp/dualosc080native",
+    "recovery_root": "/private/tmp/dualosc080native/recovery-r5",
+    "speaker_routes_muted": 2,
+    "record_channels": [
+      "guarded_L",
+      "guarded_R",
+      "LFO1",
+      "LFO2",
+      "phase1",
+      "phase2",
+      "Envelope1",
+      "Envelope2"
+    ],
+    "aliases": {
+      "oscillator_materials_v061.js": "Native_080_r5_oscillator_materials_v061.js",
+      "save_bundle_store.cjs": "Native_080_r5_save_bundle_store.cjs",
+      "monitor_core.genexpr": "Native_080_r5_monitor_core.genexpr",
+      "recording_counter.genexpr": "Native_080_r5_recording_counter.genexpr",
+      "monitor_strip.js": "Native_080_r5_monitor_strip.js",
+      "recording_counter.gendsp": "Native_080_r5_recording_counter.gendsp",
+      "flux_settings.js": "Native_080_r5_flux_settings.js",
+      "Expanded_Performance.maxpat": "Native_080_r5_Performance.maxpat",
+      "legacy_trigger.gendsp": "Native_080_r5_legacy_trigger.gendsp",
+      "Monitor.maxpat": "Native_080_r5_Monitor.maxpat",
+      "frame_audition.js": "Native_080_r5_frame_audition.js",
+      "performance_ui.js": "Native_080_r5_performance_ui.js",
+      "global_lfo.genexpr": "Native_080_r5_global_lfo.genexpr",
+      "save_bundle_node.js": "Native_080_r5_save_bundle_node.js",
+      "flux_input.gendsp": "Native_080_r5_flux_input.gendsp",
+      "legacy_trigger.genexpr": "Native_080_r5_legacy_trigger.genexpr",
+      "monitor.js": "Native_080_r5_monitor.js",
+      "workspace_recovery.js": "Native_080_r5_workspace_recovery.js",
+      "global_motion_ui.js": "Native_080_r5_global_motion_ui.js",
+      "monitor_core.gendsp": "Native_080_r5_monitor_core.gendsp",
+      "Monitor_Strip.maxpat": "Native_080_r5_Monitor_Strip.maxpat",
+      "oscillator_presets.js": "Native_080_r5_oscillator_presets.js",
+      "global_motion_badge.js": "Native_080_r5_global_motion_badge.js",
+      "global_motion_indicators.js": "Native_080_r5_global_motion_indicators.js",
+      "flux_input.genexpr": "Native_080_r5_flux_input.genexpr",
+      "global_lfo.gendsp": "Native_080_r5_global_lfo.gendsp",
+      "expanded_ui.js": "Native_080_r5_expanded_ui.js",
+      "complex_voice.maxpat": "Native_080_r5_voice.maxpat",
+      "global_motion_range.js": "Native_080_r5_global_motion_range.js",
+      "Complex_Dual_Oscillator.maxpat": "Native_080_r5_Review.maxpat",
+      "expanded_core_v061.genexpr": "Native_080_r5_expanded_core_v061.genexpr",
+      "wave_bank_thumbnails.js": "Native_080_r5_wave_bank_thumbnails.js",
+      "global_motion_meter.js": "Native_080_r5_global_motion_meter.js",
+      "FLUX_ES8.maxpat": "Native_080_r5_FLUX_ES8.maxpat",
+      "coupled_core.genexpr": "Native_080_r5_coupled_core.genexpr",
+      "Expanded_Oscillators_v061.maxpat": "Native_080_r5_Editor.maxpat",
+      "workspace_paths.cjs": "Native_080_r5_workspace_paths.cjs",
+      "coupled_core.gendsp": "Native_080_r5_coupled_core.gendsp",
+      "expanded_core_v061.gendsp": "Native_080_r5_expanded_core_v061.gendsp",
+      "Global_Motion.maxpat": "Native_080_r5_Global_Motion.maxpat"
+    },
+    "runtime_source_sha256": {
+      "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+      "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+      "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+      "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+      "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+      "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+      "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+      "Expanded_Performance.maxpat": "fd74f5c43676edb9c9fc81a666793be1d3712843fbae961860249165f86b550a",
+      "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+      "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
+      "frame_audition.js": "da8e3fbbf15eb96d994e50d72d11ccd302a1cfb50c944ea7f4f808449a2c4bcb",
+      "performance_ui.js": "71312580b2faea23b652d3759a53c3e970259f2ce9da0159751ee9b267ec2b1c",
+      "global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",
+      "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
+      "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+      "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+      "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+      "workspace_recovery.js": "6d31c2fdb7ad8fe77436ba35cb66fd97a88fcb2222ba20c6497f97098bafcb79",
+      "global_motion_ui.js": "fcfc000ed5f7058c9c64636c8bd6e06c9a09338d833805fa13f2f8865074418f",
+      "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
+      "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+      "oscillator_presets.js": "be5c6b83c886d23369d1ef9936a1756bb51bcdec5ddc994156336e93c7dd8e3b",
+      "global_motion_badge.js": "dde0533db79df9f755cdce732b14020873d31cda5a6003d2b2c41cf5bf7d6369",
+      "global_motion_indicators.js": "8ccc204a01a36fcdf1cab9414d31852b4d2fbc8910d836c690c029e0243a2965",
+      "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+      "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
+      "expanded_ui.js": "ee15dc1491956c5f90a483274b8936adee657192e207a90a77cf8d4fd62d1f3f",
+      "complex_voice.maxpat": "c3da6cd4e75abe4cdd09bdc174df4af3da4f3afe62126a7f4c3bc2fae6bd4d17",
+      "global_motion_range.js": "803c38ffbac514a3114d8c93608dd20c16ce596babbec09900d5bc2605184733",
+      "Complex_Dual_Oscillator.maxpat": "a155ec2397fe6d5f356b2f480548bf6cecd77625955175d1c67456e58187c9fb",
+      "expanded_core_v061.genexpr": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6",
+      "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+      "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
+      "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+      "coupled_core.genexpr": "317062ce58d891dd69a1cf1be7e8f537781ba21b6fca10b6351d4ea0850981e8",
+      "Expanded_Oscillators_v061.maxpat": "7ec9a8024c679a863bcc04e59fa44976e9ddbb97c81f515ca0912332e8f6d351",
+      "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+      "coupled_core.gendsp": "708dfd2e89f92b2c77a20af4df761dcd89a99593b1fe4b001e7708ec2e485382",
+      "expanded_core_v061.gendsp": "bd4e7b013a585abe1ee27979f93044b9f71dd18213355f49d685b8886b0a265b",
+      "Global_Motion.maxpat": "1a9f27269f1787452fac777ebb2366309b964c5cee11a6fc792a51c56aeaa7e1"
+    }
+  },
+  "runs": {
+    "full_r5": {
+      "native": true,
+      "status": "passed",
+      "live_snapshot": null,
+      "instance_prefix": "uxcheck080r5",
+      "isolated": true,
+      "window_location": [
+        100,
+        133,
+        1448,
+        1101
+      ],
+      "started_at": 1795873417480,
+      "step": 27,
+      "paths": {
+        "manual_workspace": "/private/tmp/dualosc080native/recovery-r5/session-mx0gnpnf-4b4n/autosave-b.json",
+        "discovered_previous": "/private/tmp/dualosc080native/recovery-r5/session-mx0gnpnf-4b4n/autosave-b.json",
+        "new_session": "/private/tmp/dualosc080native/recovery-r5/session-native080-reopen-mx0grwja",
+        "preserved_before_recovery": "/private/tmp/dualosc080native/recovery-r5/session-native080-reopen-mx0grwja/autosave-a.json"
+      },
+      "finished_at": 1795873607079,
+      "raw_report_sha256": "1372cbe43725e9058f29959ea775f49d70f2427c609787155f0b85840c8ae9b6",
+      "raw_report_file": "native_080_report.json",
+      "checks_passed": 89
+    },
+    "keys_preview_r5": {
+      "native": true,
+      "status": "passed",
+      "scope": "Existing R5 fixture: selected-frame preview from Core Keys and Expanded Keys with no held note; no new synthesis engine.",
+      "cases": [
+        {
+          "name": "Core Keys / HOLD off",
+          "audio": {
+            "peak": 0.04184350371360779,
+            "rms": 0.02945956827230539,
+            "stereo_error": 0,
+            "finite": true
+          },
+          "during": {
+            "engine": 0,
+            "mode": 1,
+            "hold": false,
+            "preview_active": true
+          }
+        },
+        {
+          "name": "Expanded Keys / HOLD off",
+          "audio": {
+            "peak": 0.04184350371360779,
+            "rms": 0.02946685561322367,
+            "stereo_error": 0,
+            "finite": true
+          },
+          "during": {
+            "engine": 2,
+            "mode": 1,
+            "hold": false,
+            "preview_active": true
+          }
+        }
+      ],
+      "fixture": "Bryan's Computer:/Users/bryanabdul/Documents/Codex/2026-11-27/i-ve-hit-the-limit-of/work/native_080/Native_080_r5_Review.maxpat",
+      "instance_prefix": "uxcheck080r5",
+      "full_suite_checks": 89,
+      "started_at": 1795873714150,
+      "restored": {
+        "factory_number": 19,
+        "factory_name": "19  Drone \u2014 Full-bank slow sweep",
+        "engine": 2,
+        "mode": 0,
+        "playing": 0,
+        "dsp_restored_to": 0
+      },
+      "finished_at": 1795873730676,
+      "raw_report_sha256": "4e659d0062e802a7abd8b38c05e076e61597be9f96f3d102c7918d2bbd8bf5b3",
+      "raw_report_file": "additional_report.json",
+      "checks_passed": 10
+    }
+  },
+  "visual_checks": [
+    {
+      "name": "Main factory motion rendered",
+      "passed": true,
+      "observation": "Factory19 Expanded Drone played with actual scope/spectrum/meters and A/B assignment range rings. Master -18dB; tuner showed No estimate.",
+      "screenshot": "media/images/screenshots/09-main-factory-motion.jpg"
+    },
+    {
+      "name": "Global Motion rendered",
+      "passed": true,
+      "observation": "Two LFOs, two envelopes and eight routes rendered. LFO1 Sine 0.035Hz to A Position +45%; LFO2 Triangle 0.027Hz to B Position +35%; Playing with DSP on and test speaker gains zero.",
+      "screenshot": "media/images/screenshots/07-expressive-motion.jpg"
+    },
+    {
+      "name": "Destination search retained assignments",
+      "passed": true,
+      "observation": "Typing fold showed two matching destinations; A/B Position saved selections and +45/+35 amounts remained visible. Clear restored the list."
+    },
+    {
+      "name": "Shared Stop reached editor",
+      "passed": true,
+      "observation": "Global STOP left the editor Stopped and its nearby buttons labeled PLAY."
+    },
+    {
+      "name": "Frame navigation retained draft",
+      "passed": true,
+      "observation": "Selected A frame3, drew a draft, selected frame4 and returned to3. Modified not applied and the pending dot remained; base scan3.5 plus global motion remained unchanged.",
+      "screenshot": "media/images/screenshots/08-wave-recovery-preview.jpg"
+    },
+    {
+      "name": "Workspace checkpoint reported saved draft",
+      "passed": true,
+      "observation": "Footer changed from changes pending to Workspace saved with one unfinished edit kept for recovery.",
+      "screenshot": "media/images/screenshots/08-wave-recovery-preview.jpg"
+    },
+    {
+      "name": "Exact draft preview rendered",
+      "passed": true,
+      "observation": "AUDITION FRAME showed STOP PREVIEW and Playing; status named A frame3 draft and a three second duration while Modified not applied remained.",
+      "screenshot": "media/images/screenshots/10-frame-audition.jpg"
+    },
+    {
+      "name": "Preview ended with draft preserved",
+      "passed": true,
+      "observation": "After the preview, transport showed Stopped, AUDITION FRAME returned, and the pending draft remained. Status reported sound controls and drafts unchanged."
+    },
+    {
+      "name": "Audio restored off",
+      "passed": true,
+      "observation": "Clicked the global DSP power off after preview completion and observed its gray/white off state before closing the editor."
+    },
+    {
+      "name": "No new current fixture console warning",
+      "passed": true,
+      "observation": "Console contained a historical Native_080_r3 open_editor warning; there was no additional Native_080_r5 warning after opening and using its current Global Motion and Editor."
+    }
+  ],
+  "visual_checks_passed": 10,
+  "visual_capture_fixture": {
+    "source": "Native_080_r5_Review.maxpat",
+    "source_sha256": "f43cba90338ed10ee93d6a3b4ba09911545caa0f2a7178ef541bf91db9f6004e",
+    "fixture": "Native_080_Final_Screens.maxpat",
+    "fixture_sha256": "659dd91bbce1a54d3469818b89672d87401b21943368916e95544423e99563be",
+    "namespace": "uxshots080r6",
+    "startup_factory": 19,
+    "transformations": [
+      "Remove automatic test runner and its cords",
+      "Use isolated screenshot bus and recovery namespace",
+      "Choose factory19 for UI captures",
+      "Retain the two zero-gain speaker routes"
+    ],
+    "runtime_files": "Unchanged Native_080_r5 aliases validated in verification_native_ux.json",
+    "scope": "UI-only wrapper of the validated R5 runtime aliases. Automatic runner removed; isolated uxshots080r6 bus, factory19 and recovery root; two zero-gain speaker routes retained."
+  },
+  "visual_cleanup": {
+    "dsp_off_observed": true,
+    "editor_closed_observed": true,
+    "console_closed_observed": true,
+    "window_menu_before_quit": "Only Native_080_Final_Screens remained; no user documents listed.",
+    "quit_requested": true,
+    "process_exit_confirmed": false,
+    "note": "Max no longer returned AX/window state after Quit; desktop inventory still reported its process running. Computer-control shutdown inspection stalled. No claim that process exit was confirmed."
+  }
+}
