@@ -11,11 +11,11 @@ python3 -m pip install -r requirements-test.txt
 python3 source/verify_all.py
 ```
 
-The v0.8.0 runner executes 35 suites, validates bundled dependency hashes and parses the patch JSON; each run records its actual executed count. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual run status, commands, durations and hashes of checked source. Coverage descriptions below are not substitutes for the execution reports. The more detailed `verification_*.json` files retain individual assertions and measurements; controller reports are under `source/`.
+The v0.9.0 runner requires **37 suites**, validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual executed count, status, commands, durations and hashes. Coverage descriptions below are not substitutes for execution reports. Detailed `verification_*.json` files retain individual assertions and measurements; controller reports are under `source/`.
 
-The final 0.8.0 local gate passed **35 of 35 suites**, including the instrumented DSP stress run. Separately, [99 native Max checks](NATIVE_CHECKS.md) passed on the current isolated R5 fixture and additional Keys/HOLD-off preview helper. The instrument runtime source passed [GitHub Actions run 46151264197](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). The final package does not need the environment-block exception described below.
+Current release evidence: native result **847 automated native checks passed, including 258 A/B/play-mode voice cases and all 30 factory sounds**, [current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717), [offline report](verification_release.json), and [native scope](NATIVE_CHECKS.md). Check the version and matching runtime hashes before interpreting a result.
 
-Historical version 0.7.0 passed **51 automated native Max checks** with **five separately recorded observed visual checks**. Its local macOS offline run passed **29 of 30 suites**; DSP stress was blocked before execution by macOS UBSan policy. Those results do not cover changed 0.8.0 files. Read the version and matching runtime hashes in `verification_native_ux.json`, `verification_release.json` and `verification_stress_dsp.json` for current evidence. Linked CI runs have their own platform and result; earlier v0.6.3 totals cover earlier hashes. The retained 0.7.0 native JPEGs have a separate `media/images/screenshots/manifest_v070.json` recording their visible states and source bindings.
+The historical 0.8.0 release passed 35 offline suites and 99 automated native checks, with [its own CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). Version 0.7.0 passed 51 automated native checks and five separately observed visual checks; its local gate passed 29/30 with a macOS UBSan loader block. Those totals do not cover changed 0.9.0 code. Retained screenshot manifests likewise identify their original versions and source hashes.
 
 ## What the stress tests cover
 
@@ -35,20 +35,22 @@ Historical version 0.7.0 passed **51 automated native Max checks** with **five s
 | Host and UI | Serialized signal/control routes, parameter contracts, source-specific captions, all 81 Expanded UI combinations, tuner/meter taps and presentation geometry. |
 | Shared modulation arithmetic | Two shared LFOs, seven waveforms including Smooth random, slew, two gate-driven ADSRs, saved-BPM division rates/restart, route/master bypass and bounded multi-route sums against the exact delivered Gen source; engine/base-history separation. |
 | Shared modulation host | Actual serialized global source/route graph, Coupled/Expanded signal feeds, Plaits/Warps controls, accepted-state proxy buses and actual output/phase snapshot meters. |
-| Shared modulation controller/UI | Eight independent amounts and bypasses, /1–/5 imports, strict scene validation, compatibility defaults, destination search/filter remapping, saved selections, Undo/Redo, pending latest edits, silent authoritative queries, context/transport and overlap checks. |
+| Shared modulation controller/UI | Eight independent amounts and bypasses, /1–/6 imports, strict scene validation, compatibility defaults, destination search/filter remapping, saved selections, Undo/Redo, pending latest edits, silent authoritative queries, context/transport and overlap checks. |
+| Every Expanded voice context | All 81 A/B method pairs retain editable reverse sync; base-setting density/response/resonance feedback; unknown/last-observed rate handling; both-side source/grid/spectrum readiness; pair/B pitch scope; explicit engine activation; read-only context polling; centered-Radial detection and OFFSET ORBIT’s selected-X-only edit. |
+| Vocal controls and compatibility | 260-field contract, ten additive controls, /1–/5 legacy vocal defaults and strict /6 validation, Speech word-bank activity and Morph bridge, Warps carrier/modulator/gain wiring, Freeze/Thaw, AUX dependencies and Drone/Core modulation activity. These checks inspect generated graphs and deterministic controller mocks. |
 | Wave thumbnails | Actual bank/draft rendering data, starter/custom detection, A/B and frame selection, larger-bank paging, retained drafts and material history reflection. |
 | Portable save safety | Current and uncached scene-only audio, immutable sidecars, atomic JSON commit, corrupted source rejection, failure injection and preservation of prior saved bundles. |
 | Workspace recovery | Isolated session directories, previous-checkpoint discovery, interrupted close journals, debounce, all draft maps, save callbacks, manual stopped recovery and preservation of newer edits. |
 | Selected-frame audition | Exact selected side/frame or unfinished drawing, eleven completed mips before playback, three-second completion, unchanged sound/material/history and cancellation of stale preparation or resumes. |
 | Modulation indicators | Accepted-state range rings and assignment badges, contextual inactivity, read-only behavior, route opening and page visibility. |
 
-The DSP stress run renders 10,277,392 samples per output channel in 1,595 calls, totaling 137.358185941 seconds at the mixed sample rates. This is simulated audio duration. Its wall-clock duration is not a real-time performance measurement. The reference checks every output and trace sample, then all History/Data cells after each render call. Missing buffers deliberately use guarded reference fallback; those cases do not establish native Gen buffer behavior.
+The stress suite checks every output and trace sample, then all History/Data cells after each render call. The historical 0.8.0 run rendered 10,277,392 samples per output channel in 1,595 calls, totaling 137.358185941 simulated seconds at mixed sample rates. Use `verification_stress_dsp.json` for the current executed totals. Wall-clock duration is not a real-time performance measurement. Missing buffers deliberately use guarded reference fallback; those cases do not establish native Gen buffer behavior.
 
 The original coupled core, CV/trigger conditioning, spectral/sample processing and monitor arithmetic also retain their separate numerical checks. The optional historical zero-CV comparison in `verify_core_cv.py` needs a separate v0.2.1 package and is not part of this self-contained gate.
 
 ## Evidence boundaries
 
-For 0.8.0, recovery, audition, portable saving, envelopes and modulation UX results must come from reports matching the new runtime hashes. Earlier 0.7.0, 0.6.3 and 0.6.2 totals are historical after runtime changes. Read the version, hashes, executed checks and actual status in each report; do not infer that a previous native or CI run covers a changed controller.
+For 0.9.0, voice controls, vocal routing, compatibility, recovery and modulation UX results must come from reports matching the current runtime hashes. Earlier 0.8.0 and prior totals are historical. Read the version, hashes, executed checks and actual status in each report; a previous native or CI run does not cover a changed controller.
 
 The numerical tests mechanically translate the delivered GenExpr into a restricted C++ reference. Controller tests run the delivered JavaScript with deterministic Max API mocks. Graph checks read the actual `.maxpat` JSON. None of these launches Max or its Gen compiler.
 
@@ -65,6 +67,15 @@ node source/verify_workspace_recovery.cjs
 node source/verify_frame_audition.cjs
 node source/verify_global_motion_indicators.cjs
 ```
+
+The two additional 0.9.0 suites can run directly without rebuilding package files:
+
+```bash
+node source/verify_expanded_context.cjs
+node source/verify_vocal_controls.cjs
+```
+
+The vocal suite captures generation in memory. It checks the built routing rather than relying on control counts alone. Neither suite executes the bundled externals; native Speech, vocoder and imported-audio checks remain separate.
 
 Filesystem tests use temporary isolated workspace roots and do not write the user's normal recovery directory. Mocked recovery/audition tests exercise lifecycle ordering and preservation; they do not establish audible native preview or a successful Max shutdown/relaunch. Native fixtures must isolate their namespace and workspace root too.
 
@@ -109,9 +120,11 @@ This verifies that the checked code has not changed, writes `package_manifest.js
 
 Packaging compares the entire current source-hash map with the verified map, including the dependency manifest, parsed build contract and CI workflow. It also rechecks the bundled third-party hashes. Adding, removing or changing a checked source file requires running the gate again.
 
-On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the remaining suites. Packaging normally requires every suite to pass. The explicit `python3 source/package_release.py --allow-environment-blocked` exception accepts only that single loader block with exactly 34 of the 35 suites passed, matching source hashes and current v0.8.0 hash-bound native UX evidence. Its manifest says the offline gate is incomplete and that zero UBSan stress cases ran. It cannot authorize packaging another test failure.
+On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the other suites. This is an incomplete gate, not a passing stress result. The normal 0.9.0 release requires all 37 suites; native evidence cannot turn an unexecuted or failing offline suite into a pass. Any explicitly supported packaging exception must state the incomplete result and match that version’s source hashes.
 
-`verification_native_ux.json`, when supplied, binds the native fixture's tested runtime copies to delivered hashes, including the new Global Motion, LFO and thumbnail runtime files. The manifest imports its precise scope and check count. Captured guarded output with a zero-gain speaker route is evidence of native signal flow, not perceptual listening, plugin-model coverage, hardware validation or visual-layout review. Earlier fix4/drone reports remain historical evidence for their recorded hashes.
+`verification_native_ux.json`, when supplied, binds the native fixture's tested runtime copies to delivered hashes. The manifest imports its precise scope and check count. The 0.9.0 fixture generator is `source/native_voice_fixture.py`; its suite enumerates A/B voices and play modes, reads native controls and captures guarded stereo before fixture-only zero-gain speaker routes. Captured output establishes only the cases actually recorded in the report. It does not establish perceptual quality, every parameter combination, hardware inputs or visual layout. Earlier fix4/Drone/0.8.0 reports remain historical evidence for their recorded hashes.
+
+Native Radial-ripples sound cases explicitly use the visible **OFFSET ORBIT** action before audition and verify that only selected X changes to 0.25 while playback intent is retained. The unchanged centered base orbit can produce only DC/silence. Spectral Hold/Stored cases first analyze/capture source audio; sample-based cases receive deterministic loaded material. A passing case with these preconditions is not a claim that every untouched setting is audible.
 
 ## First native checks
 
@@ -128,5 +141,7 @@ On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` 
 11. Audition a dirty frame on each side while another frame is scanning, including an inactive Expanded engine or a non-Wavetable method. Confirm exact-frame preview, unchanged applied banks/base controls/history, normal three-second restoration, and that Stop/PANIC during preparation or playback prevents restart.
 12. Save a workspace containing several unapplied A/B wave and partial drafts plus captured scenes with different source audio. Close and reopen the isolated test instance; defaults must not overwrite the previous checkpoint. Recover manually and check applied sound, every draft, selection and stopped playback. Repeat with a pending close journal and with a failed current-workspace preservation save.
 13. Check CPU/audio stability at the buffer size and sample rate you intend to use. Test optional FLUX/ES-8 calibration only with the actual hardware available.
+14. On both Plaits sides, exercise Speech vowels/phonemes and triggered word banks in Drone, Keys and Pulse. Verify Word controls versus Legacy/scan, signed Speed/Prosody, retained Morph modulation, and LPG activity. In Warps, test each internal carrier in cross-modulation/vocoder, Freeze/Thaw and modulator B/file/live routes; test imported/recorded source playback after restore.
+15. In Expanded, retain Reverse Sync while B is Granular, then switch methods and compare its travel effect and enabled control. Check base-setting caps, short-grid/empty-spectrum feedback and Activate Expanded while preserving drafts/playback intent. For Radial ripples at X=Y=0,Y/X=1, compare the centered base with OFFSET ORBIT; only selected X should become 0.25, without starting playback or changing engine.
 
 Report the operating system, Max version, sample rate, vector size, selected methods and a short repeatable sequence with any failure.

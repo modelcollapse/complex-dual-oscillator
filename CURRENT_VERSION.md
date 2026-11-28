@@ -1,37 +1,15 @@
-# Current release — v0.8.0
+# Current version: 0.9.0
 
-[Download the complete 0.8.0 ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.8.0/Complex_Dual_Oscillator_v0_8_0.zip), extract it and open `Complex_Dual_Oscillator.maxpat` from the complete folder. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 hardware. Keep companion patches, JavaScript, Gen files and external bundles together.
+Extract the complete folder and open **Complex_Dual_Oscillator.maxpat** in desktop Max with Gen. Keep the bundled files together. Manual/MIDI computer audio works without ES-8 hardware.
 
-The instrument opens to Expanded, factory sound 11, in Drone with playback stopped and master at −18 dB. The 30 factory sounds use **21 Drone** and **nine Pulse** modes. The original 18 indices and values remain stable; twelve added examples demonstrate shared motion and envelope assignments. Keys/MIDI remains a manual choice using MIDI notes or HOLD/HIT, and loaded sounds retain their saved mode. Use one active top-level instrument copy at a time.
+Startup is Expanded, factory 11, Drone, stopped, with master at −18 dB. The factory browser contains 30 sounds with their saved Drone/Pulse articulation; choose Keys for MIDI or manual notes. Press PLAY to enable the selected sound.
 
-## Shared motion and envelopes
+Controls now follow each oscillator, output and play mode. Speech adds Word controls, Speed and Prosody; Warps adds internal carriers, carrier Hz, vocoder pre-gain and explicit file/live modulator selection. See [the complete voice guide](VOICE_CONTROLS.md) for every voice, range and dependency. Centered Radial terrain has an explicit OFFSET ORBIT action; it changes selected X to 0.25 and preserves playback state.
 
-**GLOBAL MOTION** is available from every engine. It opens **two shared LFOs**, **two assignable ADSR envelopes** and **eight independent routing rows** across 132 musical destinations. Each row selects a source, destination and signed Amount %. Multiple rows can share a source or add into a destination. Inactive engine/method routes retain their settings and explain their availability.
+Expanded → Wavetable → EDIT WAVES shows the starter/current bank as thumbnails. APPLY commits an edit; APPLY & LISTEN commits and auditions it. AUDITION FRAME previews the selected unfinished drawing without applying it. Nearby Play/Stop and Undo/Redo remain available. The Source Editor banner identifies the selected sound engine and offers ACTIVATE EXPANDED.
 
-LFO shapes are Sine, Triangle, Ramp up, Ramp down, Square, Sample & hold and Smooth random. Per-LFO Slew ms softens changes. Free Hz uses the rate control; Tempo sync uses the saved Tempo BPM and nine divisions. Free running preserves phase; On note / HIT / Pulse restarts the source on the shared trigger. Each envelope has Attack, Decay, Sustain and Release and follows the shared note gate. Drone holds its gate and settles at Sustain; Pulse repeats articulation automatically. Actual DSP snapshots drive the meters.
+SAVE WORKSPACE preserves the applied sound, both scenes, source audio, unfinished wave/partial drafts and editor selection. RECOVER WORKSPACE first preserves current work, then explicitly restores the previous checkpoint with playback stopped. Undo/Redo history belongs to the open instance. SAVE SOUND writes format `dual-oscillator/6` with 260 parameters; formats 1–5 import with legacy vocal routing. Keep portable source WAV sidecars beside their saved JSON.
 
-Search and engine filtering narrow the destination menus without replacing saved selections. Each route's ON switch and the global bypass preserve assignments and amounts. Assigned knobs show read-only range rings and clickable assignment badges; their base values remain editable. The original 18 factories keep global routes Off, while the new examples use them. Existing local engine LFOs remain available.
+Validation: all 37 offline suites passed locally and on [GitHub Actions](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717). Native result: **847 automated native checks passed, including 258 A/B/play-mode voice cases and all 30 factory sounds**. The [native report](NATIVE_CHECKS.md) records exact tested cases, source hashes and limits. Signal-flow captures do not establish perceptual sound quality, hardware-input behavior or sustained CPU deadlines.
 
-## Wave editing and exact-frame preview
-
-Fresh instances have **eight editable starter frames on both A and B**, from sine to richer harmonic shapes. Thumbnails draw the actual bank, mark unfinished drafts and page banks of up to 32 frames. Factory recall preserves current banks. Selecting a thumbnail changes only the editing frame, leaving the audible Linear/Grid scan unchanged.
-
-**APPLY** commits the selected draft and retains prior playback after success. **APPLY & LISTEN** commits and starts the current mix after success. Nearby Play/Stop, HIT, PANIC, Revert and material Undo/Redo remain available. Stop or PANIC during a material update prevents a delayed restart.
-
-**AUDITION FRAME** solos the selected unfinished drawing, or its applied cycle when no draft exists, for three seconds. It bypasses normal scan movement and source/engine selection without applying the draft or changing saved controls/history. Normal completion restores prior playback. Stop Preview, Stop, PANIC or a newer sound/material change cancels it and keeps playback stopped.
-
-## Workspace recovery and portable sound saves
-
-Wave and partial drafts stay with their A/B frame or row. **SAVE WORKSPACE** and automatic checkpoints retain applied sound, scenes and audio, every unfinished draft and editor/display selection. **RECOVER WORKSPACE** preserves current work first, restores the previous checkpoint explicitly and leaves playback stopped. Fresh startup leaves the earlier checkpoint available. Close journals can finish on a later launch. Undo/Redo histories remain limited to the open instance.
-
-**SAVE SOUND** uses `dual-oscillator/5`: **250 numeric parameters**, including 54 global motion settings, plus applied material and captured scenes. WAV sidecars collect current and scene-only source audio into immutable portable files; the JSON commits atomically last. Keep the JSON and WAVs together when moving a sound. Unfinished drafts belong to Workspace, not ordinary sound presets.
-
-Formats 1–4 import with their original meanings and compatible defaults for added controls. Formats 1–3 acquire disabled global routes; format 4 retains its existing routes. New envelopes remain inaudible until assigned. Hardware calibration and input routing remain separate from sound presets and workspace recovery.
-
-## Current screenshots and verification
-
-Four unmodified native captures show [Global Motion](media/images/screenshots/07-expressive-motion.jpg), [wave editing and workspace status](media/images/screenshots/08-wave-recovery-preview.jpg), the [main factory-motion surface](media/images/screenshots/09-main-factory-motion.jpg), and an [active frame preview](media/images/screenshots/10-frame-audition.jpg). Their playback states, hashes and source bindings are in [manifest_v080.json](media/images/screenshots/manifest_v080.json). The oscillator gallery and earlier 0.7.0/0.6.x captures retain explicit historical labels.
-
-Version 0.8.0 passed **99 automated native Max checks** and **all 35 offline suites**, including instrumented DSP stress. The instrument runtime source passed [GitHub Actions run 46151264197](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). [NATIVE_CHECKS.md](NATIVE_CHECKS.md), [verification_native_ux.json](verification_native_ux.json), [verification_release.json](verification_release.json) and [TESTING.md](TESTING.md) give exact assertions, matching hashes and evidence boundaries. Observed visual checks and the four screenshots are separate from the 99 automated count.
-
-Native guarded audio was captured with zero-gain speaker routes. This establishes signal/control behavior within the isolated fixture, not perceptual sound quality, sustained CPU deadlines, every destination/model combination, full application crash/relaunch or ES-8 hardware behavior.
+[GitHub release](https://github.com/modelcollapse/complex-dual-oscillator/releases/tag/v0.9.0) · [Screenshots and instructions](README.md) · [Checksums](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.9.0/SHA256SUMS.txt)

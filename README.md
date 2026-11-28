@@ -2,17 +2,41 @@
 
 A Max/MSP instrument with three selectable engines: a coupled oscillator core, two Plaits sources with Warps, and an independently selectable nine-method A/B synthesis section. The Expanded playing controls, shared amplitude envelope, measured tuner and stereo output meters are on the main screen. The FLUX/ES-8 connection is optional.
 
-**Version 0.8.0** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.8.0/Complex_Dual_Oscillator_v0_8_0.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
+**Version 0.9.0** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.9.0/Complex_Dual_Oscillator_v0_9_0.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
-Verified with **99 native Max checks** and **35 offline suites**. [Read the evidence and limits](NATIVE_CHECKS.md).
+The release gate requires **37 offline suites**. Native result: **847 automated native checks passed, including 258 A/B/play-mode voice cases and all 30 factory sounds**. [Current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717), [execution reports and limits](NATIVE_CHECKS.md).
+
+## What changed in 0.9.0
+
+- Reviewed controls for every Coupled waveform, all 16 Plaits models and all nine Expanded methods on A and B. Context notes explain retained settings, inactive routes and source readiness.
+- Added Speech **Word controls**, signed **Speed** and **Prosody** for triggered LPC word banks. Keys/HIT can articulate words; Drone scans, and **Legacy / scan** preserves the earlier mode-dependent triggering and Morph routing.
+- Added Warps **carrier selection**, internal carrier Hz, initialized vocoder pre-gain, **Freeze / Thaw**, and modulator choices for B, loaded/recorded audio A/B, or live input 1/2.
+- Kept working Granular reverse sync editable and explained its effect on grain travel. Added base-setting density/response/resonance limits, short-grid and empty-spectrum feedback, and consistent pair/B pitch labels.
+- Added a centered-Radial warning and **OFFSET ORBIT**: an explicit X-offset edit that preserves playback, pitch and other settings.
+- Added an engine banner on every Source Editor page and an explicit **ACTIVATE EXPANDED** action. Offline edits and unfinished drafts remain available when another engine is selected.
+- Added sound format **`dual-oscillator/6` with 260 parameters**. Formats 1–5 import with legacy Speech routing and defaults for the new fields; applied material and workspace drafts remain compatible.
+
+## Current native engine views — 0.9.0
+
+![Coupled controls with waveform and Drone dependencies](media/images/screenshots/11-coupled-voice-controls.jpg)
+
+![Speech and Warps controls in Keys mode](media/images/screenshots/12-speech-vocoder-controls.jpg)
+
+![Expanded Wavetable and Classic controls](media/images/screenshots/13-expanded-voice-controls.jpg)
+
+These unmodified native captures show stopped playback in the delivered 0.9.0 runtime. Speech is in the vowel/phoneme family, so Speed/Prosody remain inactive; move Voice into an LPC word bank to use them. The execution report separates 847 automated checks from the observed visual checks. Additional Source Editor and Global Motion captures are being collected before the release ZIP is packaged.
+
+## Historical interface captures
+
+The captures below record 0.8.0 and earlier builds. They illustrate the retained editing and modulation workflows; their version labels and manifests identify their scope.
 
 ![Version 0.8.0 main playing surface with factory motion and assigned knob ranges](media/images/screenshots/09-main-factory-motion.jpg)
 
 *Version 0.8.0 playing factory 19, Full-bank slow sweep, in Drone. Both Position knobs show assigned ranges and the output meters are active; the tuner displays No estimate in this capture.*
 
-## Native interface screenshots
+### Native screenshots — 0.8.0
 
 ![Version 0.8.0 Global Motion with two LFOs, two envelopes and separate route amounts](media/images/screenshots/07-expressive-motion.jpg)
 
@@ -50,7 +74,7 @@ These four unmodified native captures have separate playback states and source b
 
 ![Earlier v0.6.2 Expanded main surface](media/images/screenshots/01-main-expanded.jpg)
 
-*These retained factory/demo images identify v0.6.2 in their footer. Current v0.8.0 interface captures appear above. Screenshots show interface states; audio verification has its own scope and reports.*
+*These retained factory/demo images identify v0.6.2 in their footer. The v0.8.0 captures above are historical too. Screenshots show interface states; audio verification has its own scope and reports.*
 
 </details>
 
@@ -75,7 +99,7 @@ The audio examples and their original source-hash manifest are retained historic
 
 Start with [Classic dual FM](media/audio/01_classic_dual_fm.mp3), [Wavetable scan](media/audio/02_wavetable_scan.mp3), or [Granular](media/audio/09_granular_factory_source.mp3). Each clip is eight seconds; the full set covers 72 seconds at 48 kHz stereo, encoded as 256 kbps MP3.
 
-## What changed in 0.8.0
+## Earlier changes — 0.8.0
 
 - Added **12 Factory sound presets**, bringing the pulldown to 30: **21 Drone and nine Pulse**. The original 18 entries retain their indices and values.
 - Added **two assignable ADSR envelopes**, **Smooth random**, LFO slew, separate route bypasses and a master bypass that preserves every destination and amount.
@@ -126,7 +150,7 @@ Preset selection leaves playback under your control. Keys / MIDI remains availab
 - Made all 18 factory presets open in Drone in 0.6.2. Version 0.6.3 replaces that blanket default with the per-preset modes below while preserving loaded user modes.
 - Fixed large sound JSON truncation and fresh audio loads that retained a one-millisecond staging buffer, including saved WAV sidecar restoration.
 
-The saved sound identifier is `dual-oscillator/5`; versions 1–4 import with their original parameter meanings and defaults for added controls. The methods are original implementations and credited Mutable Instruments ports; this project does not claim measured emulation of individual Eurorack modules.
+The current saved sound identifier is `dual-oscillator/6`; versions 1–5 import with their original parameter meanings and defaults for added controls. The methods are original implementations and credited Mutable Instruments ports; this project does not claim measured emulation of individual Eurorack modules.
 
 ## Direct controls
 
@@ -136,7 +160,7 @@ The patch opens directly to Expanded, using starting sound 11 (Wavetable A / Cla
 |---|---|
 | Choose an engine | COUPLED, PLAITS / WARPS or EXPANDED buttons. There is no duplicate Engine menu. |
 | Shape Expanded A/B | Method controls, tuning, level, pan, folding, LFOs and interaction share one view. |
-| Set amplitude | Attack, Decay, Sustain and Release stay below every engine. They articulate Keys/Pulse; Drone sustains continuously. |
+| Set amplitude | Attack, Decay, Sustain and Release stay below every engine. Drone uses Attack/Decay on entry and settles at Sustain; Release is inactive while its gate stays high. |
 | Check tuning and level | Tuner, source selector, stereo peak/RMS meters and guard status remain visible. DETAILS opens the full monitor; RESET clears held peaks and guard counts. |
 | Edit source material | The contextual button on A or B opens that source’s waves, partials or audio workspace directly. |
 | Hear or recover material edits | Local Apply, Apply & Listen, Play/Stop, Audition Frame, Revert and material Undo/Redo sit beside the editor. Save Workspace / Recover Workspace retains unfinished edits across sessions. |
@@ -154,7 +178,7 @@ The source editors retain their detailed pages, but opening them no longer requi
 4. The patch opens to **EXPANDED**, with **11 Editable wavetable + sine** selected. Wait for material initialization, then press **PLAY**. It starts muted at −18 dB.
 5. Choose the method on either oscillator card and adjust its controls directly. Tuning and levels are below the playing surface. Click **EDIT WAVES**, **EDIT PARTIALS**, **EDIT VOICES**, **EXCITATION AUDIO**, **AUDIO / CAPTURE** or **LOAD / RECORD** when the selected method needs material editing.
 
-Version 0.8.0 passed **99 automated native Max checks** and **all 35 offline suites**, including instrumented DSP stress. The instrument runtime source passed [GitHub Actions run 46151264197](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). The [current native report](verification_native_ux.json), [offline report](verification_release.json) and [four-image manifest](media/images/screenshots/manifest_v080.json) record matching source hashes and scope. The [0.7.0 native report](verification_native_ux_v070.json) and [image manifest](media/images/screenshots/manifest_v070.json) are historical; earlier v0.6.3/v0.6.2 results and images cover their recorded builds. See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [TESTING.md](TESTING.md) for the evidence boundaries.
+Use the version and source hashes in the [native report](verification_native_ux.json) and [offline report](verification_release.json) to identify the tested build. The earlier 0.8.0 result was 99 native checks and 35 offline suites; it is historical evidence for that release, as are its [four-image manifest](media/images/screenshots/manifest_v080.json) and [CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [TESTING.md](TESTING.md) for current scope and earlier records.
 
 ## Check pitch and output level
 
@@ -177,6 +201,35 @@ The main strip shows stereo output peak bars, RMS and a combined guard count (le
 The shared amplitude controls remain on the main screen for every engine. The **CORE MOTION** page contains the coupled core’s timbre envelope and LFOs; Expanded has its own visible A/B LFOs. Manual/MIDI offers Drone, Keys and Pulse, with HOLD/HIT and last-held-note priority. This remains one played composite voice. The oscillator bank is not an independently articulated polyphonic keyboard allocator.
 
 Existing controls are described in **source/LEGACY_INSTRUMENT_GUIDE.md**. FLUX wiring, calibration and physical input mapping are in **FLUX_ES8_SETUP.md**.
+
+## Voice controls and vocal sounds
+
+[**Every voice: controls, ranges and dependencies →**](VOICE_CONTROLS.md) covers all 29 Coupled, Plaits and Expanded source choices on A/B, plus Speech and Warps routing.
+
+Coupled offers **Sine, Triangle, Saw and Pulse** independently on A and B. Pulse Width is active only for Pulse. A local Core LFO routed to Pulse Width needs at least one Pulse source. Fold, Bias, Sine sub mix and Audio level keep their separate roles; reducing Audio level does not stop outgoing modulation. The Core timbre envelope is distinct from the shared amplitude envelope. Its Release is inactive in settled Drone, while HIT can still retrigger Attack/Decay.
+
+For Speech, select **Plaits / Warps**, choose **Speech** on A or B, then choose **Word controls**. In **Keys / MIDI** or **Pulse**, move **Voice / word bank** into a word bank; the local status identifies when signed **Speed −1…1** and **Prosody −1…1** are available. Morph selects the word. A value of zero preserves the original word speed/prosody setting. Vowel/phoneme families and Drone scanning do not expose triggered-word speed/prosody. **Legacy / scan** preserves the earlier routing and remains the default for imported old sounds. Triggered Word controls preserve Morph modulation through a control-rate bridge and the external’s own smoothing; very fast Morph movement does not have the same timing as legacy signal CV. The bridge runs only for selected Speech/word controls, and visible bank metadata is rate-limited separately. The macros remain a synthesis interface; there is no text input or custom dictionary editor.
+
+Warps can use **Carrier A** or an internal oscillator. The three internal choices are **Sine / Saw**, **Triangle / Pulse** and **Saw / Noise**: the first name applies to cross-modulation, the second to the vocoder. Internal carrier frequency spans **20–2000 Hz**. Vocoder Noise is unpitched, but Hz remains active as its filter-tone control, with cutoff approximately four times the Hz value and gain compensation. **Pre-gain 1–10** initializes to **4**. **Algorithm** moves through the processing modes, then controls vocoder release toward its freeze endpoint at 8; **Shape** controls formant shift there. **FREEZE / THAW** restores the preceding Algorithm setting. Assigned Algorithm modulation can move away from the freeze endpoint.
+
+Choose **Modulator B**, **Audio source A**, **Audio source B**, **Live input 1**, or **Live input 2**. **LOAD AUDIO** opens the existing source import/recording workspace; choose the matching A/B source there. Loading material does not select the Expanded engine. Dry Balance/Width shape the dry A/B mix and are inaudible at a fully processed mix unless modulation restores some dry signal. The processed Warps signal is mono before the common output stage.
+
+Expanded hides other methods’ controls and retains their settings. **Pair st / Pair cents** on A transpose the A/B pair; **B interval st / B cents** affect B relative to A×ratio. The same scope applies to local **Pair pitch / B pitch** LFO destinations. A/B Levels affect audible output while their modulation remains available.
+
+The method status and control hints explain these effective limits:
+
+| Method | Feedback |
+|---|---|
+| Wavetable | A short bank fills fewer than 32 grid cells; later cells read its last frame. Thumbnail selection edits a frame without moving the audible scan. |
+| Additive | **Odd / even rows** alternates bank rows even after their frequency ratios are edited. |
+| Ensemble | One base voice has no detune/spread offset; those settings remain ready for a higher or modulated voice count. |
+| Phase distortion | Resonance works in Resonant window and is pitch-limited for antialiasing. Its readout uses base pitch and the observed sample rate; modulation can change the live ceiling. |
+| Wave terrain | Radial ripples with X=Y=0 and Y/X=1 traces a fixed radius and can be silent. **OFFSET ORBIT** sets only that side’s X to 0.25; it does not start PLAY or activate an engine. |
+| Scanned | HIT/Strike energy or nonzero Audio excitation must excite the spring system. The source note distinguishes loaded audio from live input. |
+| Spectral | Response needs at least two analysis cycles. Stored-slot feedback identifies empty frames; Capture Analysis stores the last Live/Held detector result. |
+| Granular | The 16-grain pool caps density at `min(100, 15.5 / duration_seconds)` grains/s. Reverse sync changes grain travel; reset sync resets only the unused carrier phase. |
+
+These are base-setting/status readouts, not measurements of every audio-rate modulation sample. The Source Editor names the current sound engine on every page. **ACTIVATE EXPANDED** changes the selected engine explicitly while preserving playback state and unfinished edits.
 
 ## Shared Global Motion
 
@@ -223,7 +276,7 @@ All models are original implementations or, in the separate legacy engine, credi
 
 The visible **INTERACTION** column provides signed linear FM in both directions, PM, self-PM feedback, frequency ratio, hard/reversal sync and phase restart. The two sources can use different methods. Modulation uses source signals before their audible level controls, so a source can modulate while its audible level is zero.
 
-PM and periodic sync do not remap granular sample positions. Granular signed FM changes grain read speed; transposition and random pitch factors are fixed at grain birth. Model-specific inactive controls are dimmed and their stored values retained. Each side has a sine LFO with a signed amount; method notes and contextual destination help describe what each route changes.
+PM and reset sync do not remap granular sample positions. Reverse sync reverses Granular B’s travel, and signed FM changes grain read speed; transposition and random pitch factors are fixed at grain birth. Model-specific inactive controls are dimmed and their stored values retained. Each side has a sine LFO with a signed amount; method notes and contextual destination help describe what each route changes.
 
 Expanded processing runs at the host sample rate. Mip tables and waveform correction reduce specific aliasing sources. Strong FM/PM, nonlinear folding, terrain/scanned waveforms and extreme sample transposition can still alias. The original coupled core retains its 4× processing path.
 
@@ -272,7 +325,7 @@ For spectral capture:
 1. Select **Spectral** on the desired main oscillator card.
 2. Click **AUDIO / CAPTURE**, then choose loaded audio or a live input on AUDIO / SPECTRA.
 3. Set **Analysis Hz** to the audio source's root; A's factory source is 110 Hz, B's 220 Hz.
-4. Use **Live analysis**, allow the response to settle, select a store slot and press **CAPTURE SPECTRUM**. Keep Max audio running until capture completes.
+4. Use **Live analysis**, allow the response to settle, select a store slot and press **CAPTURE ANALYSIS**. Keep Max audio running until capture completes. Capture stores the last Live/Held analysis; Stored does not re-analyze its selected frame.
 5. Choose **Stored spectra** and move Spectrum frame to interpolate saved amplitudes.
 
 This is harmonic amplitude analysis with an explicit analysis frequency. It does not perform arbitrary FFT partial tracking, automatic input-pitch detection or preservation of incoming phase. The played note controls resynthesis independently of the analysis tuning.
@@ -316,7 +369,7 @@ These presets are parameter starting points; their listening quality requires au
 
 ## Save sounds and scenes
 
-**SAVE SOUND** uses format `dual-oscillator/5`, storing 250 sound parameters (the original 196 plus 54 global motion settings) plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Current and scene-only source audio is collected into immutable 32-bit float WAV files beside the preset. The JSON commits last; an interrupted or failed save preserves the previous saved sound. Keep the JSON and its WAV sidecars together when moving a sound. Saving uses the Node for Max runtime included with desktop Max; no package installation is needed.
+**SAVE SOUND** uses format `dual-oscillator/6`, storing 260 sound parameters (the original 196, 54 global motion settings and ten vocal/routing settings) plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Current and scene-only source audio is collected into immutable 32-bit float WAV files beside the preset. The JSON commits last; an interrupted or failed save preserves the previous saved sound. Keep the JSON and its WAV sidecars together when moving a sound. Saving uses the Node for Max runtime included with desktop Max; no package installation is needed.
 
 Only applied material is saved or captured into scenes. Unfinished drafts and Undo/Redo histories are excluded from sound presets. Use **SAVE WORKSPACE** in the source editor to preserve the current applied sound, captured scenes and their audio, every unfinished wave/partial edit, and editor selection together.
 
@@ -324,7 +377,7 @@ Workspace changes are saved automatically after edits settle. Its footer reports
 
 Click **RECOVER WORKSPACE** to restore that earlier workspace. Recovery first preserves the current workspace, then restores the previous applied sound and drafts with playback stopped. It also restores the selected editor, frame/partial, master level and display choices. Recovery is manual and does not restore Undo/Redo history. Hardware calibration and audio-input routing remain separate settings.
 
-Versions 1–4 import with their original parameter meanings. Formats 1–3 acquire disabled global routes, preserving their sound; version 3 still requires all 196 original controls. Version 4 retains all 231 original controls and routes; the new enabled switches default on, master bypass defaults off, and slew defaults to zero. New envelopes remain inaudible until assigned. Hardware calibration and input-routing choices remain separate from sound presets. SAVE SOUND does not save PLAY, master volume or monitoring choices.
+Versions 1–5 import with their original parameter meanings. Formats 1–3 acquire disabled global routes; version 3 still requires all 196 original controls. Version 4 retains all 231 original controls and routes; the added enabled switches default on, master bypass defaults off, and slew defaults to zero. New envelopes remain inaudible until assigned. Formats 1–5 acquire **Legacy / scan** Speech routing, zero Speed/Prosody, Carrier A, Modulator B and the explicit vocoder pre-gain default. The same migration applies to captured scenes and workspace checkpoints. Hardware calibration and analysis/recording input choices remain separate settings; the new Warps modulator choice is part of the sound. SAVE SOUND does not save PLAY, master volume or monitoring choices.
 
 Scene morphing interpolates numeric controls with appropriate logarithmic scaling where specified. Discrete methods switch at the midpoint. When scene materials differ, their midpoint replacement stops playback and leaves it stopped; press Play after completion. Host material restores, initialization and recording do not inherit an editor's Apply & Listen request. The numeric state commits only after its corresponding material restore succeeds. Invalid or missing source files are reported.
 

@@ -1,4 +1,17 @@
-# Changes in v0.8.0
+# Changes in v0.9.0
+
+- Reviewed all Coupled waveforms, 16 Plaits models and nine Expanded methods on A/B. Added clearer source/AUX dependencies, inactive settings, excitation readiness and pitch scope.
+- Added opt-in Speech Word controls for Keys/HIT/Pulse, signed Speed and Prosody, and bank/articulation status. Preserved Morph modulation through the triggered-word routing and retained legacy mode-dependent trigger/Morph routing for older sounds.
+- Added Warps internal carrier selection and Hz, explicit vocoder pre-gain initialization, Freeze/Thaw, and modulator routing from B, loaded/recorded A/B audio or live input1/2. Clarified carrier waveform changes between cross-modulation and vocoder modes.
+- Kept Granular reverse sync editable because it reverses grain read speed; documented reset sync’s carrier-only effect. Preserved the existing DSP and saved Sync values.
+- Added base-setting grain-density, spectral-response and resonance-limit feedback, empty stored-spectrum status, short-bank grid notes, bank-row parity labels and one-voice Ensemble guidance.
+- Explained centered Radial-ripples orbits that produce DC/silence. Added **OFFSET ORBIT** for that base condition: only the selected source’s X offset changes to 0.25; playback and other settings are retained. DSP/defaults remain unchanged.
+- Added a sound-engine banner on every Source Editor page and an explicit Activate Expanded action that retains playback state and unfinished edits.
+- Corrected Drone Release and Core Pulse Width LFO activity. Modulation context now distinguishes unavailable routes from temporarily saturated or inaudible settings while retaining assignments.
+- Added sound format `dual-oscillator/6` with 260 parameters. Formats 1–5 import with legacy vocal routing and defaults for the ten added controls; scene and workspace import use the same migration.
+- Extended the required offline gate to 37 suites with every-Expanded-voice context and vocal/routing/compatibility regressions. Native counts, runtime hashes and current CI results belong to the 0.9.0 reports; earlier results remain historical.
+
+# Changes in v0.8.0 — historical
 
 - Appended 12 factory examples: slow wavetable sweep, harmonic tides, stereo breathing, orbit drift, grain cloud, spectral shimmer, wavetable pluck, metallic envelope, scanned string, grain pitch drop, resonant window and interval ensemble. Presets now total 21 Drone and nine Pulse sounds; original indices remain stable.
 - Added two assignable ADSR modulation envelopes, Smooth random LFO shape, per-LFO slew, eight independent route bypasses and a master bypass that retains all routing settings.
