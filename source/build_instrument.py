@@ -225,11 +225,11 @@ for name,x in [('a',20),('b',400)]:
     p.label('DESTINATION',x+232,481,110,14,9,MUTED)
     menu(name+'_target',['Harmonics','Timbre','Morph'],x+232,505,110)
 p.label('SHARED MIX',800,457,108,20,11,ACCENT)
-p.label('LPG decay: Pulse mode only',910,455,210,30,10,MUTED,varname='plaits_decay_note')
+p.label('LPG: follows voice articulation',910,455,210,30,10,MUTED,varname='plaits_decay_note')
 dial('balance','Dry A / B',806,490,h=54)
 dial('width','Dry width',916,490,h=54)
 hint(dial('decay','LPG decay',1026,490,h=54),
-     'Shared Plaits internal LPG/envelope duration. Used by continuous models in Pulse mode. Physical and drum models use their own Morph decay.')
+     'Shared Plaits internal LPG duration. Used by continuous models in Pulse and triggered Speech vowels in Keys Word controls. Physical, drum and triggered word models use their own envelope.')
 # Dedicated vocal controls stay beside the oscillators and processor. Old
 # sounds acquire the original routing; new Speech sounds opt into word controls.
 for side,x in [('a',20),('b',400)]:

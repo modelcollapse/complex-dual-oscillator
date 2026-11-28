@@ -33,7 +33,7 @@
   "all_ui_parameters_reach_parent": true,
   "all_visible_foreground_rectangles_nonoverlapping": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "be0fb199ca5cdddd25c524ab9172262b5df72276ab8d97656df920076b02eaf8",
+    "Complex_Dual_Oscillator.maxpat": "130746a7d7cdfe1bc2c45fa155321a539ee374b470fa6ee0558943e47e574ed2",
     "Global_Motion.maxpat": "0a05eeb5d3b173c9cb605e90ad2428168f17ffe19c22c3142f7eba1d8af5f5ba",
     "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
     "global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",

@@ -9,6 +9,7 @@ function expandedContextHint(name,text){var key='hint:'+name;if(expandedContextC
 function expandedNumber(values,key,fallback){var n=Number(values[key]);return isFinite(n)?n:fallback;}
 function expandedPitchName(side){return side==='a'?'Pair pitch':'B pitch';}
 function expandedSourceName(index){return ['Loaded audio loop','Live input 1','Live input 2'][index]||'Loaded audio loop';}
+function expandedCenteredRadial(values,side){var p='x_'+side+'_';return Math.round(expandedNumber(values,p+'model',0))===5&&Math.round(expandedNumber(values,p+'terrain_surface',0))===1&&Math.abs(expandedNumber(values,p+'terrain_x',0))<0.000001&&Math.abs(expandedNumber(values,p+'terrain_y',0))<0.000001&&Math.abs(expandedNumber(values,p+'terrain_ratio',1)-1)<0.000001;}
 function expandedSyncHelp(grainA,grainB){
  return grainB?'Granular B: A reverses B reverses grain read speed. A resets B resets only an unused carrier phase; choose Free-running to remove sync.':
   grainA?'A carrier wraps synchronize B; granular A has no single sample phase.':'A carrier wraps reset or reverse B. Source audio levels do not change sync.';
@@ -50,7 +51,9 @@ function expandedVoiceContext(values,runtime,side){
   }
   hints.pd_resonance=short+'. '+(detail||'Select Resonant window to use resonance.');
  }else if(m===5){
-  short='Orbit speed follows pitch; Y / X sets relative motion';
+  short=expandedCenteredRadial(values,side)?'Centered radial base can be silent · OFFSET ORBIT adds X offset':'Orbit speed follows pitch; Y / X sets relative motion';
+  detail='Radial ripples at X=Y=0 and Y/X=1 traces a fixed radius and can produce only DC. Add X/Y offset or change Y/X to hear motion; modulation can also move the orbit. OFFSET ORBIT sets only this source’s X offset to 0.25 and keeps playback state.';
+  hints.terrain_surface=hints.terrain_x=hints.terrain_y=hints.terrain_ratio=detail;
  }else if(m===6){
   var strike=expandedNumber(values,p+'scan_excite',0),excite=expandedNumber(values,p+'scan_input',0);
   short=excite>0?(input===0&&!source?'No excitation audio loaded'+(strike>0?' · use HIT':' · LOAD AUDIO'):'Excitation: '+inputName):strike>0?'HIT strikes the spring system':'No excitation · raise Strike energy or Audio excitation';
@@ -160,6 +163,10 @@ function context_snapshot(text){
 function refresh_context(){
  for(var i=0;i<2;i++){
   var side=i?'b':'a',info=expandedVoiceContext(state,expandedRuntime,side),motion=motionContext(side);
+  var e=editors[String(info.mode)],button=obj('editor_'+side),radial=expandedCenteredRadial(state,side),label=radial?'OFFSET ORBIT':e?e.label:'';
+  if(button){button.hidden=!e&&!radial;if(label&&expandedContextCache['editor-label:'+side]!==label){expandedContextCache['editor-label:'+side]=label;button.message('text',label);button.message('texton',label);}}
+  expandedContextSet('editor_note_'+side,radial?'Adds X offset 0.25; keeps pitch and playback.':e?e.note:info.mode===0?'Select Pulse to use pulse width.':info.mode===4?'Resonance applies to Resonant window.':'Move the orbit through the surface.');
+  expandedContextHint('editor_'+side,radial?'Offsets X to 0.25; keeps playback state.':e?e.note:'');
   expandedContextSet('method_heading_'+side,info.short||'METHOD CONTROLS');
   expandedContextHint('ui_x_'+side+'_model',descriptions[info.mode]+' '+info.short+'. '+info.detail);
   expandedContextHint('method_heading_'+side,info.short+'. '+info.detail);
@@ -199,9 +206,6 @@ function refresh(){
   active(prefix+'lfo_depth',!motion.unused);
   set('label_'+prefix+'lfo_target','LFO → '+(motion.unused&&motion.target!==0?'inactive':motion.destination));
   hint('source_title_'+side,descriptions[mode]);
-  var e=editors[String(mode)],button=obj('editor_'+side);
-  if(button){button.hidden=!e;if(e){button.message('text',e.label);button.message('texton',e.label);}}
-  set('editor_note_'+side,e?e.note:mode===0?'Select Pulse to use pulse width.':mode===4?'Resonance applies to Resonant window.':'Move the orbit through the surface.');
  }
  var grainA=Math.round(state.x_a_model||0)===8,grainB=Math.round(state.x_b_model||0)===8;
  active('x_pm_ab',!grainB);active('x_pm_ba',!grainA);
@@ -215,6 +219,8 @@ function refresh(){
 }
 function edit(side){
  side=String(side);if(side!=='a'&&side!=='b')return;
+ if(expandedCenteredRadial(state,side)){hear_orbit(side);return;}
  var e=editors[String(Math.round(state['x_'+side+'_model']||0))];
  if(e)messnamed(parentId+'-expanded-editor',e.kind,side);
 }
+function hear_orbit(side){side=String(side);if((side==='a'||side==='b')&&expandedCenteredRadial(state,side))param('x_'+side+'_terrain_x',0.25);}

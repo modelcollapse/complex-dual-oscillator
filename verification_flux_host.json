@@ -166,11 +166,11 @@
     "nonoverlapping_foreground_objects": 107
   },
   "input_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "be0fb199ca5cdddd25c524ab9172262b5df72276ab8d97656df920076b02eaf8",
+    "Complex_Dual_Oscillator.maxpat": "130746a7d7cdfe1bc2c45fa155321a539ee374b470fa6ee0558943e47e574ed2",
     "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
-    "oscillator_presets.js": "97451c11c7c4c0a82aedccc76cc0f0b1735745b85c785755232111ab667de97b",
+    "oscillator_presets.js": "7423a829acebf6af0c9b00bef1f16cd37c2679d3efaf61a6dd6ae699c6298dfa",
     "global_motion_spec.json": "2b806030c098c34e5fa860de9cc005bde88c23d50434e4bbc5095d8f2ba36cdc"
   },
   "requires_native_verification": [

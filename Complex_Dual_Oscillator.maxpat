@@ -11730,7 +11730,7 @@
             210.0,
             30.0
           ],
-          "text": "LPG decay: Pulse mode only",
+          "text": "LPG: follows voice articulation",
           "presentation": 1,
           "presentation_rect": [
             910.0,
@@ -12164,8 +12164,8 @@
               "parameter_modmode": 0
             }
           },
-          "hint": "Shared Plaits internal LPG/envelope duration. Used by continuous models in Pulse mode. Physical and drum models use their own Morph decay.",
-          "annotation": "Shared Plaits internal LPG/envelope duration. Used by continuous models in Pulse mode. Physical and drum models use their own Morph decay.",
+          "hint": "Shared Plaits internal LPG duration. Used by continuous models in Pulse and triggered Speech vowels in Keys Word controls. Physical, drum and triggered word models use their own envelope.",
+          "annotation": "Shared Plaits internal LPG duration. Used by continuous models in Pulse and triggered Speech vowels in Keys Word controls. Physical, drum and triggered word models use their own envelope.",
           "hidden": 1
         }
       },

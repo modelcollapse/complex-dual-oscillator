@@ -115,4 +115,23 @@ check('Unchanged context polling does not flood UI messages or emit parameter fe
  assert.equal(messages()-before,20);assert.equal(h.calls.length,calls);
  assert(!h.calls.some(a=>String(a[0]).endsWith('-expanded-edit')));
 });
+check('Centered radial orbit offers one explicit offset edit while refresh and unrelated settings stay unchanged',()=>{
+ for(const kind of ['editor','performance'])for(const side of ['a','b']){
+  const h=harness(kind),p='x_'+side+'_',button=kind==='editor'?'hear_orbit_'+side:'editor_'+side;
+  for(const [key,value] of Object.entries({model:5,terrain_surface:1,terrain_x:0,terrain_y:0,terrain_ratio:1,level:.37,semitones:7}))h.c.reflect(p+key,value);
+  assert(h.c.expandedCenteredRadial(h.c.state,side));assert.equal(h.object(button).hidden,false);
+  if(kind==='performance')assert(h.object(button).messages.some(a=>a[0]==='text'&&a[1]==='OFFSET ORBIT'));
+  assert(h.object(button).hint.includes('keeps playback state'));
+  const before=JSON.stringify(h.c.state),calls=h.calls.length,outputs=h.outputs.length;h.c.refresh();h.c.refresh_context();
+  assert.equal(h.calls.length,calls);assert.equal(h.outputs.length,outputs);assert.equal(JSON.stringify(h.c.state),before);
+  if(kind==='performance')h.c.edit(side);else h.c.hear_orbit(side);
+  assert.deepEqual(h.calls.at(-1),['context-test-expanded-edit',p+'terrain_x',.25]);
+  assert.equal(h.calls.length,calls+1);assert.equal(JSON.stringify(h.c.state),before,'Wait for authoritative reflection');assert.equal(h.outputs.length,outputs);
+  for(const [key,value] of [['terrain_x',.25],['terrain_y',.1],['terrain_ratio',1.1],['terrain_surface',0]]){
+   h.c.reflect(p+'terrain_x',0);h.c.reflect(p+'terrain_y',0);h.c.reflect(p+'terrain_ratio',1);h.c.reflect(p+'terrain_surface',1);h.c.reflect(p+key,value);
+   assert(!h.c.expandedCenteredRadial(h.c.state,side));assert.equal(h.object(button).hidden,true);
+   const n=h.calls.length;h.c.hear_orbit(side);assert.equal(h.calls.length,n,'Nonstatic settings need no correction');
+  }
+ }
+});
 console.log(JSON.stringify({expanded_context_groups:checks.length,method_pairs:81,passed:true,checks}));

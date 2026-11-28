@@ -67,6 +67,16 @@ check('Legacy mode leaves native Morph CV semantics; word-bank LPG bypass applie
  assert.equal(h.last('engine_a','morph_mod'),1);assert.equal(h.last('decay','active'),0);
  h.c.plaits_harmonics('a',.15);h.c.refreshControlContext();assert.equal(h.last('decay','active'),1);
 });
+check('Speech Keys vowel LPG follows each side, Words selection and word-bank bypass',()=>{
+ for(const side of ['a','b'])for(const words of [0,1])for(const harmonics of [.15,.8]){
+  const h=harness(),other=side==='a'?'b':'a';h.set('engine',1);h.set('mode',1);h.set(side+'_model',7);h.set(other+'_model',13);h.set(side+'_speech_words',words);
+  h.c.plaits_harmonics(side,harmonics);h.c.refreshControlContext();
+  assert.equal(h.last('decay','active'),words===1&&harmonics===.15?1:0,JSON.stringify({side,words,harmonics}));
+  if(words===1&&harmonics===.15)assert(h.last('plaits_decay_note','set').includes(side.toUpperCase()+' only'));
+ }
+ const h=harness();h.set('engine',1);h.set('mode',1);h.set('a_model',7);h.set('b_model',7);h.c.plaits_harmonics('a',.15);h.c.plaits_harmonics('b',.15);h.c.refreshControlContext();
+ assert.equal(h.last('decay','active'),1);assert(h.last('plaits_decay_note','set').includes('Keys / words: A + B'));
+});
 check('AUX-only dependencies retain values and enabled AUX modulation restores the OUT controls',()=>{
  const h=harness();h.set('a_model',6);h.set('a_aux',1);h.c.refreshControlContext();assert.equal(h.last('a_harmonics','active'),0);
  const target= h.c.globalTargets.find(x=>x.key==='a_aux');assert(target);

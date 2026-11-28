@@ -89,6 +89,8 @@ function refresh_context(){
   expandedContextHint(p+'model',descriptions[info.mode]+' '+info.short+'. '+info.detail);
   for(var key in info.hints)if(info.hints.hasOwnProperty(key))expandedContextHint(p+key,info.hints[key]);
   expandedContextSet('audio_readiness_'+side,info.mode===7||info.mode===6||info.mode===8?info.short:'Load / record material for Spectral, Scanned or Granular.');
+  var orbit=obj('hear_orbit_'+side);if(orbit)orbit.hidden=currentPage!==0||!expandedCenteredRadial(state,side);
+  expandedContextHint('hear_orbit_'+side,'Offsets X to 0.25; keeps playback state. Pitch and other settings stay as they are.');
   context_enabled('audio_input_'+side,info.mode===6||info.mode===7);
   expandedContextHint('audio_input_'+side,'Analysis / excitation source for Spectral and Scanned. Granular always reads the loaded / recorded buffer.');
   context_enabled('action_capture_spectrum_'+side,info.mode===7&&expandedRuntime.audioRunning);
@@ -198,6 +200,7 @@ function refresh(){
 function hint(name,text){var o=obj(name);if(o)o.message('sendbox','hint',String(text));}
 function active(name,on){var o=obj(name);if(o){var bounds=expandedSpec.schema[name];if(bounds&&!bounds[2]&&!expandedSpec.menus.hasOwnProperty(name))o.message('active',on?1:0);o.message('sendbox','ignoreclick',on?0:1);o.message('textcolor',on?0.93:0.45,on?0.95:0.50,on?0.95:0.53,1);}}
 function param(key,v){key=String(key);v=Number(v);if(!expandedSpec.schema.hasOwnProperty(key)||!isFinite(v))return;messnamed(parentId+'-expanded-edit',key,v);}
+function hear_orbit(side){side=String(side);if((side==='a'||side==='b')&&expandedCenteredRadial(state,side))param('x_'+side+'_terrain_x',0.25);}
 function reflect(key,v){key=String(key);v=Number(v);if(!isFinite(v))return;state[key]=v;if(expandedSpec.schema.hasOwnProperty(key)){set(key,v);if(/^x_[ab]_spectral_store$/.test(key))set('spectrum_slot_'+key.charAt(2),v);if(/_model$|_navigation$|_wave$|_lfo_target$|_pd_shape$|_spectral_mode$/.test(key))refresh();else refresh_context();}scan_context();}
 function ui_enabled(name,on){var o=obj(name);if(o){o.message('sendbox','ignoreclick',on?0:1);o.message('textcolor',on?0.93:0.45,on?0.95:0.50,on?0.95:0.53,1);}}
 function refresh_transport(){

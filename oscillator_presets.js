@@ -716,8 +716,8 @@ function refreshControlContext() {
         decayNote = 'Pulse mode only\nInternal envelope / LPG';
         decayHelp = 'The internal LPG is not triggered for these continuous models in this mode. Use Pulse mode for this control.';
     } else if (usesA && usesB) {
-        decayNote = 'Pulse mode: A + B\nInternal envelope / LPG';
-        decayHelp = 'Applies to the internal envelope / LPG of both Plaits A and B in Pulse mode.';
+        decayNote = (mode===2 ? 'Pulse' : 'Keys / words')+': A + B\nInternal envelope / LPG';
+        decayHelp = 'Applies to the internal envelope / LPG of both Plaits A and B in '+(mode===2 ? 'Pulse mode.' : 'Keys with Speech Word controls.');
     } else {
         decayNote = 'LPG: ' + (usesA ? 'A' : 'B') + ' only\nOther side bypassed / sustained.';
         decayHelp = 'Applies to the internal LPG of Plaits ' + (usesA ? 'A' : 'B') + '. The other side has its own envelope or is sustained.';

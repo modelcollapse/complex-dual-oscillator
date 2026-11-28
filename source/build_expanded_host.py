@@ -89,6 +89,7 @@ for side,x in [('a',20),('b',650)]:
         start=len(p.boxes)
         for i,key in enumerate(SPEC['groups'].get(side+'_'+str(mode),[])):
             control(key,x+18+(i%4)*145,334+(i//4)*88,132)
+        if mode==5: button('OFFSET ORBIT',x+18,520,180,'hear_orbit '+side,name='hear_orbit_'+side)
         mark(start,'model_'+side+'_'+str(mode))
 
 start=len(p.boxes)
