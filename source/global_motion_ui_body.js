@@ -95,30 +95,12 @@ function context(key,value){
  key=String(key);value=Number(value);if(!isFinite(value))return;
  contexts[key]=value;
  if(key==='engine'){set('motion_engine_status','Current engine: '+(engines[Math.round(value)]||'Unknown'));rebuildMenus(false);}
+ if(key==='mode')refreshEnvelopeContext();
  refreshRoutes();
 }
 function engine_context(value){context('engine',value);}
 function inactiveTarget(target){
- var key=target.key,side=target.side,prefix=side?'x_'+side+'_':'';
- var engine=Math.round(contexts.engine||0);
- if(target.engine>=0&&target.engine!==engine)return 'Inactive · choose '+engines[target.engine];
- if(target.models&&side&&own(contexts,prefix+'model')&&target.models.indexOf(Math.round(contexts[prefix+'model']))<0)
-  return 'Inactive · choose '+(['Classic','Wavetable','Additive','Ensemble','Phase distortion','Wave terrain','Scanned','Spectral','Granular'][target.models[0]])+' '+side.toUpperCase();
- if(/^c_pw_[ab]$/.test(key)){
-  var wave='c_wave_'+key.charAt(key.length-1);
-  if(own(contexts,wave)&&Math.round(contexts[wave])!==3)return 'Inactive · pulse waveform only';
- }
- if(/_pw$/.test(key)&&side&&own(contexts,prefix+'wave')&&Math.round(contexts[prefix+'wave'])!==3)return 'Inactive · pulse waveform only';
- if(side&&key===prefix+'position'&&Math.round(contexts[prefix+'navigation']||0)!==0)return 'Inactive · use Linear navigation';
- if(side&&(key===prefix+'row'||key===prefix+'column')&&Math.round(contexts[prefix+'navigation']||0)===0)return 'Inactive · use Grid navigation';
- if(side&&key===prefix+'pd_resonance'&&Math.round(contexts[prefix+'pd_shape']||0)!==2)return 'Inactive · choose Resonant window';
- if(side&&(key===prefix+'analysis_hz'||key===prefix+'spectral_time')&&Math.round(contexts[prefix+'spectral_mode']||0)!==0)return 'Inactive · use Live analysis';
- if(side&&key===prefix+'spectral_scan'&&Math.round(contexts[prefix+'spectral_mode']||0)!==2)return 'Inactive · use Stored spectra';
- var granularA=Math.round(contexts.x_a_model||0)===8,granularB=Math.round(contexts.x_b_model||0)===8;
- if(key==='x_pm_ab'&&granularB||key==='x_pm_ba'&&granularA)return 'Inactive · granular source has no phase';
- if(key==='x_feedback'&&granularA&&granularB)return 'Inactive · both sources are Granular';
- if(/^c_(attack|decay|sustain|release)$/.test(key)&&own(contexts,'mode')&&Math.round(contexts.mode)===0)return 'Inactive · amp envelope needs Keys / Pulse';
- return '';
+ return motionTargetState(target).inactive;
 }
 function routeContext(index){
  var prefix='gm_route'+index+'_',target=targetForId(state[prefix+'target']);
@@ -127,9 +109,10 @@ function routeContext(index){
  if(!target.id)return route;
  if(Number(state.gm_bypass)>0){route.text='Bypassed · all motion';return route;}
  if(own(state,prefix+'enabled')&&Number(state[prefix+'enabled'])===0){route.text='Bypassed · settings retained';return route;}
- var inactive=inactiveTarget(target);if(inactive){route.text=inactive;return route;}
+ var contextState=motionTargetState(target);if(contextState.inactive){route.text=contextState.inactive;return route;}
  if(!amount){route.text='Amount 0% · no modulation';return route;}
  route.active=true;route.text='Active · '+(sourceLabels[source-1]||'Source '+source)+' · '+(amount>0?'+':'')+(amount*100).toFixed(1)+'%';
+ if(contextState.note)route.text+=' · '+contextState.note;
  return route;
 }
 function refreshRoutes(){
@@ -143,6 +126,13 @@ function refreshRoutes(){
   hint('ui_gm_route'+i+'_enabled','Temporarily bypass this route without changing its destination or amount.');
  }
 }
+function refreshEnvelopeContext(){
+ var drone=own(contexts,'mode')&&Math.round(contexts.mode)===0;
+ for(var i=1;i<=2;i++){
+  var key='ui_gm_env'+i+'_release';active(key,!drone);
+  hint(key,drone?'Inactive in Drone, which holds the envelope gate open. Keys / Pulse uses this saved release.':'Release time after the Keys / Pulse gate closes, in milliseconds.');
+ }
+}
 function refresh(){
  for(var i=1;i<=2;i++){
   var p='gm_lfo'+i+'_',synced=Math.round(state[p+'sync']||0)===1;
@@ -153,6 +143,7 @@ function refresh(){
   set('lfo_status_'+i,(synced?'Tempo sync':'Free Hz')+' · '+hz.toFixed(3)+' Hz\n'+(Math.round(state[p+'retrigger']||0)?'restarts on note / HIT / Pulse':'free-running phase'));
  }
  active('ui_gm_tempo',Math.round(state.gm_lfo1_sync||0)===1||Math.round(state.gm_lfo2_sync||0)===1);
+ refreshEnvelopeContext();
  refreshRoutes();
 }
 function meter(index,value,phase){

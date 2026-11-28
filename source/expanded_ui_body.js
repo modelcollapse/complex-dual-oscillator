@@ -14,6 +14,7 @@ var pendingRecord=null,recordGeneration=0;
 var transportPlaying=0,transportUpdating=0,transportResume=0,parentEngine=2;
 var undoCount=0,redoCount=0,waveDirty=0,partialDirty=0;
 var framePreviewActive=0,workspaceAvailable=0,workspaceBusy=0;
+var publishedContext='';
 var descriptions=[
  'Classic periodic waves. Shape modulation changes pulse width only for Pulse.',
  'Editable band-limited tables. Linear Position or grid Row / Column selects frames.',
@@ -23,7 +24,7 @@ var descriptions=[
  'An orbit reads a mathematical surface. Surface, orbit offsets and relative motion shape the sound.',
  'A moving 32-point spring system becomes a waveform. HIT strikes it; audio can excite its motion.',
  '32-band harmonic analysis. Analysis Hz is the source root; played pitch controls resynthesis.',
- 'Sixteen recorded-audio grains. FM changes active grain read speed. PM and phase sync do not move grain positions.'
+ 'Sixteen recorded-audio grains. FM changes read speed; reverse sync reverses travel. Reset sync does not move grain positions.'
 ];
 function obj(name){try{return host.patcher.getnamed(name);}catch(e){return null;}}
 function set(name,value){var o=obj(name);if(o)o.message('set',value);}
@@ -50,22 +51,50 @@ function init(){
 function page(index){currentPage=Math.max(0,Math.min(3,Math.round(Number(index)||0)));refresh();}
 function editor_context(){
  var side=sideKey(editorSide).toUpperCase();
+ var context='';
  if(currentPage===2){
   set('editor_title','SOURCE EDITOR '+side);
-  set('editor_context',(editorKind==='partials'?'EDITOR '+side+' · PARTIAL / VOICE BANK':'EDITOR '+side+' · EDITABLE WAVETABLE')+(parentEngine===2?'':' · Expanded engine is not selected'));
+  context=editorKind==='partials'?'EDITOR '+side+' · PARTIAL / VOICE BANK':'EDITOR '+side+' · EDITABLE WAVETABLE';
  }else if(currentPage===3){
   set('editor_title','SOURCE EDITOR '+side);
-  set('editor_context','EDITOR '+side+' · AUDIO / SPECTRAL CAPTURE');
+  context='EDITOR '+side+' · AUDIO / SPECTRAL CAPTURE';
  }else{
   set('editor_title','SOURCE EDITORS');
-  set('editor_context',currentPage===1?'Expanded interaction · shared by A + B':'Advanced source controls · the main instrument also has A + B controls');
+  context=currentPage===1?'Expanded interaction · shared by A + B':'Advanced controls · A + B';
  }
+ var engineName=['Coupled','Plaits / Warps','Expanded'][parentEngine];
+ set('editor_context','Sound engine: '+engineName+' · '+context+(parentEngine===2?'':' · Expanded edits kept offline'));
+ var activate=obj('activate_expanded');if(activate)activate.hidden=parentEngine===2;
+ hint('activate_expanded','Select Expanded without starting or stopping playback. Unfinished edits stay in this workspace.');
  set('table_heading','WAVETABLE · '+side);
  set('partial_heading','PARTIAL / VOICE BANK · '+side);
  for(var i=0;i<2;i++)set('audio_heading_'+sideKey(i),'AUDIO '+sideKey(i).toUpperCase()+(currentPage===3&&i===editorSide?' · SELECTED':''));
  scan_context();
 }
 function engine_context(engine){parentEngine=Math.max(0,Math.min(2,Math.round(Number(engine)||0)));editor_context();}
+function activate_expanded(){if(parentEngine!==2)sendParent('activate_expanded');}
+function publish_context(){
+ var text=JSON.stringify(expandedRuntime);
+ if(text!==publishedContext){publishedContext=text;messnamed(parentId+'-expanded-performance-context','context_snapshot',text);}
+}
+function context_query(){publishedContext='';publish_context();}
+function context_enabled(name,on){var key='enabled:'+name;if(expandedContextCache[key]!==on){expandedContextCache[key]=on;ui_enabled(name,on);}}
+function refresh_context(){
+ for(var i=0;i<2;i++){
+  var side=i?'b':'a',info=expandedVoiceContext(state,expandedRuntime,side),p='x_'+side+'_';
+  var map=expandedSpec.modulation_map[String(info.mode)]||{},target=Math.round(Number(state[p+'lfo_target'])||0);
+  var destination=target===1?map.position:target===2?map.column:target===3?map.shape:target===4?'Fold':target===5?'Pan':target===6?expandedPitchName(side):target===7?'Level':'Off';
+  var unused=target===0||destination==='Unused'||(info.mode===0&&target===3&&Math.round(state[p+'wave']||0)!==3)||(info.mode===1&&target===2&&Math.round(state[p+'navigation']||0)===0)||(info.mode===7&&target===1&&Math.round(state[p+'spectral_mode']||0)!==2);
+  expandedContextSet('method_note_'+side,info.short+'\nMotion: '+(unused&&target!==0?'inactive in this setting':destination||'Off'));
+  expandedContextHint(p+'model',descriptions[info.mode]+' '+info.short+'. '+info.detail);
+  for(var key in info.hints)if(info.hints.hasOwnProperty(key))expandedContextHint(p+key,info.hints[key]);
+  expandedContextSet('audio_readiness_'+side,info.mode===7||info.mode===6||info.mode===8?info.short:'Load / record material for Spectral, Scanned or Granular.');
+  context_enabled('audio_input_'+side,info.mode===6||info.mode===7);
+  expandedContextHint('audio_input_'+side,'Analysis / excitation source for Spectral and Scanned. Granular always reads the loaded / recorded buffer.');
+  context_enabled('action_capture_spectrum_'+side,info.mode===7&&expandedRuntime.audioRunning);
+  expandedContextHint('action_capture_spectrum_'+side,'Select Spectral and start audio. Capture stores the last Live / Held analysis into Store slot.');
+ }
+}
 function global_wave_motion(side,grid){
  var targets=waveMotionTargets[side];
  for(var i=1;i<=8;i++){
@@ -81,7 +110,7 @@ function scan_context(){
  if(parentEngine!==2)text+='Expanded is inactive';
  else if(m!==1)text+='Source uses '+expandedSpec.modes[m];
  else{
-  if(grid)text+='base grid';
+  if(grid)text+='base grid · '+count+'/32 cells; later cells repeat the last frame';
   else text+='base scan '+((Number(state['x_'+k+'_position'])||0)*(count-1)).toFixed(1);
   var localTarget=Math.round(state['x_'+k+'_lfo_target']||0);
   if(Number(state['x_'+k+'_lfo_depth'])&&(localTarget===1||(grid&&localTarget===2)))text+=' + local LFO';
@@ -149,26 +178,27 @@ function refresh(){
   active('x_'+side+'_analysis_hz',spectralMode===0);
   active('x_'+side+'_spectral_time',spectralMode===0);
   var lfo=Number(state['x_'+side+'_lfo_target']||0);
-  var destination=lfo===1?map.position:lfo===2?map.column:lfo===3?map.shape:lfo===4?'Fold':lfo===5?'Pan':lfo===6?'Pitch':lfo===7?'Level':'Off';
+  var destination=lfo===1?map.position:lfo===2?map.column:lfo===3?map.shape:lfo===4?'Fold':lfo===5?'Pan':lfo===6?expandedPitchName(side):lfo===7?'Level':'Off';
   var unused=lfo===0||destination==='Unused';
   if(m===0&&lfo===3&&Math.round(state['x_'+side+'_wave']||0)!==3)unused=true;
   if(m===1&&lfo===2&&linear)unused=true;
   if(m===7&&lfo===1&&spectralMode!==2)unused=true;
   active('x_'+side+'_lfo_depth',!unused);
-  set('method_note_'+side,descriptions[m]+'\nMotion: '+(unused&&lfo!==0?'inactive in this setting':destination||'Off'));
  }
  var grainA=Math.round(state.x_a_model||0)===8,grainB=Math.round(state.x_b_model||0)===8;
  active('x_pm_ab',!grainB);active('x_pm_ba',!grainA);
- active('x_sync',!grainB);active('x_feedback',!(grainA&&grainB));active('x_reset',!(grainA&&grainB));
+ active('x_sync',true);active('x_feedback',!(grainA&&grainB));active('x_reset',!(grainA&&grainB));
  hint('x_pm_ab',grainB?'Inactive: granular B does not map phase modulation to sample position.':'Moves B waveform phase using source A.');
  hint('x_pm_ba',grainA?'Inactive: granular A does not map phase modulation to sample position.':'Moves A waveform phase using source B.');
- hint('x_sync',grainB?'Inactive: granular B does not follow carrier phase sync.':grainA?'A carrier phase synchronizes B. Granular A has no single waveform phase.':'Synchronizes B to A carrier phase.');
+ set('label_x_sync',grainB?'Sync · granular reverse':'Sync');
+ hint('x_sync',expandedSyncHelp(grainA,grainB));
  hint('x_reset','Restarts supported carrier phases. A granular note trigger emits a grain independently of this setting.');
+ refresh_context();
 }
 function hint(name,text){var o=obj(name);if(o)o.message('sendbox','hint',String(text));}
 function active(name,on){var o=obj(name);if(o){var bounds=expandedSpec.schema[name];if(bounds&&!bounds[2]&&!expandedSpec.menus.hasOwnProperty(name))o.message('active',on?1:0);o.message('sendbox','ignoreclick',on?0:1);o.message('textcolor',on?0.93:0.45,on?0.95:0.50,on?0.95:0.53,1);}}
 function param(key,v){key=String(key);v=Number(v);if(!expandedSpec.schema.hasOwnProperty(key)||!isFinite(v))return;messnamed(parentId+'-expanded-edit',key,v);}
-function reflect(key,v){key=String(key);v=Number(v);if(!isFinite(v))return;state[key]=v;if(expandedSpec.schema.hasOwnProperty(key)){set(key,v);if(/^x_[ab]_spectral_store$/.test(key))set('spectrum_slot_'+key.charAt(2),v);if(/_model$|_navigation$|_wave$|_lfo_target$|_pd_shape$|_spectral_mode$/.test(key))refresh();}scan_context();}
+function reflect(key,v){key=String(key);v=Number(v);if(!isFinite(v))return;state[key]=v;if(expandedSpec.schema.hasOwnProperty(key)){set(key,v);if(/^x_[ab]_spectral_store$/.test(key))set('spectrum_slot_'+key.charAt(2),v);if(/_model$|_navigation$|_wave$|_lfo_target$|_pd_shape$|_spectral_mode$/.test(key))refresh();else refresh_context();}scan_context();}
 function ui_enabled(name,on){var o=obj(name);if(o){o.message('sendbox','ignoreclick',on?0:1);o.message('textcolor',on?0.93:0.45,on?0.95:0.50,on?0.95:0.53,1);}}
 function refresh_transport(){
  var label=transportUpdating||transportPlaying?'STOP':'PLAY';
@@ -228,14 +258,18 @@ function generate_frame(){material_edit('generate','keep');}
 function generate_bank(){material_edit('generate_bank','keep');}
 function capture_cycle(){material_edit('capture','keep');}
 function capture_spectrum(side){var s=sideIndex(side),k=sideKey(s);if(Math.round(state['x_'+k+'_model']||0)!==7){status('Select Spectral for oscillator '+k.toUpperCase()+' before capturing.');return;}if(!sampleRate||new Date().getTime()-sampleRateAt>250){status('Start audio and let the analysis settle before capturing a spectrum.');return;}mat('capture_spectrum',s,value('spectrum_slot_'+k,0));}
-function audio_input(side,index){var o=obj('analysis_selector_'+sideKey(side));if(o)o.message('int',Math.max(1,Math.min(3,Math.round(Number(index))+1)));}
+function audio_input(side,index){var s=sideIndex(side),selected=Math.max(0,Math.min(2,Math.round(Number(index))||0)),o=obj('analysis_selector_'+sideKey(s));if(o)o.message('int',selected+1);expandedRuntime.audioInput[s]=selected;refresh_context();publish_context();}
+function base_frequency(hz){hz=Number(hz);if(!isFinite(hz)||hz<=0)return;expandedRuntime.baseHz=hz;refresh_context();publish_context();}
 function record_input(side,index){var o=obj('record_selector_'+sideKey(side));if(o)o.message('int',Math.max(1,Math.min(2,Math.round(Number(index))+1)));}
 function sample_rate(sr,clock){
  sr=Number(sr);clock=Number(clock);
- if(!isFinite(sr)||sr<8000||sr>384000||!isFinite(clock)||clock<0)return;
+ if(!isFinite(sr)||sr<8000||sr>384000||!isFinite(clock)||clock<0){
+  if(expandedRuntime.audioRunning){expandedRuntime.audioRunning=false;refresh_context();publish_context();}return;
+ }
  sampleRate=sr;
  mat('audio_clock',clock,sr);
  if(clock!==sampleClock){sampleClock=clock;sampleRateAt=new Date().getTime();}
+ expandedRuntime.sampleRate=sr;expandedRuntime.audioRunning=new Date().getTime()-sampleRateAt<=250;refresh_context();publish_context();
  if(recordSide>=0&&Math.abs(sr-recordingRate)>0.1){
   recordGeneration++;pendingRecord=null;mat('cancel_recording');status('Sample rate changed. Recording canceled; previous source retained.');
  }
@@ -287,11 +321,14 @@ function updateSourceInfo(){
   var g=new Global('dualosc_assets_'+parentId);if(g.busy||!g.state)return;
   var d=JSON.parse(g.state);
   for(var s=0;s<2;s++){
-   var k=sideKey(s),src=d.sides[s].source;
+   var k=sideKey(s),src=d.sides[s].source,bank=d.sides[s];
+   expandedRuntime.frames[s]=bank.frames.length;expandedRuntime.sourceFrames[s]=src.frames;expandedRuntime.spectra[s]=[];
+   for(var slot=0;slot<16;slot++){var occupied=false;for(var bin=0;bin<32;bin++)if(Number(bank.spectra[slot*32+bin])>0.000000001){occupied=true;break;}expandedRuntime.spectra[s].push(occupied);}
    set('audio_status_'+k,src.frames?(src.frames/src.sample_rate).toFixed(2)+' seconds · '+Math.round(src.sample_rate)+' Hz · mono source':'No source loaded');
    var player=obj('source_player_'+k);if(player)player.message('startloop');
    var wave=obj('source_wave_'+k);if(wave)wave.message('set',parentId+'-source'+k.toUpperCase());
   }
+  refresh_context();publish_context();
  }catch(e){status('Source display: '+e.message);}
 }
 function material_event(kind,v){

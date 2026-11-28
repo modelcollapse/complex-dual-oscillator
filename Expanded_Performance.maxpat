@@ -411,7 +411,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_semitones x_a_semitones -48.0 48.0"
+          "text": "loadmess register x_a_semitones x_a_semitones -48.0 48.0 1.0"
         }
       },
       {
@@ -503,7 +503,7 @@
           "saved_attribute_attributes": {
             "valueof": {
               "parameter_longname": "ui_x_a_cents",
-              "parameter_shortname": "Cents",
+              "parameter_shortname": "Pair cents",
               "parameter_type": 0,
               "parameter_mmin": -100.0,
               "parameter_mmax": 100.0,
@@ -588,7 +588,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_cents x_a_cents -100.0 100.0"
+          "text": "loadmess register x_a_cents x_a_cents -100.0 100.0 1.0"
         }
       },
       {
@@ -764,7 +764,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_level x_a_level 0.0 1.0"
+          "text": "loadmess register x_a_level x_a_level 0.0 1.0 1.0"
         }
       },
       {
@@ -940,7 +940,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_pan x_a_pan -1.0 1.0"
+          "text": "loadmess register x_a_pan x_a_pan -1.0 1.0 1.0"
         }
       },
       {
@@ -1116,7 +1116,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_fold x_a_fold 0.0 4.0"
+          "text": "loadmess register x_a_fold x_a_fold 0.0 4.0 1.0"
         }
       },
       {
@@ -1292,7 +1292,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_bias x_a_bias -0.8 0.8"
+          "text": "loadmess register x_a_bias x_a_bias -0.8 0.8 1.0"
         }
       },
       {
@@ -1619,7 +1619,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_pw x_a_pw 0.02 0.98"
+          "text": "loadmess register x_a_pw x_a_pw 0.02 0.98 1.0"
         }
       },
       {
@@ -1798,7 +1798,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_position x_a_position 0.0 1.0"
+          "text": "loadmess register x_a_position x_a_position 0.0 1.0 1.0"
         }
       },
       {
@@ -2090,7 +2090,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_row x_a_row 0.0 1.0"
+          "text": "loadmess register x_a_row x_a_row 0.0 1.0 1.0"
         }
       },
       {
@@ -2269,7 +2269,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_column x_a_column 0.0 1.0"
+          "text": "loadmess register x_a_column x_a_column 0.0 1.0 1.0"
         }
       },
       {
@@ -2651,7 +2651,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_stretch x_a_stretch 0.25 3.0"
+          "text": "loadmess register x_a_stretch x_a_stretch 0.25 3.0 1.0"
         }
       },
       {
@@ -2830,7 +2830,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_tilt x_a_tilt -2.0 2.0"
+          "text": "loadmess register x_a_tilt x_a_tilt -2.0 2.0 1.0"
         }
       },
       {
@@ -2922,7 +2922,7 @@
           "saved_attribute_attributes": {
             "valueof": {
               "parameter_longname": "ui_x_a_odd_even",
-              "parameter_shortname": "Odd / even",
+              "parameter_shortname": "Odd / even rows",
               "parameter_type": 0,
               "parameter_mmin": -1.0,
               "parameter_mmax": 1.0,
@@ -3009,7 +3009,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_odd_even x_a_odd_even -1.0 1.0"
+          "text": "loadmess register x_a_odd_even x_a_odd_even -1.0 1.0 1.0"
         }
       },
       {
@@ -3278,7 +3278,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_ensemble_detune x_a_ensemble_detune 0.0 100.0"
+          "text": "loadmess register x_a_ensemble_detune x_a_ensemble_detune 0.0 100.0 1.0"
         }
       },
       {
@@ -3457,7 +3457,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_ensemble_spread x_a_ensemble_spread 0.0 1.0"
+          "text": "loadmess register x_a_ensemble_spread x_a_ensemble_spread 0.0 1.0 1.0"
         }
       },
       {
@@ -3751,7 +3751,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_pd_bend x_a_pd_bend -0.95 0.95"
+          "text": "loadmess register x_a_pd_bend x_a_pd_bend -0.95 0.95 1.0"
         }
       },
       {
@@ -4045,7 +4045,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_pd_resonance x_a_pd_resonance 1.0 16.0"
+          "text": "loadmess register x_a_pd_resonance x_a_pd_resonance 1.0 16.0 1.0"
         }
       },
       {
@@ -4341,7 +4341,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_terrain_x x_a_terrain_x -1.0 1.0"
+          "text": "loadmess register x_a_terrain_x x_a_terrain_x -1.0 1.0 1.0"
         }
       },
       {
@@ -4520,7 +4520,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_terrain_y x_a_terrain_y -1.0 1.0"
+          "text": "loadmess register x_a_terrain_y x_a_terrain_y -1.0 1.0 1.0"
         }
       },
       {
@@ -4699,7 +4699,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_terrain_radius x_a_terrain_radius 0.01 2.0"
+          "text": "loadmess register x_a_terrain_radius x_a_terrain_radius 0.01 2.0 1.0"
         }
       },
       {
@@ -4878,7 +4878,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_terrain_ratio x_a_terrain_ratio 0.125 8.0"
+          "text": "loadmess register x_a_terrain_ratio x_a_terrain_ratio 0.125 8.0 1.0"
         }
       },
       {
@@ -5057,7 +5057,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_terrain_warp x_a_terrain_warp 0.0 1.0"
+          "text": "loadmess register x_a_terrain_warp x_a_terrain_warp 0.0 1.0 1.0"
         }
       },
       {
@@ -5236,7 +5236,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_scan_speed x_a_scan_speed 0.1 8.0"
+          "text": "loadmess register x_a_scan_speed x_a_scan_speed 0.1 8.0 1.0"
         }
       },
       {
@@ -5415,7 +5415,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_scan_tension x_a_scan_tension 0.0 1.0"
+          "text": "loadmess register x_a_scan_tension x_a_scan_tension 0.0 1.0 1.0"
         }
       },
       {
@@ -5594,7 +5594,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_scan_damping x_a_scan_damping 0.0 1.0"
+          "text": "loadmess register x_a_scan_damping x_a_scan_damping 0.0 1.0 1.0"
         }
       },
       {
@@ -5773,7 +5773,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_scan_strike x_a_scan_strike 0.0 1.0"
+          "text": "loadmess register x_a_scan_strike x_a_scan_strike 0.0 1.0 1.0"
         }
       },
       {
@@ -5952,7 +5952,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_scan_excite x_a_scan_excite 0.0 1.0"
+          "text": "loadmess register x_a_scan_excite x_a_scan_excite 0.0 1.0 1.0"
         }
       },
       {
@@ -6131,7 +6131,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_scan_input x_a_scan_input 0.0 1.0"
+          "text": "loadmess register x_a_scan_input x_a_scan_input 0.0 1.0 1.0"
         }
       },
       {
@@ -6310,7 +6310,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_analysis_hz x_a_analysis_hz 20.0 2000.0"
+          "text": "loadmess register x_a_analysis_hz x_a_analysis_hz 20.0 2000.0 1.0"
         }
       },
       {
@@ -6604,7 +6604,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_spectral_time x_a_spectral_time 5.0 2000.0"
+          "text": "loadmess register x_a_spectral_time x_a_spectral_time 5.0 2000.0 1.0"
         }
       },
       {
@@ -6783,7 +6783,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_spectral_scan x_a_spectral_scan 0.0 15.0"
+          "text": "loadmess register x_a_spectral_scan x_a_spectral_scan 0.0 15.0 1.0"
         }
       },
       {
@@ -7052,7 +7052,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_spectral_tilt x_a_spectral_tilt -2.0 2.0"
+          "text": "loadmess register x_a_spectral_tilt x_a_spectral_tilt -2.0 2.0 1.0"
         }
       },
       {
@@ -7231,7 +7231,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_spectral_blur x_a_spectral_blur 0.0 1.0"
+          "text": "loadmess register x_a_spectral_blur x_a_spectral_blur 0.0 1.0 1.0"
         }
       },
       {
@@ -7500,7 +7500,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_grain_position x_a_grain_position 0.0 1.0"
+          "text": "loadmess register x_a_grain_position x_a_grain_position 0.0 1.0 1.0"
         }
       },
       {
@@ -7679,7 +7679,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_grain_ms x_a_grain_ms 5.0 1000.0"
+          "text": "loadmess register x_a_grain_ms x_a_grain_ms 5.0 1000.0 1.0"
         }
       },
       {
@@ -7858,7 +7858,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_grain_density x_a_grain_density 0.25 100.0"
+          "text": "loadmess register x_a_grain_density x_a_grain_density 0.25 100.0 1.0"
         }
       },
       {
@@ -8037,7 +8037,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_grain_pitch x_a_grain_pitch -36.0 36.0"
+          "text": "loadmess register x_a_grain_pitch x_a_grain_pitch -36.0 36.0 1.0"
         }
       },
       {
@@ -8419,7 +8419,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_grain_jitter x_a_grain_jitter 0.0 1.0"
+          "text": "loadmess register x_a_grain_jitter x_a_grain_jitter 0.0 1.0 1.0"
         }
       },
       {
@@ -8598,7 +8598,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_grain_pitchrand x_a_grain_pitchrand 0.0 24.0"
+          "text": "loadmess register x_a_grain_pitchrand x_a_grain_pitchrand 0.0 24.0 1.0"
         }
       },
       {
@@ -8777,7 +8777,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_a_grain_width x_a_grain_width 0.0 1.0"
+          "text": "loadmess register x_a_grain_width x_a_grain_width 0.0 1.0 1.0"
         }
       },
       {
@@ -9070,7 +9070,7 @@
             ",",
             "Pan",
             ",",
-            "Pitch",
+            "Pair pitch",
             ",",
             "Level"
           ],
@@ -9471,7 +9471,7 @@
           "saved_attribute_attributes": {
             "valueof": {
               "parameter_longname": "ui_x_b_semitones",
-              "parameter_shortname": "Interval st",
+              "parameter_shortname": "B interval st",
               "parameter_type": 0,
               "parameter_mmin": -48.0,
               "parameter_mmax": 48.0,
@@ -9556,7 +9556,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_semitones x_b_semitones -48.0 48.0"
+          "text": "loadmess register x_b_semitones x_b_semitones -48.0 48.0 1.0"
         }
       },
       {
@@ -9648,7 +9648,7 @@
           "saved_attribute_attributes": {
             "valueof": {
               "parameter_longname": "ui_x_b_cents",
-              "parameter_shortname": "Cents",
+              "parameter_shortname": "B cents",
               "parameter_type": 0,
               "parameter_mmin": -100.0,
               "parameter_mmax": 100.0,
@@ -9733,7 +9733,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_cents x_b_cents -100.0 100.0"
+          "text": "loadmess register x_b_cents x_b_cents -100.0 100.0 1.0"
         }
       },
       {
@@ -9909,7 +9909,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_level x_b_level 0.0 1.0"
+          "text": "loadmess register x_b_level x_b_level 0.0 1.0 1.0"
         }
       },
       {
@@ -10085,7 +10085,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_pan x_b_pan -1.0 1.0"
+          "text": "loadmess register x_b_pan x_b_pan -1.0 1.0 1.0"
         }
       },
       {
@@ -10261,7 +10261,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_fold x_b_fold 0.0 4.0"
+          "text": "loadmess register x_b_fold x_b_fold 0.0 4.0 1.0"
         }
       },
       {
@@ -10437,7 +10437,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_bias x_b_bias -0.8 0.8"
+          "text": "loadmess register x_b_bias x_b_bias -0.8 0.8 1.0"
         }
       },
       {
@@ -10764,7 +10764,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_pw x_b_pw 0.02 0.98"
+          "text": "loadmess register x_b_pw x_b_pw 0.02 0.98 1.0"
         }
       },
       {
@@ -10943,7 +10943,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_position x_b_position 0.0 1.0"
+          "text": "loadmess register x_b_position x_b_position 0.0 1.0 1.0"
         }
       },
       {
@@ -11235,7 +11235,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_row x_b_row 0.0 1.0"
+          "text": "loadmess register x_b_row x_b_row 0.0 1.0 1.0"
         }
       },
       {
@@ -11414,7 +11414,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_column x_b_column 0.0 1.0"
+          "text": "loadmess register x_b_column x_b_column 0.0 1.0 1.0"
         }
       },
       {
@@ -11796,7 +11796,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_stretch x_b_stretch 0.25 3.0"
+          "text": "loadmess register x_b_stretch x_b_stretch 0.25 3.0 1.0"
         }
       },
       {
@@ -11975,7 +11975,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_tilt x_b_tilt -2.0 2.0"
+          "text": "loadmess register x_b_tilt x_b_tilt -2.0 2.0 1.0"
         }
       },
       {
@@ -12067,7 +12067,7 @@
           "saved_attribute_attributes": {
             "valueof": {
               "parameter_longname": "ui_x_b_odd_even",
-              "parameter_shortname": "Odd / even",
+              "parameter_shortname": "Odd / even rows",
               "parameter_type": 0,
               "parameter_mmin": -1.0,
               "parameter_mmax": 1.0,
@@ -12154,7 +12154,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_odd_even x_b_odd_even -1.0 1.0"
+          "text": "loadmess register x_b_odd_even x_b_odd_even -1.0 1.0 1.0"
         }
       },
       {
@@ -12423,7 +12423,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_ensemble_detune x_b_ensemble_detune 0.0 100.0"
+          "text": "loadmess register x_b_ensemble_detune x_b_ensemble_detune 0.0 100.0 1.0"
         }
       },
       {
@@ -12602,7 +12602,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_ensemble_spread x_b_ensemble_spread 0.0 1.0"
+          "text": "loadmess register x_b_ensemble_spread x_b_ensemble_spread 0.0 1.0 1.0"
         }
       },
       {
@@ -12896,7 +12896,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_pd_bend x_b_pd_bend -0.95 0.95"
+          "text": "loadmess register x_b_pd_bend x_b_pd_bend -0.95 0.95 1.0"
         }
       },
       {
@@ -13190,7 +13190,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_pd_resonance x_b_pd_resonance 1.0 16.0"
+          "text": "loadmess register x_b_pd_resonance x_b_pd_resonance 1.0 16.0 1.0"
         }
       },
       {
@@ -13486,7 +13486,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_terrain_x x_b_terrain_x -1.0 1.0"
+          "text": "loadmess register x_b_terrain_x x_b_terrain_x -1.0 1.0 1.0"
         }
       },
       {
@@ -13665,7 +13665,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_terrain_y x_b_terrain_y -1.0 1.0"
+          "text": "loadmess register x_b_terrain_y x_b_terrain_y -1.0 1.0 1.0"
         }
       },
       {
@@ -13844,7 +13844,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_terrain_radius x_b_terrain_radius 0.01 2.0"
+          "text": "loadmess register x_b_terrain_radius x_b_terrain_radius 0.01 2.0 1.0"
         }
       },
       {
@@ -14023,7 +14023,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_terrain_ratio x_b_terrain_ratio 0.125 8.0"
+          "text": "loadmess register x_b_terrain_ratio x_b_terrain_ratio 0.125 8.0 1.0"
         }
       },
       {
@@ -14202,7 +14202,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_terrain_warp x_b_terrain_warp 0.0 1.0"
+          "text": "loadmess register x_b_terrain_warp x_b_terrain_warp 0.0 1.0 1.0"
         }
       },
       {
@@ -14381,7 +14381,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_scan_speed x_b_scan_speed 0.1 8.0"
+          "text": "loadmess register x_b_scan_speed x_b_scan_speed 0.1 8.0 1.0"
         }
       },
       {
@@ -14560,7 +14560,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_scan_tension x_b_scan_tension 0.0 1.0"
+          "text": "loadmess register x_b_scan_tension x_b_scan_tension 0.0 1.0 1.0"
         }
       },
       {
@@ -14739,7 +14739,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_scan_damping x_b_scan_damping 0.0 1.0"
+          "text": "loadmess register x_b_scan_damping x_b_scan_damping 0.0 1.0 1.0"
         }
       },
       {
@@ -14918,7 +14918,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_scan_strike x_b_scan_strike 0.0 1.0"
+          "text": "loadmess register x_b_scan_strike x_b_scan_strike 0.0 1.0 1.0"
         }
       },
       {
@@ -15097,7 +15097,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_scan_excite x_b_scan_excite 0.0 1.0"
+          "text": "loadmess register x_b_scan_excite x_b_scan_excite 0.0 1.0 1.0"
         }
       },
       {
@@ -15276,7 +15276,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_scan_input x_b_scan_input 0.0 1.0"
+          "text": "loadmess register x_b_scan_input x_b_scan_input 0.0 1.0 1.0"
         }
       },
       {
@@ -15455,7 +15455,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_analysis_hz x_b_analysis_hz 20.0 2000.0"
+          "text": "loadmess register x_b_analysis_hz x_b_analysis_hz 20.0 2000.0 1.0"
         }
       },
       {
@@ -15749,7 +15749,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_spectral_time x_b_spectral_time 5.0 2000.0"
+          "text": "loadmess register x_b_spectral_time x_b_spectral_time 5.0 2000.0 1.0"
         }
       },
       {
@@ -15928,7 +15928,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_spectral_scan x_b_spectral_scan 0.0 15.0"
+          "text": "loadmess register x_b_spectral_scan x_b_spectral_scan 0.0 15.0 1.0"
         }
       },
       {
@@ -16197,7 +16197,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_spectral_tilt x_b_spectral_tilt -2.0 2.0"
+          "text": "loadmess register x_b_spectral_tilt x_b_spectral_tilt -2.0 2.0 1.0"
         }
       },
       {
@@ -16376,7 +16376,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_spectral_blur x_b_spectral_blur 0.0 1.0"
+          "text": "loadmess register x_b_spectral_blur x_b_spectral_blur 0.0 1.0 1.0"
         }
       },
       {
@@ -16645,7 +16645,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_grain_position x_b_grain_position 0.0 1.0"
+          "text": "loadmess register x_b_grain_position x_b_grain_position 0.0 1.0 1.0"
         }
       },
       {
@@ -16824,7 +16824,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_grain_ms x_b_grain_ms 5.0 1000.0"
+          "text": "loadmess register x_b_grain_ms x_b_grain_ms 5.0 1000.0 1.0"
         }
       },
       {
@@ -17003,7 +17003,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_grain_density x_b_grain_density 0.25 100.0"
+          "text": "loadmess register x_b_grain_density x_b_grain_density 0.25 100.0 1.0"
         }
       },
       {
@@ -17182,7 +17182,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_grain_pitch x_b_grain_pitch -36.0 36.0"
+          "text": "loadmess register x_b_grain_pitch x_b_grain_pitch -36.0 36.0 1.0"
         }
       },
       {
@@ -17564,7 +17564,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_grain_jitter x_b_grain_jitter 0.0 1.0"
+          "text": "loadmess register x_b_grain_jitter x_b_grain_jitter 0.0 1.0 1.0"
         }
       },
       {
@@ -17743,7 +17743,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_grain_pitchrand x_b_grain_pitchrand 0.0 24.0"
+          "text": "loadmess register x_b_grain_pitchrand x_b_grain_pitchrand 0.0 24.0 1.0"
         }
       },
       {
@@ -17922,7 +17922,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_b_grain_width x_b_grain_width 0.0 1.0"
+          "text": "loadmess register x_b_grain_width x_b_grain_width 0.0 1.0 1.0"
         }
       },
       {
@@ -18215,7 +18215,7 @@
             ",",
             "Pan",
             ",",
-            "Pitch",
+            "B pitch",
             ",",
             "Level"
           ],
@@ -18605,7 +18605,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_ratio x_ratio 0.125 8.0"
+          "text": "loadmess register x_ratio x_ratio 0.125 8.0 1.0"
         }
       },
       {
@@ -18781,7 +18781,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_index x_index 0.0 1.0"
+          "text": "loadmess register x_index x_index 0.0 1.0 1.0"
         }
       },
       {
@@ -18957,7 +18957,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_feedback x_feedback 0.0 1.0"
+          "text": "loadmess register x_feedback x_feedback 0.0 1.0 1.0"
         }
       },
       {
@@ -19133,7 +19133,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_fm_ab x_fm_ab 0.0 4.0"
+          "text": "loadmess register x_fm_ab x_fm_ab 0.0 4.0 1.0"
         }
       },
       {
@@ -19309,7 +19309,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_fm_ba x_fm_ba 0.0 4.0"
+          "text": "loadmess register x_fm_ba x_fm_ba 0.0 4.0 1.0"
         }
       },
       {
@@ -19485,7 +19485,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_pm_ab x_pm_ab 0.0 1.0"
+          "text": "loadmess register x_pm_ab x_pm_ab 0.0 1.0 1.0"
         }
       },
       {
@@ -19661,7 +19661,7 @@
             165.0,
             22.0
           ],
-          "text": "loadmess register x_pm_ba x_pm_ba 0.0 1.0"
+          "text": "loadmess register x_pm_ba x_pm_ba 0.0 1.0 1.0"
         }
       },
       {
@@ -19738,7 +19738,7 @@
           "items": [
             "Free-running",
             ",",
-            "A resets B",
+            "A resets B carrier",
             ",",
             "A reverses B"
           ],
@@ -20226,10 +20226,26 @@
         "box": {
           "id": "obj-565",
           "maxclass": "newobj",
-          "numinlets": 1,
+          "numinlets": 0,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
+            2575.0,
+            165.0,
+            22.0
+          ],
+          "text": "r #1-expanded-performance-context",
+          "varname": "expanded_context_receive"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-566",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
             2575.0,
             165.0,
             22.0
@@ -24383,6 +24399,18 @@
         "patchline": {
           "source": [
             "obj-565",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-566",
             0
           ],
           "destination": [

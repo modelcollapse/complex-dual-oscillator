@@ -58,7 +58,7 @@ def meter(index, x, y, width):
 
 
 p.label('GLOBAL MOTION', 24, 16, 390, 32, 23, ACCENT)
-p.label('Two LFOs + two envelopes · eight independent routes · v0.8.0', 24, 52, 650, 20, 11, MUTED)
+p.label('Two LFOs + two envelopes · eight independent routes · v0.9.0', 24, 52, 650, 20, 11, MUTED)
 button('PLAY', 'toggle_play', 710, 20, 120, 'motion_play')
 button('HIT', 'hit', 842, 20, 88, 'motion_hit')
 button('PANIC', 'panic', 942, 20, 150, 'motion_panic')
@@ -165,7 +165,9 @@ doc = {
 (ROOT / 'Global_Motion.maxpat').write_text(json.dumps({'patcher': doc}, indent=2) + '\n')
 header = ('autowatch=1; inlets=1; outlets=0;\nvar motionSpec=' +
           json.dumps(SPEC, separators=(',', ':')) + ';\n')
-(ROOT / 'global_motion_ui.js').write_text(header + (ROOT / 'source/global_motion_ui_body.js').read_text())
+(ROOT / 'global_motion_ui.js').write_text(
+    header + (ROOT / 'source/global_motion_context.js').read_text() + '\n' +
+    (ROOT / 'source/global_motion_ui_body.js').read_text())
 print(json.dumps({'global_motion_boxes': len(p.boxes), 'parameters': len(controls),
                   'routes': SPEC['route_count'], 'targets': len(SPEC['targets']) - 1,
                   'presentation_size': [1120, 900], 'dsp_objects': 0}))

@@ -25,7 +25,10 @@ function instrument() {
                           scene_morph:0, tab_core:1, tab_motion:0, tab_plaits:0, tab_expanded:0, shape_anchor:0, hit_button:0});
     const named = Object.create(null);
     const labels = Object.create(null);
-    const contextInputs = new Set(['a_model', 'b_model', 'c_wave_a', 'c_wave_b',
+    const contextInputs = new Set(['a_model', 'b_model', 'a_aux', 'b_aux', 'a_timbre', 'b_timbre',
+                                  'a_harmonics', 'b_harmonics', 'a_speech_words', 'b_speech_words',
+                                  'a_speech_speed', 'b_speech_speed', 'a_speech_prosody', 'b_speech_prosody',
+                                  'warps_carrier', 'warps_mod_source', 'wet', 'c_wave_a', 'c_wave_b',
                                   'c_lfo1_target', 'c_lfo2_target']);
     const contextLabels = new Set(['a_harmonics_label', 'a_timbre_label', 'a_morph_label',
                                   'b_harmonics_label', 'b_timbre_label', 'b_morph_label',
@@ -70,7 +73,8 @@ function instrument() {
                     if (name === 'algorithm') context.algorithm_changed(value);
                     if (name === 'gate') context.manual_gate(value);
                     if (name === 'play') context.play_changed(value);
-                    if (contextInputs.has(name)) context.ui_changed(value);
+                    if (contextInputs.has(name)) context.ui_changed(name, value);
+                    if (name === 'gm_bypass' || /^gm_route\d+_(target|amount|enabled)$/.test(name)) context.ui_changed(value);
                     if (specification.schema[name]) context.sound_edit(name);
                 }
             },
@@ -215,7 +219,11 @@ test('Latest live edits and MIDI survive the pending preset/model transition wit
 
 test('Schema, defaults and all factories contain valid complete sound states', () => {
     const h = instrument().initialize();
-    assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length + specification.global_parameters.length);
+    assert.equal(specification.format, 'dual-oscillator/6');
+    assert.equal(specification.version, '0.9.0');
+    assert.equal(specification.vocal_parameters.length, 10);
+    assert.equal(specification.v5_parameters.length, 250, 'Version 5 keeps its frozen sound contract');
+    assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length + specification.global_parameters.length + specification.vocal_parameters.length);
     assert.equal(specification.core_parameters.length, 41);
     assert.equal(specification.factories.length, 30);
     assert.deepEqual(h.state(), specification.defaults);
@@ -750,6 +758,12 @@ test('Inactive controls retain values and restore activity when waveform, mode o
     h.named.c_wave_a.message('int', 2);
     assert.equal(h.named.c_pw_a.attributes.active, 0);
     assert.equal(h.values.c_pw_a, 0.73);
+    h.named.c_lfo1_target.message('int', 3);
+    assert.equal(h.named.c_lfo1_depth.attributes.active, 0, 'Pulse-width LFO amount is inactive with no Pulse waveform');
+    h.named.c_wave_b.message('int', 3);
+    assert.equal(h.named.c_lfo1_depth.attributes.active, 1, 'Pulse on either core makes the shared width amount relevant');
+    h.named.c_wave_b.message('int', 0);
+    assert.equal(h.named.c_lfo1_depth.attributes.active, 0);
     h.named.c_lfo1_target.message('int', 2);
     assert.equal(h.named.c_lfo1_depth.attributes.active, 1);
     h.named.c_lfo1_depth.message('float', -0.6);
@@ -768,14 +782,20 @@ test('Inactive controls retain values and restore activity when waveform, mode o
     h.c.page(1);
     assert.equal(h.c.currentPage, 1);
     assert.equal(h.named.c_mattack.attributes.active, 1);
+    assert.equal(h.named.c_mrelease.attributes.active, 0, 'Settled Drone has no timbre release stage');
+    assert.equal(h.named.c_release.attributes.active, 0, 'Settled Drone has no amplitude release stage');
     assert.equal(h.named.c_lfo1_depth.attributes.active, 1);
     assert.equal(h.named.c_lfo2_depth.attributes.active, 0);
     assert.equal(h.named.c_lfo1_target.attributes.ignoreclick, 0);
     assert.equal(h.values.c_lfo1_depth, -0.6);
     h.named.mode.message('int', 2);
     assert.equal(h.named.pulse_rate.attributes.ignoreclick, 0);
+    assert.equal(h.named.c_release.attributes.active, 1);
+    assert.equal(h.named.c_mrelease.attributes.active, 1);
     h.named.mode.message('int', 1);
     assert.equal(h.named.pulse_rate.attributes.ignoreclick, 1);
+    assert.equal(h.named.c_release.attributes.active, 1);
+    assert.equal(h.named.c_mrelease.attributes.active, 1);
 });
 
 test('Shared Plaits decay identifies the applicable instance and never replaces model-owned decay', () => {
@@ -787,7 +807,8 @@ test('Shared Plaits decay identifies the applicable instance and never replaces 
     h.named.b_model.message('int', 15);
     assert.equal(h.named.decay.attributes.active, 1);
     assert.match(h.labels.plaits_decay_note, /A only/);
-    assert.match(h.labels.plaits_decay_note, /B decay uses MORPH/);
+    assert.match(h.labels.plaits_decay_note, /Other side bypassed \/ sustained/);
+    assert(h.named.b_morph.attributes.hint.includes('decay'), 'Drum decay remains model-owned');
     h.named.a_model.message('int', 11);
     h.named.b_model.message('int', 5);
     assert.equal(h.named.decay.attributes.active, 1);
@@ -797,7 +818,7 @@ test('Shared Plaits decay identifies the applicable instance and never replaces 
     h.named.a_model.message('int', 11);
     h.named.b_model.message('int', 15);
     assert.equal(h.named.decay.attributes.active, 0);
-    assert.match(h.labels.plaits_decay_note, /Model-specific MORPH/);
+    assert.match(h.labels.plaits_decay_note, /Internal LPG bypassed/);
     h.named.b_model.message('int', 5);
     h.named.mode.message('int', 1);
     assert.equal(h.named.decay.attributes.active, 0);
@@ -810,11 +831,35 @@ test('Shared Plaits decay identifies the applicable instance and never replaces 
     assert(h.labels.plaits_decay_note.length <= 60);
 });
 
+test('Full AUX activity follows each voice while global OUT/AUX motion retains editable OUT controls', () => {
+    const h=instrument().initialize();h.c.page(2);h.named.mode.message('int',0);
+    const cases=[[6,['harmonics']],[10,['harmonics','morph']],[11,['harmonics','morph']],[12,['harmonics','morph']]];
+    for(const side of ['a','b'])for(const [model,roles] of cases){
+        h.named[side+'_model'].message('int',model);h.named[side+'_aux'].message('float',1);
+        const values=['harmonics','timbre','morph'].map(role=>h.values[side+'_'+role]);
+        for(const role of roles)assert.equal(h.named[side+'_'+role].attributes.active,0,side+' model '+model+' '+role);
+        assert.equal(h.named[side+'_timbre'].attributes.active,1);
+        h.named[side+'_aux'].message('float',.5);for(const role of roles)assert.equal(h.named[side+'_'+role].attributes.active,1);
+        h.named[side+'_aux'].message('float',1);
+        const target=h.c.globalTargets.find(t=>t.key===side+'_aux').id;
+        h.c.global_edit('gm_route1_target',target);h.c.global_edit('gm_route1_amount',-.2);h.c.global_edit('gm_route1_enabled',1);h.flush();
+        for(const role of roles)assert.equal(h.named[side+'_'+role].attributes.active,1,'AUX modulation can restore OUT');
+        h.c.global_edit('gm_route1_enabled',0);h.flush();for(const role of roles)assert.equal(h.named[side+'_'+role].attributes.active,0);
+        h.c.global_edit('gm_route1_target',0);h.c.global_edit('gm_route1_amount',0);h.flush();
+        assert.deepEqual(['harmonics','timbre','morph'].map(role=>h.values[side+'_'+role]),values);
+    }
+    h.named.a_model.message('int',12);h.named.a_aux.message('float',1);h.named.mode.message('int',1);
+    assert.equal(h.named.a_harmonics.attributes.active,0);assert.equal(h.named.a_morph.attributes.active,1,'Modal struck AUX still responds to damping');
+    h.named.a_model.message('int',2);h.named.a_timbre.message('float',0);
+    assert.equal(h.named.a_harmonics.attributes.active,1,'Hardware/local motion can raise FM depth');
+    assert(h.named.a_harmonics.attributes.hint.includes('Raise FM depth'));
+});
+
 test('Factory, file and midpoint scene commits refresh captions and activity from the committed state', () => {
     const h = instrument().initialize();
-    const a = {...specification.defaults, a_model:2, b_model:5, c_wave_a:3,
+    const a = {...specification.defaults, ...specification.vocal_legacy_defaults, a_model:2, b_model:5, c_wave_a:3,
                c_wave_b:0, engine:1, mode:2};
-    const b = {...specification.defaults, a_model:13, b_model:12, c_wave_a:0,
+    const b = {...specification.defaults, ...specification.vocal_legacy_defaults, a_model:13, b_model:12, c_wave_a:0,
                c_wave_b:3, engine:0, mode:1};
     h.loadDocument({format:'dual-oscillator/2',engine_models:16,parameters:a,scene_a:a,scene_b:b});
     h.flush();
@@ -1019,7 +1064,7 @@ test('Version 4 imports exactly its frozen 231 parameters and fills new motion d
     const a={...old,note:55},b={...old,note:89};
     h.loadDocument({format:'dual-oscillator/4',engine_models:16,parameters:old,scene_a:a,scene_b:b});h.flush();
     for(const [key,value] of Object.entries(old))assert.equal(h.values[key],value,key);
-    for(const key of Object.keys(specification.schema).filter(k=>!specification.v4_parameters.includes(k))){assert.equal(h.values[key],specification.defaults[key]);assert.equal(h.c.sceneA[key],specification.defaults[key]);assert.equal(h.c.sceneB[key],specification.defaults[key]);}
+    for(const key of Object.keys(specification.schema).filter(k=>!specification.v4_parameters.includes(k))){const expected=Object.prototype.hasOwnProperty.call(specification.vocal_legacy_defaults,key)?specification.vocal_legacy_defaults[key]:specification.defaults[key];assert.equal(h.values[key],expected,key);assert.equal(h.c.sceneA[key],expected,key);assert.equal(h.c.sceneB[key],expected,key);}
     assert.equal(h.c.sceneA.note,55);assert.equal(h.c.sceneB.note,89);
     const before=h.state(),bad={...old};delete bad.gm_route1_amount;h.loadDocument({format:'dual-oscillator/4',parameters:bad});h.flush();assert.deepEqual(h.state(),before);
 });

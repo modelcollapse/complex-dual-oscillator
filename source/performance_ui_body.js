@@ -11,7 +11,7 @@ var descriptions=[
  'An orbit reads a mathematical surface.',
  'A moving 32-point spring system is scanned at the played pitch.',
  'Harmonic analysis at a specified source frequency; played pitch controls resynthesis.',
- 'Recorded-audio grains. FM changes read speed; PM and phase sync do not move sample positions.'
+ 'Recorded-audio grains. FM changes read speed. Reverse sync reverses grain travel; reset sync has no sample-position effect.'
 ];
 var editors={
  '1':{kind:'waves',label:'EDIT WAVES',note:'Draw, import or generate a waveform.'},
@@ -48,6 +48,7 @@ function init(){
   set('ui_'+key,state[key]);
  }
  refresh();
+ messnamed(parentId+'-expanded-editor-command','context_query');
 }
 function param(key,value){
  key=String(key);value=Number(value);
@@ -61,13 +62,28 @@ function reflect(key,value){
  if(!own(expandedSpec.schema,key)||!isFinite(value))return;
  state[key]=value;set('ui_'+key,value);
  if(/_model$|_navigation$|_wave$|_lfo_target$|_pd_shape$|_spectral_mode$/.test(key))refresh();
+ else refresh_context();
+}
+function context_snapshot(text){
+ try{var next=JSON.parse(String(text));if(!next||!next.frames||!next.sourceFrames||!next.spectra||!next.audioInput)return;
+  expandedRuntime=next;refresh_context();}catch(e){}
+}
+function refresh_context(){
+ for(var i=0;i<2;i++){
+  var side=i?'b':'a',info=expandedVoiceContext(state,expandedRuntime,side),motion=motionContext(side);
+  expandedContextSet('method_heading_'+side,info.short||'METHOD CONTROLS');
+  expandedContextHint('ui_x_'+side+'_model',descriptions[info.mode]+' '+info.short+'. '+info.detail);
+  expandedContextHint('method_heading_'+side,info.short+'. '+info.detail);
+  for(var key in info.hints)if(own(info.hints,key)&&key!=='lfo_target')expandedContextHint('ui_x_'+side+'_'+key,info.hints[key]);
+  expandedContextHint('ui_x_'+side+'_lfo_target','Current route: '+motion.destination+(motion.unused?' (inactive in this setting).':'.')+' '+info.hints.lfo_target);
+ }
 }
 function motionContext(side){
  var mode=Math.round(state['x_'+side+'_model']||0);
  var target=Math.round(state['x_'+side+'_lfo_target']||0);
  var names=shortDestinations[String(mode)]||shortDestinations['0'];
  var destination=target===0?'Off':target<=3?names[target-1]:
-                 target===4?'Fold':target===5?'Pan':target===6?'Pitch':'Level';
+                 target===4?'Fold':target===5?'Pan':target===6?expandedPitchName(side):'Level';
  var unused=target===0||destination==='Unused';
  if(mode===0&&target===3&&Math.round(state['x_'+side+'_wave']||0)!==3)unused=true;
  if(mode===1&&target===2&&Math.round(state['x_'+side+'_navigation']||0)===0)unused=true;
@@ -93,20 +109,20 @@ function refresh(){
   var motion=motionContext(side);
   active(prefix+'lfo_depth',!motion.unused);
   set('label_'+prefix+'lfo_target','LFO → '+(motion.unused&&motion.target!==0?'inactive':motion.destination));
-  hint('ui_'+prefix+'lfo_target','Current route: '+motion.destination+(motion.unused?' (inactive in this setting).':'.'));
   hint('source_title_'+side,descriptions[mode]);
-  hint('ui_'+prefix+'model',descriptions[mode]);
   var e=editors[String(mode)],button=obj('editor_'+side);
   if(button){button.hidden=!e;if(e){button.message('text',e.label);button.message('texton',e.label);}}
   set('editor_note_'+side,e?e.note:mode===0?'Select Pulse to use pulse width.':mode===4?'Resonance applies to Resonant window.':'Move the orbit through the surface.');
  }
  var grainA=Math.round(state.x_a_model||0)===8,grainB=Math.round(state.x_b_model||0)===8;
  active('x_pm_ab',!grainB);active('x_pm_ba',!grainA);
- active('x_sync',!grainB);active('x_feedback',!(grainA&&grainB));active('x_reset',!(grainA&&grainB));
+ active('x_sync',true);active('x_feedback',!(grainA&&grainB));active('x_reset',!(grainA&&grainB));
  hint('ui_x_pm_ab',grainB?'Inactive: granular B does not map phase modulation to sample position.':'Moves B waveform phase using source A.');
  hint('ui_x_pm_ba',grainA?'Inactive: granular A does not map phase modulation to sample position.':'Moves A waveform phase using source B.');
- hint('ui_x_sync',grainB?'Inactive: granular B does not follow carrier phase sync.':grainA?'A carrier phase synchronizes B. Granular A has no single waveform phase.':'Synchronizes B to A carrier phase.');
+ set('label_x_sync',grainB?'Sync · granular reverse':'Sync');
+ hint('ui_x_sync',expandedSyncHelp(grainA,grainB));
  hint('ui_x_reset','Restarts supported carrier phases. A granular note trigger emits a grain independently of this setting.');
+ refresh_context();
 }
 function edit(side){
  side=String(side);if(side!=='a'&&side!=='b')return;

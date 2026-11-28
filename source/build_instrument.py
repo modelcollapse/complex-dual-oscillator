@@ -63,7 +63,7 @@ def xfade(a, b, weight):
 
 # Common header and performance controls.
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
-p.label('A + B · sound shaping, articulation and measurement · v0.8.0', 24, 51, 610, 20, 12, MUTED)
+p.label('A + B · sound shaping, articulation and measurement · v0.9.0', 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
 play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='STOP')
 hit = p.button('HIT', 934, 22, 80, 'hit_button')
@@ -211,13 +211,13 @@ for name,x,title in [('a',20,'PLAITS A'),('b',400,'PLAITS B')]:
     p.label(model['aux_label'],x+20,396,202,42,11,MUTED,varname=name+'_aux_note')
 p.label('WARPS',800,230,300,22,15,ACCENT)
 shape_anchor=p.menu('shape_anchor',['Crossfade','Wavefold','Analog ring','Digital ring','XOR','Comparator','Vocoder','Continuous setting'],800,272,320)
-p.label('Processes the Plaits A + B signals',800,305,320,20,10,MUTED)
+p.label('A carrier · B modulator',800,305,320,20,10,MUTED,varname='warps_context_note')
 dial('algorithm','Algorithm',806,333,h=54)
 dial('shape_timbre','Shape',916,333,h=54)
 dial('wet','Processed',1026,333,h=54)
-dial('drive_a','Drive A',806,390,h=54)
-dial('drive_b','Drive B',916,390,h=54)
-p.label('6–8: vocoder\nvariation',1024,403,110,35,10,MUTED)
+dial('drive_a','Carrier',806,390,h=54)
+dial('drive_b','Modulator',916,390,h=54)
+p.label('6–8: release → freeze',1024,403,110,35,10,MUTED,varname='warps_algorithm_note')
 for name,x in [('a',20),('b',400)]:
     p.label('PLAITS '+name.upper()+' MOTION',x+20,459,320,18,11,ACCENT)
     dial(name+'_rate','Rate Hz',x+26,482,h=58)
@@ -230,6 +230,27 @@ dial('balance','Dry A / B',806,490,h=54)
 dial('width','Dry width',916,490,h=54)
 hint(dial('decay','LPG decay',1026,490,h=54),
      'Shared Plaits internal LPG/envelope duration. Used by continuous models in Pulse mode. Physical and drum models use their own Morph decay.')
+# Dedicated vocal controls stay beside the oscillators and processor. Old
+# sounds acquire the original routing; new Speech sounds opt into word controls.
+for side,x in [('a',20),('b',400)]:
+    p.panel(x,552,360,92)
+    p.label('SPEECH '+side.upper(),x+16,556,320,16,10,ACCENT,varname=side+'_speech_heading')
+    for label,at,width in [('ARTICULATION',16,114),('SPEED',138,88),('PROSODY',238,88)]:
+        p.label(label,x+at,576,width,12,9,MUTED)
+    hint(menu(side+'_speech_words',['Legacy / scan','Word controls'],x+16,591,114),
+         'Word controls enables Keys/HIT utterances, speed and prosody. Morph modulation is sampled and smoothed; Legacy keeps direct CV.')
+    hint(number(side+'_speech_speed',x+138,591,88),'Signed LPC word playback speed; 0 is the original speed. Available for triggered word banks.')
+    hint(number(side+'_speech_prosody',x+238,591,88),'Signed LPC word intonation/prosody amount. Available for triggered word banks.')
+    p.label('Select Speech for vocal controls',x+16,623,330,16,9,MUTED,varname=side+'_speech_note')
+p.panel(780,552,360,92)
+hint(menu('warps_carrier',['Carrier A','Sine / Saw','Triangle / Pulse','Saw / Noise'],796,558,152),
+     'Internal carrier 1–3: sine/triangle/saw in cross-modulation; saw/pulse/noise in the vocoder. Carrier A uses the external oscillator.')
+menu('warps_mod_source',['Modulator B','Audio source A','Audio source B','Live input 1','Live input 2'],956,558,168)
+hint(number('warps_carrier_hz',796,599,76),'Internal carrier frequency in Hz. With vocoder Noise, controls filter tone (cutoff approximately 4×Hz). Ignored with Carrier A.')
+hint(number('warps_pre_gain',880,599,56),'Vocoder limiter pre-gain, integer 1–10. Initialized to 4 as in the bundled external help.')
+p.label('Hz / gain',796,628,134,12,9,MUTED)
+warps_freeze=p.button('FREEZE',946,598,80,'warps_freeze')
+warps_audio=p.button('LOAD AUDIO',1034,598,94,'warps_audio')
 finish_page(start,2)
 
 # Expanded performance is directly visible. This bpatcher contains UI only;
@@ -250,10 +271,10 @@ for key in SPEC['expanded_parameters']+SPEC['global_parameters']:
 
 # Common articulation and measured output: no navigation required.
 p.panel(20,650,396,90,varname='amplitude_panel')
-p.label('AMPLITUDE · KEYS / PULSE',32,654,366,16,10,ACCENT)
+p.label('AMPLITUDE · ALL PLAY MODES',32,654,366,16,10,ACCENT)
 for i,(end,title) in enumerate([('attack','Attack ms'),('decay','Decay ms'),('sustain','Sustain'),('release','Release ms')]):
     hint(dial('c_'+end,title,24+98*i,675,w=90,h=60),
-         'Shared amplitude envelope for the selected engine. Keys and Pulse use this envelope; Drone sustains continuously.')
+         'Shared amplitude envelope for every engine. Drone uses Attack/Decay on entry and Sustain for level; Release follows a gate fall.')
 master=p.dial('master','Master dB',434,665,-60,0,-18,4,84,68)
 monitor_strip=p.box('bpatcher',[530,650,730,90],ins=2,outs=0,ui=True,
     varname='monitor_strip',name='Monitor_Strip.maxpat',args=['#0'],
@@ -267,7 +288,7 @@ spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='sp
                bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
 status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
 p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
-p.label('v0.8.0 · 30 factory sounds · global motion and envelopes · workspace recovery',24,880,1236,16,10,MUTED)
+p.label('v0.9.0 · 30 factory sounds · vocal controls · workspace recovery',24,880,1236,16,10,MUTED)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 
@@ -372,8 +393,15 @@ send_to(morph,'morph',ctrl)
 send_to(controls['engine'],'engine_changed',ctrl)
 send_to(controls['mode'],'mode_changed',ctrl)
 send_to(controls['algorithm'],'algorithm_changed',ctrl)
-for key in ['a_model','b_model','c_wave_a','c_wave_b','c_lfo1_target','c_lfo2_target']:
-    send_to(controls[key],'ui_changed',ctrl)
+for key in ['a_model','b_model','a_aux','b_aux','a_timbre','b_timbre','a_harmonics','b_harmonics',
+            'a_speech_words','b_speech_words','a_speech_speed','b_speech_speed','a_speech_prosody','b_speech_prosody',
+            'warps_carrier','warps_mod_source','wet','c_wave_a','c_wave_b','c_lfo1_target','c_lfo2_target']:
+    send_to(controls[key],'ui_changed '+key,ctrl)
+for key in SPEC['global_parameters']:
+    if key=='gm_bypass' or (key.startswith('gm_route') and key.endswith(('_target','_amount','_enabled'))):
+        send_to(controls[key],'ui_changed',ctrl)
+send_to(warps_freeze,'warps_freeze',ctrl)
+send_to(warps_audio,'warps_audio',ctrl)
 for i,tab in enumerate(tabs):
     msg=p.msg('page '+str(i))
     p.wire(tab,msg)
@@ -381,6 +409,8 @@ for i,tab in enumerate(tabs):
 
 # Plaits / Warps remain the author's unmodified external binaries.
 engines={}
+speech_enabled={}
+speech_clocks={}
 for name in ['a','b']:
     e=p.obj('vb.mi.plts~ @engine 0',ins=8,outs=3,types=['signal','signal',''],varname='engine_'+name)
     engines[name]=e
@@ -388,19 +418,43 @@ for name in ['a','b']:
         send_to(controls[name+'_'+key],message,e)
     for text in ['note 0.','freq_mod 0.','timbre_mod 1.','morph_mod 1.','lpg_colour 0.5']:
         p.wire(p.obj('loadmess '+text),e)
-    for inlet in [4,5]: p.wire(p.obj('loadmess 1'),e,di=inlet)
+    p.wire(p.obj('loadmess 1'),e,di=4)
+    speech_state=p.obj('pak 0 0 0',ins=3)
+    for index,key in enumerate([name+'_model',name+'_speech_words','mode']):p.wire(controls[key],speech_state,di=index)
+    speech_unpack=p.obj('unpack i i i',outs=3,types=['int','int','int'])
+    p.wire(speech_state,speech_unpack)
+    speech_on=p.obj('expr ($i1 == 7) && ($i2 != 0) && ($i3 > 0)',ins=3)
+    for index in range(3):p.wire(speech_unpack,speech_on,so=index,di=index)
+    speech_enabled[name]=speech_on
+    selection=p.obj('pak 0 0',ins=2)
+    p.wire(controls[name+'_model'],selection);p.wire(controls['engine'],selection,di=1)
+    selected_values=p.obj('unpack i i',outs=2,types=['int','int']);p.wire(selection,selected_values)
+    selected=p.obj('expr ($i1 == 7) && ($i2 == 1)',ins=2)
+    p.wire(selected_values,selected);p.wire(selected_values,selected,so=1,di=1)
+    h_clock=p.obj('qmetro 2',types=['bang'],varname='speech_h_clock_'+name);p.wire(selected,h_clock)
+    morph_selection=p.obj('pak 0 0',ins=2)
+    p.wire(speech_on,morph_selection);p.wire(selected,morph_selection,di=1)
+    morph_values=p.obj('unpack i i',outs=2,types=['int','int']);p.wire(morph_selection,morph_values)
+    morph_on=p.obj('expr $i1 && $i2',ins=2)
+    p.wire(morph_values,morph_on);p.wire(morph_values,morph_on,so=1,di=1)
+    morph_clock=p.obj('qmetro 2',types=['bang'],varname='speech_morph_clock_'+name);p.wire(morph_on,morph_clock)
+    speech_clocks[name]={0:(h_clock,selected),2:(morph_clock,morph_on)}
+    p.wire(p.unary('!- 1',speech_on),e,di=5)
+    reset_morph=p.obj('sel 0');p.wire(speech_on,reset_morph);p.wire(reset_morph,controls[name+'_morph'])
     p.wire(p.obj('loadmess 0'),e,di=7)
     send_to(controls['decay'],'decay',e)
     # Continuous models sustain with the shared ADSR in Keys mode; physical/
     # percussion models keep their own excitation. Pulse excites all models.
-    mode_model=p.obj('pak 0 0',ins=2)
+    mode_model=p.obj('pak 0 0 0',ins=3)
     p.wire(controls['mode'],mode_model)
     p.wire(controls[name+'_model'],mode_model,di=1)
-    unpack=p.obj('unpack i i',outs=2,types=['int','int'])
+    p.wire(controls[name+'_speech_words'],mode_model,di=2)
+    unpack=p.obj('unpack i i i',outs=3,types=['int','int','int'])
     p.wire(mode_model,unpack)
-    enabled=p.obj('expr ($i1 == 2) || (($i1 == 1) && ($i2 >= 11))',ins=2)
+    enabled=p.obj('expr ($i1 == 2) || (($i1 == 1) && (($i2 >= 11) || (($i2 == 7) && $i3)))',ins=3)
     p.wire(unpack,enabled)
     p.wire(unpack,enabled,so=1,di=1)
+    p.wire(unpack,enabled,so=2,di=2)
     p.wire(enabled,e,di=6)
 
 # vb.mi.plts~ pitch SIGNAL is a semitone offset, not a voltage. With note 0
@@ -445,9 +499,11 @@ p.wire(global_gate,gm.gen,di=1)
 for e in engines.values(): p.wire(trigger,e,di=6)
 
 warps=p.obj('vb.mi.wrps~',ins=6,outs=2,types=['signal','signal'],varname='warps')
-for text in ['osc_shape 0','level1 0.6','level2 0.6','easteregg 0','bypass 0']:
+for text in ['pre_gain 4','osc_shape 0','level1 0.6','level2 0.6','easteregg 0','bypass 0']:
     p.wire(p.obj('loadmess '+text),warps)
 for key,message in [('algorithm','algo'),('shape_timbre','timbre'),('drive_a','level1'),('drive_b','level2')]:
+    send_to(controls[key],message,warps)
+for key,message in [('warps_pre_gain','pre_gain'),('warps_carrier','osc_shape'),('warps_carrier_hz','freq')]:
     send_to(controls[key],message,warps)
 # Warps algorithm and shape CVs are additive normalized offsets. Its drive
 # inputs use different patched/multiplicative semantics and stay on their pots.
@@ -478,6 +534,22 @@ for name in ['a','b']:
         combined=p.binary('+~',p.binary('+~',contributions[0],contributions[1]),contributions[2])
         combined=p.binary('+~',combined,gm.delta(name+'_'+['harmonics','timbre','morph'][target]))
         p.wire(combined,engines[name],di=inlet)
+        if target in [0,2]:
+            effective=p.unary('clip~ 0. 1.',p.binary('+~',combined,p.smooth(controls[name+'_'+['harmonics','timbre','morph'][target]],0.,0)))
+            # No self-running snapshot timer: inactive engines create no
+            # high-frequency JS callbacks. Only the selected Speech voice
+            # clocks H, and only advanced triggered Speech clocks Morph.
+            sample=p.obj('snapshot~',ins=2,types=['float'],varname='speech_snapshot_'+name+'_'+str(target))
+            p.wire(effective,sample)
+            clock,active=speech_clocks[name][target]
+            p.wire(clock,sample)
+            changed=p.obj('t b',types=['bang'])
+            for key in [name+'_'+['harmonics','timbre','morph'][target],name+'_model','engine','mode',name+'_speech_words']:
+                p.wire(controls[key],changed)
+            changed_gate=p.obj('gate 1',ins=2)
+            p.wire(active,changed_gate);p.wire(changed,changed_gate,di=1);p.wire(changed_gate,sample)
+            if target==0:send_to(sample,'plaits_harmonics '+name,ctrl)
+            else:send_to(sample,'plaits_morph '+name,ctrl)
 
 sources={}
 for name in ['a','b']:
@@ -485,7 +557,19 @@ for name in ['a','b']:
     aux=signal_out(engines[name],1)
     sources[name]=xfade(main,aux,gm.control(name+'_aux',0.))
 p.wire(sources['a'],warps)
-p.wire(sources['b'],warps,di=1)
+# Source A/B buffers are owned by the existing editor. These readers share the
+# buffers without changing source imports, recording or the Expanded method.
+mod_selector=p.obj('selector~ 5 1',ins=6,types=['signal'],varname='warps_mod_selector')
+p.wire(p.unary('+ 1',controls['warps_mod_source']),mod_selector)
+p.wire(sources['b'],mod_selector,di=1)
+for index,side in enumerate(['A','B'],2):
+    player=p.obj('groove~ #0-source'+side+' 1 @loop 1',ins=3,outs=2,types=['signal','signal'],varname='warps_audio_'+side.lower())
+    p.wire(p.obj('sig~ 1.',types=['signal']),player)
+    p.wire(p.obj('loadmess startloop'),player)
+    p.wire(player,mod_selector,di=index)
+live=p.obj('adc~ 1 2',outs=2,types=['signal','signal'],varname='warps_live_input')
+p.wire(live,mod_selector,di=4);p.wire(live,mod_selector,so=1,di=5)
+p.wire(mod_selector,warps,di=1)
 
 balance=gm.control('balance',0.5)
 dry_a=p.binary('*~',sources['a'],p.unary('!-~ 1.',balance))

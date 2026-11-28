@@ -45,6 +45,19 @@ def sum_inputs(graph, signal):
     return graph.signal_input(signal[0], 0), graph.signal_input(signal[0], 1)
 
 
+def packed_expression(graph, expression, text, sources, label):
+    """Require ordered cold/hot unpack wiring and its exact state sources."""
+    assert expression.get('text') == text, label
+    unpack, outlet = only(incoming(graph, expression['id']), label+' unpack')
+    assert unpack.get('text') == 'unpack ' + ' '.join(['i'] * len(sources)) and outlet == 0
+    for index in range(len(sources)):
+        assert [(box['id'], output) for box, output in incoming(graph, expression['id'], index)] == [(unpack['id'], index)]
+    state, outlet = only(incoming(graph, unpack['id']), label+' pack')
+    assert state.get('text') == 'pak ' + ' '.join(['0'] * len(sources)) and outlet == 0
+    for index, source in enumerate(sources):
+        assert [(box['id'], output) for box, output in incoming(graph, state['id'], index)] == [source]
+
+
 def global_delta(graph, signal, target, controls):
     """Verify the added shared-motion branch without hiding hardware routes."""
     box = graph.boxes[signal[0]]
@@ -254,8 +267,15 @@ def audit(root: Path):
     core = mn['coupled_engine']
     core_outputs = mg.bridge_outputs(core['id'], 7)
     velocity = only(mg.following(main_controller_box['id'], 'sig~ 1.', outlet=4), 'MIDI velocity')
-    unity = only([b for b in mg.boxes.values() if b.get('text') == 'sig~ 1.' and b['id'] != velocity['id']], 'unity signal')
-    mg.assert_xfade(mg.signal_input(core['id'], 3), velocity['id'], unity['id'], active)
+    core_velocity = mg.signal_input(core['id'], 3)
+    _, flux_velocity_term = sum_inputs(mg, core_velocity)
+    unity_ref, unity_weight = product_inputs(mg, flux_velocity_term)
+    unity = mg.boxes[unity_ref[0]]
+    assert unity_ref[1] == 0 and unity.get('text') == 'sig~ 1.'
+    assert unity['id'] != velocity['id'] and unity_weight == active
+    # Other unity signals legitimately drive file-reader playback. Select the
+    # one actually used by Core velocity, then verify that complete crossfade.
+    mg.assert_xfade(core_velocity, velocity['id'], unity['id'], active)
     for i in (4, 5):
         assert mg.signal_input(core['id'], i) == cv[i]
     legacy_trigger = mn['legacy_trigger']
@@ -264,11 +284,71 @@ def audit(root: Path):
     # Plaits uses absolute semitones with baseline note0. The B offset is added
     # in signal domain; no scheduler conversion of live CV to note messages.
     a, b = mn['engine_a'], mn['engine_b']
-    for engine in (a, b):
+    plaits_morph_cv = {}
+    for name, engine in (('a', a), ('b', b)):
         for text in ('loadmess note 0.', 'loadmess freq_mod 0.', 'loadmess timbre_mod 1.', 'loadmess morph_mod 1.'):
             assert any(box.get('text') == text and outlet == 0 for box, outlet in incoming(mg, engine['id']))
-        for inlet in (4, 5):
-            assert any(box.get('text') == 'loadmess 1' for box, _ in incoming(mg, engine['id'], inlet))
+        assert any(box.get('text') == 'loadmess 1' for box, _ in incoming(mg, engine['id'], 4))
+        # Morph remains patched in legacy/scanning operation. Triggered Speech
+        # Words explicitly unpatches it so the native attenuverter controls
+        # speed; the same signal-domain CV is then bridged to the Morph pot.
+        morph_inputs = incoming(mg, engine['id'], 5)
+        morph_flag, outlet = only([(box, output) for box, output in morph_inputs if box.get('text') == '!- 1'],
+                                  name+' Morph patched-state control')
+        assert morph_flag.get('text') == '!- 1' and outlet == 0
+        # The generic Patch.unary builder annotates even control `!- 1` as a
+        # signal outlet. Its name is control arithmetic, so separate this exact
+        # proven flag path from the one +~ audio-rate CV input rather than
+        # trusting that annotation or overlooking another incoming cord.
+        morph_cv, outlet = only([(box, output) for box, output in morph_inputs if box['id'] != morph_flag['id']],
+                               name+' Morph signal CV')
+        assert morph_cv.get('text') == '+~' and outlet == 0
+        plaits_morph_cv[engine['id']] = (morph_cv['id'], outlet)
+        speech_on, outlet = only(incoming(mg, morph_flag['id']), name+' Speech Words gate')
+        assert speech_on.get('text') == 'expr ($i1 == 7) && ($i2 != 0) && ($i3 > 0)' and outlet == 0
+        speech_unpack, outlet = only(incoming(mg, speech_on['id']), name+' Speech state unpack')
+        assert speech_unpack.get('text') == 'unpack i i i' and outlet == 0
+        for index in range(3):
+            assert [(box['id'], output) for box, output in incoming(mg, speech_on['id'], index)] == [(speech_unpack['id'], index)]
+        speech_state, outlet = only(incoming(mg, speech_unpack['id']), name+' Speech state pack')
+        assert speech_state.get('text') == 'pak 0 0 0' and outlet == 0
+        for index, key in enumerate((name+'_model', name+'_speech_words', 'mode')):
+            assert [(box['id'], output) for box, output in incoming(mg, speech_state['id'], index)] == [(mn[key]['id'], 0)]
+        h_clock, morph_clock = mn['speech_h_clock_'+name], mn['speech_morph_clock_'+name]
+        assert h_clock.get('text') == morph_clock.get('text') == 'qmetro 2'
+        selected, outlet = only(incoming(mg, h_clock['id']), name+' selected Speech clock')
+        assert outlet == 0
+        packed_expression(mg, selected, 'expr ($i1 == 7) && ($i2 == 1)',
+                          [(mn[name+'_model']['id'], 0), (mn['engine']['id'], 0)], name+' selected Speech')
+        morph_on, outlet = only(incoming(mg, morph_clock['id']), name+' triggered Words clock')
+        assert outlet == 0
+        packed_expression(mg, morph_on, 'expr $i1 && $i2',
+                          [(speech_on['id'], 0), (selected['id'], 0)], name+' selected triggered Speech')
+        for target, clock, enabled, key in ((0, h_clock, selected, 'harmonics'), (2, morph_clock, morph_on, 'morph')):
+            bridge_sample = mn['speech_snapshot_'+name+'_'+str(target)]
+            assert bridge_sample.get('text') == 'snapshot~', 'Speech snapshots must not run their own timer'
+            assert mg.direct(clock['id'], bridge_sample['id'])
+            bridge_gate, outlet = only([(box, output) for box, output in incoming(mg, bridge_sample['id'])
+                                       if box.get('text') == 'gate 1'], name+' '+key+' change bang gate')
+            assert outlet == 0
+            assert [(box['id'], output) for box, output in incoming(mg, bridge_gate['id'])] == [(enabled['id'], 0)]
+            changed, outlet = only(incoming(mg, bridge_gate['id'], 1), name+' '+key+' immediate change bang')
+            assert changed.get('text') == 't b' and outlet == 0
+            expected_changes = {mn[field]['id'] for field in (name+'_'+key, name+'_model', 'engine', 'mode', name+'_speech_words')}
+            assert {(box['id'], output) for box, output in incoming(mg, changed['id'])} == {(field, 0) for field in expected_changes}
+            bridge_value = mg.signal_input(bridge_sample['id'])
+            assert mg.boxes[bridge_value[0]].get('text') == 'clip~ 0. 1.'
+            assert {(box['id'], output) for box, output in incoming(mg, bridge_sample['id'])} == {
+                bridge_value, (clock['id'], 0), (bridge_gate['id'], 0)}
+            bridge_motion, bridge_base = sum_inputs(mg, mg.signal_input(bridge_value[0]))
+            expected_cv = plaits_morph_cv[engine['id']] if key == 'morph' else mg.signal_input(engine['id'], 3)
+            assert bridge_motion == expected_cv, 'Speech bridge must retain the actual '+key+' CV sum'
+            base_control, outlet = smooth_source(mg, bridge_base, 0)
+            assert base_control['id'] == mn[name+'_'+key]['id'] and outlet == 0
+            bridge_command = only(mg.following(bridge_sample['id'], 'prepend plaits_'+key+' '+name), name+' '+key+' bridge command')
+            assert mg.direct(bridge_command['id'], main_controller_box['id'])
+        restore_pot = only(mg.following(speech_on['id'], 'sel 0'), name+' legacy Morph pot restoration')
+        assert mg.direct(restore_pot['id'], mn[name+'_morph']['id'])
         assert [(box.get('text'), outlet) for box, outlet in incoming(mg, engine['id'], 7)] == [('loadmess 0', 0)]
         assert mg.direct(legacy_trigger['id'], engine['id'], inlet=6)
         assert not any(box.get('text', '').startswith('prepend note') for box, _ in incoming(mg, engine['id']))
@@ -292,7 +372,8 @@ def audit(root: Path):
     map_rows = []
     for name, engine in (('a', a), ('b', b)):
         for target, inlet in enumerate((3, 4, 5)):
-            original_combined, shared_motion = sum_inputs(mg, mg.signal_input(engine['id'], inlet))
+            input_signal = plaits_morph_cv[engine['id']] if inlet == 5 else mg.signal_input(engine['id'], inlet)
+            original_combined, shared_motion = sum_inputs(mg, input_signal)
             global_delta(mg, shared_motion, motion_targets[name+'_'+('harmonics', 'timbre', 'morph')[target]], mn)
             left_sum, contribution2 = sum_inputs(mg, original_combined)
             lfo, contribution1 = sum_inputs(mg, left_sum)
@@ -374,7 +455,11 @@ def audit(root: Path):
     # All editable hardware controls live outside the sound schema and scene
     # representation. Hardware save/load has its own versioned file format.
     assert not set(contract['settings']) & set(sound['schema'])
-    assert len(sound['schema']) == 71 + len(sound['expanded_parameters']) + len(motion_spec['schema'])
+    vocal_parameters = sound['vocal_parameters']
+    assert len(vocal_parameters) == 10 and len(set(vocal_parameters)) == 10
+    assert set(vocal_parameters) <= set(sound['schema'])
+    assert not set(vocal_parameters) & (set(sound['expanded_parameters']) | set(motion_spec['schema']))
+    assert len(sound['schema']) == 71 + len(sound['expanded_parameters']) + len(motion_spec['schema']) + len(vocal_parameters)
     assert set(motion_spec['schema']) <= set(sound['schema'])
     assert contract['format'] == 'dual-oscillator-flux/1'
     assert not {'cv_target1', 'cv_target2'} & set(sound['core_parameters'])
@@ -402,7 +487,10 @@ def audit(root: Path):
         'plaits_b_interval_and_cents_signal_addition_checked': True,
         'shared_motion_preserves_original_manual_flux_pitch_and_all_six_gesture_lfo_branches': True,
         'eight_shared_route_destination_branches_checked_for_each_added_plaits_offset': True,
-        'plaits_level_input_disabled_and_timbre_morph_unity_checked': True,
+        'plaits_level_input_disabled_and_timbre_unity_checked': True,
+        'plaits_legacy_morph_patched_and_opt_in_speech_words_bridge_checked': True,
+        'speech_snapshot_clocks_disabled_outside_selected_speech_and_morph_words': True,
+        'additive_vocal_parameters_excluded_from_hardware_settings': len(vocal_parameters),
         'plaits_two_gesture_target_maps': map_rows,
         'core_and_legacy_share_selected_trigger': True,
         'core_velocity_unity_under_flux_checked': True,

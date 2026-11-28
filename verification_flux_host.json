@@ -7,9 +7,9 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 2656,
-      "connections": 3608,
-      "named_objects": 457
+      "boxes": 2814,
+      "connections": 3866,
+      "named_objects": 497
     },
     {
       "file": "FLUX_ES8.maxpat",
@@ -71,7 +71,10 @@
   "plaits_b_interval_and_cents_signal_addition_checked": true,
   "shared_motion_preserves_original_manual_flux_pitch_and_all_six_gesture_lfo_branches": true,
   "eight_shared_route_destination_branches_checked_for_each_added_plaits_offset": true,
-  "plaits_level_input_disabled_and_timbre_morph_unity_checked": true,
+  "plaits_level_input_disabled_and_timbre_unity_checked": true,
+  "plaits_legacy_morph_patched_and_opt_in_speech_words_bridge_checked": true,
+  "speech_snapshot_clocks_disabled_outside_selected_speech_and_morph_words": true,
+  "additive_vocal_parameters_excluded_from_hardware_settings": 10,
   "plaits_two_gesture_target_maps": [
     {
       "engine": "A",
@@ -163,12 +166,12 @@
     "nonoverlapping_foreground_objects": 107
   },
   "input_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "a155ec2397fe6d5f356b2f480548bf6cecd77625955175d1c67456e58187c9fb",
+    "Complex_Dual_Oscillator.maxpat": "be0fb199ca5cdddd25c524ab9172262b5df72276ab8d97656df920076b02eaf8",
     "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
-    "oscillator_presets.js": "be5c6b83c886d23369d1ef9936a1756bb51bcdec5ddc994156336e93c7dd8e3b",
-    "global_motion_spec.json": "ebda379e8a6a337e40a79d14f107bfdad9548887a0fcffd826cd0110820a8f22"
+    "oscillator_presets.js": "97451c11c7c4c0a82aedccc76cc0f0b1735745b85c785755232111ab667de97b",
+    "global_motion_spec.json": "2b806030c098c34e5fa860de9cc005bde88c23d50434e4bbc5095d8f2ba36cdc"
   },
   "requires_native_verification": [
     "Gen compilation and external initialization",

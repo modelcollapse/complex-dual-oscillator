@@ -40,7 +40,8 @@ def add_motion_indicator(p, key, control_rect, parent_arg, target_key=None):
     bounds = native.get('saved_attribute_attributes', {}).get('valueof', {}) if native else {}
     lo = bounds.get('parameter_mmin', TARGETS[target_key]['low'])
     hi = bounds.get('parameter_mmax', TARGETS[target_key]['high'])
-    register = p.obj('loadmess register ' + key + ' ' + target_key + ' ' + str(lo) + ' ' + str(hi))
+    exponent = bounds.get('parameter_exponent', 1.0)
+    register = p.obj('loadmess register ' + key + ' ' + target_key + ' ' + str(lo) + ' ' + str(hi) + ' ' + str(exponent))
     p.wire(register, controller)
     return ring, badge
 
@@ -49,7 +50,8 @@ def build_indicator_script():
     header = ('autowatch=1; inlets=1; outlets=0;\nvar motionSpec=' +
               json.dumps(SPEC, separators=(',', ':')) + ';\n')
     (ROOT / 'global_motion_indicators.js').write_text(
-        header + (ROOT / 'source/global_motion_indicators_body.js').read_text())
+        header + (ROOT / 'source/global_motion_context.js').read_text() + '\n' +
+        (ROOT / 'source/global_motion_indicators_body.js').read_text())
 
 
 if __name__ == '__main__':

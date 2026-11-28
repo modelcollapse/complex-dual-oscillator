@@ -42,10 +42,12 @@ def audit(root: Path):
     pages = json.loads((root/'parameter_schema.json').read_text())['pages']
     controller = named['controller']
     motion=json.loads((root/'source/global_motion_spec.json').read_text())
-    assert spec['version']=='0.8.0' and spec['format']=='dual-oscillator/5'
-    assert len(spec['schema'])==250 and len(motion['schema'])==54
+    assert spec['version']=='0.9.0' and spec['format']=='dual-oscillator/6'
+    assert len(spec['schema'])==260 and len(motion['schema'])==54
     original=set(spec['v2_parameters'])|set(spec['expanded_parameters'])
-    assert set(spec['schema'])==original|set(motion['schema'])
+    vocal = set(spec['vocal_parameters'])
+    assert len(vocal) == 10 and original.isdisjoint(vocal) and vocal.isdisjoint(motion['schema'])
+    assert set(spec['schema'])==original|set(motion['schema'])|vocal
     assert original.isdisjoint(motion['schema'])
     for key,bounds in motion['schema'].items():
         assert spec['schema'][key]==bounds and spec['defaults'][key]==motion['defaults'][key]
@@ -63,7 +65,7 @@ def audit(root: Path):
     callbacks = ['a_model', 'b_model', 'c_wave_a', 'c_wave_b',
                  'c_lfo1_target', 'c_lfo2_target']
     for name in callbacks:
-        routes = following(named[name]['id'], 'prepend ui_changed')
+        routes = following(named[name]['id'], 'prepend ui_changed '+name)
         assert any(direct(r['id'], controller['id']) for r in routes), \
             f'No context callback from {name}'
     for name, method in [('engine', 'engine_changed'), ('mode', 'mode_changed')]:
@@ -143,6 +145,7 @@ def audit(root: Path):
     sound_state['factories']=json.loads(json.dumps(spec['factories'][:10]))
     for factory in sound_state['factories']:
         factory['values'].pop('mode')
+        factory['values'] = {key: value for key, value in factory['values'].items() if key in original_keys}
     sound_state['factories'][4]['name']='05  Keys — FM envelope'
     for index, mode in [(4,1),(7,2),(9,2)]:
         sound_state['factories'][index]['values']['mode']=mode

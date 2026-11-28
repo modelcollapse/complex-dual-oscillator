@@ -12,6 +12,7 @@ function check(name,fn){fn();checks.push({name,passed:true});}
 function setup(){const h=instrument().initialize(10);h.addObject('sound_undo');h.addObject('sound_redo');return h;}
 function projection(values,keys){return Object.fromEntries(keys.map(k=>[k,values[k]]));}
 function gm(values){return projection(values,spec.global_parameters);}
+function vocal(values){return projection(values,spec.vocal_parameters);}
 const idFor=key=>motion.targets.find(t=>t.key===key).id;
 function routes(h){
  for(let i=1;i<=8;i++){
@@ -24,20 +25,23 @@ function routes(h){
 }
 
 check('All existing factories preserve their sound values and add disabled shared routes',()=>{
- assert.equal(spec.format,'dual-oscillator/5');assert.equal(spec.v3_parameters.length,196);assert.equal(spec.v4_parameters.length,231);assert.equal(spec.global_parameters.length,54);
- assert.equal(Object.keys(spec.schema).length,250);assert.equal(new Set([...spec.v3_parameters,...spec.global_parameters]).size,250);
+ assert.equal(spec.format,'dual-oscillator/6');assert.equal(spec.version,'0.9.0');assert.equal(spec.v3_parameters.length,196);assert.equal(spec.v4_parameters.length,231);assert.equal(spec.global_parameters.length,54);
+ assert.equal(spec.v5_parameters.length,250);assert.equal(spec.vocal_parameters.length,10);
+ assert.equal(Object.keys(spec.schema).length,260);assert.equal(new Set([...spec.v3_parameters,...spec.global_parameters]).size,250);
+ assert.deepEqual(spec.v5_parameters,[...new Set([...spec.v3_parameters,...spec.global_parameters])]);
+ assert.equal(new Set([...spec.v5_parameters,...spec.vocal_parameters]).size,260);
  const h=setup();routes(h);
  for(let i=0;i<18;i++){
   h.c.factory(i);h.flush();assert.deepEqual(gm(h.state()),motion.defaults,'Factory '+(i+1)+' accidentally enables global motion');
  }
 });
 check('Eight routes, independent amounts and both LFO configurations roundtrip through saved sounds and scenes',()=>{
- const h=setup();routes(h);h.c.capture_scene(0);const a=h.state();
+ const h=setup();routes(h);h.c.setControl('a_speech_speed',-.62);h.c.setControl('warps_pre_gain',8);h.c.capture_scene(0);const a=h.state();
  h.c.global_edit('gm_route1_amount',-.91);h.c.global_edit('gm_route2_amount',.86);h.c.global_edit('gm_route8_target',idFor('c_fold_a'));
- h.c.global_edit('gm_lfo2_rate',.024);h.flush();h.c.capture_scene(1);const b=h.state();
+ h.c.global_edit('gm_lfo2_rate',.024);h.c.setControl('a_speech_words',0);h.c.setControl('warps_mod_source',4);h.flush();h.c.capture_scene(1);const b=h.state();
  h.c.global_edit('gm_route1_amount',.03);h.flush();const current=h.state();
  h.c.save_to('global sound.json');const saved=JSON.parse(h.files['global sound.json']);
- assert.equal(saved.format,'dual-oscillator/5');assert.equal(saved.version,'0.8.0');assert.deepEqual(saved.parameters,current);assert.deepEqual(saved.scene_a,a);assert.deepEqual(saved.scene_b,b);
+ assert.equal(saved.format,'dual-oscillator/6');assert.equal(saved.version,'0.9.0');assert.deepEqual(saved.parameters,current);assert.deepEqual(saved.scene_a,a);assert.deepEqual(saved.scene_b,b);
  h.c.factory(0);h.flush();h.c.load_from('global sound.json');h.flush();
  assert.deepEqual(h.state(),current);assert.deepEqual(h.scenes(),{a,b});
  for(let i=1;i<=8;i++)assert.equal(h.values['gm_route'+i+'_amount'],current['gm_route'+i+'_amount']);
@@ -49,6 +53,7 @@ check('Version 1 legacy import preserves old controls and supplies disabled glob
  h.loadDocument({format:'dual-oscillator/1',engine_models:16,parameters:old});h.flush();
  assert.equal(h.values.note,73);assert.equal(h.values.mode,1);assert.equal(h.values.engine,1);
  assert.deepEqual(gm(h.state()),motion.defaults);assert.deepEqual(h.scenes(),{a:null,b:null});
+ assert.deepEqual(vocal(h.state()),spec.vocal_legacy_defaults);
  for(const key of spec.legacy_parameters)assert.equal(h.values[key],old[key],key);
 });
 check('Version 2 and 3 imports preserve each scene and never inherit enabled global routes',()=>{
@@ -61,8 +66,10 @@ check('Version 2 and 3 imports preserve each scene and never inherit enabled glo
   h.loadDocument({format:'dual-oscillator/'+version,parameters:current,scene_a:a,scene_b:b});h.flush();
   assert.equal(h.values.note,67);assert.equal(h.values.mode,1);assert.equal(h.values.engine,current.engine);
   assert.deepEqual(gm(h.state()),motion.defaults);const scenes=h.scenes();
+  assert.deepEqual(vocal(h.state()),spec.vocal_legacy_defaults);
   assert.equal(scenes.a.note,55);assert.equal(scenes.a.mode,1);assert.equal(scenes.b.note,81);assert.equal(scenes.b.mode,2);
   assert.deepEqual(gm(scenes.a),motion.defaults);assert.deepEqual(gm(scenes.b),motion.defaults);
+  assert.deepEqual(vocal(scenes.a),spec.vocal_legacy_defaults);assert.deepEqual(vocal(scenes.b),spec.vocal_legacy_defaults);
   h.c.morph(0);h.flush();assert.equal(h.values.note,55);assert.deepEqual(gm(h.state()),motion.defaults);
   h.c.morph(1);h.flush();assert.equal(h.values.note,81);assert.deepEqual(gm(h.state()),motion.defaults);
  }
@@ -91,9 +98,37 @@ check('Version 4 keeps original motion routes and scenes while supplying enabled
  for(const key of spec.v4_parameters)assert.equal(h.state()[key],current[key],key);
  for(const key of spec.global_parameters.filter(k=>!spec.v4_parameters.includes(k)))assert.equal(h.state()[key],motion.defaults[key],key);
  assert.equal(h.scenes().a.note,77);assert.equal(h.values.play,0);
+ assert.deepEqual(vocal(h.state()),spec.vocal_legacy_defaults);assert.deepEqual(vocal(h.scenes().a),spec.vocal_legacy_defaults);
  for(const field of ['parameters','scene_a','scene_b']){
   const document={format:'dual-oscillator/4',parameters:plain(current),scene_a:plain(scene),scene_b:plain(current)};
   delete document[field].gm_route8_amount;const before=h.state();h.loadDocument(document);h.flush();assert.deepEqual(h.state(),before);assert.match(h.last(1),/Missing version 4 parameter/);
+ }
+});
+check('Version 5 preserves all frozen motion fields, scenes and materials while adding legacy vocal routing',()=>{
+ const h=setup(),m=attachMaterialManager(h);routes(h);const current=projection(h.state(),spec.v5_parameters),a=plain(current),b=plain(current);
+ current.note=69;a.note=53;b.note=80;a.gm_route1_amount=-.63;b.gm_route8_amount=.77;
+ // Unknown future fields must not opt old files or scenes into changed vocal routing.
+ for(const values of [current,a,b])for(const key of spec.vocal_parameters)values[key]='future-field';
+ h.loadDocument({format:'dual-oscillator/5',parameters:current,scene_a:a,scene_b:b,materials:{tag:'v5 material'},scene_materials_a:{tag:'v5 scene A'},scene_materials_b:{tag:'v5 scene B'}});h.flush();
+ assert.deepEqual(projection(h.state(),spec.v5_parameters),projection(current,spec.v5_parameters));
+ assert.deepEqual(projection(h.scenes().a,spec.v5_parameters),projection(a,spec.v5_parameters));
+ assert.deepEqual(projection(h.scenes().b,spec.v5_parameters),projection(b,spec.v5_parameters));
+ for(const values of [h.state(),h.scenes().a,h.scenes().b])assert.deepEqual(vocal(values),spec.vocal_legacy_defaults);
+ assert.equal(m.current.tag,'v5 material');assert.equal(h.c.sceneMaterialsA.tag,'v5 scene A');assert.equal(h.c.sceneMaterialsB.tag,'v5 scene B');assert.equal(h.values.play,0);
+ h.c.morph(0);h.flush();assert.equal(h.values.note,53);assert.equal(h.values.gm_route1_amount,-.63);assert.deepEqual(vocal(h.state()),spec.vocal_legacy_defaults);
+ h.c.morph(1);h.flush();assert.equal(h.values.note,80);assert.equal(h.values.gm_route8_amount,.77);assert.deepEqual(vocal(h.state()),spec.vocal_legacy_defaults);
+});
+check('Version 5 rejects missing or nonnumeric old fields in every scene before restoring materials',()=>{
+ const h=setup(),m=attachMaterialManager(h);routes(h);h.c.capture_scene(0);h.c.capture_scene(1);
+ const before=h.state(),scenes=h.scenes(),old=projection(before,spec.v5_parameters);
+ for(const field of ['parameters','scene_a','scene_b'])for(const bad of ['note','gm_route8_amount','gm_env2_release']){
+  const d={format:'dual-oscillator/5',parameters:plain(old),scene_a:plain(old),scene_b:plain(old),materials:{tag:'must not restore'}};
+  delete d[field][bad];m.calls.length=0;h.loadDocument(d);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);
+  assert.match(h.last(1),new RegExp('Missing version 5 parameter: '+bad));assert.equal(m.calls.filter(c=>c[0]==='restore').length,0);
+ }
+ for(const field of ['parameters','scene_a','scene_b']){
+  const d={format:'dual-oscillator/5',parameters:plain(old),scene_a:plain(old),scene_b:plain(old),materials:{tag:'must not restore'}};
+  d[field].gm_lfo1_rate='0.25';m.calls.length=0;h.loadDocument(d);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.match(h.last(1),/Invalid numeric/);assert.equal(m.calls.filter(c=>c[0]==='restore').length,0);
  }
 });
 check('New factory examples declare suitable Drone or Pulse and route original material to usable destinations',()=>{
@@ -105,12 +140,19 @@ check('New factory examples declare suitable Drone or Pulse and route original m
   assert(Array.from({length:8},(_,n)=>n+1).some(n=>values['gm_route'+n+'_target']>0&&values['gm_route'+n+'_amount']!==0));
  }
 });
-check('Version 5 rejects incomplete or nonnumeric global fields and scenes without partial mutation',()=>{
+check('Version 6 rejects incomplete or nonnumeric global fields and scenes without partial mutation',()=>{
  const h=setup();routes(h);const before=h.state(),scenes=h.scenes();
  for(const field of ['parameters','scene_a','scene_b']){
   const missing=h.document();delete missing[field].gm_route8_amount;missing.parameters.note=90;
   h.loadDocument(missing);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.match(h.last(1),/Missing parameter: gm_route8_amount/);
   const invalid=h.document();invalid[field].gm_lfo1_rate='0.25';h.loadDocument(invalid);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.match(h.last(1),/Invalid numeric/);
+ }
+});
+check('Version 6 strictly requires all new vocal controls in current values and both scenes',()=>{
+ const h=setup();routes(h);h.c.capture_scene(0);h.c.capture_scene(1);const before=h.state(),scenes=h.scenes();
+ for(const field of ['parameters','scene_a','scene_b'])for(const key of spec.vocal_parameters){
+  const missing=h.document();delete missing[field][key];h.loadDocument(missing);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.match(h.last(1),new RegExp('Missing parameter: '+key));
+  const invalid=h.document();invalid[field][key]='0';h.loadDocument(invalid);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.match(h.last(1),/Invalid numeric/);
  }
 });
 check('Amount edits create separate Undo entries and do not overwrite another route or restart playback',()=>{
@@ -155,7 +197,7 @@ check('Panel queries reflect saved intent and full context silently while preser
  h.c.jsarguments=['oscillator_presets.js','global-test'];const messages=[];h.c.messnamed=(...a)=>messages.push(a);
  const before=h.state(),scenes=h.scenes(),history=h.c.soundUndoStack.length;h.clear();h.c.global_edit('query');
  const reflected=messages.filter(a=>a[0]==='global-test-global-motion-state'&&a[1]==='reflect'),context=messages.filter(a=>a[0]==='global-test-global-motion-state'&&a[1]==='context');
- assert.equal(reflected.length,54);assert.equal(context.length,196);
+ assert.equal(reflected.length,54);assert.equal(context.length,206);
  for(const key of spec.global_parameters)assert.deepEqual(reflected.find(a=>a[2]===key),['global-test-global-motion-state','reflect',key,before[key]]);
  assert(messages.some(a=>a[0]==='global-test-expanded-editor-command'&&a[1]==='transport_state'&&a[2]===1));
  assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.equal(h.c.soundUndoStack.length,history);assert.equal(h.values.play,1);
@@ -170,7 +212,7 @@ check('Panel edits cannot mutate non-global fields or accept non-finite saved va
 });
 
 const files=['oscillator_presets.js','instrument_spec.json','source/global_motion_spec.json','source/controller_body.js','source/validate_controller.cjs','source/verify_global_motion_controller.cjs'];
-const report={status:'passed',scope:'Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/5 migration, strict old/current validation, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.',parameters:250,global_parameters:54,legacy_v3_parameters:196,checks,
+const report={status:'passed',scope:'Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/6 migration, strict frozen /5 and current validation, vocal compatibility, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.',parameters:260,global_parameters:54,legacy_v3_parameters:196,checks,
  source_sha256:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')]))};
 fs.writeFileSync(path.join(root,'verification_global_motion_controller.json'),JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({global_motion_controller_groups:checks.length,parameters:250,formats:5,passed:true}));
+console.log(JSON.stringify({global_motion_controller_groups:checks.length,parameters:260,formats:6,passed:true}));

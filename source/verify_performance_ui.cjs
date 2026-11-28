@@ -46,7 +46,7 @@ check('All 125 proxy parameters route to the parent and accepted values reflect 
 check('Initialization preserves values already accepted before the panel initialized',()=>{
  const h=harness(false);h.c.reflect('x_a_model',8);h.c.reflect('x_a_level',.23);h.c.init();
  assert.equal(h.c.state.x_a_model,8);assert.equal(h.named.ui_x_a_level.value,.23);
- assert.equal(h.calls.length,0);
+ assert.deepEqual(h.calls,[['panel-test-expanded-editor-command','context_query']]);
 });
 check('All 81 source pairs expose only their method controls with no foreground overlaps beyond separately verified dial overlays',()=>{
  const h=harness();
@@ -87,14 +87,14 @@ check('Inactive pulse, wavetable, phase-distortion, spectral and granular contro
  c.reflect('x_a_model',7);c.reflect('x_a_spectral_mode',0);assert(disabled('x_a_spectral_scan'));assert(!disabled('x_a_analysis_hz'));assert(!disabled('x_a_spectral_time'));
  c.reflect('x_a_spectral_mode',2);assert(!disabled('x_a_spectral_scan'));assert(disabled('x_a_analysis_hz'));assert(disabled('x_a_spectral_time'));
  c.reflect('x_a_model',8);c.reflect('x_b_model',0);assert(disabled('x_pm_ba'));assert(!disabled('x_pm_ab'));assert(!disabled('x_sync'));
- c.reflect('x_b_model',8);assert(disabled('x_pm_ab'));assert(disabled('x_sync'));assert(disabled('x_feedback'));assert(disabled('x_reset'));
+ c.reflect('x_b_model',8);assert(disabled('x_pm_ab'));assert(!disabled('x_sync'));assert(disabled('x_feedback'));assert(disabled('x_reset'));
  c.reflect('x_a_model',0);assert(!disabled('x_pm_ba'));assert(!disabled('x_feedback'));assert(!disabled('x_reset'));
 });
 check('LFO targets 4 through 7 correctly mean Fold, Pan, Pitch and Level on both sources',()=>{
  const h=harness();
  for(const side of ['a','b'])for(let mode=0;mode<9;mode++)for(let target=4;target<=7;target++){
   h.c.reflect('x_'+side+'_model',mode);h.c.reflect('x_'+side+'_lfo_target',target);
-  const expected=['Fold','Pan','Pitch','Level'][target-4],context=h.c.motionContext(side);
+  const expected=['Fold','Pan',side==='a'?'Pair pitch':'B pitch','Level'][target-4],context=h.c.motionContext(side);
   assert.equal(context.destination,expected);assert.equal(context.unused,false);
   assert.equal(h.named['label_x_'+side+'_lfo_target'].value,'LFO → '+expected);
   assert.equal(h.named['ui_x_'+side+'_lfo_depth'].ignoreclick,0);

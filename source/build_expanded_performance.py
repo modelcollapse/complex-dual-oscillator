@@ -25,10 +25,15 @@ def box_for(object_id):
 def control(key, x, y, width=142, height=56, label=None, font=11):
     lo, hi, integer = SPEC['schema'][key]
     label = label or SPEC['labels'][key]
+    if key.endswith('_odd_even'): label = 'Odd / even rows'
     name = 'ui_' + key
     if key in SPEC['menus']:
         p.label(label, x, y, width, 18, font, MUTED, varname='label_' + key)
-        q = p.menu(name, SPEC['menus'][key], x, y + 22, width)
+        items = list(SPEC['menus'][key])
+        if key.endswith('_lfo_target'):
+            items[6] = 'Pair pitch' if key.startswith('x_a_') else 'B pitch'
+        if key == 'x_sync': items[1] = 'A resets B carrier'
+        q = p.menu(name, items, x, y + 22, width)
         box_for(q)['fontsize'] = 11
     elif integer:
         p.label(label, x, y, width, 18, font, MUTED, varname='label_' + key)
@@ -69,7 +74,7 @@ for side, x in [('a', 0), ('b', 474)]:
     controls['x_' + side + '_model'] = model
     send(model, 'param x_' + side + '_model')
     for i, key in enumerate(SPEC['groups'][side + '_common'][1:]):
-        label = ('Pair st' if side == 'a' else 'Interval st') if key.endswith('_semitones') else None
+        label = ('Pair st' if side == 'a' else 'B interval st') if key.endswith('_semitones') else ('Pair cents' if side == 'a' else 'B cents') if key.endswith('_cents') else None
         control(key, x + 12 + i * 73, 70, 69, 54, label=label, font=10)
     box_for(controls['x_' + side + '_semitones'])['hint'] = (
         'Transposes the whole A/B pair in semitones.' if side == 'a'
@@ -111,6 +116,8 @@ p.label('Source levels do not reduce modulation.', 960, 408, 268, 20, 10, MUTED)
 
 receive = p.obj('r #1-expanded-params', ins=0, varname='accepted_parameters')
 send(receive, 'reflect')
+runtime_receive = p.obj('r #1-expanded-performance-context', ins=0, varname='expanded_context_receive')
+p.wire(runtime_receive, ui)
 ready = p.obj('loadmess init')
 p.wire(ready, ui)
 
@@ -130,7 +137,7 @@ doc = {
 header = ('autowatch=1; inlets=1; outlets=0;\nvar expandedSpec=' +
           json.dumps(SPEC, separators=(',', ':')) + ';\nvar modelGroups=' +
           json.dumps(groups, separators=(',', ':')) + ';\n')
-(ROOT / 'performance_ui.js').write_text(header + (ROOT / 'source/performance_ui_body.js').read_text())
+(ROOT / 'performance_ui.js').write_text(header + (ROOT / 'source/expanded_context_helpers.js').read_text() + '\n' + (ROOT / 'source/performance_ui_body.js').read_text())
 build_indicator_script()
 print(json.dumps({'performance_boxes': len(p.boxes), 'connections': len(p.lines),
                   'parameters': len(controls), 'model_groups': len(groups),

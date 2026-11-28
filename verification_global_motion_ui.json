@@ -26,11 +26,19 @@
       "passed": true
     },
     {
+      "name": "Global envelope Release follows Drone gate policy without losing its saved times",
+      "passed": true
+    },
+    {
       "name": "Multiple destinations share a source while keeping separate amounts and inactive settings",
       "passed": true
     },
     {
       "name": "Route notes precisely identify method, waveform and navigation requirements",
+      "passed": true
+    },
+    {
+      "name": "OUT-only routes explain full AUX without becoming falsely inactive when AUX is modulated",
       "passed": true
     },
     {
@@ -67,9 +75,9 @@
     }
   ],
   "source_sha256": {
-    "Global_Motion.maxpat": "1a9f27269f1787452fac777ebb2366309b964c5cee11a6fc792a51c56aeaa7e1",
-    "global_motion_ui.js": "fcfc000ed5f7058c9c64636c8bd6e06c9a09338d833805fa13f2f8865074418f",
+    "Global_Motion.maxpat": "0a05eeb5d3b173c9cb605e90ad2428168f17ffe19c22c3142f7eba1d8af5f5ba",
+    "global_motion_ui.js": "0f23899303a3f69f682384dea8857be101a4952feecd681c1be5e091fb0c68c2",
     "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
-    "source/global_motion_spec.json": "ebda379e8a6a337e40a79d14f107bfdad9548887a0fcffd826cd0110820a8f22"
+    "source/global_motion_spec.json": "2b806030c098c34e5fa860de9cc005bde88c23d50434e4bbc5095d8f2ba36cdc"
   }
 }

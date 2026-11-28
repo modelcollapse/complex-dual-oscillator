@@ -1,13 +1,13 @@
 {
   "status": "passed",
   "scope": "Deterministic Node VM mocks of Max js, Task, named UI objects and File; no native Max or audio execution",
-  "parameters": 250,
+  "parameters": 260,
   "factories": 30,
-  "test_groups": 42,
+  "test_groups": 43,
   "source_sha256": {
-    "oscillator_presets.js": "4c4b9e5285d6113d1f3b0ba71b0bdabe3363ed43f54d2d46717b1fc83f06d4a5",
-    "instrument_spec.json": "81d400c863c6fe9af55c7802a1037e9b7077756b4551e41ab742a735d899703f",
-    "source/validate_controller.cjs": "cd3aae7bd74af94c7f2fcf804c2fc582cef8e4f4e5902e4ffe1372ffa9ee6564"
+    "oscillator_presets.js": "97451c11c7c4c0a82aedccc76cc0f0b1735745b85c785755232111ab667de97b",
+    "instrument_spec.json": "84ade058a6adf2f5c33672fe8560dbbe2c36d279cb681a4e1c4442cce61b9c55",
+    "source/validate_controller.cjs": "5d57cbdbc4897332af7ada3c3d739dd36ac0acef52a55e709935593ea6aaa7ae"
   },
   "tests": [
     "Main launch opens Expanded muted while retained factories and sound defaults stay compatible",
@@ -35,6 +35,7 @@
     "Model labels and hints update independently for all sixteen models without changing macro values",
     "Inactive controls retain values and restore activity when waveform, mode or engine changes",
     "Shared Plaits decay identifies the applicable instance and never replaces model-owned decay",
+    "Full AUX activity follows each voice while global OUT/AUX motion retains editable OUT controls",
     "Factory, file and midpoint scene commits refresh captions and activity from the committed state",
     "FLUX source clears stale notes and blocks MIDI, HOLD and HIT until returning to Manual/MIDI",
     "Sound loads, scenes, engines and panic preserve selected external input without capturing it",

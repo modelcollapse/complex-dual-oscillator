@@ -11,7 +11,11 @@
       "passed": true
     },
     {
-      "name": "Logarithmic destinations report proportional ranges and clip at actual knob limits",
+      "name": "Logarithmic modulation retains its law while ranges align to the native dial coordinates",
+      "passed": true
+    },
+    {
+      "name": "Drone stage and AUX dependency activity matches route feedback without mutating saved settings",
       "passed": true
     },
     {

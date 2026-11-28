@@ -12,13 +12,14 @@ import zipfile
 from verify_all import bundle_check, source_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.8.0'
-STEM = 'Complex_Dual_Oscillator_v0_8_0'
-NATIVE_SCREENSHOTS = ['media/images/screenshots/07-expressive-motion.jpg',
-                      'media/images/screenshots/08-wave-recovery-preview.jpg',
-                      'media/images/screenshots/09-main-factory-motion.jpg',
-                      'media/images/screenshots/10-frame-audition.jpg']
-NATIVE_SCREENSHOT_MANIFEST = 'media/images/screenshots/manifest_v080.json'
+VERSION = '0.9.0'
+STEM = 'Complex_Dual_Oscillator_v0_9_0'
+NATIVE_SCREENSHOTS = ['media/images/screenshots/11-coupled-voice-controls.jpg',
+                      'media/images/screenshots/12-speech-vocoder-controls.jpg',
+                      'media/images/screenshots/13-expanded-voice-controls.jpg',
+                      'media/images/screenshots/14-source-editor-context.jpg',
+                      'media/images/screenshots/15-global-motion-ranges.jpg']
+NATIVE_SCREENSHOT_MANIFEST = 'media/images/screenshots/manifest_v090.json'
 
 
 def digest(data):
@@ -27,7 +28,7 @@ def digest(data):
 
 def native_evidence():
     """Use only current, hash-bound native UX evidence; older reports are historical."""
-    name = 'verification_native_ux.json'
+    name = 'verification_native_voices.json'
     path = ROOT / name
     if not path.is_file():
         return None
@@ -112,7 +113,7 @@ def native_screenshot_evidence(native):
         assert source.is_file() and digest(source.read_bytes()) == expected, f'Screenshot runtime evidence is stale: {relative}'
     captures = manifest.get('screenshots', [])
     required = {Path(relative).name: relative for relative in NATIVE_SCREENSHOTS}
-    assert len(captures) == len(required), 'Expected all four current native screenshots'
+    assert len(captures) == len(required), 'Expected all five current native screenshots'
     seen = set()
     for capture in captures:
         name = capture.get('path')
@@ -133,13 +134,13 @@ def native_screenshot_evidence(native):
 def offline_evidence(report, allow_environment_blocked, native):
     suites = report.get('suites', [])
     passed = [suite for suite in suites if suite.get('status') == 'passed' and suite.get('exit_code') == 0]
-    assert report.get('version') == VERSION and len(suites) == 35, 'Expected the complete v0.8.0 35-suite run.'
+    assert report.get('version') == VERSION and len(suites) == 37, 'Expected the complete v0.9.0 37-suite run.'
     if report.get('status') == 'passed':
         assert len(passed) == len(suites), 'A passed gate contains an incomplete suite.'
         return {'status': 'passed', 'passed': len(passed), 'total': len(suites), 'environment_blocked': []}
     assert allow_environment_blocked, 'Full gate did not pass. The explicit environment-block exception was not requested.'
     other = [suite for suite in suites if suite not in passed]
-    assert len(passed) == 34 and len(other) == 1, 'Environment exception requires exactly 34 passed suites and one blocked suite.'
+    assert len(passed) == 36 and len(other) == 1, 'Environment exception requires exactly 36 passed suites and one blocked suite.'
     blocked = other[0]
     tail = blocked.get('output_tail', '')
     assert blocked.get('name') == 'DSP stress' and blocked.get('status') in {'blocked', 'environment-blocked'}, 'Only the recognized DSP stress environment block is eligible.'
@@ -188,7 +189,7 @@ def main():
                 'repository': 'https://github.com/modelcollapse/complex-dual-oscillator',
                 'main_patch': 'Complex_Dual_Oscillator.maxpat',
                 'status': ('Offline release verification passed; ' if offline['status'] == 'passed' else
-                           'Offline gate incomplete: 34/35 suites passed; DSP stress could not run because macOS blocked the UBSan runtime; ')+
+                           'Offline gate incomplete: 36/37 suites passed; DSP stress could not run because macOS blocked the UBSan runtime; ')+
                           ('native UX fixture checks passed within the recorded scope.' if native else 'no current native UX report supplied.'),
                 'native_max_executed': native is not None,
                 'native_ui_rendered': native['native_ui_rendered'] if native else False,
@@ -200,8 +201,8 @@ def main():
                 'layout_preview': 'UX_Overview.png', 'layout_preview_version': '0.6.2',
                 'native_interface_screenshots': NATIVE_SCREENSHOTS,
                 'native_screenshot_evidence': screenshots,
-                'sound_format': 'dual-oscillator/5',
-                'sound_parameters': 250, 'expanded_sound_parameters': 125, 'global_motion_parameters': 54,
+                'sound_format': 'dual-oscillator/6',
+                'sound_parameters': 260, 'expanded_sound_parameters': 125, 'global_motion_parameters': 54,
                 'global_lfos': 2, 'global_envelopes': 2, 'global_motion_routes': 8, 'global_motion_destinations': 132, 'factory_sounds': 30,
                 'startup_factory': 11, 'startup_engine': 'Expanded',
                 'main_presentation_size': [1280, 900],
@@ -213,7 +214,7 @@ def main():
     with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for p in sorted(paths):
             rel = p.relative_to(ROOT)
-            info = zipfile.ZipInfo(STEM + '/' + rel.as_posix(), date_time=(2026, 11, 27, 0, 0, 0))
+            info = zipfile.ZipInfo(STEM + '/' + rel.as_posix(), date_time=(2026, 11, 28, 0, 0, 0))
             info.create_system = 3
             mode = 0o755 if 'MacOS' in rel.parts else 0o644
             info.external_attr = (stat.S_IFREG | mode) << 16

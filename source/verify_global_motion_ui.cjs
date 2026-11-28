@@ -58,6 +58,14 @@ check('Free rate and tempo division availability follows each LFO independently'
  h.c.reflect('gm_lfo1_rate',.031);assert(h.named.lfo_status_1.value.includes('0.031 Hz'));
  h.c.reflect('gm_lfo2_sync',0);assert(disabled('gm_tempo'));assert.equal(h.c.state.gm_lfo2_division,5);
 });
+check('Global envelope Release follows Drone gate policy without losing its saved times',()=>{
+ const h=harness(),c=h.c;c.reflect('gm_env1_release',1700);c.reflect('gm_env2_release',4200);
+ const before=JSON.stringify(c.state),calls=h.calls.length;c.context('mode',0);
+ for(const i of [1,2]){assert.equal(h.named['ui_gm_env'+i+'_release'].ignoreclick,1);assert(h.named['ui_gm_env'+i+'_release'].hint.includes('holds the envelope gate open'));}
+ c.context('mode',1);for(const i of [1,2])assert.equal(h.named['ui_gm_env'+i+'_release'].ignoreclick,0);
+ c.context('mode',2);for(const i of [1,2])assert.equal(h.named['ui_gm_env'+i+'_release'].ignoreclick,0);
+ assert.equal(JSON.stringify(c.state),before);assert.equal(h.calls.length,calls);
+});
 check('Multiple destinations share a source while keeping separate amounts and inactive settings',()=>{
  const h=harness(),c=h.c;
  c.reflect('gm_route1_target',idFor('x_a_position'));c.reflect('gm_route1_amount',.5);
@@ -84,9 +92,37 @@ check('Route notes precisely identify method, waveform and navigation requiremen
  assert(!status('x_a_analysis_hz',{x_a_spectral_mode:2}).active);assert(status('x_a_analysis_hz',{x_a_spectral_mode:0}).active);
  assert(!status('x_pm_ab',{x_b_model:8}).active);assert(status('x_pm_ab',{x_b_model:0}).active);
  assert(!status('x_feedback',{x_a_model:8,x_b_model:8}).active);
- assert(!status('c_attack',{engine:1,mode:0}).active);assert(status('c_attack',{mode:2}).active);
+ assert(status('c_attack',{engine:1,mode:0}).active);assert(status('c_attack',{}).text.includes('Drone onset'));
+ assert(status('c_decay',{}).active);assert(status('c_sustain',{}).text.includes('Drone level'));
+ assert(!status('c_release',{}).active);assert(status('c_release',{mode:2}).active);
+ assert(!status('c_mrelease',{engine:0,mode:0}).active);assert(status('c_mrelease',{mode:1}).active);
  c.reflect('gm_route1_amount',0);assert(c.routeContext(1).text.includes('Amount 0%'));
  c.reflect('gm_route1_target',0);assert.equal(c.routeContext(1).text,'Off');
+});
+check('OUT-only routes explain full AUX without becoming falsely inactive when AUX is modulated',()=>{
+ const h=harness(),c=h.c;c.context('engine',1);c.context('mode',0);
+ const cases=[[6,'harmonics'],[10,'harmonics'],[10,'morph'],[11,'harmonics'],[11,'morph'],[12,'harmonics'],[12,'morph']];
+ for(const side of ['a','b'])for(const [model,role] of cases){
+  const key=side+'_'+role;c.context(side+'_model',model);c.context(side+'_aux',1);
+  c.reflect('gm_route1_target',idFor(key));c.reflect('gm_route1_amount',.25);
+  c.reflect('gm_route2_target',0);assert(!c.routeContext(1).active,key+' AUX-only');assert(c.routeContext(1).text.includes('OUT only'));
+  const saved=JSON.stringify(c.state);c.context(side+'_aux',.5);assert(c.routeContext(1).active);assert.equal(JSON.stringify(c.state),saved);
+  c.context(side+'_aux',1);c.reflect('gm_route2_target',idFor(side+'_aux'));c.reflect('gm_route2_amount',-.2);c.reflect('gm_route2_enabled',1);
+  assert(c.routeContext(1).active,key+' AUX can move');assert(c.routeContext(1).text.includes('OUT/AUX is modulated'));
+  c.reflect('gm_route2_enabled',0);assert(!c.routeContext(1).active);
+  c.reflect('gm_route2_enabled',1);c.reflect('gm_route2_amount',0);assert(!c.routeContext(1).active);
+ }
+ c.reflect('gm_route2_target',0);c.context('a_model',12);c.context('a_aux',1);c.context('mode',1);
+ c.reflect('gm_route1_target',idFor('a_morph'));assert(c.routeContext(1).active,'Modal struck exciter still changes with damping');
+ c.context('a_model',2);c.context('a_timbre',0);c.reflect('gm_route1_target',idFor('a_harmonics'));
+ assert(c.routeContext(1).active);assert(c.routeContext(1).text.includes('Needs FM depth'));
+ c.context('a_model',1);assert(c.routeContext(1).active);assert(c.routeContext(1).text.includes('AUX needs Fold'));
+ c.context('a_timbre',.3);assert(!c.routeContext(1).text.includes('needs Fold'));
+ for(const [engine,indexKey,target] of [[0,'c_index','c_feedback'],[2,'x_index','x_fm_ab']]){
+  c.context('engine',engine);c.context(indexKey,0);c.reflect('gm_route1_target',idFor(target));
+  assert(c.routeContext(1).active);assert(c.routeContext(1).text.includes('Needs FM/PM index'));
+  c.context(indexKey,.5);assert(!c.routeContext(1).text.includes('Needs FM/PM index'));
+ }
 });
 check('Search and engine filters map visible choices back to stable IDs and preserve saved targets',()=>{
  const h=harness(),c=h.c;assert.equal(spec.targets.length,Number(spec.schema.gm_route1_target[1])+1);

@@ -21,10 +21,37 @@ check('Envelope range is unipolar, actual source snapshots move only the read-on
  c.register('x_b_position','x_b_position',0,1);assert(boxes.mod_badge_x_b_position.messages.some(a=>a[0]==='sendbox'&&a[1]==='ignoreclick'&&a[2]===1));
  c.meter(3,-4,0);near(c.samples[3],0);c.meter(4,8,1);near(c.samples[4],1);
 });
-check('Logarithmic destinations report proportional ranges and clip at actual knob limits',()=>{
- const {c}=harness();c.context('engine',0);const t=spec.targets.find(t=>t.scale==='log'&&t.engine===0);assert(t);
- const base=Math.sqrt(t.low*t.high);c.context(t.key,base);route(c,1,t.key,1,.2);const r=c.rangeFor(t);near(r.base,.5);near(r.low,.3);near(r.high,.7);
- route(c,1,t.key,1,1);const clipped=c.rangeFor(t);near(clipped.low,0);near(clipped.high,1);
+check('Logarithmic modulation retains its law while ranges align to the native dial coordinates',()=>{
+ const {c}=harness();c.context('mode',1);
+ for(const t of spec.targets.filter(t=>t.scale==='log')){
+  c.context('engine',t.engine<0?0:t.engine);if(t.models&&t.side)c.context('x_'+t.side+'_model',t.models[0]);
+  const base=Math.sqrt(t.low*t.high),span=t.high-t.low,factor=Math.pow(t.high/t.low,.2);
+  c.context(t.key,base);route(c,1,t.key,1,.2);c.register(t.key,t.key,t.low,t.high,1);
+  const r=c.rangeFor(t,c.widgets[t.key]);near(r.base,(base-t.low)/span);
+  near(r.low,(Math.max(t.low,base/factor)-t.low)/span);near(r.high,(Math.min(t.high,base*factor)-t.low)/span);
+  c.meter(1,.5,0);near(c.rangeFor(t,c.widgets[t.key]).current,(Math.min(t.high,base*Math.sqrt(factor))-t.low)/span);
+  route(c,1,t.key,1,1);const clipped=c.rangeFor(t,c.widgets[t.key]);near(clipped.low,0);near(clipped.high,1);
+ }
+ c.context('engine',0);c.context('c_ratio',2);const ratio=route(c,1,'c_ratio',1,.1);c.register('c_ratio',ratio.key,.125,8);
+ near(c.rangeFor(ratio,c.widgets.c_ratio).base,(2-.125)/(8-.125));
+ c.context('c_attack',10);const attack=route(c,1,'c_attack',1,.1);c.register('c_attack',attack.key,1,2000);
+ near(c.rangeFor(attack,c.widgets.c_attack).base,9/1999);
+ // A future nondefault native exponent changes display geometry, never modulation.
+ c.register('c_attack',attack.key,1,2000,2);near(c.rangeFor(attack,c.widgets.c_attack).base,Math.sqrt(9/1999));
+});
+check('Drone stage and AUX dependency activity matches route feedback without mutating saved settings',()=>{
+ const {c,boxes}=harness();c.context('mode',0);c.context('engine',0);
+ for(const [key,active] of [['c_attack',true],['c_decay',true],['c_sustain',true],['c_release',false],['c_mrelease',false]]){
+  const t=route(c,1,key,1,.2);assert.equal(c.rangeFor(t).activeMask!==0,active,key);
+ }
+ c.context('mode',1);route(c,1,'c_attack',1,.2);c.context('c_attack',10);c.register('c_attack','c_attack',1,2000);
+ c.context('mode',0);assert(boxes.mod_badge_c_attack.messages.some(a=>a[0]==='sendbox'&&a[1]==='hint'&&a[2].includes('Drone onset')),'Context-only changes refresh badge explanation');
+ c.context('engine',1);c.context('a_model',10);c.context('a_aux',1);const t=route(c,1,'a_morph',1,.2);
+ assert.equal(c.rangeFor(t).activeMask,0);route(c,2,'a_aux',2,-.1);assert.equal(c.rangeFor(t).activeMask,1);
+ c.reflect('gm_route2_enabled',0);assert.equal(c.rangeFor(t).activeMask,0);c.context('a_aux',.7);assert.equal(c.rangeFor(t).activeMask,1);
+ c.context('a_model',2);c.context('a_timbre',0);const fm=route(c,1,'a_harmonics',1,.2);
+ assert.equal(c.rangeFor(fm).activeMask,1,'Hardware/local modulation can supply FM depth');
+ const before=JSON.stringify(c.state);c.context('mode',1);c.context('a_aux',1);assert.equal(JSON.stringify(c.state),before);
 });
 check('Bypass and model changes retain the assignment shortcut but suppress inactive ranges',()=>{
  const {c}=harness();c.context('x_a_model',1);c.context('x_a_position',.4);const t=route(c,1,'x_a_position',1,.2);

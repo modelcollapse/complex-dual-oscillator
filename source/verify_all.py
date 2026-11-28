@@ -77,6 +77,8 @@ def main():
         ('sound history', ['node', 'source/verify_sound_history.cjs'], 'verification_sound_history.json'),
         ('Expanded UI', ['node', 'source/verify_expanded_ui.cjs'], None),
         ('performance UI', ['node', 'source/verify_performance_ui.cjs'], None),
+        ('every Expanded voice context', ['node', 'source/verify_expanded_context.cjs'], None),
+        ('vocal controls and compatibility', ['node', 'source/verify_vocal_controls.cjs'], None),
         ('monitor UI', ['node', 'source/verify_monitor.cjs'], None),
         ('monitor strip', ['node', 'source/verify_monitor_strip.cjs'], None),
         ('main graph', [py, 'source/audit_host.py', '--output', 'verification_host.json'], None),
@@ -89,7 +91,7 @@ def main():
         ('material and recording stress', ['node', 'source/stress_materials.cjs'], None),
     ]
     start = time.perf_counter()
-    report = {'status': 'running', 'version': '0.8.0',
+    report = {'status': 'running', 'version': '0.9.0',
               'scope': 'Offline numerical references, deterministic Max API mocks and serialized graph audits.',
               'native_max_executed': False, 'native_externals_executed': False,
               'hardware_tested': False, 'realtime_cpu_tested': False,

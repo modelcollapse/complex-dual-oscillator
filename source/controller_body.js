@@ -23,6 +23,7 @@ var pendingValues = null;
 var pendingMessage = '';
 var pendingScenes = null;
 var uiContextCache = {};
+var controlObjectCache = {};
 var externalInput = false;
 var materialRestoreSignature = null;
 var materialWaitStarted = 0;
@@ -36,6 +37,82 @@ var soundGesture = null, soundHistoryTask = null, soundHistoryGeneration = 0;
 var soundHistoryMuted = 0, pendingSoundHistory = null;
 var SOUND_HISTORY_LIMIT = 32;
 var frameAudition = null;
+var plaitsEffectiveH = {}, plaitsWordState = {a:0,b:0}, speechConfigured = {};
+var plaitsBankObserved = {}, speechBridgeOn = {a:false,b:false};
+var speechContextTask = null;
+var warpsBeforeFreeze = 6;
+
+function motionMayMove(key) {
+    if (uiValue('gm_bypass') !== 0) return false;
+    for (var i=1;i<=8;i++) {
+        var stem='gm_route'+i+'_', target=globalTargets[Math.round(uiValue(stem+'target'))];
+        if (target && target.key===key && uiValue(stem+'enabled')!==0 && uiValue(stem+'amount')!==0) return true;
+    }
+    return false;
+}
+
+function speechBank(side) {
+    if (Math.round(uiValue(side+'_model'))!==7) return -1;
+    var h=own(plaitsEffectiveH,side) ? plaitsEffectiveH[side] : uiValue(side+'_harmonics');
+    if (h<=1/3) return -1;
+    var value=(h*6-2)*0.275*6-0.5, previous=plaitsWordState[side]||0;
+    var q=Math.max(0,Math.min(5,Math.floor(value+(value>previous ? -0.1 : 0.1)+0.5)));
+    plaitsWordState[side]=q;
+    return q-1;
+}
+
+function configureSpeech(side) {
+    var model=Math.round(uiValue(side+'_model')), mode=Math.round(uiValue('mode'));
+    var advanced=model===7 && uiValue(side+'_speech_words')!==0 && mode!==0;
+    speechBridgeOn[side]=advanced && Math.round(uiValue('engine'))===1;
+    var bank=speechBank(side), word=advanced && bank>=0;
+    var freq=word ? uiValue(side+'_speech_prosody') : 0;
+    var morph=advanced ? (word ? uiValue(side+'_speech_speed') : 0) : 1;
+    var signature=[advanced,freq,morph].join('|'), object=control('engine_'+side,false);
+    if (object && speechConfigured[side]!==signature) {
+        object.message('freq_mod',freq);object.message('morph_mod',morph);
+        speechConfigured[side]=signature;
+    }
+    return {advanced:advanced,word:word,bank:bank};
+}
+
+function plaits_harmonics(side,value) {
+    side=String(side);if (side!=='a' && side!=='b') return;
+    if (Math.round(uiValue(side+'_model'))!==7 || Math.round(uiValue('engine'))!==1) return;
+    plaitsEffectiveH[side]=Math.max(0,Math.min(1,Number(value)||0));
+    var bank=speechBank(side);
+    // Most samples stay in one family. Only a semantic transition needs to
+    // inspect the complete UI or reconfigure speed/prosody and LPG metadata.
+    if (plaitsBankObserved[side]!==bank) {
+        plaitsBankObserved[side]=bank;
+        configureSpeech(side);
+        // Audio-relevant word controls update immediately; visible metadata
+        // follows at most 30 times/sec when a fast LFO crosses word banks.
+        if (!speechContextTask) speechContextTask=scheduleOnce(function(){
+            speechContextTask=null;
+            if (transportAlive) refreshControlContext();
+        },33);
+    }
+}
+
+function plaits_morph(side,value) {
+    side=String(side);
+    if ((side!=='a' && side!=='b') || !speechBridgeOn[side]) return;
+    var object=control('engine_'+side,false);
+    if (object) object.message('morph',Math.max(0,Math.min(1,Number(value)||0)));
+}
+
+function warps_freeze() {
+    var value=uiValue('algorithm');
+    if (value>=7.999) setControl('algorithm',warpsBeforeFreeze<7.999 ? warpsBeforeFreeze : 6);
+    else {warpsBeforeFreeze=value;setControl('algorithm',8);}
+    sound_edit('algorithm');refreshControlContext();
+}
+
+function warps_audio() {
+    if (typeof messnamed==='function' && typeof jsarguments!=='undefined')
+        messnamed(String(jsarguments[1])+'-expanded-editor','audio',uiValue('warps_mod_source')===2 ? 'b' : 'a');
+}
 
 function auditionRuntime(on, side) {
     if (typeof messnamed !== 'function' || typeof jsarguments === 'undefined') return;
@@ -409,6 +486,12 @@ function enginePage(engine) { return engine === 2 ? 3 : engine === 1 ? 2 : 0; }
 function materials_changed(value) {
     transportReflect();
     if (Number(value) !== 1) return;
+    // Imports, recording and restore can resize/replace shared source buffers.
+    // Restart the parent readers just as the editor restarts its own readers.
+    for (var side=0;side<2;side++) {
+        var player=control('warps_audio_'+(side ? 'b' : 'a'),false);
+        if (player) player.message('startloop');
+    }
     if (transitionPhase === 'materials') return;
     try {
         var g = materialsManager(false);
@@ -423,6 +506,7 @@ function expanded_command(command) {
     else if (command === 'transport_query') transport_query();
     else if (command === 'hit') hit();
     else if (command === 'panic') panic();
+    else if (command === 'activate_expanded') {page(3);notify('Expanded is now audible. Your unfinished edits are retained.');}
 }
 
 function own(object, key) {
@@ -434,7 +518,23 @@ function notify(text) {
 }
 
 function control(name, required) {
-    var object = host.patcher.getnamed(name);
+    var object=controlObjectCache[name],valid=false;
+    if (object) {
+        try {var validity=object.valid;valid=validity===true || validity===1;
+            var actualName=object.varname;
+            if (valid && typeof actualName==='string' && actualName!==name) valid=false;
+        } catch (ignored) {}
+        if (valid) return object;
+        delete controlObjectCache[name];
+        // A replacement object needs the metadata again even when the value
+        // is unchanged. Never cache missing/dynamically invalid references.
+        for (var cached in uiContextCache) if (own(uiContextCache,cached) && cached.indexOf(name+':')===0) delete uiContextCache[cached];
+    }
+    object = host.patcher.getnamed(name);
+    if (object) {
+        try {var validity=object.valid;if (validity===true || validity===1) controlObjectCache[name]=object;}
+        catch (ignored2) {}
+    }
     if (!object && required !== false) throw new Error('Missing control: ' + name);
     return object;
 }
@@ -515,6 +615,13 @@ function refreshControlContext() {
         var modelIndex = Math.max(0, Math.min(15, Math.round(uiValue(side + '_model'))));
         modelIndices.push(modelIndex);
         var model = plaitsModels[modelIndex];
+        var fullAux=uiValue(side+'_aux')>=0.999999 && !motionMayMove(side+'_aux');
+        var dependency='';
+        if (fullAux && modelIndex===6) dependency='Root only: chord type affects OUT.';
+        if (fullAux && (modelIndex===10 || modelIndex===11)) dependency='AUX is the raw exciter: Harmonics and Morph affect OUT.';
+        if (fullAux && modelIndex===12) dependency=mode===0 ? 'AUX is the exciter: Material and Decay affect OUT.' : 'AUX is the exciter: Material affects OUT; Morph changes the strike.';
+        if (modelIndex===2 && uiValue(side+'_timbre')<=0) dependency='Raise FM depth to hear ratio and feedback; modulation may also raise it.';
+        if (fullAux && modelIndex===1 && uiValue(side+'_timbre')<=0) dependency='AUX is a sine at zero Fold; raise Fold to hear shaping.';
         for (var j = 0; j < parameters.length; j++) {
             var key = parameters[j];
             var label = model.labels[key];
@@ -523,29 +630,44 @@ function refreshControlContext() {
                 label = 'Sustained level';
                 help = 'Without triggers, MORPH sets the sustained drum level. Keys and Pulse modes use it for triggered decay.';
             }
+            var inactive=fullAux && ((key==='harmonics' && (modelIndex===6 || modelIndex===10 || modelIndex===11 || modelIndex===12)) || (key==='morph' && (modelIndex===10 || modelIndex===11 || (modelIndex===12 && mode===0))));
+            uiDialActive(side+'_'+key,!inactive);
+            if (inactive) help+=' Inactive at full AUX; the saved value is retained for OUT.';
+            else if (dependency) help+=' '+dependency;
             uiLabel(side + '_' + key + '_label', label);
             uiHint(side + '_' + key, model.name + ': ' + help);
             uiHint(side + '_' + key + '_label', model.name + ': ' + help);
         }
-        uiLabel(side + '_aux_note', model.aux_label);
+        var shortDependency='';
+        if (dependency) shortDependency=modelIndex===6 ? 'Chord type affects OUT only.' : modelIndex===10 || modelIndex===11 ? 'OUT H/M inactive at AUX=1.' : modelIndex===12 ? (mode===0 ? 'Material / Decay: OUT only.' : 'Material: OUT only.') : modelIndex===2 ? 'Ratio/feedback need FM depth.' : 'Raise Fold to hear shaping.';
+        uiLabel(side + '_aux_note', model.aux_label+(shortDependency ? '\n'+shortDependency : ''));
         uiHint(side + '_aux', 'OUT / AUX blend: 0 = main, 1 = auxiliary. ' + model.aux_help);
-        uiHint(side + '_aux_note', model.aux_help);
+        uiHint(side + '_aux_note', model.aux_help+(dependency ? ' '+dependency : ''));
+        uiHint(side+'_speech_words','Word controls enables Keys/HIT utterances, speed and prosody. Morph modulation is sampled and smoothed by the external; Legacy keeps direct CV. Drone uses direct CV in either setting.');
+        var speech=configureSpeech(side), speechSelected=modelIndex===7;
+        uiBoxActive(side+'_speech_words',speechSelected);
+        uiBoxActive(side+'_speech_speed',speechSelected && speech.word);
+        uiBoxActive(side+'_speech_prosody',speechSelected && speech.word);
+        uiLabel(side+'_speech_note',!speechSelected ? 'Select Speech for vocal controls' : mode===0 ? 'Drone: scan phonemes / word segments; speed and prosody need triggers.' : !speech.advanced ? 'Legacy routing retained. Choose Word controls for Keys/HIT utterances.' : speech.word ? 'Word bank '+(speech.bank+1)+' · Keys/HIT/Pulse utterances · Morph selects the word.' : 'Vowel / phoneme family · move Voice toward word banks for speed/prosody.');
         var pulse = Math.round(uiValue('c_wave_' + side)) === 3;
         uiDialActive('c_pw_' + side, pulse);
         uiLabel('core_' + side + '_pw_note', pulse ? 'Pulse width active.' : 'Pulse width: pulse waveform only.');
         uiHint('c_pw_' + side, pulse ? 'Pulse duty fraction, 0.05 to 0.95.' : 'Inactive for this waveform. The saved width is retained for the Pulse waveform.');
     }
 
-    var envelopeControls = ['c_mattack', 'c_mdecay', 'c_msustain', 'c_mrelease',
+    var envelopeControls = ['c_mattack', 'c_mdecay', 'c_msustain',
                             'c_env_fm', 'c_env_fold'];
     for (var e = 0; e < envelopeControls.length; e++) uiDialActive(envelopeControls[e], coreSelected);
+    uiDialActive('c_mrelease',coreSelected && mode!==0);
+    uiHint('c_mrelease',mode===0 ? 'Drone holds the timbre envelope gate. Release is retained for Keys/Pulse gate falls.' : 'Timbre release after a gate fall.');
     for (var lfo = 1; lfo <= 2; lfo++) {
         var stem = 'c_lfo' + lfo;
         var target = Math.round(uiValue(stem + '_target'));
         uiDialActive(stem + '_rate', coreSelected);
-        uiDialActive(stem + '_depth', coreSelected && target !== 0);
+        var pulseTarget=target===3, anyPulse=Math.round(uiValue('c_wave_a'))===3 || Math.round(uiValue('c_wave_b'))===3;
+        uiDialActive(stem + '_depth', coreSelected && target !== 0 && (!pulseTarget || anyPulse));
         uiBoxActive(stem + '_target', coreSelected);
-        uiHint(stem + '_depth', target === 0 ? 'Select a destination to use this amount; its saved value is retained.' : 'Signed modulation amount. Fold and pulse-width destinations affect both cores.');
+        uiHint(stem + '_depth', target === 0 ? 'Select a destination to use this amount; its saved value is retained.' : pulseTarget && !anyPulse ? 'No Pulse waveform is selected. This amount is retained until A or B uses Pulse.' : pulseTarget ? 'Pulse-width modulation affects only cores using the Pulse waveform.' : 'Signed modulation amount. Fold affects both cores.');
     }
     uiLabel('core_motion_note', coreSelected ?
         'Core modulation: fold / pulse width affect A + B.' :
@@ -554,32 +676,54 @@ function refreshControlContext() {
     uiHint('c_env_fm', 'Adds the timbre envelope to shared FM/PM index, then clamps to 0–1. Lower the base index to leave room for a positive amount.');
     uiHint('c_env_fold', 'Adds the timbre envelope to BOTH core fold amounts, then clamps each to 0–4.');
 
-    var eligibleA = modelIndices[0] < 11;
-    var eligibleB = modelIndices[1] < 11;
-    var decayActive = engine === 1 && mode === 2 && (eligibleA || eligibleB);
+    var eligibleA = modelIndices[0]<11 && !(modelIndices[0]===7 && speechBank('a')>=0);
+    var eligibleB = modelIndices[1]<11 && !(modelIndices[1]===7 && speechBank('b')>=0);
+    var triggerA=mode===2 || (mode===1 && modelIndices[0]===7 && uiValue('a_speech_words')!==0);
+    var triggerB=mode===2 || (mode===1 && modelIndices[1]===7 && uiValue('b_speech_words')!==0);
+    var usesA=eligibleA && triggerA,usesB=eligibleB && triggerB;
+    var decayActive = engine === 1 && (usesA || usesB);
     uiDialActive('decay', decayActive);
     var decayNote, decayHelp;
     if (engine !== 1) {
         decayNote = 'Plaits only\nInternal envelope / LPG';
         decayHelp = 'Select Plaits / Warps for this control. Internal envelope / LPG decay is shared.';
     } else if (!eligibleA && !eligibleB) {
-        decayNote = 'Model-specific MORPH\nInternal LPG bypassed.';
-        decayHelp = 'These physical or drum models use their own MORPH behavior. Their internal LPG is bypassed.';
-    } else if (mode !== 2) {
+        decayNote = 'Voice / word envelopes\nInternal LPG bypassed.';
+        decayHelp = 'Physical/drum models and triggered Speech words use their own envelope. Their internal LPG is bypassed.';
+    } else if (!usesA && !usesB) {
         decayNote = 'Pulse mode only\nInternal envelope / LPG';
         decayHelp = 'The internal LPG is not triggered for these continuous models in this mode. Use Pulse mode for this control.';
-    } else if (eligibleA && eligibleB) {
+    } else if (usesA && usesB) {
         decayNote = 'Pulse mode: A + B\nInternal envelope / LPG';
         decayHelp = 'Applies to the internal envelope / LPG of both Plaits A and B in Pulse mode.';
     } else {
-        decayNote = 'Pulse mode: ' + (eligibleA ? 'A' : 'B') + ' only\n' +
-                    (eligibleA ? 'B' : 'A') + ' decay uses MORPH.';
-        decayHelp = 'Applies to the internal envelope / LPG of Plaits ' + (eligibleA ? 'A' : 'B') +
-                    ' in Pulse mode. ' + (eligibleA ? 'B' : 'A') + ' uses its own MORPH decay.';
+        decayNote = 'LPG: ' + (usesA ? 'A' : 'B') + ' only\nOther side bypassed / sustained.';
+        decayHelp = 'Applies to the internal LPG of Plaits ' + (usesA ? 'A' : 'B') + '. The other side has its own envelope or is sustained.';
     }
     uiLabel('plaits_decay_note', decayNote);
     uiHint('decay', decayHelp + ' This is separate from the shared amplitude ADSR.');
     uiHint('plaits_decay_note', decayHelp);
+    var algorithm=uiValue('algorithm'), vocoder=algorithm>5.4, carrier=Math.round(uiValue('warps_carrier'));
+    var modNames=['B','Audio A loop','Audio B loop','Live input 1','Live input 2'];
+    var carrierNames=vocoder ? ['A','saw','pulse','noise'] : ['A','sine','triangle','saw'];
+    uiLabel('warps_context_note',(vocoder ? 'Vocoder' : 'Cross-modulation')+' · '+carrierNames[carrier]+' / '+modNames[Math.round(uiValue('warps_mod_source'))]);
+    var algorithmMoves=motionMayMove('algorithm');
+    uiLabel('warps_algorithm_note',algorithm>=7.999 ? (algorithmMoves ? 'Freeze endpoint\nModulation may thaw' : 'Frozen analysis\nPress THAW to release') : vocoder ? 'Algorithm: release\nShape: formants' : 'Algorithm: blend\nShape: character');
+    uiMessage('warps_freeze','text',[algorithm>=7.999 ? 'THAW' : 'FREEZE'],false);
+    uiBoxActive('warps_freeze',vocoder || algorithmMoves);
+    uiHint('shape_timbre',vocoder ? 'Vocoder formant shift, 0–1; center preserves the band alignment.' : 'Tone/shape within the current cross-modulation algorithm.');
+    uiHint('algorithm',vocoder ? 'Vocoder release increases toward 8; 8 freezes the analysis. Freeze/Thaw stores and restores this setting.' : 'Continuous scan across crossfade, folder, ring, XOR, comparator and vocoder.');
+    uiHint('drive_a','Carrier input level / drive. A is the external carrier; internal carrier selection changes its role.');
+    uiHint('drive_b','Selected modulator level / drive. A rich modulator is needed to hear vocoding.');
+    uiHint('warps_mod_source','Select B, an existing loaded/recorded source loop, or a physical audio input. LOAD AUDIO opens source import/recording; Plaits remains the audible engine.');
+    uiHint('warps_carrier',vocoder ? 'Internal vocoder carrier: saw, pulse or unpitched noise. Carrier A uses Plaits A.' : 'Internal cross-modulation carrier: sine, triangle or saw. The same slots become saw/pulse/noise in the vocoder.');
+    uiBoxActive('warps_carrier_hz',carrier!==0);
+    uiHint('warps_carrier_hz',carrier===0 ? 'Inactive with external Carrier A; saved frequency is retained.' : vocoder && carrier===3 ? 'Noise tone: sets the carrier low-pass cutoff to approximately four times this Hz value, with gain compensation.' : 'Internal carrier frequency in Hz. In vocoder Noise this controls filter tone rather than a periodic pitch.');
+    uiBoxActive('warps_pre_gain',vocoder || algorithmMoves);
+    uiHint('balance',uiValue('wet')>=1 && !motionMayMove('wet') ? 'Dry balance is inaudible at Processed=1; retained for the dry mix.' : 'Balances A/B in the dry mix only.');
+    uiHint('width',uiValue('wet')>=1 && !motionMayMove('wet') ? 'Dry width is inaudible at Processed=1; retained for the dry mix.' : 'Stereo width of the dry mix only; Warps processing is mono.');
+    uiDialActive('c_release',mode!==0);
+    uiHint('c_release',mode===0 ? 'Drone holds the amplitude envelope gate. Release is retained for Keys/Pulse gate falls.' : 'Amplitude release after a gate fall.');
 
     uiBoxActive('pulse_rate', mode === 2);
     uiLabel('pulse_rate_note', mode === 2 ? 'Pulse clock active' : mode === 1 ? 'MIDI / HOLD / HIT' : 'Sustained tone');
@@ -587,7 +731,8 @@ function refreshControlContext() {
     uiHint('pulse_rate', mode === 2 ? 'Shared Pulse clock, 0.1–8 Hz, with a 25% high gate.' : 'Inactive outside Pulse mode; the saved clock rate is retained.');
 }
 
-function ui_changed() {
+function ui_changed(name) {
+    if (name==='a_harmonics' || name==='b_harmonics') delete plaitsEffectiveH[String(name).charAt(0)];
     refreshControlContext();
 }
 
@@ -872,6 +1017,7 @@ function algorithm_changed(value) {
     var number = Number(value);
     var anchor = Math.round(number);
     optionalSet('shape_anchor', isFinite(number) && anchor >= 0 && anchor <= 6 && Math.abs(number - anchor) < 0.000001 ? anchor : 7);
+    if (!mutating) refreshControlContext();
 }
 
 function capture_scene(index) {
@@ -1062,6 +1208,7 @@ function mode_changed(value) {
 function importLegacy(values) {
     if (!values || typeof values !== 'object') throw new Error('Missing legacy parameters');
     var result = clone(base);
+    for (var vocal in vocalLegacyDefaults) if (own(vocalLegacyDefaults,vocal)) result[vocal]=vocalLegacyDefaults[vocal];
     for (var i = 0; i < legacyParameters.length; i++) {
         var key = legacyParameters[i];
         if (!own(values, key)) throw new Error('Missing legacy parameter: ' + key);
@@ -1074,6 +1221,7 @@ function importLegacy(values) {
 function importVersion2(values) {
     if (!values || typeof values !== 'object') throw new Error('Missing version 2 parameters');
     var result = clone(base);
+    for (var vocal in vocalLegacyDefaults) if (own(vocalLegacyDefaults,vocal)) result[vocal]=vocalLegacyDefaults[vocal];
     for (var i = 0; i < v2Parameters.length; i++) {
         var key = v2Parameters[i];
         if (!own(values, key)) throw new Error('Missing version 2 parameter: ' + key);
@@ -1086,6 +1234,7 @@ function importVersion2(values) {
 function importVersion3(values) {
     if (!values || typeof values !== 'object' || values instanceof Array) throw new Error('Version 3 parameters are required');
     var result = clone(base);
+    for (var vocal in vocalLegacyDefaults) if (own(vocalLegacyDefaults,vocal)) result[vocal]=vocalLegacyDefaults[vocal];
     for (var i = 0; i < v3Parameters.length; i++) {
         var key = v3Parameters[i];
         if (!own(values, key)) throw new Error('Missing version 3 parameter: ' + key);
@@ -1098,9 +1247,21 @@ function importVersion3(values) {
 function importVersion4(values) {
     if (!values || typeof values !== 'object' || values instanceof Array) throw new Error('Version 4 parameters are required');
     var result=clone(base);
+    for (var vocal in vocalLegacyDefaults) if (own(vocalLegacyDefaults,vocal)) result[vocal]=vocalLegacyDefaults[vocal];
     for (var i=0;i<v4Parameters.length;i++) {
         var key=v4Parameters[i];
         if (!own(values,key)) throw new Error('Missing version 4 parameter: '+key);
+        result[key]=sanitize(key,values[key]);
+    }
+    return validate(result);
+}
+
+function importVersion5(values) {
+    if (!values || typeof values!=='object' || values instanceof Array) throw new Error('Version 5 parameters are required');
+    var result=clone(vocalLegacyDefaults);
+    for (var i=0;i<v5Parameters.length;i++) {
+        var key=v5Parameters[i];
+        if (!own(values,key)) throw new Error('Missing version 5 parameter: '+key);
         result[key]=sanitize(key,values[key]);
     }
     return validate(result);
@@ -1115,8 +1276,9 @@ function decodePreset(data, filename) {
     var old = data.format === 'dual-oscillator/2';
     var v3 = data.format === 'dual-oscillator/3';
     var v4 = data.format === 'dual-oscillator/4';
-    if (!old && !v3 && !v4 && data.format !== 'dual-oscillator/5') throw new Error('Unsupported sound format');
-    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : validate;
+    var v5 = data.format === 'dual-oscillator/5';
+    if (!old && !v3 && !v4 && !v5 && data.format !== 'dual-oscillator/6') throw new Error('Unsupported sound format');
+    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : v5 ? importVersion5 : validate;
     var values = reader(data.parameters);
     if (!old && filename && (data.materials || data.scene_materials_a || data.scene_materials_b)) {
         var gm = materialsManager(true);
@@ -1233,7 +1395,7 @@ function workspace_prepare(sessionId,replyBus,recoveryRoot) {
 function workspace_document() {
     var g=materialsManager(false);
     if(g&&g.busy)throw new Error('Wait for the material edit or recording to finish');
-    var data={format:'dual-oscillator/5',version:'0.8.0',engine_models:16,parameters:validate(capture()),
+    var data={format:'dual-oscillator/6',version:'0.9.0',engine_models:16,parameters:validate(capture()),
               scene_a:sceneA?validate(sceneA):null,scene_b:sceneB?validate(sceneB):null,
               materials:g?validateMaterials(JSON.parse(g.snapshot())):null,
               scene_materials_a:sceneMaterialsA?validateMaterials(sceneMaterialsA):null,
@@ -1300,6 +1462,8 @@ function init(startupFactory) {
     var requested = Number(startupFactory);
     var selected = isFinite(requested) && requested >= 0 && requested < factories.length && requested === Math.floor(requested) ? requested : 0;
     uiContextCache = {};
+    controlObjectCache = {};
+    cancelTask(speechContextTask);speechContextTask=null;
     cancelTask(applyTask); cancelTask(releaseTask);
     applyTask = null; releaseTask = null;
     transitionGeneration++;
@@ -1328,6 +1492,8 @@ function notifydeleted() {
     soundHistoryCancelGesture(); pendingSoundHistory = null;
     transitionGeneration++;
     cancelTask(applyTask); cancelTask(releaseTask);
+    cancelTask(speechContextTask);speechContextTask=null;
+    controlObjectCache={};
     applyTask = null; releaseTask = null;
     pendingValues = null;
     pendingMaterials = null;

@@ -25,7 +25,7 @@ def read(name):
 def run():
     spec=json.loads((ROOT/'source/global_motion_spec.json').read_text())
     sound=json.loads((ROOT/'instrument_spec.json').read_text())
-    assert spec['instrument_version']=='0.8.0' and spec['sound_format']=='dual-oscillator/5'
+    assert spec['instrument_version']=='0.9.0' and spec['sound_format']=='dual-oscillator/6'
     assert spec['route_count']==8 and len(spec['schema'])==54
     assert len(spec['targets'])==133
     assert [target['id'] for target in spec['targets']]==list(range(133))

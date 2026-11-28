@@ -31,9 +31,15 @@ def mark(start,group):
 
 def control(key,x,y,width=130):
     lo,hi,integer=SPEC['schema'][key];label=SPEC['labels'][key]
+    if key.endswith('_semitones'): label='Pair st' if key.startswith('x_a_') else 'B interval st'
+    if key.endswith('_cents'): label='Pair cents' if key.startswith('x_a_') else 'B cents'
+    if key.endswith('_odd_even'): label='Odd / even rows'
     if key in SPEC['menus']:
-        p.label(label,x,y,width,24,11,MUTED)
-        q=p.menu(key,SPEC['menus'][key],x,y+26,width)
+        p.label(label,x,y,width,24,11,MUTED,varname='label_'+key)
+        items=list(SPEC['menus'][key])
+        if key.endswith('_lfo_target'): items[6]='Pair pitch' if key.startswith('x_a_') else 'B pitch'
+        if key=='x_sync': items[1]='A resets B carrier'
+        q=p.menu(key,items,x,y+26,width)
     elif integer:
         p.label(label,x,y,width,24,11,MUTED)
         q=p.box('number',[x,y+26,width-12,28],ins=1,outs=2,types=['int','bang'],ui=True,
@@ -56,7 +62,8 @@ def number(name,label,x,y,w=130,lo=0,hi=1,integer=False,default=0):
     return q
 
 p.label('SOURCE EDITORS',22,14,850,34,25,varname='editor_title')
-p.label('Advanced source controls · the main instrument also has A + B controls',24,52,1150,22,12,MUTED,varname='editor_context')
+p.label('Sound engine: Expanded · Advanced controls · A + B',24,52,974,22,12,MUTED,varname='editor_context')
+button('ACTIVATE EXPANDED',1014,48,246,'activate_expanded',name='activate_expanded')
 for i,(label,x,w) in enumerate([('SOURCES',20,180),('INTERACTION',214,190),('TABLES / BANKS',418,220),('AUDIO / SPECTRA',652,230)]):
     q=p.button(label,x,82,w,'expanded_tab_'+str(i),toggle=True);message(q,'page '+str(i))
 button('PLAY',902,82,150,'play_stop',name='expanded_play')
@@ -73,7 +80,7 @@ for side,x in [('a',20),('b',650)]:
     controls['x_'+side+'_model']=q;send(q,'param x_'+side+'_model')
     for i,key in enumerate(SPEC['groups'][side+'_common'][1:]):control(key,x+16+i*97,222,93)
     p.label('METHOD CONTROLS',x+18,302,570,22,11,ACCENT)
-    p.label('',x+18,602,570,46,11,MUTED,varname='method_note_'+side)
+    p.label('',x+18,594,570,54,11,MUTED,varname='method_note_'+side)
     p.label('MOTION',x+18,659,570,20,11,ACCENT)
     for i,key in enumerate(SPEC['groups'][side+'_motion']):control(key,x+18+i*194,683,178)
 mark(start,'page0')
@@ -169,6 +176,7 @@ for side,x in [('a',20),('b',650)]:
     next(e['box'] for e in p.boxes if e['box']['id']==aud)['hint']='Live input uses Max logical input 1 or 2. Select an input carrying audio; FLUX CV is a different signal.'
     send(aud,'audio_input '+side)
     p.label('Recording: idle',x+368,186,220,36,12,MUTED,varname='record_status_'+side)
+    p.label('',x+18,357,570,20,11,MUTED,varname='audio_readiness_'+side)
     wave=p.box('waveform~',[x+18,384,570,152],ins=5,outs=6,types=['float']*5+['list'],ui=True,
         varname='source_wave_'+side,buffername='#1-source'+side.upper(),bgcolor=BG,waveformcolor=ACCENT,
         selectioncolor=[0.3,0.4,0.2,0.5])
@@ -179,8 +187,8 @@ for side,x in [('a',20),('b',650)]:
     p.label('SPECTRAL FRAME CAPTURE',x+18,602,570,24,13,ACCENT)
     sn=number('spectrum_slot_'+side,'Store slot (0–15)',x+18,638,180,0,15,True)
     send(sn,'param x_'+side+'_spectral_store')
-    button('CAPTURE SPECTRUM',x+220,662,220,'capture_spectrum '+side)
-    p.label('Spectral: match Analysis Hz to the source root, capture, then select Stored.\nRecord up to 10 seconds. Undo restores the preceding source or bank.',x+18,716,570,36,11,MUTED)
+    button('CAPTURE ANALYSIS',x+220,662,220,'capture_spectrum '+side)
+    p.label('Capture stores Live / Held analysis; Stored does not re-analyze its frame.\nGranular uses the loaded buffer. The input selector is for analysis / excitation.',x+18,716,570,36,11,MUTED)
 mark(start,'page3')
 
 p.label('No material changes to undo',24,849,1220,18,11,MUTED,varname='history_status')
@@ -193,6 +201,7 @@ p.label('Preparing workspace recovery…',402,912,842,22,11,MUTED,varname='works
 gen=p.obj('gen~ expanded_core_v061',ins=10,outs=6,types=['signal']*6,varname='expanded_gen')
 for i in range(8):
     inlet=p.box('inlet',[20+i*80,920,30,30],ins=0,outs=1,types=['signal'],index=i+1)
+    if i==0: frequency_input=inlet
     p.wire(inlet,gen,di=i if i<4 else i+2)
 for i in range(6):
     out=p.box('outlet',[20+i*80,980,30,30],ins=1,outs=0,index=i+1)
@@ -232,6 +241,8 @@ for s,side in enumerate(['a','b']):
     record_snapshots.append(snap)
 fresh=p.obj('pack 0. 0.',ins=2);send(fresh,'sample_rate')
 poll=p.obj('qmetro 40',ins=2);p.wire(p.obj('loadmess 1'),poll)
+frequency_snapshot=p.obj('snapshot~',ins=2,types=['float'],varname='base_frequency_snapshot')
+p.wire(frequency_input,frequency_snapshot);p.wire(poll,frequency_snapshot);send(frequency_snapshot,'base_frequency')
 poll_order=p.obj('t b b b b b b',outs=6,types=['bang']*6);p.wire(poll,poll_order)
 # Refresh epochs and the advancing clock before the hot count/rate fields.
 for outlet,target,inlet,order in [(5,fresh,1,5),(6,record_packs[0],1,4),(7,record_packs[1],1,3),(4,fresh,0,2)]:
@@ -258,7 +269,7 @@ doc={'fileversion':1,'appversion':{'major':8,'minor':6,'revision':5,'architectur
     'boxes':p.boxes,'lines':p.lines,'autosave':0}
 (ROOT/'Expanded_Oscillators_v061.maxpat').write_text(json.dumps({'patcher':doc},indent=2)+'\n')
 header='autowatch=1; inlets=1; outlets=1;\nvar expandedSpec='+json.dumps(SPEC,separators=(',',':'))+';\nvar waveMotionTargets='+json.dumps(WAVE_MOTION_TARGETS,separators=(',',':'))+';\nvar pageGroups='+json.dumps(groups,separators=(',',':'))+';\n'
-(ROOT/'expanded_ui.js').write_text(header+(ROOT/'source/expanded_ui_body.js').read_text())
+(ROOT/'expanded_ui.js').write_text(header+(ROOT/'source/expanded_context_helpers.js').read_text()+'\n'+(ROOT/'source/expanded_ui_body.js').read_text())
 
 countcode='''// Inputs are native record~ sync ramps, not parallel manual flags.
 History countA(0); History countB(0); History prevA(0); History prevB(0);

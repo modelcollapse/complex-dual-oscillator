@@ -103,8 +103,8 @@
     }
   ],
   "source_sha256": {
-    "expanded_ui.js": "ee15dc1491956c5f90a483274b8936adee657192e207a90a77cf8d4fd62d1f3f",
-    "Expanded_Oscillators_v061.maxpat": "7ec9a8024c679a863bcc04e59fa44976e9ddbb97c81f515ca0912332e8f6d351",
+    "expanded_ui.js": "62abafaeee7183fc827ba576505218d78e84a591d20c4b53516bc1f8c5fd06bc",
+    "Expanded_Oscillators_v061.maxpat": "443c1740f07607e31b8b7b6958da8383701954ef01a141af3a5d20874d3ecf1d",
     "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
     "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b"
   }

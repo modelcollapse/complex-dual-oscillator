@@ -69,7 +69,7 @@ check('spectral capture requires the selected method and moving audio clock',h=>
 });
 check('method controls accurately disable unsupported or inactive operations',h=>{
  const{c,object}=h;c.reflect('x_a_model',8);c.reflect('x_b_model',0);assert.strictEqual(object('x_pm_ba').ignoreclick,1);assert.strictEqual(object('x_pm_ab').ignoreclick,0);
- c.reflect('x_b_model',8);assert.strictEqual(object('x_sync').ignoreclick,1);assert.strictEqual(object('x_reset').ignoreclick,1);
+ c.reflect('x_b_model',8);assert.strictEqual(object('x_sync').ignoreclick,0);assert.strictEqual(object('x_reset').ignoreclick,1);
  c.reflect('x_a_model',4);c.reflect('x_a_pd_shape',0);assert.strictEqual(object('x_a_pd_resonance').ignoreclick,1);c.reflect('x_a_pd_shape',2);assert.strictEqual(object('x_a_pd_resonance').ignoreclick,0);
  c.reflect('x_a_model',7);c.reflect('x_a_spectral_mode',0);assert.strictEqual(object('x_a_spectral_scan').ignoreclick,1);assert.strictEqual(object('x_a_analysis_hz').ignoreclick,0);
  c.reflect('x_a_spectral_mode',2);assert.strictEqual(object('x_a_spectral_scan').ignoreclick,0);assert.strictEqual(object('x_a_analysis_hz').ignoreclick,1);
@@ -101,7 +101,7 @@ check('direct editor navigation selects the material side before showing its pag
   assert.strictEqual(c.currentPage,kind==='audio'?3:2);assert.strictEqual(c.editorSide,index);assert.strictEqual(c.editorKind,kind);
   assert.strictEqual(object('mat_side').value,index);assert.deepStrictEqual(matCalls[matCalls.length-1],['select_side',index]);
   assert.strictEqual(object('editor_title').value,'SOURCE EDITOR '+side.toUpperCase());
-  assert(object('editor_context').value.startsWith('EDITOR '+side.toUpperCase()+' · '));
+  assert(object('editor_context').value.includes('EDITOR '+side.toUpperCase()+' · '));
   if(kind==='audio')assert.strictEqual(object('audio_heading_'+side).value,'AUDIO '+side.toUpperCase()+' · SELECTED');
  }
  assert.strictEqual(matCalls.length-start,6);assert.strictEqual(JSON.stringify(c.state),sound);
@@ -119,7 +119,7 @@ check('a table dialog retains its original target after another editor is select
 });
 check('all four shared LFO destinations match their actual menu indices',h=>{
  const{c,object}=h;
- for(const side of ['a','b'])for(const [index,label] of [[4,'Fold'],[5,'Pan'],[6,'Pitch'],[7,'Level']]){
+ for(const side of ['a','b'])for(const [index,label] of [[4,'Fold'],[5,'Pan'],[6,side==='a'?'Pair pitch':'B pitch'],[7,'Level']]){
   c.reflect('x_'+side+'_lfo_target',index);
   assert(object('method_note_'+side).value.endsWith('Motion: '+label));
   assert.strictEqual(object('x_'+side+'_lfo_depth').ignoreclick,0);

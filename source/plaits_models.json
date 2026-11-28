@@ -27,7 +27,7 @@
         "morph": "Moves through triangle, saw, and a widening notch."
       },
       "aux_label": "AUX: synced waveform pair",
-      "aux_help": "Two synced waves; Harmonics detunes and Morph shapes them."
+      "aux_help": "Two synced waves: Harmonics detunes, Timbre changes sync intensity and Morph shapes them."
     },
     {
       "index": 1,
@@ -56,7 +56,7 @@
       "help": {
         "harmonics": "Sets the frequency relationship between operators.",
         "timbre": "Sets the phase-modulation depth.",
-        "morph": "Changes feedback strength and routing around the midpoint."
+        "morph": "Changes feedback strength and routing; 0.5 is feedback off. Ratio and feedback need nonzero FM depth to be heard."
       },
       "aux_label": "AUX: sub-oscillator",
       "aux_help": "Provides the model's sub-oscillator output."
@@ -71,7 +71,7 @@
       },
       "help": {
         "harmonics": "Sets formant ratio; AUX uses this for filter response.",
-        "timbre": "Sets the formant frequency.",
+        "timbre": "Sets the main formant frequency; on AUX, moves filter cutoff relative to the played pitch.",
         "morph": "Changes formant width and the enclosing window shape."
       },
       "aux_label": "AUX: filtered-wave variant",
@@ -134,9 +134,9 @@
         "morph": "Phoneme / segment"
       },
       "help": {
-        "harmonics": "Selects speech synthesis family, then word banks.",
+        "harmonics": "Selects speech family, then LPC word banks. Word controls enables Keys/HIT utterances, speed and prosody; Drone scans segments.",
         "timbre": "Changes formants or the emulated LPC clock character.",
-        "morph": "Selects a phoneme or word segment."
+        "morph": "Selects a phoneme or word segment; with triggered words, selects the word to utter. Existing local/global modulation remains available."
       },
       "aux_label": "AUX: unfiltered voice source",
       "aux_help": "Provides the vocal excitation before filtering."
@@ -194,12 +194,12 @@
       "name": "Inharmonic string",
       "labels": {
         "harmonics": "Inharmonicity",
-        "timbre": "Exciter tone",
+        "timbre": "Exciter / brightness",
         "morph": "String decay"
       },
       "help": {
         "harmonics": "Changes the string's departure from harmonic tuning.",
-        "timbre": "Controls excitation brightness and continuous dust density.",
+        "timbre": "Controls string brightness, excitation tone and continuous dust density.",
         "morph": "Sets the string's energy-loss time."
       },
       "aux_label": "AUX: excitation signal",
@@ -210,12 +210,12 @@
       "name": "Modal resonator",
       "labels": {
         "harmonics": "Material",
-        "timbre": "Exciter tone",
+        "timbre": "Exciter / brightness",
         "morph": "Resonance decay"
       },
       "help": {
         "harmonics": "Changes the resonator's material character.",
-        "timbre": "Controls excitation brightness and continuous dust density.",
+        "timbre": "Controls resonator brightness, excitation tone and continuous dust density.",
         "morph": "Sets how quickly the resonances lose energy."
       },
       "aux_label": "AUX: excitation signal",
