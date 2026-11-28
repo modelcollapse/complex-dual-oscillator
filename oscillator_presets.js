@@ -73,8 +73,21 @@ function cancelAutoPlaySelection() {
     cancelTask(autoPlayTask); cancelTask(autoPlayHitTask);
     autoPlayTask = null; autoPlayHitTask = null; autoPlayPending = false;
 }
+function autoPlayReflect() {
+    var on = uiValue('auto_play') > 0;
+    var label = on ? 'AUTO PLAY ON' : 'AUTO PLAY OFF';
+    uiMessage('auto_play', 'text', [label], false);
+    uiMessage('auto_play', 'texton', [label], false);
+    var background = on ? [0.73, 0.90, 0.43, 1.0] : [0.22, 0.26, 0.29, 1.0];
+    var foreground = on ? [0.055, 0.065, 0.080, 1.0] : [0.93, 0.95, 0.95, 1.0];
+    uiMessage('auto_play', 'activebgcolor', background, false);
+    uiMessage('auto_play', 'activebgoncolor', background, false);
+    uiMessage('auto_play', 'activetextcolor', foreground, false);
+    uiMessage('auto_play', 'activetextoncolor', foreground, false);
+}
 function auto_play_changed(value) {
     if (Number(value) <= 0) { cancelAutoPlaySelection(); transportReflect(); }
+    autoPlayReflect();
 }
 function queueAutoPlaySelection() {
     cancelAutoPlaySelection();
@@ -1581,6 +1594,7 @@ function init(startupFactory) {
         control('view').message('int', 0);
         optionalSet('scene_morph', 0);
         optionalSet('auto_play', 1);
+        autoPlayReflect();
     } finally { mutating--; }
     panic();
     emitVelocity(1.0);

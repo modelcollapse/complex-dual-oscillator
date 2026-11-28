@@ -13,8 +13,8 @@
     "History stacks move only after a replay has successfully committed"
   ],
   "source_sha256": {
-    "oscillator_presets.js": "402990f5e4bf8545681d17b28ac0998c2427e5f1689cb475ff2ae71fb3c09e04",
-    "source/controller_body.js": "d11a57debe68f1f9d0621bdcd96379f469d60339a9cb601f0e0674363eb32248",
+    "oscillator_presets.js": "f105a242f29a65ba09fb3a3a5e7919a193b01100d5970b8700fee44192867bc6",
+    "source/controller_body.js": "e0b776ea2f4e2ba7ad0144544ea79988fc53a665ce9e7513d0070abdba390225",
     "source/verify_sound_history.cjs": "19117fd710601666ed86d24b449c3f6a772434b4cb1fa41c26ef1ea763df786f"
   }
 }

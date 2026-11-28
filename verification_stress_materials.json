@@ -91,7 +91,7 @@
       "max_retained_task_references": 0
     }
   ],
-  "elapsed_seconds": 12.056,
+  "elapsed_seconds": 11.779,
   "source_sha256": {
     "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
     "expanded_ui.js": "ae737c349974631c48e08827a4df7bd3beefd2fc1f8f04582d9ec936ca127ad8",

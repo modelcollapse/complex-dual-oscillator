@@ -4,11 +4,11 @@
 autowatch=0;inlets=1;outlets=0;
 var host=this,p=this.patcher,folder=String(jsarguments[2])+'/',tasks=[];
 var controller,editor,manager,g,performance,performanceUI,capture,provenance;
-var initialDSP=-1,currentDSP=-1,sampleRate=0,finished=false,hitEvents=[],playEvents=[];
+var initialDSP=-1,currentDSP=-1,dspReplySerial=0,cleanupTask=null,sampleRate=0,finished=false,hitEvents=[],playEvents=[];
 var representative=[],variants=[],engineCases=[],cancellations=[],programmatic=[],at=0;
 var report={version:'0.9.1',native:true,status:'starting',checks:[],cases:[],
  speaker_routes_muted:2,explicit_play_or_hit_calls:0,
- capture_buffer_ms:40000,capture_strategy:'One continuous capture begins before selection and ends after native settlement plus the requested observation window; no capture restart.',
+ capture_buffer_ms:40000,capture_guard_ms:50,capture_strategy:'One continuous capture begins before selection and ends after native settlement plus the requested observation window; no capture restart. Only a fixed 50 ms end guard is excluded.',
  progress_write_policy:'Before and after each case, plus final completion',
  scope:'Native UI selection callbacks, accepted transport and controller HIT events, with actual pre-mute DSP capture. Deterministic fixture audio; no private audio, listening or hardware-input assessment.'};
 function own(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
@@ -25,17 +25,24 @@ function stop(){send(p.getnamed('controller'),'expanded_command','stop');}
 function preference(on){send(p.getnamed('auto_play'),'int',on?1:0);}
 function wait(test,fn,label,start){start=start||now();if(test()){fn();return;}if(now()-start>30000)throw Error(label+' timed out');later(function(){wait(test,fn,label,start);},15);}
 function idle(fn){wait(function(){return !g.busy&&controller.transitionPhase==='idle';},fn,'Host/material idle');}
-function status_dsp(v){v=Number(v);if(v!==0&&v!==1)return;currentDSP=v;if(initialDSP<0)initialDSP=v;}
+function status_dsp(v){v=Number(v);if(v!==0&&v!==1)return;currentDSP=v;dspReplySerial++;if(initialDSP<0)initialDSP=v;}
 function status_sr(v){if(Number(v)>=8000)sampleRate=Number(v);}
 function observe_hit(){hitEvents.push(now());}
 function observe_play(){var a=arrayfromargs(arguments),v=Number(a[a.length-1]);if(v===0||v===1)playEvents.push({at:now(),value:v});}
 function bang(){}
 function fatal(error){if(finished)return;report.error=String(error&&error.message||error);finish();}
-function finish(){if(finished)return;finished=true;for(var i=0;i<tasks.length;i++){try{tasks[i].cancel();if(tasks[i].freepeer)tasks[i].freepeer();}catch(ignored){}}tasks=[];try{stop();controller.manual_gate(0);send(p.getnamed('voicecheck_record'),0);}catch(ignored2){}try{if(initialDSP>=0){send(p.getnamed('voicecheck_dsp'),initialDSP);send(p.getnamed('voicecheck_dsp'),'bang');}}catch(ignored3){}
- report.checks.push({name:'Fixture restores original global DSP state',passed:initialDSP>=0&&currentDSP===initialDSP,details:{initial:initialDSP,final:currentDSP}});
- report.status=report.error||report.checks.some(function(c){return !c.passed;})?'failed':'passed';report.finished_at=new Date().toISOString();report.native_sample_rate=sampleRate;report.recorded_cases=report.cases.length;write();}
+function finish(){if(finished)return;finished=true;for(var i=0;i<tasks.length;i++){try{tasks[i].cancel();if(tasks[i].freepeer)tasks[i].freepeer();}catch(ignored){}}tasks=[];try{stop();controller.manual_gate(0);send(p.getnamed('voicecheck_record'),0);}catch(ignored2){}
+ var started=now(),replyBefore=dspReplySerial,finalized=false;
+ function complete(){if(finalized)return;finalized=true;var fresh=dspReplySerial>replyBefore;report.dsp_restore={requested:initialDSP,observed:currentDSP,fresh_reply:fresh,reply_count:dspReplySerial-replyBefore,elapsed_ms:now()-started,timeout_ms:3000};
+  report.checks.push({name:'Fixture restores original global DSP state',passed:initialDSP>=0&&fresh&&currentDSP===initialDSP,details:{initial:initialDSP,final:currentDSP,fresh_reply:fresh,elapsed_ms:now()-started}});
+  report.cleanup_pending=false;report.status=report.error||report.checks.some(function(c){return !c.passed;})?'failed':'passed';report.finished_at=new Date().toISOString();report.native_sample_rate=sampleRate;report.recorded_cases=report.cases.length;write();
+ }
+ function schedulePoll(){var task=new Task(function(){cleanupTask=null;try{send(p.getnamed('voicecheck_dsp'),'bang');if(dspReplySerial>replyBefore&&currentDSP===initialDSP||now()-started>=3000)complete();else schedulePoll();}catch(error){report.error=String(error&&error.message||error);complete();}finally{if(task.valid!==false&&task.freepeer)task.freepeer();}},host);cleanupTask=task;task.schedule(25);}
+ report.status='restoring_dsp';report.cleanup_pending=true;write();
+ try{if(initialDSP>=0){send(p.getnamed('voicecheck_dsp'),initialDSP);schedulePoll();}else complete();}catch(error){report.error=String(error&&error.message||error);complete();}
+}
 function beginRecord(){capture.send('clear');send(p.getnamed('voicecheck_record'),1);}
-function endRecord(ms){send(p.getnamed('voicecheck_record'),0);var requested=Math.floor(sampleRate*ms/1000*.9),count=Math.min(capture.framecount(),requested),peak=0,sum=0,n=0,finite=count>=512&&count===requested,first=-1;for(var ch=1;ch<=2;ch++)for(var offset=0;offset<count;offset+=4096){var length=Math.min(4096,count-offset),a=capture.peek(ch,offset,length);finite=finite&&a.length===length;for(var i=0;i<a.length;i++){var index=offset+i;if(index<128)continue;var x=a[i];finite=finite&&isFinite(x)&&Math.abs(x)<=.9801;peak=Math.max(peak,Math.abs(x));sum+=x*x;n++;if(Math.abs(x)>1e-6&&(first<0||index<first))first=index;}}return {peak:peak,rms:Math.sqrt(sum/Math.max(1,n)),finite:finite&&n>0,frames:count,capture_elapsed_ms:ms,first_signal_ms:first<0?null:1000*first/sampleRate};}
+function endRecord(ms){send(p.getnamed('voicecheck_record'),0);var measured=Math.max(0,ms-50),requested=Math.floor(sampleRate*measured/1000),count=Math.min(capture.framecount(),requested),peak=0,sum=0,n=0,finite=count>=512&&count===requested,first=-1;for(var ch=1;ch<=2;ch++)for(var offset=0;offset<count;offset+=4096){var length=Math.min(4096,count-offset),a=capture.peek(ch,offset,length);if(typeof a==='number')a=[a];finite=finite&&a.length===length;for(var i=0;i<a.length;i++){var index=offset+i;if(index<128)continue;var x=a[i];finite=finite&&isFinite(x)&&Math.abs(x)<=.9801;peak=Math.max(peak,Math.abs(x));sum+=x*x;n++;if(Math.abs(x)>1e-6&&(first<0||index<first))first=index;}}return {peak:peak,rms:Math.sqrt(sum/Math.max(1,n)),finite:finite&&n>0,frames:count,capture_guard_ms:50,capture_measured_ms:measured,capture_elapsed_ms:ms,first_signal_ms:first<0?null:1000*first/sampleRate};}
 function sample(ms,fn){beginRecord();later(function(){fn(endRecord(ms));},ms);}
 function endpoint(label){var status='';try{status=String(p.getnamed('status').getvalueof()).substring(0,500);}catch(ignored){}return {label:label,at:now(),engine:value('engine'),mode:value('mode'),play:value('play'),auto_play:value('auto_play'),pending:!!controller.autoPlayPending,auto_task:!!controller.autoPlayTask,delayed_hit_task:!!controller.autoPlayHitTask,generation:Number(controller.autoPlayGeneration),transport_epoch:Number(controller.transportEpoch),transition:String(controller.transitionPhase),material_busy:!!g.busy,status:status};}
 function captureAction(ms,action,fn){var hits=hitEvents.length,plays=playEvents.length,started,selected=null,settledAt=null,snapshots=[endpoint('before-record')];beginRecord();started=now();
@@ -70,7 +77,7 @@ function runSelections(list,index,done){if(index>=list.length){done();return;}va
  check(c.name+' automatically accepts PLAY',value('play')===1&&events.accepted_play_starts>0&&errors.length===0,{errors:errors,events:events});
  check(c.name+' sounds without explicit PLAY/HIT',audible(stats,quiet)&&events.automatic_hits===wantedHits,{audio:stats,automatic_hits:events.automatic_hits,expected_hits:wantedHits});
  report.cases.push({kind:c.kind,name:c.name,engine:c.engine,side:c.side,mode:c.mode,audio:stats,quiet:quiet,events:events,control_errors:errors});write();stop();controller.manual_gate(0);later(function(){runSelections(list,index+1,done);},40);});});}
-function runFactories(index){if(index>=controller.factories.length){runBehavior();return;}var c={engine:0,side:'a',mode:0,name:'Factory '+(index+1)+' baseline'};report.current_case='Factory '+(index+1);write();prepare(c,function(quiet){captureAction(1000,function(){send(p.getnamed('factory'),'int',index);},function(stats,events){var expected=controller.factoryValues(index),errors=[];for(var k in expected)if(own(expected,k)&&Math.abs(value(k)-expected[k])>1e-6)errors.push(k);
+function runFactories(index){if(index>=controller.factories.length){runBehavior();return;}var expected=controller.factoryValues(index),window=expected.mode===2?Math.max(1000,Math.ceil(2000/expected.pulse_rate+300)):1000,c={engine:0,side:'a',mode:0,name:'Factory '+(index+1)+' baseline'};report.current_case='Factory '+(index+1);write();prepare(c,function(quiet){captureAction(window,function(){send(p.getnamed('factory'),'int',index);},function(stats,events){var errors=[];for(var k in expected)if(own(expected,k)&&Math.abs(value(k)-expected[k])>1e-6)errors.push(k);
  check('Factory '+(index+1)+' GUI selection automatically plays',value('play')===1&&value('factory')===index&&events.accepted_play_starts>0&&errors.length===0,{errors:errors,mode:value('mode'),events:events});
  check('Factory '+(index+1)+' sound without explicit PLAY/HIT',audible(stats,quiet)&&events.automatic_hits===(expected.mode===1?1:0),{audio:stats,automatic_hits:events.automatic_hits});
  report.cases.push({kind:'factory',index:index,name:controller.factories[index].name,mode:value('mode'),audio:stats,quiet:quiet,events:events,control_errors:errors});write();stop();controller.manual_gate(0);later(function(){runFactories(index+1);},40);});});}

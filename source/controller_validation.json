@@ -5,9 +5,9 @@
   "factories": 30,
   "test_groups": 43,
   "source_sha256": {
-    "oscillator_presets.js": "402990f5e4bf8545681d17b28ac0998c2427e5f1689cb475ff2ae71fb3c09e04",
+    "oscillator_presets.js": "f105a242f29a65ba09fb3a3a5e7919a193b01100d5970b8700fee44192867bc6",
     "instrument_spec.json": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68",
-    "source/validate_controller.cjs": "bd67db56dcb392dc228e264f3b933f7e9d77c5b3383593e40a81117751db0a89"
+    "source/validate_controller.cjs": "7c69b4c4af0658050c822ff5a486b9b7139f3ec4369aae8092392eb8f356d7b3"
   },
   "tests": [
     "Main launch opens Expanded muted while retained factories and sound defaults stay compatible",

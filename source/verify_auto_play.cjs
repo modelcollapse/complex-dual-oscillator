@@ -10,7 +10,7 @@ function check(name,body){try{body();checks.push({name,passed:true});}catch(erro
 function raw(id='auto-play'){
     const h=instrument();h.addObject('auto_play',0);
     const preference=h.named.auto_play,original=preference.message;
-    preference.message=function(type,value,...rest){original.call(this,type,value,...rest);if(type!=='set'&&typeof h.c.auto_play_changed==='function')h.c.auto_play_changed(value);};
+    preference.message=function(type,value,...rest){original.call(this,type,value,...rest);if((type==='int'||type==='float')&&typeof h.c.auto_play_changed==='function')h.c.auto_play_changed(value);};
     const bus=[],g={busy:0,initialized:true,restore_status:'success',snapshot:()=>JSON.stringify({tag:'current'}),
         validate_state:()=>'',resolve_state:s=>s,is_initialized(){return this.initialized;},
         restore_state(s){this.state=s;this.restore_status='success';this.busy=0;}};
@@ -60,8 +60,10 @@ check('The native menus route through the controller and Auto Play remains outsi
 check('Startup enables the Auto Play preference but never starts output or auditions a note',()=>{
     const h=raw();assert.equal(h.c.autoPlayReady,false);h.c.init(10);h.advance(49);assert.equal(h.values.play,0);
     h.flush();assert.equal(h.values.auto_play,1);assert.equal(h.values.play,0);assert.equal(h.c.autoPlayReady,true);
+    assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY ON');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY ON');
     assert.equal(accepted(h).length,0);assert.deepEqual(h.outputs(3),[]);assert(!Object.hasOwn(h.state(),'auto_play'));
     h.named.auto_play.message('int',0);h.c.init(10);h.flush();assert.equal(h.values.auto_play,1);assert.equal(h.values.play,0);
+    assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY ON');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY ON');
 });
 check('One thousand early native menu callbacks remain silent and initialization seeds the selection cache',()=>{
     const h=raw();h.values.play=0;assert.equal(h.c.autoPlayReady,false);
@@ -161,8 +163,11 @@ check('The main pending STOP button cancels both possible toggle values without 
 });
 check('Auto Play off preserves current output, persists across factories and requires a new selection after enabling',()=>{
     const h=setup();h.c.expanded_command('play');h.named.auto_play.message('int',0);assert.equal(h.values.play,1);
+    assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY OFF');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY OFF');
     h.c.transport_stop();h.clear();h.bus.length=0;h.c.factory_select(0);h.flush();quiet(h);assert.equal(h.values.auto_play,0);
+    assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY OFF');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY OFF');
     h.named.auto_play.message('int',1);h.flush();quiet(h,'enabling Auto Play started audio without a selection');
+    assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY ON');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY ON');
     selectMain(h,'c_wave_a');h.flush();assert.equal(h.values.play,1);
 });
 check('A pending selection waits for busy materials; generic readiness alone never authorizes playback',()=>{
