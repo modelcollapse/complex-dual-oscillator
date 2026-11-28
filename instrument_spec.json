@@ -1,6 +1,6 @@
 {
   "format": "dual-oscillator/6",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "startup_factory": 10,
   "schema": {
     "mode": [
@@ -3221,6 +3221,7 @@
     "view",
     "page",
     "factory",
+    "auto_play",
     "scene_morph",
     "gate",
     "keyboard_state",

@@ -4,9 +4,9 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 2814,
-      "connections": 3866,
-      "named_objects": 497
+      "boxes": 2816,
+      "connections": 3868,
+      "named_objects": 498
     },
     {
       "file": "Expanded_Oscillators_v061.maxpat",
@@ -79,7 +79,7 @@
   "material_runtime_values_excluded_from_presets": 11,
   "thumbnail_dependency_and_navigation_checked": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "130746a7d7cdfe1bc2c45fa155321a539ee374b470fa6ee0558943e47e574ed2",
+    "Complex_Dual_Oscillator.maxpat": "2fbe41ca74e50430950c43cddd1bd5b796c675309565c761562d6c1ebeaf0c0d",
     "Expanded_Oscillators_v061.maxpat": "8b17a1acd665a2e33da3cdd97fe610744e3a3ee13b52dca204a47fa020a6c4cb",
     "expanded_core_v061.gendsp": "bd4e7b013a585abe1ee27979f93044b9f71dd18213355f49d685b8886b0a265b",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
@@ -87,9 +87,9 @@
     "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
     "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
-    "expanded_ui.js": "15e16f208e60fe57bda0f1d93a847240fc20023a96f38742877d29e342acf1e9",
+    "expanded_ui.js": "ae737c349974631c48e08827a4df7bd3beefd2fc1f8f04582d9ec936ca127ad8",
     "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
-    "oscillator_presets.js": "7423a829acebf6af0c9b00bef1f16cd37c2679d3efaf61a6dd6ae699c6298dfa",
+    "oscillator_presets.js": "402990f5e4bf8545681d17b28ac0998c2427e5f1689cb475ff2ae71fb3c09e04",
     "performance_ui.js": "40b3416b87363e669061a4c6d73486e670f9f9bc016484930b5a24543944c279",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c"

@@ -25,7 +25,7 @@ function routes(h){
 }
 
 check('All existing factories preserve their sound values and add disabled shared routes',()=>{
- assert.equal(spec.format,'dual-oscillator/6');assert.equal(spec.version,'0.9.0');assert.equal(spec.v3_parameters.length,196);assert.equal(spec.v4_parameters.length,231);assert.equal(spec.global_parameters.length,54);
+ assert.equal(spec.format,'dual-oscillator/6');assert.equal(spec.version,'0.9.1');assert.equal(spec.v3_parameters.length,196);assert.equal(spec.v4_parameters.length,231);assert.equal(spec.global_parameters.length,54);
  assert.equal(spec.v5_parameters.length,250);assert.equal(spec.vocal_parameters.length,10);
  assert.equal(Object.keys(spec.schema).length,260);assert.equal(new Set([...spec.v3_parameters,...spec.global_parameters]).size,250);
  assert.deepEqual(spec.v5_parameters,[...new Set([...spec.v3_parameters,...spec.global_parameters])]);
@@ -41,7 +41,7 @@ check('Eight routes, independent amounts and both LFO configurations roundtrip t
  h.c.global_edit('gm_lfo2_rate',.024);h.c.setControl('a_speech_words',0);h.c.setControl('warps_mod_source',4);h.flush();h.c.capture_scene(1);const b=h.state();
  h.c.global_edit('gm_route1_amount',.03);h.flush();const current=h.state();
  h.c.save_to('global sound.json');const saved=JSON.parse(h.files['global sound.json']);
- assert.equal(saved.format,'dual-oscillator/6');assert.equal(saved.version,'0.9.0');assert.deepEqual(saved.parameters,current);assert.deepEqual(saved.scene_a,a);assert.deepEqual(saved.scene_b,b);
+ assert.equal(saved.format,'dual-oscillator/6');assert.equal(saved.version,'0.9.1');assert.deepEqual(saved.parameters,current);assert.deepEqual(saved.scene_a,a);assert.deepEqual(saved.scene_b,b);
  h.c.factory(0);h.flush();h.c.load_from('global sound.json');h.flush();
  assert.deepEqual(h.state(),current);assert.deepEqual(h.scenes(),{a,b});
  for(let i=1;i<=8;i++)assert.equal(h.values['gm_route'+i+'_amount'],current['gm_route'+i+'_amount']);

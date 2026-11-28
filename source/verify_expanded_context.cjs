@@ -25,7 +25,7 @@ check('All81 method pairs keep reverse sync editable and preserve retained sync 
   assert(!h.calls.some(a=>String(a[0]).endsWith('-expanded-edit')),'Context must not change sound values');
  }
 });
-check('Every editor page names the audible engine and activation is one explicit transport-preserving request',()=>{
+check('Every editor page names the audible engine and activation is one explicit parent-owned request',()=>{
  const h=harness('editor');h.c.reflect('x_a_level',.23);const state=JSON.stringify(h.c.state),before=h.outputs.length;
  for(let engine=0;engine<3;engine++)for(let page=0;page<4;page++){
   h.c.engine_context(engine);h.c.page(page);

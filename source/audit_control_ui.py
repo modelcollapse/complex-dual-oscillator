@@ -42,7 +42,7 @@ def audit(root: Path):
     pages = json.loads((root/'parameter_schema.json').read_text())['pages']
     controller = named['controller']
     motion=json.loads((root/'source/global_motion_spec.json').read_text())
-    assert spec['version']=='0.9.0' and spec['format']=='dual-oscillator/6'
+    assert spec['version']=='0.9.1' and spec['format']=='dual-oscillator/6'
     assert len(spec['schema'])==260 and len(motion['schema'])==54
     original=set(spec['v2_parameters'])|set(spec['expanded_parameters'])
     vocal = set(spec['vocal_parameters'])

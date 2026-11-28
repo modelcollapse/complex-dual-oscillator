@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "scope": "Offline numerical references, deterministic Max API mocks and serialized graph audits.",
   "native_max_executed": false,
   "native_externals_executed": false,
@@ -10,11 +10,11 @@
   "numpy_version": "2.5.5",
   "source_sha256": {
     ".github/workflows/verify.yml": "46493bb2431197cc9c86ffab8aa9ad56d5937b41f8643c4362209debc8ffb714",
-    "Complex_Dual_Oscillator.maxpat": "130746a7d7cdfe1bc2c45fa155321a539ee374b470fa6ee0558943e47e574ed2",
+    "Complex_Dual_Oscillator.maxpat": "2fbe41ca74e50430950c43cddd1bd5b796c675309565c761562d6c1ebeaf0c0d",
     "Expanded_Oscillators_v061.maxpat": "8b17a1acd665a2e33da3cdd97fe610744e3a3ee13b52dca204a47fa020a6c4cb",
     "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
     "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
-    "Global_Motion.maxpat": "0a05eeb5d3b173c9cb605e90ad2428168f17ffe19c22c3142f7eba1d8af5f5ba",
+    "Global_Motion.maxpat": "831e5cb730613f44863d9e7d2769967a4f90ea0cc2928a50acbb8a5fe20f654a",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
     "complex_voice.maxpat": "c3da6cd4e75abe4cdd09bdc174df4af3da4f3afe62126a7f4c3bc2fae6bd4d17",
@@ -23,7 +23,7 @@
     "dependency_manifest.json": "6c1d8473b4af83ddf36e5a97bf046bf22f975be1516519998344c8f8ee39859a",
     "expanded_core_v061.gendsp": "bd4e7b013a585abe1ee27979f93044b9f71dd18213355f49d685b8886b0a265b",
     "expanded_core_v061.genexpr": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6",
-    "expanded_ui.js": "15e16f208e60fe57bda0f1d93a847240fc20023a96f38742877d29e342acf1e9",
+    "expanded_ui.js": "ae737c349974631c48e08827a4df7bd3beefd2fc1f8f04582d9ec936ca127ad8",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
     "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
@@ -35,7 +35,7 @@
     "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
     "global_motion_range.js": "803c38ffbac514a3114d8c93608dd20c16ce596babbec09900d5bc2605184733",
     "global_motion_ui.js": "0f23899303a3f69f682384dea8857be101a4952feecd681c1be5e091fb0c68c2",
-    "instrument_spec.json": "84ade058a6adf2f5c33672fe8560dbbe2c36d279cb681a4e1c4442cce61b9c55",
+    "instrument_spec.json": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68",
     "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
     "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
@@ -43,20 +43,20 @@
     "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
     "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
-    "oscillator_presets.js": "7423a829acebf6af0c9b00bef1f16cd37c2679d3efaf61a6dd6ae699c6298dfa",
-    "parameter_schema.json": "927f3d62067ec8133a8b401abaafffdc6a7ff6723b81b6427d312e12f8c44af9",
+    "oscillator_presets.js": "402990f5e4bf8545681d17b28ac0998c2427e5f1689cb475ff2ae71fb3c09e04",
+    "parameter_schema.json": "42c719a8146c52828dcda71fef5599b85a9f574312c143786297ba460c744cd9",
     "performance_ui.js": "40b3416b87363e669061a4c6d73486e670f9f9bc016484930b5a24543944c279",
     "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
     "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
     "requirements-test.txt": "99f43573522565d7c480efd1f954892948033915df6a4e685327e995d3396eb6",
     "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
     "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
-    "source/BUILD_CONTRACT.md": "83fc1f69e0685351a9b8623be17e91b8c210a7293e3891c89c4cc55efcd8f6ac",
-    "source/audit_control_ui.py": "0a5ec7e82dcee5fa50a0b5c783e140622af95cbff9a193fe52e7d1d9a9a0c84a",
+    "source/BUILD_CONTRACT.md": "149d04a3a09cf9eea941a5670fffd6793c2b89597627c605f9a6260b90353e4c",
+    "source/audit_control_ui.py": "1c19040793558b2373e82061637d543ceb0747d2ad6ed082573e87ec0be539a2",
     "source/audit_expanded_host.py": "178aeeb70f58e3d438c273443969a44e06af5849bfdd2b8a60e6368ea0c1ca78",
     "source/audit_flux_host.py": "53ad19888575b4e67c21f13de35c9c884b66e9f87ee6906bd6aa2f7cb73d3a75",
-    "source/audit_host.py": "5cd8710c9ba0b2c558159f0bb144dd3558dd8ea0bd16bed0532cb05ead123a4f",
-    "source/build_controller.py": "e8a2d2a203def8839d75806802774cdb4b0f1713f2c4fd420ce92df6f7066462",
+    "source/audit_host.py": "cd571cd3fc306378392fac09249b3b15ceffdcd1a4ab9b7c3fa24e9d09707269",
+    "source/build_controller.py": "232b26ee41cf766c2be70172a69c7ea3440f7ded18028c742848775435d4fb9f",
     "source/build_core.py": "6c8ba4b098998632689f5aaa83eb1dffaa98a019839cffda4025af93b033cd22",
     "source/build_expanded_core.py": "953b3d6dff3104a2481fc796743d812995bb62dd3a9e866d2f11387ca23e7c55",
     "source/build_expanded_host.py": "dbd3804d4e8a62dc97d63938925ba4e2b9c9eda5313290fbbf3eb0bff746accd",
@@ -64,17 +64,17 @@
     "source/build_flux.py": "d47009b1601851aa86ccecc67d5e7a06a0180a3a813fc5807b4c1a49f151964b",
     "source/build_flux_controller.py": "0c799b8de70af86b10ce3903a7dba3ddb24af25b36e642e3f084110d17e16853",
     "source/build_global_lfo.py": "50434671cc9573a621587def5042499239adfd51555b562b9f472a179cb76275",
-    "source/build_global_motion.py": "d7339ecfb099c1cd94ebcc79514d8f1f5e9d44fdfba0b6694f43a4f66e02edb7",
-    "source/build_instrument.py": "8af46453ae8c67634a40f5718b5c1a90e95dcb45494e395d3ab428ef461d84c8",
+    "source/build_global_motion.py": "3da46836e5d21a7497381957596226d8d0da33c627484ae5e0d2dcfe22448241",
+    "source/build_instrument.py": "dea5080c56fb6496573bf9cc4c8da661be74210e553d34059006c71fc07b1c3e",
     "source/build_materials.py": "3decebc620b791a704631681e29ccd037aea126016d79fdedb91f6749e7895df",
     "source/build_monitor.py": "f2f5d6e179befa53bfff3e20f2e88368045a2c0a3901a85f3a748dd2613600b4",
-    "source/controller_body.js": "ce56562e6f6374820b8151060a1f7010aac9a7fe625c6c9238c448e5767a239e",
+    "source/controller_body.js": "d11a57debe68f1f9d0621bdcd96379f469d60339a9cb601f0e0674363eb32248",
     "source/core_parameter_contract.json": "f1cc3d8465583b85fa56c82e952647c9e9e3683ccd2be44968b5b40b4f94c715",
     "source/dsp_reference.py": "150e4217a588d387f1d6752104d161011f0b44fcc2ab30857a0a3d54e1f6f365",
     "source/expanded_context_helpers.js": "145845d3523df5f75e06a7cb6c341638b21dd68b0b37483a025bb144fda8b103",
     "source/expanded_sample_parts.py": "afe9241a681b491e1c70c1c00df90bf7061eb156239739178fa208e68bc8d6f2",
     "source/expanded_schema.json": "360afb29af8fa9960b81129d8d932d690e08e84bf5cc667bbbff033cce9e8f63",
-    "source/expanded_ui_body.js": "95863705c76b328c431be2725e950424a1ff1f7af3865b1b6685beea74197f1d",
+    "source/expanded_ui_body.js": "31eead124b1fe7f25304e48589e3708d08052ac8a7fc1a77fc87e9c7b9e54414",
     "source/flux_contract.json": "ce62a567aaa0180049ecd61b3936cfa12e91ec442973f4b7a81877afa2aa2375",
     "source/flux_controller_body.js": "965a3356ac80f53035424d88a2e70830685312a373eea9416f01ba12ffe86a4b",
     "source/flux_dsp_contract.json": "dd7d2d1e9d8febe980e2ce08ec70e5dcc62570b8da5b8c65b84dc80a5392cca7",
@@ -84,16 +84,18 @@
     "source/global_motion_host.py": "8157deec2701b58dd94a56b18e6f9c4928232b19665b654379cfb53936b64be6",
     "source/global_motion_indicators.py": "66279ebfffcbe212689635ed0b812df4e0e166caa3d542f16efce36200580272",
     "source/global_motion_indicators_body.js": "1e089da5b6a0b18faccf6f2062c012a0eabb320ef39c944f7e27a56a224b473b",
-    "source/global_motion_spec.json": "2b806030c098c34e5fa860de9cc005bde88c23d50434e4bbc5095d8f2ba36cdc",
+    "source/global_motion_spec.json": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42",
     "source/global_motion_ui_body.js": "0cde9646e863556a3f4b92d28a827cebaeb3762e2de219a29f8916dd1dfaf98d",
     "source/legacy_spec.json": "7666a8c3f0e1ce0084fcde75b25589b7fb1070720f6b3def9f296d7b2286bcaf",
     "source/material_bundle_fixture.cjs": "4c667db2c75f46dca6976d1705a20f4ef1e461591280188fbe0c4250415ddd5e",
     "source/materials_body.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
     "source/monitor_strip_body.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+    "source/native_auto_play_fixture.py": "e16767b05aacb4c34e2044ba3734c24907243a3bde0bc0ffaf8e43c111daa30c",
+    "source/native_auto_play_suite.js": "0969e7feca4c8e4876515945216230526a5013ece1c2da72a8f0e364bc006a43",
     "source/native_vocal_cases.js": "a44c56c7bb7f887356a2e579a97ad2ca137c502b1655c2f3b07ef2d2c188bb07",
     "source/native_voice_fixture.py": "40710deb559a4e2bc4801a5a6effd46a7c6e0755e900733a192b511074d68497",
     "source/native_voice_suite.js": "796eb923f3a814f9efb49bdfb9337ab6d8d850683e49236c86b5ce652ca86727",
-    "source/package_release.py": "ccdfd2b307d81300d45dcf51cddb6889fa9a6b9a643c1bea15294f691d6a24bc",
+    "source/package_release.py": "970ea6e648250d61bd8a255834a1bf0638100911b0da16b418b13ace58d533de",
     "source/patch_build.py": "a33879f390a04ed7dc0d964325ec795cd3ab2743456b0e381ebc24e3e6f2c6d3",
     "source/performance_ui_body.js": "305bd46c5d58add50de8707117fd61397cde8458ec66ce27142804a2cf8f9414",
     "source/plaits_models.json": "2a7abd01cad3704cb6f650d07fbffa402bae28e99d13cd801715b8e8bc3d30a8",
@@ -102,20 +104,21 @@
     "source/stress_controller.cjs": "b8df2cdbb4a49e771ff64ed80dd2cdeb693f0fd489b84390b8c26f419c8d01db",
     "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa",
     "source/stress_materials.cjs": "642577e42818aaa984106daa890e5aee1d40fbf18e43e26fd150bb5dcdcac5ed",
-    "source/validate_controller.cjs": "5d57cbdbc4897332af7ada3c3d739dd36ac0acef52a55e709935593ea6aaa7ae",
+    "source/validate_controller.cjs": "bd67db56dcb392dc228e264f3b933f7e9d77c5b3383593e40a81117751db0a89",
     "source/validate_flux_controller.cjs": "5662aefe4c44e38b6c5b2b5c301a9aef2326bce4e9d081c904ee12a668cf4089",
-    "source/verify_all.py": "ddcb9c3aecec609a62b80847b33fd21810fca909ccff6fa596e622a7c408c22c",
+    "source/verify_all.py": "b046490270db09e60d42dd4aa2ab2d49f7dd888c7bea503adc3ded8430fff83a",
+    "source/verify_auto_play.cjs": "08ea6c9b2f372acb6d6fea1e17c4619b1a2e215c80be4e5824440fc8eb31b7c2",
     "source/verify_core_cv.py": "d5754f0b3e4c6f64287aa237a3434804cafc0948247b5cee6d6796b6f0307cd5",
     "source/verify_dsp.py": "0711232ab23e0a4f3c78b0aa0ffd6824ffca1bb2ad14ac0fd5d54ac09a87062d",
-    "source/verify_expanded_context.cjs": "39c1e60b5e3d2e2156dfe04908be4677acfa67659a0a78ed0835d4cba5168765",
+    "source/verify_expanded_context.cjs": "793b5c84a650b2061bad6e8e5d3314ce8dab665b4a584ce18853555ef8a8c1d6",
     "source/verify_expanded_dsp.py": "70b263d6cca1acc54a62c391154b100f175df4ad3cbbeea587b9bb7a9b8d14b2",
     "source/verify_expanded_ui.cjs": "aadd0214246dd27e3e6826ff517a51db46ff2a7ae2e1886a970c8f6d052b4802",
     "source/verify_flux_dsp.py": "38ed6ff67bde453612d02a1aa06fb9f383d739702ecde1d606c1a57dcf5f0796",
     "source/verify_frame_audition.cjs": "059127581aa33ea664e352c287b2ad76b8965155d4b1f8167b3e306ade7f42f7",
     "source/verify_gen_lexing.py": "373d38e391ff5d9cfa3b8da4e6f052fcd2f3744fa2bd98c423c003d0b8cc295a",
-    "source/verify_global_motion.py": "968d409bdb05e13553b6c0834bb6a73dfb6210e2b9f23f65a309929e872d3b42",
-    "source/verify_global_motion_controller.cjs": "5821b71ecb043653b57f546dc063f00346aba6195e9628e72f18fd000bf99dd0",
-    "source/verify_global_motion_host.py": "077e23d245decb7ae3003c33d3aa473ee29d9aafce3944bf0d33de535a997fad",
+    "source/verify_global_motion.py": "d2d9a805f09931d9d1984fa7ced8a854b9b9e3a0268afb83763a255297d4ca58",
+    "source/verify_global_motion_controller.cjs": "36bbc80fec0d51d4ca19847ed6e1a5a3d65cb52921c0b8e974a225430dd12f09",
+    "source/verify_global_motion_host.py": "1bf75c05a52a4a4b2fe368718c369ca3c43fc4ca481a5073a1790b923f2e62c3",
     "source/verify_global_motion_indicators.cjs": "64cdbeb4072bce8930cbdc3fc9c1722ab689d722c1276eff261424240953d734",
     "source/verify_global_motion_ui.cjs": "3cd5d9ec890d642952d0f57882bf10f30913fea53b3b8eb641a8752520ef0ad6",
     "source/verify_material_ux.cjs": "565e84025a76a7ef8399d91dfbe3615cddf3244b983ee2668fa6310bef8741bf",
@@ -145,7 +148,7 @@
         "source/verify_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 1.517,
+      "seconds": 1.323,
       "status": "passed"
     },
     {
@@ -157,7 +160,7 @@
         "verification_core_cv.json"
       ],
       "exit_code": 0,
-      "seconds": 1.147,
+      "seconds": 0.919,
       "status": "passed"
     },
     {
@@ -167,7 +170,7 @@
         "source/verify_flux_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 0.224,
+      "seconds": 0.15,
       "status": "passed"
     },
     {
@@ -177,7 +180,7 @@
         "source/verify_trigger.py"
       ],
       "exit_code": 0,
-      "seconds": 0.179,
+      "seconds": 0.11,
       "status": "passed"
     },
     {
@@ -187,7 +190,7 @@
         "source/verify_gen_lexing.py"
       ],
       "exit_code": 0,
-      "seconds": 0.055,
+      "seconds": 0.043,
       "status": "passed"
     },
     {
@@ -197,7 +200,7 @@
         "source/verify_expanded_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 3.337,
+      "seconds": 2.497,
       "status": "passed"
     },
     {
@@ -207,7 +210,7 @@
         "source/verify_global_motion.py"
       ],
       "exit_code": 0,
-      "seconds": 3.083,
+      "seconds": 2.482,
       "status": "passed"
     },
     {
@@ -217,7 +220,7 @@
         "source/verify_sample_spectral.py"
       ],
       "exit_code": 0,
-      "seconds": 0.375,
+      "seconds": 0.267,
       "status": "passed"
     },
     {
@@ -227,7 +230,7 @@
         "source/verify_recording_counter.py"
       ],
       "exit_code": 0,
-      "seconds": 0.147,
+      "seconds": 0.103,
       "status": "passed"
     },
     {
@@ -237,7 +240,7 @@
         "source/verify_save_safety.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.268,
+      "seconds": 0.248,
       "status": "passed"
     },
     {
@@ -247,7 +250,7 @@
         "source/verify_workspace_paths.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.108,
+      "seconds": 0.102,
       "status": "passed"
     },
     {
@@ -257,7 +260,7 @@
         "source/verify_workspace_recovery.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.11,
+      "seconds": 0.097,
       "status": "passed"
     },
     {
@@ -267,7 +270,7 @@
         "source/verify_frame_audition.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.124,
+      "seconds": 0.102,
       "status": "passed"
     },
     {
@@ -277,7 +280,7 @@
         "source/verify_global_motion_indicators.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.191,
+      "seconds": 0.144,
       "status": "passed"
     },
     {
@@ -287,7 +290,17 @@
         "source/validate_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 4.512,
+      "seconds": 3.686,
+      "status": "passed"
+    },
+    {
+      "name": "selection auto-play",
+      "command": [
+        "node",
+        "source/verify_auto_play.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 2.129,
       "status": "passed"
     },
     {
@@ -297,7 +310,7 @@
         "source/verify_global_motion_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 1.401,
+      "seconds": 1.213,
       "status": "passed"
     },
     {
@@ -307,7 +320,7 @@
         "source/verify_global_motion_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 1.144,
+      "seconds": 1.093,
       "status": "passed"
     },
     {
@@ -317,7 +330,7 @@
         "source/validate_flux_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.136,
+      "seconds": 0.116,
       "status": "passed"
     },
     {
@@ -327,7 +340,7 @@
         "source/verify_materials.cjs"
       ],
       "exit_code": 0,
-      "seconds": 1.724,
+      "seconds": 1.583,
       "status": "passed"
     },
     {
@@ -337,7 +350,7 @@
         "source/verify_materials_messages.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.101,
+      "seconds": 0.089,
       "status": "passed"
     },
     {
@@ -347,7 +360,7 @@
         "source/verify_material_ux.cjs"
       ],
       "exit_code": 0,
-      "seconds": 11.357,
+      "seconds": 10.349,
       "status": "passed"
     },
     {
@@ -357,7 +370,7 @@
         "source/verify_transport_ux.cjs"
       ],
       "exit_code": 0,
-      "seconds": 1.103,
+      "seconds": 0.985,
       "status": "passed"
     },
     {
@@ -367,7 +380,7 @@
         "source/verify_sound_history.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.347,
+      "seconds": 0.233,
       "status": "passed"
     },
     {
@@ -377,7 +390,7 @@
         "source/verify_expanded_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.19,
+      "seconds": 0.161,
       "status": "passed"
     },
     {
@@ -387,7 +400,7 @@
         "source/verify_performance_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.208,
+      "seconds": 0.181,
       "status": "passed"
     },
     {
@@ -397,7 +410,7 @@
         "source/verify_expanded_context.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.16,
+      "seconds": 0.142,
       "status": "passed"
     },
     {
@@ -407,7 +420,7 @@
         "source/verify_vocal_controls.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.247,
+      "seconds": 0.215,
       "status": "passed"
     },
     {
@@ -417,7 +430,7 @@
         "source/verify_monitor.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.1,
+      "seconds": 0.089,
       "status": "passed"
     },
     {
@@ -427,7 +440,7 @@
         "source/verify_monitor_strip.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.105,
+      "seconds": 0.096,
       "status": "passed"
     },
     {
@@ -439,7 +452,7 @@
         "verification_host.json"
       ],
       "exit_code": 0,
-      "seconds": 0.347,
+      "seconds": 0.307,
       "status": "passed"
     },
     {
@@ -451,7 +464,7 @@
         "verification_flux_host.json"
       ],
       "exit_code": 0,
-      "seconds": 1.006,
+      "seconds": 0.899,
       "status": "passed"
     },
     {
@@ -463,7 +476,7 @@
         "verification_control_ui.json"
       ],
       "exit_code": 0,
-      "seconds": 0.081,
+      "seconds": 0.065,
       "status": "passed"
     },
     {
@@ -473,7 +486,7 @@
         "source/verify_global_motion_host.py"
       ],
       "exit_code": 0,
-      "seconds": 13.992,
+      "seconds": 12.131,
       "status": "passed"
     },
     {
@@ -483,7 +496,7 @@
         "source/audit_expanded_host.py"
       ],
       "exit_code": 0,
-      "seconds": 0.518,
+      "seconds": 0.489,
       "status": "passed"
     },
     {
@@ -493,7 +506,7 @@
         "source/stress_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 45.846,
+      "seconds": 29.599,
       "status": "passed"
     },
     {
@@ -503,7 +516,7 @@
         "source/stress_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 14.678,
+      "seconds": 12.043,
       "status": "passed"
     },
     {
@@ -513,7 +526,7 @@
         "source/stress_materials.cjs"
       ],
       "exit_code": 0,
-      "seconds": 13.883,
+      "seconds": 12.156,
       "status": "passed"
     }
   ],
@@ -521,7 +534,7 @@
     "third_party_files": 15,
     "patch_json_files": 17
   },
-  "elapsed_seconds": 124.283,
-  "suites_passed": 37,
+  "elapsed_seconds": 98.812,
+  "suites_passed": 38,
   "suites_blocked": 0
 }

@@ -67,6 +67,7 @@ def main():
         ('selected frame audition', ['node', 'source/verify_frame_audition.cjs'], None),
         ('motion indicators', ['node', 'source/verify_global_motion_indicators.cjs'], None),
         ('main controller', ['node', 'source/validate_controller.cjs'], 'source/controller_validation.json'),
+        ('selection auto-play', ['node', 'source/verify_auto_play.cjs'], None),
         ('Global Motion controller', ['node', 'source/verify_global_motion_controller.cjs'], None),
         ('Global Motion UI', ['node', 'source/verify_global_motion_ui.cjs'], None),
         ('FLUX controller', ['node', 'source/validate_flux_controller.cjs'], 'source/flux_controller_validation.json'),
@@ -91,7 +92,7 @@ def main():
         ('material and recording stress', ['node', 'source/stress_materials.cjs'], None),
     ]
     start = time.perf_counter()
-    report = {'status': 'running', 'version': '0.9.0',
+    report = {'status': 'running', 'version': '0.9.1',
               'scope': 'Offline numerical references, deterministic Max API mocks and serialized graph audits.',
               'native_max_executed': False, 'native_externals_executed': False,
               'hardware_tested': False, 'realtime_cpu_tested': False,

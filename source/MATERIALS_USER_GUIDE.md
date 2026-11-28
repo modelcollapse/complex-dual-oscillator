@@ -1,18 +1,22 @@
-# Tables, partial banks, recordings, and spectra — v0.6.2
+# Tables, partial banks, recordings, and spectra — v0.9.1
 
 Choose an Expanded method on the main A/B cards, then use its contextual **EDIT WAVES**, **EDIT PARTIALS**, **EDIT VOICES** or audio shortcut. **TABLES / BANKS** and **AUDIO / SPECTRA** edit material for that oscillator. Pitch, play mode, amplitude envelope, MIDI/FLUX input, master gain and playback remain shared with the main window. Plaits' Wavetable model has built-in banks; editable frames belong to Expanded.
+
+**AUTO PLAY** starts enabled for a new session. A changed engine or oscillator waveform/model can start playback after acceptance; turn it off for silent sound selection. Opening an editor or selecting a frame does not start playback. The engine banner identifies offline Expanded editing; **ACTIVATE EXPANDED** explicitly changes the engine and follows AUTO PLAY while retaining unfinished drafts. Startup and workspace recovery stay stopped. Loading a saved sound never starts stopped playback.
 
 The first open generates original waveform banks and one-second harmonic source recordings in memory: A is based on110Hz, B on220Hz. This gives the granular and live spectral models a source before importing anything. These are synthesized examples, not hardware recordings.
 
 ## Edit a wavetable
 
 1. Choose Expanded **Wavetable** for A or B, then **EDIT WAVES**.
-2. On TABLES / BANKS, choose that oscillator and a **Frame**. Frame numbers start at 0.
+2. On TABLES / BANKS, choose that oscillator and a **Frame**, using its thumbnail or number. The initial eight starter waves are visible as thumbnails; larger banks have paging. Frame numbers start at 0.
 3. Draw in the 128-point editor. **Modified · not applied** identifies a draft; drawing alone does not change the bank.
 4. Press **APPLY** to commit while retaining the prior playing/stopped state, or **APPLY & LISTEN** to commit and start the current mix after success. The selected frame is resampled to 2048 samples, centered, normalized and rebuilt into pitch-dependent tables. Playback pauses while buffers change.
 5. Use nearby **PLAY / STOP** whenever needed. Stop or PANIC during an update prevents its completion from restarting playback. Failed or canceled work does not start playback.
 
 The context line shows the frame being edited and the source's scan context. Selecting an editor frame does not move the audible scan or solo the source. Linear **Position**, grid **Row / Column**, interpolation and LFO motion still determine the frames heard. Apply & Listen plays the current mix with those settings. The editor also identifies when Expanded or the relevant source method is inactive.
+
+**AUDITION FRAME** previews the selected unfinished drawing, or its applied cycle, for three seconds without applying it or moving the scan. It also works while another engine/method is selected. **STOP PREVIEW**, Stop or PANIC cancels preview and prevents a stale restart.
 
 **Frames in bank** sets1–32 frames. Expanding copies the final existing frame, which can then be edited. FRAME←/→ swaps the selected frame with its neighbor. Each oscillator has its own material bank.
 
@@ -24,7 +28,7 @@ Material **UNDO / REDO** restores up to 16 committed changes, including tables, 
 
 The main **UNDO SOUND / REDO** is separate: it retains up to 32 numeric sound changes and groups a knob drag until a 250 ms pause. Factory/file/scene recalls establish a new numeric-history baseline. It does not undo a material bank, draft, recording or playback command.
 
-Drafts and histories belong to the open instrument instance. **SAVE SOUND** and scene capture store applied material only; apply a draft before saving it. Drafts and history are not restored by reopening the application or loading the sound file.
+**SAVE SOUND** and scene capture store applied material only; apply a draft before saving it. **SAVE WORKSPACE** preserves applied sound/scenes, source audio, unfinished A/B wave/partial drafts and editor selection across sessions. **RECOVER WORKSPACE** preserves current work first, then explicitly restores the checkpoint with playback stopped. Fresh startup does not overwrite the previous checkpoint. Sound/material Undo histories belong to the open instance and are not restored.
 
 ### Import a table
 
@@ -72,7 +76,7 @@ When using the ES-8 for FLUX control, choose the recording/analysis inputs delib
 
 Choose **Spectral** on SOURCES. Set its analysis frequency to the fundamental of the source being analyzed; the starting generated source roots are110Hz forA and220Hz forB. The engine measures32 harmonic amplitudes. This is harmonic analysis with an explicit source root, not unrestricted tracking of arbitrary spectral peaks.
 
-On AUDIO / SPECTRA, choose a source and a destination spectral frame, then **CAPTURE SPECTRUM** with Max audio running. Keep audio running until completion. The manager waits briefly for an advancing audio clock and reads the stored magnitudes after settling; the developer contract describes the limits of that check. Sixteen frames are available per side; Spectral can read and interpolate them. The played note controls output pitch independently of analysis frequency.
+On AUDIO / SPECTRA, choose a source and a destination spectral frame, then **CAPTURE ANALYSIS** with Max audio running. Keep audio running until completion. The manager waits briefly for an advancing audio clock and reads the stored magnitudes after settling; the developer contract describes the limits of that check. Sixteen frames are available per side; Spectral can read and interpolate them. The played note controls output pitch independently of analysis frequency.
 
 ## Save and recall
 
@@ -84,4 +88,4 @@ Local feedback reports work in progress, success or failure. Wait for completion
 
 ## Verification status
 
-The table math, file/state handling, and staging order have automated numerical/controller checks. The implementation still requires native Max execution and listening on the target computer. Mip tables reduce wavetable aliasing at static pitches; they do not make strong FM, PM, sync, or nonlinear processing alias-free.
+The table math, file/state handling and staging order have automated numerical/controller checks. [Current and historical native evidence](../NATIVE_CHECKS.md) identifies the cases actually executed against each version; the focused 0.9.1 Auto Play run is separate from earlier comprehensive voice checks. Listening and physical-input verification on the target setup remain separate. Mip tables reduce wavetable aliasing at static pitches; they do not make strong FM, PM, sync or nonlinear processing alias-free.

@@ -1,3 +1,11 @@
+# v0.9.1 selection Auto Play and v0.9 vocal controls
+
+Current sound format is `dual-oscillator/6`: 260 parameters, including ten vocal controls added in 0.9.0. Formats 1–5 import with their frozen key lists; legacy vocal routing is retained for earlier formats. The older version sections below describe their original contracts; this section supersedes their format/count and playback summaries.
+
+AUTO PLAY is session state, enabled at initialization and excluded from saved sounds/scenes. Startup and workspace recovery stay stopped. Loading a sound never starts stopped output. Explicit factory selection, a changed engine, an audible Coupled/Plaits type or an active Expanded method/subchoice requests playback only after accepted state and material work settle. Keys receives a delayed short HIT through the existing manual/MIDI gate owner; FLUX gate ownership remains unchanged. Core Motion navigation, reflected controls and offline Expanded edits do not create playback requests. Turning the preference on alone does not play; Off affects future selections without stopping current output.
+
+The parent accepted-transport bus remains the only authority for output/DSP startup. Stop, Panic, preference Off, Undo and superseding sound/scene/material operations invalidate pending selection starts and delayed HITs. Main STOP also cancels a queued start while the actual play value is still zero. The deterministic `verify_auto_play.cjs` suite and the focused native fixture verify this behavior separately from the historical 0.9.0 comprehensive voice audit.
+
 # v0.8.0 recovery, audition and expressive motion
 
 Saved sounds use `dual-oscillator/5`: 250 numeric parameters, including 54 global motion controls. Frozen v3/v4 key lists preserve strict imports of 196/231 fields, supplying defaults for additions. Existing factory indices 1–18 are unchanged; 12 examples append seven Drone and five Pulse sounds. The total is 21 Drone and nine Pulse sounds; Keys remains a manual performance choice.

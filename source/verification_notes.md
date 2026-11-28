@@ -1,6 +1,6 @@
 # Historical verification notes through v0.6.0
 
-This file retains the earlier build's verification narrative. For 0.6.2, use `TESTING.md`, `CURRENT_VERSION.md`, `verification_release.json` and the current `verification_native_ux.json`. Main-interface previews have been regenerated from 0.6.2 patch data; their provenance is in `media/images/preview_manifest.json`. Audio examples retain their original historical render manifest and are not native UX recordings. Earlier environment limitations and suite outcomes below are historical, not claims about the current package.
+This file retains the earlier build's verification narrative. For current 0.9.1 evidence, use [TESTING.md](../TESTING.md), [CURRENT_VERSION.md](../CURRENT_VERSION.md), `verification_release.json` and `verification_native_autoplay.json`; [NATIVE_CHECKS.md](../NATIVE_CHECKS.md) separates focused selection checks from the historical 0.9.0 voice audit. Main-interface previews were generated from 0.6.2 patch data; their provenance is in `media/images/preview_manifest.json`. Audio examples retain their original historical render manifest and are not native UX recordings. Earlier environment limitations and suite outcomes below are historical, not claims about the current package.
 
 This build environment does not include native Max, its Gen compiler, the native fzero~ estimator, or ES-8 hardware. Source inspection, deterministic control mocks, numerical references, and graph audits are different evidence from native execution.
 

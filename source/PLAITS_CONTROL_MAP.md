@@ -16,4 +16,4 @@ The shared `decay` parameter addresses Plaits' internal envelope/LPG behavior. I
 - [Upstream drum engine wrappers](https://github.com/pichenettes/eurorack/tree/master/plaits/dsp/engine) and [drum implementations](https://github.com/pichenettes/eurorack/tree/master/plaits/dsp/drums) establish the Drone-mode mapping. Exact inspected blob hashes are recorded in `plaits_models.json`.
 - `upstream_help/vb.mi.plts~.maxhelp` establishes the bundled port's model order.
 
-This is a documentation and interface mapping. It adds no engines and changes no synthesis parameters. As recorded in `THIRD_PARTY.md`, the exact source commit of the bundled external binaries is not established. Native Max execution remains unverified.
+This is a documentation and interface mapping. It adds no engines and changes no synthesis parameters. As recorded in `THIRD_PARTY.md`, the exact source commit of the bundled external binaries is not established. [Native evidence](../NATIVE_CHECKS.md) identifies executed cases and their versions; the comprehensive 0.9.0 voice audit is historical, separate from the focused 0.9.1 Auto Play checks.

@@ -220,7 +220,7 @@ test('Latest live edits and MIDI survive the pending preset/model transition wit
 test('Schema, defaults and all factories contain valid complete sound states', () => {
     const h = instrument().initialize();
     assert.equal(specification.format, 'dual-oscillator/6');
-    assert.equal(specification.version, '0.9.0');
+    assert.equal(specification.version, '0.9.1');
     assert.equal(specification.vocal_parameters.length, 10);
     assert.equal(specification.v5_parameters.length, 250, 'Version 5 keeps its frozen sound contract');
     assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length + specification.global_parameters.length + specification.vocal_parameters.length);

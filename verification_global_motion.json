@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "scope": "Exact delivered Gen arithmetic mechanically translated to C++; not native Max/Gen, host oversampling, Plaits/Warps or perceptual listening.",
   "checks": [
     {
@@ -67,11 +67,11 @@
     "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
     "coupled_core.genexpr": "317062ce58d891dd69a1cf1be7e8f537781ba21b6fca10b6351d4ea0850981e8",
     "expanded_core_v061.genexpr": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6",
-    "source/global_motion_spec.json": "2b806030c098c34e5fa860de9cc005bde88c23d50434e4bbc5095d8f2ba36cdc",
+    "source/global_motion_spec.json": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42",
     "source/global_motion_codegen.py": "13534c956e22aed313933349b9609271e3380cb60e10c60a4f5c6329aac783bd",
     "source/build_global_lfo.py": "50434671cc9573a621587def5042499239adfd51555b562b9f472a179cb76275",
     "source/dsp_reference.py": "150e4217a588d387f1d6752104d161011f0b44fcc2ab30857a0a3d54e1f6f365",
     "source/verify_expanded_dsp.py": "70b263d6cca1acc54a62c391154b100f175df4ad3cbbeea587b9bb7a9b8d14b2",
-    "source/verify_global_motion.py": "968d409bdb05e13553b6c0834bb6a73dfb6210e2b9f23f65a309929e872d3b42"
+    "source/verify_global_motion.py": "d2d9a805f09931d9d1984fa7ced8a854b9b9e3a0268afb83763a255297d4ca58"
   }
 }

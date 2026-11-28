@@ -83,11 +83,11 @@
     }
   ],
   "source_sha256": {
-    "oscillator_presets.js": "7423a829acebf6af0c9b00bef1f16cd37c2679d3efaf61a6dd6ae699c6298dfa",
-    "instrument_spec.json": "84ade058a6adf2f5c33672fe8560dbbe2c36d279cb681a4e1c4442cce61b9c55",
-    "source/global_motion_spec.json": "2b806030c098c34e5fa860de9cc005bde88c23d50434e4bbc5095d8f2ba36cdc",
-    "source/controller_body.js": "ce56562e6f6374820b8151060a1f7010aac9a7fe625c6c9238c448e5767a239e",
-    "source/validate_controller.cjs": "5d57cbdbc4897332af7ada3c3d739dd36ac0acef52a55e709935593ea6aaa7ae",
-    "source/verify_global_motion_controller.cjs": "5821b71ecb043653b57f546dc063f00346aba6195e9628e72f18fd000bf99dd0"
+    "oscillator_presets.js": "402990f5e4bf8545681d17b28ac0998c2427e5f1689cb475ff2ae71fb3c09e04",
+    "instrument_spec.json": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68",
+    "source/global_motion_spec.json": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42",
+    "source/controller_body.js": "d11a57debe68f1f9d0621bdcd96379f469d60339a9cb601f0e0674363eb32248",
+    "source/validate_controller.cjs": "bd67db56dcb392dc228e264f3b933f7e9d77c5b3383593e40a81117751db0a89",
+    "source/verify_global_motion_controller.cjs": "36bbc80fec0d51d4ca19847ed6e1a5a3d65cb52921c0b8e974a225430dd12f09"
   }
 }

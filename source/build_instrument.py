@@ -63,7 +63,7 @@ def xfade(a, b, weight):
 
 # Common header and performance controls.
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
-p.label('A + B · sound shaping, articulation and measurement · v0.9.0', 24, 51, 610, 20, 12, MUTED)
+p.label('A + B · sound shaping, articulation and measurement · v0.9.1', 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
 play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='STOP')
 hit = p.button('HIT', 934, 22, 80, 'hit_button')
@@ -93,6 +93,11 @@ p.label('Pulse mode only',1116,132,144,14,9,MUTED,varname='pulse_rate_note')
 p.label('Input: Manual / MIDI · last held note takes priority',1084,78,176,52,10,MUTED,varname='performance_source')
 sound_undo=p.button('UNDO SOUND',24,126,114,'sound_undo')
 sound_redo=p.button('REDO',148,126,78,'sound_redo')
+auto_play=p.button('AUTO PLAY',512,126,112,'auto_play',toggle=True,on='AUTO PLAY ON')
+auto_box=next(e['box'] for e in p.boxes if e['box']['id']==auto_play)
+for field in ['patching_rect','presentation_rect']:auto_box[field][3]=24.
+auto_box['fontsize']=10
+hint(auto_play,'Automatically plays a selected factory preset, engine or oscillator type. Keys triggers one HIT after playback starts. Off affects future selections; use STOP to stop playback. Startup and workspace recovery stay stopped.')
 for item in [sound_undo,sound_redo]:
     b=next(e['box'] for e in p.boxes if e['box']['id']==item)
     b['patching_rect'][3]=24.;b['presentation_rect'][3]=24.;b['fontsize']=10
@@ -288,7 +293,7 @@ spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='sp
                bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
 status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
 p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
-p.label('v0.9.0 · 30 factory sounds · vocal controls · workspace recovery',24,880,1236,16,10,MUTED)
+p.label('v0.9.1 · 30 factory sounds · vocal controls · workspace recovery',24,880,1236,16,10,MUTED)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 
@@ -316,6 +321,7 @@ gm.meters(global_state)
 global_edits=p.obj('r #0-global-motion-edit',ins=0,varname='global_motion_edit_receive')
 send_to(global_edits,'global_edit',ctrl)
 send_to(play,'play_changed',ctrl)
+send_to(auto_play,'auto_play_changed',ctrl)
 accepted_play=p.obj('r #0-transport-output',ins=0,varname='accepted_playback')
 for key in controls:
     send_to(controls[key],'sound_edit '+key,ctrl)
@@ -681,7 +687,7 @@ p.wire(selector,scope)
 p.wire(selector,spectrum)
 
 # File dialogs and explicit initialization order.
-send_to(factory,'factory',ctrl)
+send_to(factory,'factory_select',ctrl)
 save_dialog=p.obj('savedialog',outs=2,types=['','bang'])
 load_dialog=p.obj('opendialog',outs=2,types=['','bang'])
 p.wire(save,save_dialog)

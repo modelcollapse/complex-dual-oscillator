@@ -41,6 +41,59 @@ var plaitsEffectiveH = {}, plaitsWordState = {a:0,b:0}, speechConfigured = {};
 var plaitsBankObserved = {}, speechBridgeOn = {a:false,b:false};
 var speechContextTask = null;
 var warpsBeforeFreeze = 6;
+// A selection is an explicit audition request. Startup, preset decoding,
+// recovery, scene interpolation and reflected controls never create one.
+var autoPlayReady = false, autoPlayTask = null, autoPlayHitTask = null;
+var autoPlayGeneration = 0, autoPlayPending = false, autoPlaySelections = {};
+
+function cancelAutoPlaySelection() {
+    autoPlayGeneration++;
+    cancelTask(autoPlayTask); cancelTask(autoPlayHitTask);
+    autoPlayTask = null; autoPlayHitTask = null; autoPlayPending = false;
+}
+function auto_play_changed(value) {
+    if (Number(value) <= 0) { cancelAutoPlaySelection(); transportReflect(); }
+}
+function queueAutoPlaySelection() {
+    cancelAutoPlaySelection();
+    if (!autoPlayReady || !transportAlive || uiValue('auto_play') <= 0) return;
+    var generation = autoPlayGeneration, epoch = transportEpoch, started = new Date().getTime();
+    autoPlayPending = true;
+    transportReflect();
+    function attempt() {
+        autoPlayTask = null;
+        if (!transportAlive || generation !== autoPlayGeneration || epoch !== transportEpoch || uiValue('auto_play') <= 0) return;
+        if (transitionPhase !== 'idle' || transportUpdating()) {
+            if (new Date().getTime() - started > 30000) {
+                cancelAutoPlaySelection();
+                transportReflect();
+                notify('Auto Play cancelled: the sound is still updating.'); return;
+            }
+            autoPlayTask = scheduleOnce(attempt, 25); return;
+        }
+        autoPlayPending = false;
+        transportRequest(1);
+        // Accepted playback starts DSP and ramps its output for 35ms. Trigger
+        // Keys afterwards, preserving the saved pitch, MIDI notes and HOLD.
+        if (uiValue('play') > 0 && Math.round(uiValue('mode')) === 1) {
+            var previewGeneration = autoPlayGeneration, hitEpoch = transportEpoch;
+            autoPlayHitTask = scheduleOnce(function () {
+                autoPlayHitTask = null;
+                if (transportAlive && previewGeneration === autoPlayGeneration && hitEpoch === transportEpoch &&
+                    uiValue('auto_play') > 0 && uiValue('play') > 0 && Math.round(uiValue('mode')) === 1) hit();
+            }, 100);
+        }
+    }
+    autoPlayTask = scheduleOnce(attempt, 60);
+}
+function expandedVoiceSelection(key) {
+    if (Math.round(uiValue('engine')) !== 2) return false;
+    var match = /^x_([ab])_(model|wave|ensemble_wave|pd_shape|terrain_surface)$/.exec(key);
+    if (!match) return false;
+    if (match[2] === 'model') return true;
+    var modes = {wave:0, ensemble_wave:3, pd_shape:4, terrain_surface:5};
+    return Math.round(uiValue('x_'+match[1]+'_model')) === modes[match[2]];
+}
 
 function motionMayMove(key) {
     if (uiValue('gm_bypass') !== 0) return false;
@@ -279,10 +332,10 @@ function transportReflect() {
     var playing = uiValue('play') > 0 ? 1 : 0;
     var updating = transportUpdating() ? 1 : 0;
     var canResume = transportOperation && transportOperation.resume && transportOperation.epoch === transportEpoch ? 1 : 0;
-    uiLabel('transport_status', updating ? (canResume ? 'Updating · playback resumes when ready' : 'Updating · playback stays stopped') : playing ? 'Playing' : 'Stopped');
-    uiMessage('play', 'text', [updating ? 'STOP' : 'PLAY'], false);
+    uiLabel('transport_status', autoPlayPending ? 'Auto Play · waiting for sound' : updating ? (canResume ? 'Updating · playback resumes when ready' : 'Updating · playback stays stopped') : playing ? 'Playing' : 'Stopped');
+    uiMessage('play', 'text', [updating || autoPlayPending ? 'STOP' : 'PLAY'], false);
     uiMessage('play', 'texton', ['STOP'], false);
-    uiHint('play', updating ? 'Stop cancels playback after this material update.' : playing ? 'Stop playback.' : 'Start playback.');
+    uiHint('play', autoPlayPending ? 'Stop cancels this selection audition.' : updating ? 'Stop cancels playback after this material update.' : playing ? 'Stop playback.' : 'Start playback.');
     if (typeof messnamed === 'function' && typeof jsarguments !== 'undefined') {
         messnamed(String(jsarguments[1]) + '-expanded-editor-command', 'transport_state', playing, updating, canResume);
     }
@@ -305,6 +358,7 @@ function transportOutput() {
 }
 
 function transportCancelResume() {
+    cancelAutoPlaySelection();
     auditionInvalidate('transport or sound changed', true);
     transportEpoch++;
     if (transportOperation) transportOperation.resume = false;
@@ -327,7 +381,7 @@ function transportRequest(value) {
 function play_changed(value) {
     if (transportInternal || !transportAlive) return;
     if (!isFinite(Number(value))) return;
-    if (transportUpdating()) transportRequest(0);
+    if (autoPlayPending || transportUpdating()) transportRequest(0);
     else { transportCancelResume(); transportOutput(); transportReflect(); }
 }
 
@@ -351,6 +405,7 @@ function material_begin(token, policy) {
     token = Number(token); policy = String(policy);
     if (!transportAlive || !isFinite(token) || token !== Math.floor(token) || token <= transportLastToken) return;
     transportLastToken = token;
+    cancelAutoPlaySelection();
     auditionInvalidate('materials changed', true);
     var resume = policy === 'listen' || (policy === 'keep' && uiValue('play') > 0);
     var manager=materialsManager(false);
@@ -373,6 +428,7 @@ function material_success(token) {
 
 function material_failure(token) {
     if (!transportAlive || !transportOperation || Number(token) !== transportOperation.token) return;
+    cancelAutoPlaySelection();
     transportOperation = null;
     transportWrite(0);
 }
@@ -428,17 +484,20 @@ function expanded_edit(key, value) {
     if (key.indexOf('x_') !== 0 || !own(schema, key)) return;
     try {
         var next = sanitize(key, Number(value));
+        var audition = next !== uiValue(key) && expandedVoiceSelection(key);
         if (pendingValues && (transitionPhase === 'waiting' || transitionPhase === 'materials')) {
             // Keep the original transition deadline and asset restore, but
             // merge the latest edit instead of capturing a half-applied state.
             pendingValues[key] = next;
             if (!schema[key][2]) setControl(key, next);
+            if (audition) queueAutoPlaySelection();
             return;
         }
         if (schema[key][2] && next !== uiValue(key)) {
             var state = capture(); state[key] = next;
             queueValues(state, 'Expanded oscillator updated.', null, null, soundHistoryPlanned(key));
         } else setControl(key, next);
+        if (audition) queueAutoPlaySelection();
     } catch (err) { notify('Control update failed: ' + err.message); }
 }
 
@@ -732,6 +791,13 @@ function refreshControlContext() {
 }
 
 function ui_changed(name) {
+    if (name === 'a_model' || name === 'b_model' || name === 'c_wave_a' || name === 'c_wave_b') {
+        var value = uiValue(name), previous = autoPlaySelections[name];
+        autoPlaySelections[name] = value;
+        var engine = name.indexOf('c_wave_') === 0 ? 0 : 1;
+        if (!mutating && !soundHistoryMuted && previous !== undefined && previous !== value &&
+            Math.round(uiValue('engine')) === engine) queueAutoPlaySelection();
+    }
     if (name==='a_harmonics' || name==='b_harmonics') delete plaitsEffectiveH[String(name).charAt(0)];
     refreshControlContext();
 }
@@ -849,6 +915,7 @@ function finishTransition(generation, message) {
     if (generation !== transitionGeneration) return;
     releaseTask = null;
     transitionPhase = 'idle';
+    autoPlayReady = true;
     outlet(0, 1.0);
     if (message) notify(message);
 }
@@ -905,16 +972,20 @@ function commitPending(generation) {
         cancelTask(releaseTask);
         releaseTask = scheduleOnce(function () { finishTransition(generation, message); }, 25);
     } catch (err) {
+        cancelAutoPlaySelection();
         pendingValues = null; pendingMessage = ''; pendingScenes = null; pendingMaterials = null;
         pendingSoundHistory = null;
         materialRestoreSignature = null; materialWaitStarted = 0;
         transitionPhase = 'idle';
         outlet(0, 1.0);
+        transportReflect();
         notify('Sound could not be applied: ' + err.message);
     }
 }
 
 function queueValues(values, message, scenes, materials, historyChange) {
+    cancelAutoPlaySelection();
+    transportReflect();
     auditionInvalidate('sound changed', true);
     var clean = validate(values);
     preflight();
@@ -948,7 +1019,7 @@ function factoryValues(index) {
 
 function factory(index) {
     var value = Number(index);
-    if (!isFinite(value)) return;
+    if (!isFinite(value)) return false;
     var selected = Math.max(0, Math.min(factories.length - 1, Math.floor(value)));
     transportCancelResume(); transportReflect();
     try {
@@ -956,9 +1027,15 @@ function factory(index) {
         optionalSet('factory', selected);
         var suffix = values.mode === 0 ? ' — Drone.' : values.mode === 1 ? ' — play MIDI, use HOLD, or press HIT.' : ' — Pulse mode.';
         queueValues(values, factories[selected].name + suffix);
+        return true;
     } catch (err) {
         notify('Factory sound failed: ' + err.message);
+        return false;
     }
+}
+
+function factory_select(index) {
+    if (factory(index)) queueAutoPlaySelection();
 }
 
 function updatePage(index) {
@@ -991,6 +1068,7 @@ function page(index) {
     var value = Number(index);
     if (!isFinite(value)) return;
     var selected = Math.max(0, Math.min(3, Math.round(value)));
+    var previousEngine = Math.round(uiValue('engine'));
     // Core Motion is relevant only to the coupled engine. The shared amplitude
     // controls are outside all pages, so other engines never need this view.
     if (selected === 1 && Math.round(uiValue('engine')) !== 0) return;
@@ -1002,6 +1080,7 @@ function page(index) {
     }
     updatePage(selected);
     refreshControlContext();
+    if (selected !== 1 && previousEngine !== Math.round(uiValue('engine'))) queueAutoPlaySelection();
 }
 
 function engine_changed(value) {
@@ -1061,6 +1140,8 @@ function discreteDifference(a, b) {
 function morph(value) {
     var number = Number(value);
     if (!isFinite(number)) return;
+    cancelAutoPlaySelection();
+    transportReflect();
     var amount = Math.max(0, Math.min(1, number));
     try {
         var values = interpolateScenes(amount);
@@ -1395,7 +1476,7 @@ function workspace_prepare(sessionId,replyBus,recoveryRoot) {
 function workspace_document() {
     var g=materialsManager(false);
     if(g&&g.busy)throw new Error('Wait for the material edit or recording to finish');
-    var data={format:'dual-oscillator/6',version:'0.9.0',engine_models:16,parameters:validate(capture()),
+    var data={format:'dual-oscillator/6',version:'0.9.1',engine_models:16,parameters:validate(capture()),
               scene_a:sceneA?validate(sceneA):null,scene_b:sceneB?validate(sceneB):null,
               materials:g?validateMaterials(JSON.parse(g.snapshot())):null,
               scene_materials_a:sceneMaterialsA?validateMaterials(sceneMaterialsA):null,
@@ -1455,6 +1536,8 @@ function load_from() {
 }
 
 function init(startupFactory) {
+    autoPlayReady = false;
+    autoPlaySelections = {};
     transportAlive = true;
     transportEngineReflected = null;
     transportCancelResume(); transportOperation = null;
@@ -1475,6 +1558,7 @@ function init(startupFactory) {
         control('master').message('float', -18.0);
         control('view').message('int', 0);
         optionalSet('scene_morph', 0);
+        optionalSet('auto_play', 1);
     } finally { mutating--; }
     panic();
     emitVelocity(1.0);
@@ -1487,6 +1571,7 @@ function init(startupFactory) {
 }
 
 function notifydeleted() {
+    autoPlayReady = false;
     try { var workspace=host.patcher.getnamed('workspace_recovery'); if(workspace && workspace.js) workspace.js.flush_on_close(); } catch (ignored) {}
     transportCancelResume(); transportOperation = null; transportAlive = false;
     soundHistoryCancelGesture(); pendingSoundHistory = null;

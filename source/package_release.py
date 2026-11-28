@@ -12,14 +12,10 @@ import zipfile
 from verify_all import bundle_check, source_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.9.0'
-STEM = 'Complex_Dual_Oscillator_v0_9_0'
-NATIVE_SCREENSHOTS = ['media/images/screenshots/11-coupled-voice-controls.jpg',
-                      'media/images/screenshots/12-speech-vocoder-controls.jpg',
-                      'media/images/screenshots/13-expanded-voice-controls.jpg',
-                      'media/images/screenshots/14-source-editor-context.jpg',
-                      'media/images/screenshots/15-global-motion-ranges.jpg']
-NATIVE_SCREENSHOT_MANIFEST = 'media/images/screenshots/manifest_v090.json'
+VERSION = '0.9.1'
+STEM = 'Complex_Dual_Oscillator_v0_9_1'
+NATIVE_SCREENSHOTS = ['media/images/screenshots/16-auto-play-selection.jpg']
+NATIVE_SCREENSHOT_MANIFEST = 'media/images/screenshots/manifest_v091.json'
 
 
 def digest(data):
@@ -28,11 +24,13 @@ def digest(data):
 
 def native_evidence():
     """Use only current, hash-bound native UX evidence; older reports are historical."""
-    name = 'verification_native_voices.json'
+    name = 'verification_native_autoplay.json'
     path = ROOT / name
     if not path.is_file():
         return None
     report = json.loads(path.read_text())
+    alias = ROOT / 'verification_native_ux.json'
+    assert alias.is_file() and alias.read_bytes() == path.read_bytes(), 'Current native UX alias must match the auto-play report byte for byte.'
     assert report.get('version') == VERSION, 'Native UX report belongs to an earlier instrument version.'
     assert report.get('status') == 'passed' and report.get('native'), 'Native UX report did not pass.'
     checks = report.get('checks', [])
@@ -46,7 +44,8 @@ def native_evidence():
                 'coupled_core.gendsp', 'expanded_core_v061.gendsp',
                 'save_bundle_node.js', 'save_bundle_store.cjs', 'workspace_paths.cjs',
                 'workspace_recovery.js', 'frame_audition.js', 'global_motion_indicators.js',
-                'global_motion_range.js', 'global_motion_badge.js'}
+                'global_motion_range.js', 'global_motion_badge.js',
+                'Expanded_Performance.maxpat', 'performance_ui.js'}
     assert required.issubset(hashes), 'Native UX report must bind the current modulation and thumbnail runtime files.'
     for relative, expected in hashes.items():
         source = ROOT / relative
@@ -96,8 +95,8 @@ def native_screenshot_evidence(native):
     manifest = json.loads(path.read_text())
     assert manifest.get('version') == VERSION, 'Screenshot manifest belongs to an earlier release'
     evidence = manifest.get('native_evidence', {})
-    assert evidence.get('report') == '../../../verification_native_ux.json', 'Screenshot manifest must bind the packaged native report'
-    report_path = ROOT / 'verification_native_ux.json'
+    assert evidence.get('report') == '../../../' + native['report'], 'Screenshot manifest must bind the current focused native report'
+    report_path = ROOT / native['report']
     report = json.loads(report_path.read_text())
     assert evidence.get('sha256') == native['sha256'] == digest(report_path.read_bytes()), 'Screenshot/native report binding is stale'
     assert evidence.get('automated_checks_passed') == native['checks_passed'], 'Screenshot/native automated-check count differs'
@@ -113,7 +112,7 @@ def native_screenshot_evidence(native):
         assert source.is_file() and digest(source.read_bytes()) == expected, f'Screenshot runtime evidence is stale: {relative}'
     captures = manifest.get('screenshots', [])
     required = {Path(relative).name: relative for relative in NATIVE_SCREENSHOTS}
-    assert len(captures) == len(required), 'Expected all five current native screenshots'
+    assert len(captures) == len(required), 'Expected the current selection-auto-play native screenshot'
     seen = set()
     for capture in captures:
         name = capture.get('path')
@@ -134,13 +133,13 @@ def native_screenshot_evidence(native):
 def offline_evidence(report, allow_environment_blocked, native):
     suites = report.get('suites', [])
     passed = [suite for suite in suites if suite.get('status') == 'passed' and suite.get('exit_code') == 0]
-    assert report.get('version') == VERSION and len(suites) == 37, 'Expected the complete v0.9.0 37-suite run.'
+    assert report.get('version') == VERSION and len(suites) == 38, 'Expected the complete v0.9.1 38-suite run.'
     if report.get('status') == 'passed':
         assert len(passed) == len(suites), 'A passed gate contains an incomplete suite.'
         return {'status': 'passed', 'passed': len(passed), 'total': len(suites), 'environment_blocked': []}
     assert allow_environment_blocked, 'Full gate did not pass. The explicit environment-block exception was not requested.'
     other = [suite for suite in suites if suite not in passed]
-    assert len(passed) == 36 and len(other) == 1, 'Environment exception requires exactly 36 passed suites and one blocked suite.'
+    assert len(passed) == 37 and len(other) == 1, 'Environment exception requires exactly 37 passed suites and one blocked suite.'
     blocked = other[0]
     tail = blocked.get('output_tail', '')
     assert blocked.get('name') == 'DSP stress' and blocked.get('status') in {'blocked', 'environment-blocked'}, 'Only the recognized DSP stress environment block is eligible.'
@@ -154,7 +153,7 @@ def offline_evidence(report, allow_environment_blocked, native):
     for relative, expected in hashes.items():
         source = ROOT / relative
         assert source.is_file() and digest(source.read_bytes()) == expected, f'Blocked DSP evidence is stale: {relative}'
-    return {'status': 'incomplete', 'passed': 36, 'total': 37,
+    return {'status': 'incomplete', 'passed': 37, 'total': 38,
             'environment_blocked': [{'suite': 'DSP stress', 'reason': stress['reason'], 'cases_executed': 0,
                                      'report': 'verification_stress_dsp.json'}]}
 
@@ -163,7 +162,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=ROOT / 'dist' / (STEM + '.zip'))
     parser.add_argument('--allow-environment-blocked', action='store_true',
-                        help='Allow only the disclosed macOS UBSan loader block after 36 other suites and current native UX checks pass.')
+                        help='Allow only the disclosed macOS UBSan loader block after 37 other suites and current native UX checks pass.')
     args = parser.parse_args()
     output = args.output.resolve()
     for relative in NATIVE_SCREENSHOTS:
@@ -189,7 +188,7 @@ def main():
                 'repository': 'https://github.com/modelcollapse/complex-dual-oscillator',
                 'main_patch': 'Complex_Dual_Oscillator.maxpat',
                 'status': ('Offline release verification passed; ' if offline['status'] == 'passed' else
-                           'Offline gate incomplete: 36/37 suites passed; DSP stress could not run because macOS blocked the UBSan runtime; ')+
+                           'Offline gate incomplete: 37/38 suites passed; DSP stress could not run because macOS blocked the UBSan runtime; ')+
                           ('native UX fixture checks passed within the recorded scope.' if native else 'no current native UX report supplied.'),
                 'native_max_executed': native is not None,
                 'native_ui_rendered': native['native_ui_rendered'] if native else False,
@@ -197,7 +196,9 @@ def main():
                 'offline_verification_report': 'verification_release.json',
                 'offline_verification_sha256': digest((ROOT / 'verification_release.json').read_bytes()),
                 'offline_evidence': offline,
-                'historical_evidence': ['verification_native_fix4.json', 'verification_drone_defaults.json'],
+                'historical_evidence': ['verification_native_fix4.json', 'verification_drone_defaults.json',
+                                        'verification_native_voices_v090.json'],
+                'historical_screenshot_manifests': ['media/images/screenshots/manifest_v090.json'],
                 'layout_preview': 'UX_Overview.png', 'layout_preview_version': '0.6.2',
                 'native_interface_screenshots': NATIVE_SCREENSHOTS,
                 'native_screenshot_evidence': screenshots,

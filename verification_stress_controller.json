@@ -82,11 +82,11 @@
     "This measures control-state correctness, not CPU, audible clicks or native memory use."
   ],
   "source_sha256": {
-    "oscillator_presets.js": "7423a829acebf6af0c9b00bef1f16cd37c2679d3efaf61a6dd6ae699c6298dfa",
-    "instrument_spec.json": "84ade058a6adf2f5c33672fe8560dbbe2c36d279cb681a4e1c4442cce61b9c55",
-    "Complex_Dual_Oscillator.maxpat": "130746a7d7cdfe1bc2c45fa155321a539ee374b470fa6ee0558943e47e574ed2",
-    "source/controller_body.js": "ce56562e6f6374820b8151060a1f7010aac9a7fe625c6c9238c448e5767a239e",
-    "source/validate_controller.cjs": "5d57cbdbc4897332af7ada3c3d739dd36ac0acef52a55e709935593ea6aaa7ae",
+    "oscillator_presets.js": "402990f5e4bf8545681d17b28ac0998c2427e5f1689cb475ff2ae71fb3c09e04",
+    "instrument_spec.json": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68",
+    "Complex_Dual_Oscillator.maxpat": "2fbe41ca74e50430950c43cddd1bd5b796c675309565c761562d6c1ebeaf0c0d",
+    "source/controller_body.js": "d11a57debe68f1f9d0621bdcd96379f469d60339a9cb601f0e0674363eb32248",
+    "source/validate_controller.cjs": "bd67db56dcb392dc228e264f3b933f7e9d77c5b3383593e40a81117751db0a89",
     "source/stress_controller.cjs": "b8df2cdbb4a49e771ff64ed80dd2cdeb693f0fd489b84390b8c26f419c8d01db"
   }
 }

@@ -7,9 +7,9 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 2814,
-      "connections": 3866,
-      "named_objects": 497
+      "boxes": 2816,
+      "connections": 3868,
+      "named_objects": 498
     },
     {
       "file": "complex_voice.maxpat",
@@ -49,23 +49,23 @@
   "presentation_bounds": {
     "width": 1280.0,
     "height": 900.0,
-    "objects_checked": 286
+    "objects_checked": 287
   },
   "initial_page_visibility_checked": true,
   "core_only_motion_visibility_applied_to_geometry": true,
   "interactive_controls_do_not_overlap": true,
   "interactive_control_counts_by_page": {
-    "0": 53,
-    "1": 40,
-    "2": 66,
-    "3": 27
+    "0": 54,
+    "1": 41,
+    "2": 67,
+    "3": 28
   },
   "foreground_ui_rectangles_do_not_overlap": true,
   "foreground_object_counts_by_page": {
-    "0": 89,
-    "1": 73,
-    "2": 120,
-    "3": 49
+    "0": 90,
+    "1": 74,
+    "2": 121,
+    "3": 50
   },
   "registered_page_object_counts": {
     "0": 80,

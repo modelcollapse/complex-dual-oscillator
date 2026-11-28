@@ -85,7 +85,7 @@
             650.0,
             20.0
           ],
-          "text": "Two LFOs + two envelopes \u00b7 eight independent routes \u00b7 v0.9.0",
+          "text": "Two LFOs + two envelopes \u00b7 eight independent routes \u00b7 v0.9.1",
           "presentation": 1,
           "presentation_rect": [
             24.0,

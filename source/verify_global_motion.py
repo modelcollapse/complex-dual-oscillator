@@ -306,7 +306,7 @@ def main():
     files = ['global_lfo.genexpr', 'global_lfo.gendsp', 'coupled_core.genexpr', 'expanded_core_v061.genexpr',
              'source/global_motion_spec.json', 'source/global_motion_codegen.py', 'source/build_global_lfo.py',
              'source/dsp_reference.py', 'source/verify_expanded_dsp.py', 'source/verify_global_motion.py']
-    report = {'status': 'passed', 'version': '0.9.0',
+    report = {'status': 'passed', 'version': '0.9.1',
               'scope': 'Exact delivered Gen arithmetic mechanically translated to C++; not native Max/Gen, host oversampling, Plaits/Warps or perceptual listening.',
               'checks': CHECKS, 'source_sha256': {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}}
     (ROOT/'verification_global_motion.json').write_text(json.dumps(report, indent=2)+'\n')

@@ -158,7 +158,7 @@ function editor_context(){
  var engineName=['Coupled','Plaits / Warps','Expanded'][parentEngine];
  set('editor_context','Sound engine: '+engineName+' · '+context+(parentEngine===2?'':' · Expanded edits kept offline'));
  var activate=obj('activate_expanded');if(activate)activate.hidden=parentEngine===2;
- hint('activate_expanded','Select Expanded without starting or stopping playback. Unfinished edits stay in this workspace.');
+ hint('activate_expanded','Select Expanded; the parent Auto Play setting controls automatic audition. Unfinished edits stay in this workspace.');
  set('table_heading','WAVETABLE · '+side);
  set('partial_heading','PARTIAL / VOICE BANK · '+side);
  for(var i=0;i<2;i++)set('audio_heading_'+sideKey(i),'AUDIO '+sideKey(i).toUpperCase()+(currentPage===3&&i===editorSide?' · SELECTED':''));

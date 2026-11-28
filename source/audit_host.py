@@ -214,7 +214,7 @@ def audit(root: Path) -> dict:
         assert any(direct(b['id'], sender['id']) for b in route), f'No connected host route for {p}'
     assert not hardware_params & set(named), 'Hardware target settings belong to the FLUX window'
 
-    for name in ['play', 'master', 'view', 'factory', 'status', 'gate', 'scene_morph',
+    for name in ['play', 'master', 'view', 'factory', 'auto_play', 'status', 'gate', 'scene_morph',
                  'tab_core', 'tab_motion', 'tab_plaits', 'engine', 'mode', 'note']:
         assert name in named, f'Missing controller UI target {name}'
 
@@ -324,7 +324,7 @@ def audit(root: Path) -> dict:
             assert name in named and named[name].get('presentation')
             assert named[name].get('hidden', 0) == int(page != schema.get('initial_page',0)), f'Incorrect initial page visibility: {name}'
     assert len(registered) == len(set(registered)), 'Presentation object registered on multiple pages'
-    common_names = ['play', 'master', 'view', 'factory', 'status', 'gate', 'scene_morph',
+    common_names = ['play', 'master', 'view', 'factory', 'auto_play', 'status', 'gate', 'scene_morph',
                     'tab_core', 'tab_motion', 'tab_plaits', 'tab_expanded', 'engine', 'mode', 'note',
                     'c_attack','c_decay','c_sustain','c_release','monitor_strip','global_motion_button']
     assert not set(common_names) & set(registered), 'A common control is hidden as part of a page'
