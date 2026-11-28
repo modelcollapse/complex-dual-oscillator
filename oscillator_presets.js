@@ -517,8 +517,8 @@ function refreshControlContext() {
     uiBoxActive('gate', !externalInput);
     uiBoxActive('hit_button', !externalInput);
     uiLabel('performance_source', externalInput ?
-        'Input: FLUX / ES-8 — pitch, VEL and gestures.\nNOTE, HOLD and HIT are inactive.' :
-        'Input: Manual / MIDI · last held note takes priority');
+        'Input: FLUX / ES-8\nPitch, VEL and gestures.\nNOTE / HOLD / HIT inactive.' :
+        'Input: Manual / MIDI\nLast held note takes priority');
     var engine = Math.round(uiValue('engine'));
     var mode = Math.round(uiValue('mode'));
     var coreSelected = engine === 0;

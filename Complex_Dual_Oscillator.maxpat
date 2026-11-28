@@ -423,27 +423,28 @@
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            24.0,
-            75.0,
-            260.0,
-            14.0
+            28.0,
+            76.0,
+            350.0,
+            16.0
           ],
-          "text": "FACTORY PRESET",
+          "text": "FACTORY PRESETS \u00b7 30 SOUNDS",
           "presentation": 1,
           "presentation_rect": [
-            24.0,
-            75.0,
-            260.0,
-            14.0
+            28.0,
+            76.0,
+            350.0,
+            16.0
           ],
-          "fontsize": 10,
+          "fontsize": 11,
           "fontname": "Arial",
           "textcolor": [
-            0.61,
-            0.67,
-            0.7,
+            0.73,
+            0.9,
+            0.43,
             1.0
-          ]
+          ],
+          "varname": "factory_browser_label"
         }
       },
       {
@@ -453,7 +454,7 @@
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            528.0,
+            632.0,
             75.0,
             144.0,
             14.0
@@ -461,7 +462,7 @@
           "text": "PLAY MODE",
           "presentation": 1,
           "presentation_rect": [
-            528.0,
+            632.0,
             75.0,
             144.0,
             14.0
@@ -483,7 +484,7 @@
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            688.0,
+            792.0,
             75.0,
             72.0,
             14.0
@@ -491,7 +492,7 @@
           "text": "NOTE",
           "presentation": 1,
           "presentation_rect": [
-            688.0,
+            792.0,
             75.0,
             72.0,
             14.0
@@ -513,7 +514,7 @@
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            884.0,
+            988.0,
             75.0,
             80.0,
             14.0
@@ -521,7 +522,7 @@
           "text": "PULSE HZ",
           "presentation": 1,
           "presentation_rect": [
-            884.0,
+            988.0,
             75.0,
             80.0,
             14.0
@@ -543,9 +544,9 @@
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
-            24.0,
+            28.0,
             94.0,
-            260.0,
+            352.0,
             28.0
           ],
           "outlettype": [
@@ -555,9 +556,9 @@
           ],
           "presentation": 1,
           "presentation_rect": [
-            24.0,
+            28.0,
             94.0,
-            260.0,
+            352.0,
             28.0
           ],
           "varname": "factory",
@@ -622,7 +623,7 @@
             ",",
             "30  Drone \u2014 Quiet interval ensemble"
           ],
-          "fontsize": 12,
+          "fontsize": 15,
           "textcolor": [
             0.93,
             0.95,
@@ -630,15 +631,15 @@
             1.0
           ],
           "bgcolor": [
-            0.095,
-            0.11,
             0.13,
+            0.18,
+            0.1,
             1.0
           ],
           "bgfillcolor": [
-            0.095,
-            0.11,
             0.13,
+            0.18,
+            0.1,
             1.0
           ],
           "color": [
@@ -654,7 +655,9 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hint": "Choose one of 30 factory sounds. Drone sustains; Pulse repeats automatically. Your editable waveform banks stay available.",
+          "annotation": "Choose one of 30 factory sounds. Drone sustains; Pulse repeats automatically. Your editable waveform banks stay available."
         }
       },
       {
@@ -664,7 +667,7 @@
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            296.0,
+            400.0,
             92.0,
             100.0,
             32.0
@@ -676,7 +679,7 @@
           ],
           "presentation": 1,
           "presentation_rect": [
-            296.0,
+            400.0,
             92.0,
             100.0,
             32.0
@@ -726,7 +729,7 @@
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            408.0,
+            512.0,
             92.0,
             100.0,
             32.0
@@ -738,7 +741,7 @@
           ],
           "presentation": 1,
           "presentation_rect": [
-            408.0,
+            512.0,
             92.0,
             100.0,
             32.0
@@ -810,7 +813,7 @@
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
-            528.0,
+            632.0,
             94.0,
             144.0,
             28.0
@@ -822,7 +825,7 @@
           ],
           "presentation": 1,
           "presentation_rect": [
-            528.0,
+            632.0,
             94.0,
             144.0,
             28.0
@@ -879,7 +882,7 @@
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            688.0,
+            792.0,
             94.0,
             72.0,
             28.0
@@ -890,7 +893,7 @@
           ],
           "presentation": 1,
           "presentation_rect": [
-            688.0,
+            792.0,
             94.0,
             72.0,
             28.0
@@ -921,7 +924,7 @@
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            772.0,
+            876.0,
             92.0,
             88.0,
             32.0
@@ -933,7 +936,7 @@
           ],
           "presentation": 1,
           "presentation_rect": [
-            772.0,
+            876.0,
             92.0,
             88.0,
             32.0
@@ -983,7 +986,7 @@
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            884.0,
+            988.0,
             94.0,
             80.0,
             28.0
@@ -994,7 +997,7 @@
           ],
           "presentation": 1,
           "presentation_rect": [
-            884.0,
+            988.0,
             94.0,
             80.0,
             28.0
@@ -1025,18 +1028,18 @@
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            874.0,
-            124.0,
-            100.0,
-            16.0
+            1116.0,
+            132.0,
+            144.0,
+            14.0
           ],
           "text": "Pulse mode only",
           "presentation": 1,
           "presentation_rect": [
-            874.0,
-            124.0,
-            100.0,
-            16.0
+            1116.0,
+            132.0,
+            144.0,
+            14.0
           ],
           "fontsize": 9,
           "fontname": "Arial",
@@ -1056,20 +1059,20 @@
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            982.0,
-            85.0,
-            278.0,
-            44.0
+            1084.0,
+            78.0,
+            176.0,
+            52.0
           ],
           "text": "Input: Manual / MIDI \u00b7 last held note takes priority",
           "presentation": 1,
           "presentation_rect": [
-            982.0,
-            85.0,
-            278.0,
-            44.0
+            1084.0,
+            78.0,
+            176.0,
+            52.0
           ],
-          "fontsize": 11,
+          "fontsize": 10,
           "fontname": "Arial",
           "textcolor": [
             0.61,
@@ -1242,7 +1245,7 @@
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            528.0,
+            632.0,
             128.0,
             320.0,
             18.0
@@ -1250,7 +1253,7 @@
           "text": "Stopped",
           "presentation": 1,
           "presentation_rect": [
-            528.0,
+            632.0,
             128.0,
             320.0,
             18.0
@@ -1335,25 +1338,25 @@
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            832.0,
+            430.0,
             186.0,
             164.0,
             24.0
           ],
-          "text": "CORE MOTION",
+          "text": "CORE MOTION\u2026",
           "outlettype": [
             "",
             ""
           ],
           "presentation": 1,
           "presentation_rect": [
-            832.0,
+            430.0,
             186.0,
             164.0,
             24.0
           ],
           "mode": 1,
-          "texton": "CORE MOTION",
+          "texton": "CORE MOTION\u2026",
           "rounded": 6,
           "fontsize": 12,
           "activebgcolor": [
@@ -1830,7 +1833,7 @@
           "patching_rect": [
             24.0,
             186.0,
-            800.0,
+            396.0,
             14.0
           ],
           "text": "Expanded \u00b7 editable wave, partial and audio banks",
@@ -1838,7 +1841,7 @@
           "presentation_rect": [
             24.0,
             186.0,
-            800.0,
+            396.0,
             14.0
           ],
           "fontsize": 10,
@@ -52682,6 +52685,44 @@
           "outlettype": [
             ""
           ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-2657",
+          "maxclass": "panel",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            20.0,
+            72.0,
+            368.0,
+            54.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            20.0,
+            72.0,
+            368.0,
+            54.0
+          ],
+          "bgcolor": [
+            0.13,
+            0.18,
+            0.1,
+            1.0
+          ],
+          "border": 1,
+          "bordercolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "rounded": 8,
+          "background": 1,
+          "ignoreclick": 1,
+          "varname": "factory_browser_panel"
         }
       }
     ],

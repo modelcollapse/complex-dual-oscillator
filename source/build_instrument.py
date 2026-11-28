@@ -1,4 +1,4 @@
-"""Build the v0.7.0 main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
+"""Build the main playing surface. Original host code: MIT, Bryan Abdul Collins 2026."""
 import json
 from pathlib import Path
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
@@ -70,30 +70,37 @@ hit = p.button('HIT', 934, 22, 80, 'hit_button')
 settings = p.button('AUDIO SETTINGS', 1026, 22, 132, 'audio_settings')
 panic = p.button('PANIC',1170,22,90,'panic_button')
 
-for text,x,w in [('FACTORY PRESET',24,260),('PLAY MODE',528,144),('NOTE',688,72),('PULSE HZ',884,80)]:
+# Give the sound browser its own high-contrast region and enough width for
+# every current factory name. Keep its original outlet/recall behavior.
+p.label('FACTORY PRESETS · 30 SOUNDS',28,76,350,16,11,ACCENT,varname='factory_browser_label')
+for text,x,w in [('PLAY MODE',632,144),('NOTE',792,72),('PULSE HZ',988,80)]:
     p.label(text,x,75,w,14,10,MUTED)
-factory = p.menu('factory', [f['name'] for f in SPEC['factories']],24,94,260)
-save = p.button('SAVE SOUND',296,92,100,'save_button')
-load = p.button('LOAD SOUND',408,92,100,'load_button')
+factory = p.menu('factory', [f['name'] for f in SPEC['factories']],28,94,352)
+factory_box=next(e['box'] for e in p.boxes if e['box']['id']==factory)
+factory_box.update(fontsize=15,bgcolor=[0.13,0.18,0.10,1.0],bgfillcolor=[0.13,0.18,0.10,1.0])
+factory_box['hint']='Choose one of 30 factory sounds. Drone sustains; Pulse repeats automatically. Your editable waveform banks stay available.'
+factory_box['annotation']=factory_box['hint']
+save = p.button('SAVE SOUND',400,92,100,'save_button')
+load = p.button('LOAD SOUND',512,92,100,'load_button')
 # Engine buttons are the sole visible selector; retain the numeric preset value.
 controls['engine']=p.box('number',ins=1,outs=2,types=['int','bang'],varname='engine',minimum=0,maximum=2,parameter_enable=0)
-hint(menu('mode',['Drone','Keys / MIDI','Pulse'],528,94,144),
+hint(menu('mode',['Drone','Keys / MIDI','Pulse'],632,94,144),
      'Drone sustains continuously. Pulse repeats automatically at PULSE HZ. Keys / MIDI uses MIDI notes, HOLD or HIT.')
-number('note',688,94,72)
-gate_button = p.button('HOLD',772,92,88,'gate',toggle=True,on='RELEASE')
-number('pulse_rate',884,94,80)
-p.label('Pulse mode only',874,124,100,16,9,MUTED,varname='pulse_rate_note')
-p.label('Input: Manual / MIDI · last held note takes priority',982,85,278,44,11,MUTED,varname='performance_source')
+number('note',792,94,72)
+gate_button = p.button('HOLD',876,92,88,'gate',toggle=True,on='RELEASE')
+number('pulse_rate',988,94,80)
+p.label('Pulse mode only',1116,132,144,14,9,MUTED,varname='pulse_rate_note')
+p.label('Input: Manual / MIDI · last held note takes priority',1084,78,176,52,10,MUTED,varname='performance_source')
 sound_undo=p.button('UNDO SOUND',24,126,114,'sound_undo')
 sound_redo=p.button('REDO',148,126,78,'sound_redo')
 for item in [sound_undo,sound_redo]:
     b=next(e['box'] for e in p.boxes if e['box']['id']==item)
     b['patching_rect'][3]=24.;b['presentation_rect'][3]=24.;b['fontsize']=10
 p.label('No sound changes to undo',240,128,262,18,10,MUTED,varname='sound_history_status')
-p.label('Stopped',528,128,320,18,11,ACCENT,varname='transport_status')
+p.label('Stopped',632,128,320,18,11,ACCENT,varname='transport_status')
 
 tabs = [p.button('COUPLED',20,152,130,'tab_core',toggle=True),
-        p.button('CORE MOTION',832,186,164,'tab_motion',toggle=True),
+        p.button('CORE MOTION…',430,186,164,'tab_motion',toggle=True),
         p.button('PLAITS / WARPS',162,152,148,'tab_plaits',toggle=True),
         p.button('EXPANDED',322,152,160,'tab_expanded',toggle=True)]
 next(e['box'] for e in p.boxes if e['box']['id']==tabs[1])['hidden']=1
@@ -105,7 +112,7 @@ cap_a = p.button('STORE SCENE A',700,152,144,'capture_a')
 cap_b = p.button('STORE SCENE B',856,152,144,'capture_b')
 morph = p.dial('scene_morph','Scene A → B',1012,130,0,1,0,1,88,64)
 p.label('Store two sounds.\nMorph between scenes.',1116,150,144,40,11,MUTED)
-p.label('Expanded · editable wave, partial and audio banks',24,186,800,14,10,MUTED,varname='engine_context')
+p.label('Expanded · editable wave, partial and audio banks',24,186,396,14,10,MUTED,varname='engine_context')
 
 # Page 0: oscillator cores and their relationships.
 start = len(p.boxes)
@@ -614,6 +621,12 @@ for i in range(4):
 initialize=p.msg('init '+str(SPEC['startup_factory']))
 p.wire(order,initialize)
 p.wire(initialize,ctrl)
+
+# Add the browser backdrop after existing objects so stable control IDs stay
+# unchanged. The background flag keeps it behind its label and menu.
+p.panel(20,72,368,54,varname='factory_browser_panel')
+factory_panel=p.boxes[-1]['box']
+factory_panel.update(bordercolor=ACCENT,bgcolor=[0.13,0.18,0.10,1.0])
 
 patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architecture='x64',modernui=1),
              classnamespace='box',rect=[40.,40.,1280.,900.],openinpresentation=1,
