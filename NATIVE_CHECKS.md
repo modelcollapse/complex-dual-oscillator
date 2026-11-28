@@ -1,12 +1,14 @@
 # Native Max checks — 0.8.0
 
-The current 0.8.0 native run is still in progress. Its final status, check count and delivered-runtime bindings will be recorded in [verification_native_ux.json](verification_native_ux.json) before release. An earlier passed report is retained separately as [verification_native_ux_v070.json](verification_native_ux_v070.json); it covers 0.7.0 and does not verify changed 0.8.0 files.
+Version 0.8.0 passed **99 automated native checks in Max 9.2.1 on macOS**: 89 checks in the full R3 host and ten additional Keys/HOLD-off preview checks on that same fixture. [verification_native_ux.json](verification_native_ux.json) records each check's origin, measurements, fixture transformations and matching delivered-runtime hashes. Its separate visual-check list is currently empty. The earlier [0.7.0 report](verification_native_ux_v070.json) retains its original version and evidence.
 
 ## Current verification scope
 
-The isolated Max fixture exercises native material editing, transport cancellation, large portable sound saves and fresh source decoding; factory articulation; all seven LFO waveforms and synchronized rates; simultaneous global routes in each engine; the two assignable envelopes and route/master bypass; selected-draft frame preview; and explicit stopped workspace recovery. Individual assertions and measurements, rather than a feature list, determine what the final report establishes.
+The isolated Max fixture confirmed native material editing, transport cancellation, large portable sound saves and fresh source decoding; all 30 factory modes and nonzero guarded audio; all seven LFO waveforms and synchronized rates; simultaneous global routes in each engine; two independent envelope sustain/release outputs and route/master bypass; selected-draft frame preview; and explicit stopped workspace recovery. Recovery preserved the newer workspace first, restored all 250 numeric parameters and exact saved draft keys/values, removed a current-only partial draft, and restored editor selection with playback stopped. Draft revision counters are live identities and are deliberately excluded from content equality.
 
-The fixture uses its own bus namespace, temporary workspace directory and zero-gain speaker routes. Its guarded audio captures can establish native signal flow and bounded values. They do not establish perceptual quality, every destination/model combination, sustained CPU deadlines, latency, hardware behavior or concurrent production sessions. The manual recovery fixture creates another isolated session directory and restores through the actual sound loader; a full application crash/relaunch is a separate boundary.
+Ten additional assertions confirmed selected-wave preview from both Coupled and Expanded in Keys mode, with HOLD off and no held notes. Each produced centered nonzero guarded stereo without changing base parameters, applied material or drafts. Stop defeated the delayed preview callback and subsequent captured audio was exactly silent.
+
+The fixture uses its own bus namespace, temporary workspace directory and two zero-gain speaker routes. Its eight captured DSP channels are guarded L/R, LFO1/2, their phases and Envelope1/2. Runtime references use private aliases and JS autowatch is disabled; the report binds both original source hashes and transformed private files. It does not claim byte-identical fixture files. Guarded captures establish signal flow and bounded values, not perceptual quality, every destination/model combination, sustained CPU deadlines, latency, hardware behavior or concurrent production sessions. Recovery creates another isolated session directory and restores through the actual sound loader; a full application crash/relaunch is a separate boundary.
 
 ## Interface evidence
 
@@ -22,9 +24,9 @@ Current 0.8.0 captures are planned for the Global Motion panel, wave editor with
 
 ## Offline verification
 
-The local 0.8.0 run records **34 of 35 suites passed**, with DSP stress blocked before execution by the macOS UBSan loader policy. [verification_release.json](verification_release.json) gives the actual status, commands and matching source hashes. [verification_stress_dsp.json](verification_stress_dsp.json) discloses zero instrumented cases in that blocked run. This is an incomplete offline gate, not a passed stress test.
+The final local 0.8.0 gate passed **35 of 35 suites**, including the instrumented DSP stress run. [verification_release.json](verification_release.json) records the executed commands, durations and matching source hashes; [verification_stress_dsp.json](verification_stress_dsp.json) records its 1,595 render calls and 10,277,392 samples per output channel. The final local gate used a non-hardened Python environment and took 94.457 seconds. An earlier local attempt encountered the macOS UBSan loader block; it is not the final result and no environment-block exception is needed for this package.
 
-The narrow packaging exception accepts only that exact `libclang_rt.ubsan_osx_dynamic.dylib` / `Sanitizer load violates platform policy` block, 34 passed suites, current hash-bound native evidence and matching source maps. Other failures cannot use the exception. Linked CI runs have their own platform and result. [TESTING.md](TESTING.md) lists all new suite commands and evidence boundaries.
+The guarded-preview commit also passed [GitHub Actions run 46096155912](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46096155912). CI is offline numerical/mock/graph verification, separate from native Max execution. [TESTING.md](TESTING.md) lists the suite commands and evidence boundaries.
 
 ## Check your installation
 
