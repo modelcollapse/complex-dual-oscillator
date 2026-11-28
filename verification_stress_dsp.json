@@ -1,26 +1,174 @@
 {
-  "status": "blocked",
-  "version": "0.7.0",
-  "scope": "Current Expanded DSP stress, including its shared LFO route consumers, could not begin execution. Shared LFO and routing numerical checks are recorded separately in verification_global_motion.json; native Max checks are recorded separately.",
-  "reason": "macOS refused to load libclang_rt.ubsan_osx_dynamic.dylib into Python: Sanitizer load violates platform policy.",
-  "command": [
-    "python3",
-    "source/stress_dsp.py"
+  "status": "passed",
+  "scope": "Instrumented same-source C++ numerical stress; not native Max execution.",
+  "seed": 20261127,
+  "sample_rates_hz": [
+    44100,
+    48000,
+    96000
   ],
-  "stress_cases_executed": 0,
-  "undefined_behavior_sanitizer_executed": false,
-  "source_sha256": {
-    "expanded_core_v061.genexpr": "77a7c7e494e9cc86684b5dbafb3ee52e3845e5c1f126b3c97dad675c66f64080",
-    "source/expanded_schema.json": "213d005b2fdb38e4e6143c7d218c2be816ff63795f0670208e93f9ffbb2edd51",
-    "oscillator_materials_v061.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
-    "source/verify_expanded_dsp.py": "a2f937c80a01fc3129d02e8335efab0d1d2a185864d54c9fae248a7e87f2d687",
-    "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa",
-    "source/global_motion_spec.json": "fc318cc06b277a051496f31b77fc65351a69d59aadec3e93b1fcc3432352957c",
-    "source/global_motion_codegen.py": "6422c403c9ae1df11ca5cbdd2b30bc175f1a1d5ecbabbd4eadee67418a75eaeb",
-    "source/build_global_lfo.py": "23b48e84056542474dd14cfe5fd9e8071a30db94fbeaae1a522b5fdb1a0778ce",
-    "global_lfo.genexpr": "67de86ba9aa367b803840b3f5072fe7b2d431d5dcf6479579bb67174a2d0352e",
-    "global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d"
+  "numpy_version": "2.5.3",
+  "compilation": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "flags": [
+      "-std=c++17",
+      "-O2",
+      "-shared",
+      "-fPIC",
+      "-fsanitize=undefined,float-cast-overflow",
+      "-fno-sanitize-recover=all"
+    ],
+    "histories_checked": 136,
+    "data_arrays_checked": 30
   },
-  "gate_report": "verification_release.json",
-  "native_max_executed": false
+  "checks": [
+    {
+      "name": "signed phase wrapping stays within [0,1), including negative sub-epsilon values",
+      "passed": true,
+      "inputs": [
+        -1.25,
+        -1.0,
+        -0.25,
+        -1e-20,
+        -5e-324,
+        0.0,
+        5e-324,
+        1e-20,
+        0.25,
+        1.0,
+        1.25
+      ],
+      "outputs": [
+        0.75,
+        0.0,
+        0.75,
+        0.0,
+        0.0,
+        0.0,
+        5e-324,
+        1e-20,
+        0.25,
+        0.0,
+        0.25
+      ],
+      "regression": "Before the fix, matrix 44100 Hz, Wavetable A / Additive B, upper profile, sample 2271 produced phaseB=1.0. ec_phase(-1e-20) also returned 1.0. Both now stay in [0,1)."
+    },
+    {
+      "name": "all 81 ordered source pairs with default and both boundary profiles at three rates",
+      "passed": true,
+      "cases": 729,
+      "seconds_per_case": 0.1,
+      "buffer_reads_outside_bounds": 0,
+      "buffer_writes_outside_bounds": 0
+    },
+    {
+      "name": "rapid seeded parameter/method changes, invalid audio/CV containment and clean-pitch recovery",
+      "passed": true,
+      "parameter_batches": 720,
+      "values_per_batch": 24,
+      "update_periods_ms": [
+        2,
+        5,
+        10,
+        25
+      ],
+      "seed": 20261127,
+      "recovered_carrier_hz": 440
+    },
+    {
+      "name": "short/missing samples, mismatched metadata, wavetable frame/grid endpoints and missing material",
+      "passed": true,
+      "cases": 90,
+      "short_source_lengths": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        31,
+        32,
+        33,
+        127
+      ],
+      "source_rates_hz": [
+        8000,
+        384000
+      ],
+      "wavetable_frame_counts": [
+        1,
+        2,
+        31,
+        32
+      ],
+      "guarded_outside_reads": 1853856,
+      "guarded_outside_writes": 384,
+      "note": "Out-of-range reads/writes occur only in deliberately missing buffers and use the translator's guarded fallback; native Gen buffer semantics are not executed."
+    },
+    {
+      "name": "sustained high-load source pairs with maximum interaction, repeated triggers and captures",
+      "passed": true,
+      "cases": [
+        {
+          "a": 2,
+          "b": 2,
+          "sample_rate": 96000,
+          "seconds": 10
+        },
+        {
+          "a": 6,
+          "b": 6,
+          "sample_rate": 96000,
+          "seconds": 10
+        },
+        {
+          "a": 7,
+          "b": 7,
+          "sample_rate": 96000,
+          "seconds": 10
+        },
+        {
+          "a": 8,
+          "b": 8,
+          "sample_rate": 96000,
+          "seconds": 10
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "sample_rate": 96000,
+          "seconds": 10
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "render_calls": 1595,
+    "samples_per_channel": 10277392,
+    "rendered_seconds": 137.35818594104438,
+    "peak_audio": 1.3438689189594903,
+    "peak_source": 0.999999999998821,
+    "negative_frequency_samples": 9564628,
+    "minimum_carrier_hz": -43200.0,
+    "largest_phase": 0.9999999999999999
+  },
+  "invalid_numeric_buffer_indices": 0,
+  "wall_seconds": 29.85,
+  "performance_note": "Wall time includes compilation, material generation and Python checks. It is not a Max CPU, realtime deadline, latency or audio-underrun benchmark.",
+  "native_max_executed": false,
+  "memory_scope": "UBSan and finite-index checks cover the translated reference. Outputs/traces are checked at every sample; all History/Data cells are checked after each render call. No claim about native Max/Gen memory behavior.",
+  "not_tested": [
+    "native Gen compilation",
+    "native Plaits/Warps binaries",
+    "device drivers or ES-8",
+    "native UI rendering",
+    "perceptual quality or alias rejection",
+    "real-time CPU/underruns"
+  ],
+  "source_sha256": {
+    "expanded_core_v061.genexpr": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6",
+    "source/expanded_schema.json": "360afb29af8fa9960b81129d8d932d690e08e84bf5cc667bbbff033cce9e8f63",
+    "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "source/verify_expanded_dsp.py": "70b263d6cca1acc54a62c391154b100f175df4ad3cbbeea587b9bb7a9b8d14b2",
+    "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa"
+  }
 }

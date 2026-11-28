@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "verification": "same-source C++ numerical reference; not native Max/Gen execution",
-  "genexpr_sha256": "5d9f06230e6c19d92c2b346ea1ad0f7bf12ac890ca5b60752629d36fa5947f81",
+  "genexpr_sha256": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6",
   "schema_sha256": "360afb29af8fa9960b81129d8d932d690e08e84bf5cc667bbbff033cce9e8f63",
   "materials_js_sha256": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
   "checks": [
@@ -142,7 +142,55 @@
     {
       "name": "Unprepared audition buffer produces silence",
       "passed": true
+    },
+    {
+      "name": "Inactive, missing and short audition buffers are never read; valid preview performs only bounded mip reads",
+      "passed": true,
+      "cases": [
+        {
+          "enabled": 0,
+          "buffer_frames": 0,
+          "actual_peek_calls": 0,
+          "invalid_peek_calls": 0
+        },
+        {
+          "enabled": 0,
+          "buffer_frames": 22528,
+          "actual_peek_calls": 0,
+          "invalid_peek_calls": 0
+        },
+        {
+          "enabled": 1,
+          "buffer_frames": 0,
+          "actual_peek_calls": 0,
+          "invalid_peek_calls": 0
+        },
+        {
+          "enabled": 1,
+          "buffer_frames": 1,
+          "actual_peek_calls": 0,
+          "invalid_peek_calls": 0
+        },
+        {
+          "enabled": 1,
+          "buffer_frames": 2048,
+          "actual_peek_calls": 0,
+          "invalid_peek_calls": 0
+        },
+        {
+          "enabled": 1,
+          "buffer_frames": 22527,
+          "actual_peek_calls": 0,
+          "invalid_peek_calls": 0
+        },
+        {
+          "enabled": 1,
+          "buffer_frames": 22528,
+          "actual_peek_calls": 960,
+          "invalid_peek_calls": 0
+        }
+      ]
     }
   ],
-  "check_count": 18
+  "check_count": 19
 }

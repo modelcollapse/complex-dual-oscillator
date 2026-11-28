@@ -472,6 +472,8 @@ if (auditionB) {
 auditionHz=clamp(auditionHz,.001,samplerate*.45);
 auditionPhase=auditionActive ? ec_phase(h_auditionPhase+auditionHz/samplerate) : 0;
 if (auditionActive && !h_auditionOn) { auditionPhase=0; }
+auditionSample=0;
+if (auditionActive && dim(auditionWT)>=22528) {
 auditionMip=clamp(log2(max(1,2048*auditionHz/(samplerate*.45))),0,10);
 auditionLo=floor(auditionMip);auditionHi=min(10,auditionLo+1);auditionMF=auditionMip-auditionLo;
 auditionIndex=auditionPhase*2048;auditionI=floor(auditionIndex);auditionJ=auditionI+1;
@@ -481,7 +483,8 @@ auditionLow=peek(auditionWT,auditionLo*2048+auditionI,0);
 auditionLow=auditionLow+(peek(auditionWT,auditionLo*2048+auditionJ,0)-auditionLow)*auditionSF;
 auditionHigh=peek(auditionWT,auditionHi*2048+auditionI,0);
 auditionHigh=auditionHigh+(peek(auditionWT,auditionHi*2048+auditionJ,0)-auditionHigh)*auditionSF;
-auditionSample=dim(auditionWT)>=22528 ? clamp(ec_safe(auditionLow+(auditionHigh-auditionLow)*auditionMF,1000),-1,1) : 0;
+auditionSample=clamp(ec_safe(auditionLow+(auditionHigh-auditionLow)*auditionMF,1000),-1,1);
+}
 if (auditionActive) {
     out1=.35*auditionSample;out2=out1;
     out3=auditionB ? 0 : auditionSample;out4=auditionB ? auditionSample : 0;

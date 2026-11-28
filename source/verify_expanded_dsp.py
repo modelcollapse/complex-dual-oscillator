@@ -24,7 +24,7 @@ def rewrite(text):
         text=re.sub(r'\b'+a+r'\s*\(',b+'(',text)
     return text
 
-def cpp(source):
+def cpp(source, instrument_preview=False):
     clean=re.sub(r'/\*.*?\*/','',source,flags=re.S)
     clean=re.sub(r'//[^\n]*','',clean)
     funcs=[]; pos=0
@@ -58,7 +58,7 @@ def cpp(source):
     trace='\n'.join(f't[{i}]={k};' for i,k in enumerate(TRACE_NAMES))
     out='\n'.join(f'o[{i}]=out{i+1};' for i in range(6))
     digest=hashlib.sha256(source.encode()).hexdigest()
-    return f'''#include <cmath>
+    translated=f'''#include <cmath>
 #include <cstring>
 #include <vector>
 #include <algorithm>
@@ -102,12 +102,23 @@ for(int i=0;i<n;++i)e->step(x[10*i],x[10*i+1],x[10*i+2],x[10*i+3],x[10*i+4],x[10
 }}
 }}
 '''
+    if instrument_preview:
+        # Instrument actual Buffer boundary calls without changing the source
+        # branch logic. Keep the default translation stable for stress_dsp's
+        # broader index/UBSan instrumentation.
+        translated=translated.replace('int n,c;std::vector<double> a;',
+            'int n,c;std::vector<double> a;long long peek_calls=0,invalid_peek_calls=0;')
+        old='double peek(Buf&b,double i,double c){int ii=(int)i,cc=(int)c;return ii>=0&&ii<b.n&&cc>=0&&cc<b.c?b.a[ii*b.c+cc]:0;}'
+        assert old in translated
+        translated=translated.replace(old,'double peek(Buf&b,double i,double c){++b.peek_calls;int ii=(int)i,cc=(int)c;if(ii>=0&&ii<b.n&&cc>=0&&cc<b.c)return b.a[ii*b.c+cc];++b.invalid_peek_calls;return 0;}')
+        translated+='\nextern "C" long long ex_audition_reads(void*p,int invalid){auto&e=static_cast<Engine*>(p)->auditionWT;return invalid?e.invalid_peek_calls:e.peek_calls;}\n'
+    return translated
 
 def library():
     global _LIB
     if _LIB is not None:return _LIB
     source=PATH.read_text();directory=Path(tempfile.mkdtemp(prefix='expanded_ref_'))
-    src=directory/'expanded.cpp';so=directory/'expanded.so';src.write_text(cpp(source))
+    src=directory/'expanded.cpp';so=directory/'expanded.so';src.write_text(cpp(source,instrument_preview=True))
     run=subprocess.run([os.environ.get('CXX','c++'),'-std=c++17','-O2','-shared','-fPIC',str(src),'-o',str(so)],capture_output=True,text=True)
     if run.returncode:raise RuntimeError(run.stderr[:15000])
     lib=ctypes.CDLL(str(so));P=ctypes.POINTER(ctypes.c_double)
@@ -117,6 +128,7 @@ def library():
     lib.ex_buffer.argtypes=[ctypes.c_void_p,ctypes.c_char_p,P,ctypes.c_int,ctypes.c_int];lib.ex_buffer.restype=ctypes.c_int
     lib.ex_render.argtypes=[ctypes.c_void_p,P,P,P,ctypes.c_int]
     lib.ex_hash.restype=ctypes.c_char_p
+    lib.ex_audition_reads.argtypes=[ctypes.c_void_p,ctypes.c_int];lib.ex_audition_reads.restype=ctypes.c_longlong
     assert lib.ex_hash().decode()==hashlib.sha256(source.encode()).hexdigest()
     _LIB=lib;return lib
 
@@ -138,6 +150,8 @@ class Expanded:
         P=ctypes.POINTER(ctypes.c_double)
         self.lib.ex_render(self.ptr,x.ctypes.data_as(P),y.ctypes.data_as(P),t.ctypes.data_as(P) if traces else None,len(x))
         return (y,{k:t[:,i] for i,k in enumerate(TRACE_NAMES)}) if traces else y
+    def audition_reads(self,invalid=False):
+        return self.lib.ex_audition_reads(self.ptr,int(invalid))
     def close(self):
         if self.ptr:self.lib.ex_free(self.ptr);self.ptr=None
     def __del__(self):self.close()
@@ -287,6 +301,19 @@ def main():
     y=e.render(inputs(seconds=.02,hz=5000));expected=.35*min(10,max(0,np.log2(2048*5000/(48000*.45))))/10
     check('Audition uses single-frame mip stride and crossfades the restricted mip at high pitches',np.max(abs(y[:,0]-expected))<1e-12,expected_sample=float(expected));e.close()
     e=engine(1);e.set_params({'audition_on':1});y=e.render(inputs(seconds=.02));check('Unprepared audition buffer produces silence',np.max(abs(y[:,:4]))==0);e.close()
+    bounds=[]
+    for enabled,length in [(0,0),(0,22528),(1,0),(1,1),(1,2048),(1,22527),(1,22528)]:
+        e=engine(0);e.set_params({'audition_on':enabled})
+        if length:e.set_buffer('auditionWT',np.ones(length)*.2)
+        x=inputs(seconds=.005);y=e.render(x)
+        reads=e.audition_reads();invalid=e.audition_reads(invalid=True)
+        expected_reads=4*len(x) if enabled and length>=22528 else 0
+        assert reads==expected_reads and invalid==0,(enabled,length,reads,invalid)
+        if enabled and length<22528:assert np.max(abs(y[:,:4]))==0
+        assert np.isfinite(y).all()
+        bounds.append({'enabled':enabled,'buffer_frames':length,'actual_peek_calls':reads,'invalid_peek_calls':invalid})
+        e.close()
+    check('Inactive, missing and short audition buffers are never read; valid preview performs only bounded mip reads',True,cases=bounds)
     report={'status':'passed','verification':'same-source C++ numerical reference; not native Max/Gen execution',
             'genexpr_sha256':hashlib.sha256(PATH.read_bytes()).hexdigest(),
             'schema_sha256':hashlib.sha256(SPEC_PATH.read_bytes()).hexdigest(),
