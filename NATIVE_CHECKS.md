@@ -12,7 +12,19 @@ Radial ripples at X=Y=0,Y/X=1 traces a fixed radius and can produce only DC/sile
 
 A finite, nonzero capture proves signal flow for that case. It does not prove perceptual quality, speech intelligibility, every control’s full range, every pair of methods, real-time CPU deadlines, latency, external hardware behavior or concurrent production sessions. Read the report’s case list and failures; an enumerated model is not evidence that all of its internal families or routing choices were exercised.
 
-Current screenshots must have their own versioned manifest and playback-state/source bindings. Historical 0.8.0 and earlier screenshots below retain their original labels. Screenshots locate controls; they do not establish compilation or audio behavior.
+## Current screenshot evidence — 0.9.0
+
+Five original native JPEGs were visually reviewed separately from the 847 automated native assertions. All five show stopped transport. The [screenshot manifest](media/images/screenshots/manifest_v090.json) binds their image bytes, runtime sources and visible states.
+
+| Capture | Observed state |
+|---|---|
+| [11 Coupled](media/images/screenshots/11-coupled-voice-controls.jpg) | Both Sine; A/B Pulse Width and Drone amplitude Release dimmed; prominent factory browser and shared controls visible. |
+| [12 Speech / Warps](media/images/screenshots/12-speech-vocoder-controls.jpg) | Keys; Speech A in vowel/phoneme family with Word controls and inactive Speed/Prosody; Virtual analog B vocal controls inactive; Analog ring with Carrier A/Modulator B; internal Hz/pre-gain inactive. |
+| [13 Expanded](media/images/screenshots/13-expanded-voice-controls.jpg) | A Linear Wavetable with 8 frames, inactive Row/Column and EDIT WAVES; B Classic Sine with inactive PW and unused local-LFO amount; Pair/B tuning scope visible. |
+| [14 Source Editor](media/images/screenshots/14-source-editor-context.jpg) | A, Expanded engine, Tables/Banks; Starter bank with 8 thumbnails, selected Applied frame 0 and Applied partial row 0. Local Apply/Apply & Listen/Play/Undo controls and Save/Recover Workspace are visible; footer says “Workspace saved.” |
+| [15 Global Motion](media/images/screenshots/15-global-motion-ranges.jpg) | Two sine Free-Hz LFOs at 0.11/0.07, inactive tempo/divisions, both ADSR cards, Coupled filter with 30 matches, eight Off destinations/zero amounts, search and bypass controls. |
+
+The Source Editor image shows applied starter material and a saved-status footer; it does not demonstrate draft retention or workspace recovery. The Global Motion image shows available routing controls with no active destinations; it does not demonstrate assigned knob ranges. Scope/spectrum traces or LFO bars in stopped captures are not evidence of sounding output. Historical 0.8.0 and earlier images below retain their original labels. Screenshots do not establish compilation, audio quality or physical-input behavior.
 
 ## Voice-specific acceptance points
 

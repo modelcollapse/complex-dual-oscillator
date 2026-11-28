@@ -101,3 +101,5 @@ Choose Carrier A or internal **Sine/Saw**, **Triangle/Pulse**, **Saw/Noise**. Fi
 Modulator choices are B, Audio source A/B, or Live input 1/2. **LOAD AUDIO** opens the matching source workspace while Plaits remains selected. Drive A/B span **0–1**: A scales the external carrier, including its modulation of an internal oscillator; B drives the modulator. Processed **0–1** blends wet; Dry A/B and Dry width **0–1** affect only dry audio. At fully wet they are retained but inaudible unless modulation restores dry signal. Warps processing is mono before the common output stage.
 
 For editing, routing and portable-saving details, see [README](README.md). This guide describes controls; executed verification is documented separately in [NATIVE_CHECKS](NATIVE_CHECKS.md).
+
+Exact numeric bounds, enum values and all 564 serialized-control checks are listed in [VOICE_CONTROL_RANGES.csv](VOICE_CONTROL_RANGES.csv).

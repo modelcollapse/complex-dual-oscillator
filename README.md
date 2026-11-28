@@ -18,15 +18,31 @@ The release gate requires **37 offline suites**. Native result: **847 automated 
 - Added an engine banner on every Source Editor page and an explicit **ACTIVATE EXPANDED** action. Offline edits and unfinished drafts remain available when another engine is selected.
 - Added sound format **`dual-oscillator/6` with 260 parameters**. Formats 1–5 import with legacy Speech routing and defaults for the new fields; applied material and workspace drafts remain compatible.
 
-## Current native engine views — 0.9.0
+## Native interface — 0.9.0
 
-![Coupled controls with waveform and Drone dependencies](media/images/screenshots/11-coupled-voice-controls.jpg)
+Five unmodified native captures show the three engine views, Source Editor and Global Motion with **transport stopped**. Their [manifest](media/images/screenshots/manifest_v090.json) records image hashes, runtime bindings and visible states. These five visual observations are separate from the 847 automated native checks.
 
-![Speech and Warps controls in Keys mode](media/images/screenshots/12-speech-vocoder-controls.jpg)
+![Coupled waveform controls and inactive Drone Release](media/images/screenshots/11-coupled-voice-controls.jpg)
 
-![Expanded Wavetable and Classic controls](media/images/screenshots/13-expanded-voice-controls.jpg)
+*Coupled with Sine selected on both sources. A/B Pulse Width and amplitude Release are dimmed in this Drone state. The prominent factory browser and shared controls remain visible.*
 
-These unmodified native captures show stopped playback in the delivered 0.9.0 runtime. Speech is in the vowel/phoneme family, so Speed/Prosody remain inactive; move Voice into an LPC word bank to use them. The execution report separates 847 automated checks from the observed visual checks. Additional Source Editor and Global Motion captures are being collected before the release ZIP is packaged.
+![Speech and Warps context in Keys mode](media/images/screenshots/12-speech-vocoder-controls.jpg)
+
+*Speech A has Word controls selected but is in the vowel/phoneme family, so Speed/Prosody are inactive. B is Virtual analog with its Speech controls dimmed. Warps is Analog ring with Carrier A/Modulator B; internal Hz and vocoder pre-gain are inactive. This is a contextual-control view, not an active vocoder or word utterance.*
+
+![Expanded Linear Wavetable A and Classic Sine B](media/images/screenshots/13-expanded-voice-controls.jpg)
+
+*A’s eight-frame Linear Wavetable has Row/Column inactive and EDIT WAVES nearby. B uses Classic Sine, with Pulse Width and its unused local-LFO amount dimmed. Pair/B tuning scope is visible.*
+
+![Source Editor A with starter waves and nearby editing controls](media/images/screenshots/14-source-editor-context.jpg)
+
+*Source Editor A names Expanded as the sound engine and shows Applied frame 0 in an eight-frame Starter bank. Apply, Apply & Listen, Play and Undo/Redo sit beside the wave and partial editors. Save/Recover Workspace and the “Workspace saved” footer are visible; this capture does not demonstrate recovery or an unfinished draft.*
+
+![Global Motion sources, envelopes and route controls](media/images/screenshots/15-global-motion-ranges.jpg)
+
+*Two sine LFOs use Free Hz at 0.11/0.07 Hz, with tempo/divisions inactive. Both ADSR cards and eight independent route rows are visible. The Coupled filter reports 30 matching destinations; every route is Off with zero amount. This shows routing controls, not assigned knob ranges.*
+
+Scope/spectrum traces and LFO bars can remain visible while output playback is stopped. Screenshots locate controls; audio results, perceptual quality and physical-input behavior require their own evidence. Earlier captures below retain their historical versions/manifests.
 
 ## Historical interface captures
 

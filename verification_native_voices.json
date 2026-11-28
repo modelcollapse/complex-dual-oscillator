@@ -14118,9 +14118,21 @@
       "passed": true,
       "evidence": "media/images/screenshots/13-expanded-voice-controls.jpg",
       "details": "A Linear Wavetable retains inactive Row/Column and exposes EDIT WAVES. B Classic Sine retains inactive Pulse Width and local LFO amount. Only selected method controls are visible; transport stopped."
+    },
+    {
+      "name": "Global Motion source and route controls",
+      "passed": true,
+      "evidence": "media/images/screenshots/15-global-motion-ranges.jpg",
+      "details": "Version0.9.0 stopped; Coupled destination filter shows30matchingdestinations. Both Sine LFOs use FreeHz with divisions inactive; tempo inactive. Two envelopes show all ADSR fields. Eight independent rows retain Off destinations and zero amounts. Capture shows routing controls, not assigned knob ranges."
+    },
+    {
+      "name": "Source Editor waveform context and adjacent audition actions",
+      "passed": true,
+      "evidence": "media/images/screenshots/14-source-editor-context.jpg",
+      "details": "Expanded engine banner; oscillatorA, frame0Applied, stock eight-frame starterbank thumbnails. Apply, Apply&Listen, Play, Undo, Redo and Revert are adjacent to editors. Playback stopped; workspace save/recover buttons and saved feedback visible. Public capture precedes personal workspace restoration."
     }
   ],
-  "visual_checks_passed": 3,
+  "visual_checks_passed": 5,
   "notes": [
     "Automated checks and observed visual checks are separate counts.",
     "Finite nonzero captures establish signal flow in the recorded cases, not perceptual quality or hardware-input behavior.",
