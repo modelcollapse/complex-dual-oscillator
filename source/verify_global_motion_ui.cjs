@@ -132,6 +132,14 @@ check('Local transport uses parent requests and accurately reflects update cance
  c.transport_state(0,1,0);assert(h.named.motion_transport_status.value.includes('stays stopped'));
  c.transport_state(0,0,0);assert.equal(h.named.motion_play.text,'PLAY');assert.equal(h.named.motion_transport_status.value,'Stopped');assert.equal(h.calls.length,n);
 });
+check('Shared waveform-editor navigation is accepted without editing sound, routing, transport or view state',()=>{
+ const h=harness(),c=h.c;c.reflect('gm_route1_target',idFor('x_a_position'));c.reflect('gm_route1_amount',.37);c.search('position');c.meter(3,.42,.42);
+ const before=JSON.stringify({state:c.state,contexts:c.contexts,meters:c.meters,targets:c.visibleTargets,query:c.searchQuery,filter:c.filterMode,focus:c.focusedTarget});
+ const sends=h.calls.length,messages=h.boxes.reduce((n,b)=>n+b.messages.length,0);
+ for(const [kind,side] of [['waves','a'],['partials','b'],['audio',1]])c.open_editor(kind,side);
+ assert.equal(JSON.stringify({state:c.state,contexts:c.contexts,meters:c.meters,targets:c.visibleTargets,query:c.searchQuery,filter:c.filterMode,focus:c.focusedTarget}),before);
+ assert.equal(h.calls.length,sends);assert.equal(h.boxes.reduce((n,b)=>n+b.messages.length,0),messages);
+});
 check('The complete workspace has no foreground overlaps and stays within its window',()=>{
  const h=harness(),shown=h.boxes.filter(b=>b.presentation&&!b.hidden&&b.maxclass!=='panel');
  assert.deepEqual(patch.rect,[0,0,1120,900]);assert.equal(patch.enablehscroll,0);assert.equal(patch.enablevscroll,0);

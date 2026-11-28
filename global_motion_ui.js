@@ -169,6 +169,9 @@ function command(action){
  if(action==='toggle_play'||action==='play'||action==='stop'||action==='hit'||action==='panic'||action==='transport_query')
   messnamed(parentId+'-expanded-host-command',action);
 }
+// The shared editor-command bus also carries companion navigation. This panel
+// has no waveform editor; accept that notification without changing motion.
+function open_editor(){}
 function transport_state(playing,updating,canResume){
  playing=Number(playing)>0;updating=Number(updating)>0;canResume=Number(canResume)>0;
  var play=obj('motion_play');

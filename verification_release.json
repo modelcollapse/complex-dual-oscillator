@@ -34,7 +34,7 @@
     "global_motion_indicators.js": "8ccc204a01a36fcdf1cab9414d31852b4d2fbc8910d836c690c029e0243a2965",
     "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
     "global_motion_range.js": "803c38ffbac514a3114d8c93608dd20c16ce596babbec09900d5bc2605184733",
-    "global_motion_ui.js": "4eac44406a899de2892aafe83008d961304308d360bcaab329532bdfce3e5d83",
+    "global_motion_ui.js": "fcfc000ed5f7058c9c64636c8bd6e06c9a09338d833805fa13f2f8865074418f",
     "instrument_spec.json": "81d400c863c6fe9af55c7802a1037e9b7077756b4551e41ab742a735d899703f",
     "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
     "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
@@ -83,7 +83,7 @@
     "source/global_motion_indicators.py": "df82bcde6357796fa6110dce06a11e36f601542f1fba926a5caaa91cc4fc18da",
     "source/global_motion_indicators_body.js": "6b4277a62fe8edf06d5272f45a75e2ec39ba838f004852eb6eb9f77290e4d259",
     "source/global_motion_spec.json": "ebda379e8a6a337e40a79d14f107bfdad9548887a0fcffd826cd0110820a8f22",
-    "source/global_motion_ui_body.js": "550d10d156e6a9e935b6aa188a685da48f024ba32f7b4485ca3422f9b031ac4c",
+    "source/global_motion_ui_body.js": "a598886f39d721b7d4f737f23e342ab35ec40c3a3f27b8992fd80970109042cb",
     "source/legacy_spec.json": "7666a8c3f0e1ce0084fcde75b25589b7fb1070720f6b3def9f296d7b2286bcaf",
     "source/material_bundle_fixture.cjs": "4c667db2c75f46dca6976d1705a20f4ef1e461591280188fbe0c4250415ddd5e",
     "source/materials_body.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
@@ -111,7 +111,7 @@
     "source/verify_global_motion_controller.cjs": "63b86afe3fdb0b6f5118a152c35145c2872dab7b68681b081eb92447bbc40af6",
     "source/verify_global_motion_host.py": "08ffb437b78bbe93e138d48637f3263d8453f6136e677735c50f4dbf6b41eb4c",
     "source/verify_global_motion_indicators.cjs": "7bd55a586648c49b61f9165e890acd7f8d9b48012c6226771b06b35a895885a0",
-    "source/verify_global_motion_ui.cjs": "afcc0f43fdded19d6fab5b253ddf67da8288f840bb845b187865e06e72d4e07d",
+    "source/verify_global_motion_ui.cjs": "f53f2636482cbbb05505dc313f774255677b7589523567f9fc2d7c718d4bfef8",
     "source/verify_material_ux.cjs": "565e84025a76a7ef8399d91dfbe3615cddf3244b983ee2668fa6310bef8741bf",
     "source/verify_materials.cjs": "493da05dde62c0d191598fce32ab009d5be51358500499c33830a2d45752ac3d",
     "source/verify_materials_messages.cjs": "8e8dad86dd88a7aee8492d5b92a21fba01a86511b071390d74661f0441a0148d",
@@ -138,7 +138,7 @@
         "source/verify_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 1.46,
+      "seconds": 1.379,
       "status": "passed"
     },
     {
@@ -150,7 +150,7 @@
         "verification_core_cv.json"
       ],
       "exit_code": 0,
-      "seconds": 0.965,
+      "seconds": 0.9,
       "status": "passed"
     },
     {
@@ -160,7 +160,7 @@
         "source/verify_flux_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 0.21,
+      "seconds": 0.159,
       "status": "passed"
     },
     {
@@ -170,7 +170,7 @@
         "source/verify_trigger.py"
       ],
       "exit_code": 0,
-      "seconds": 0.137,
+      "seconds": 0.115,
       "status": "passed"
     },
     {
@@ -180,7 +180,7 @@
         "source/verify_gen_lexing.py"
       ],
       "exit_code": 0,
-      "seconds": 0.045,
+      "seconds": 0.04,
       "status": "passed"
     },
     {
@@ -190,7 +190,7 @@
         "source/verify_expanded_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 2.386,
+      "seconds": 2.967,
       "status": "passed"
     },
     {
@@ -200,7 +200,7 @@
         "source/verify_global_motion.py"
       ],
       "exit_code": 0,
-      "seconds": 2.569,
+      "seconds": 2.441,
       "status": "passed"
     },
     {
@@ -210,7 +210,7 @@
         "source/verify_sample_spectral.py"
       ],
       "exit_code": 0,
-      "seconds": 0.336,
+      "seconds": 0.285,
       "status": "passed"
     },
     {
@@ -220,7 +220,7 @@
         "source/verify_recording_counter.py"
       ],
       "exit_code": 0,
-      "seconds": 0.115,
+      "seconds": 0.102,
       "status": "passed"
     },
     {
@@ -230,7 +230,7 @@
         "source/verify_save_safety.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.252,
+      "seconds": 0.237,
       "status": "passed"
     },
     {
@@ -240,7 +240,7 @@
         "source/verify_workspace_paths.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.116,
+      "seconds": 0.095,
       "status": "passed"
     },
     {
@@ -250,7 +250,7 @@
         "source/verify_workspace_recovery.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.111,
+      "seconds": 0.095,
       "status": "passed"
     },
     {
@@ -260,7 +260,7 @@
         "source/verify_frame_audition.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.115,
+      "seconds": 0.097,
       "status": "passed"
     },
     {
@@ -270,7 +270,7 @@
         "source/verify_global_motion_indicators.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.097,
+      "seconds": 0.092,
       "status": "passed"
     },
     {
@@ -280,7 +280,7 @@
         "source/validate_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 3.594,
+      "seconds": 3.374,
       "status": "passed"
     },
     {
@@ -290,7 +290,7 @@
         "source/verify_global_motion_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.726,
+      "seconds": 0.641,
       "status": "passed"
     },
     {
@@ -300,7 +300,7 @@
         "source/verify_global_motion_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.985,
+      "seconds": 0.972,
       "status": "passed"
     },
     {
@@ -310,7 +310,7 @@
         "source/validate_flux_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.117,
+      "seconds": 0.114,
       "status": "passed"
     },
     {
@@ -320,7 +320,7 @@
         "source/verify_materials.cjs"
       ],
       "exit_code": 0,
-      "seconds": 1.65,
+      "seconds": 1.565,
       "status": "passed"
     },
     {
@@ -330,7 +330,7 @@
         "source/verify_materials_messages.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.098,
+      "seconds": 0.091,
       "status": "passed"
     },
     {
@@ -340,7 +340,7 @@
         "source/verify_material_ux.cjs"
       ],
       "exit_code": 0,
-      "seconds": 10.735,
+      "seconds": 10.391,
       "status": "passed"
     },
     {
@@ -350,7 +350,7 @@
         "source/verify_transport_ux.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.964,
+      "seconds": 0.923,
       "status": "passed"
     },
     {
@@ -360,7 +360,7 @@
         "source/verify_sound_history.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.222,
+      "seconds": 0.207,
       "status": "passed"
     },
     {
@@ -370,7 +370,7 @@
         "source/verify_expanded_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.181,
+      "seconds": 0.155,
       "status": "passed"
     },
     {
@@ -380,7 +380,7 @@
         "source/verify_performance_ui.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.178,
+      "seconds": 0.168,
       "status": "passed"
     },
     {
@@ -390,7 +390,7 @@
         "source/verify_monitor.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.106,
+      "seconds": 0.085,
       "status": "passed"
     },
     {
@@ -400,7 +400,7 @@
         "source/verify_monitor_strip.cjs"
       ],
       "exit_code": 0,
-      "seconds": 0.11,
+      "seconds": 0.087,
       "status": "passed"
     },
     {
@@ -412,7 +412,7 @@
         "verification_host.json"
       ],
       "exit_code": 0,
-      "seconds": 0.309,
+      "seconds": 0.286,
       "status": "passed"
     },
     {
@@ -424,7 +424,7 @@
         "verification_flux_host.json"
       ],
       "exit_code": 0,
-      "seconds": 0.858,
+      "seconds": 0.802,
       "status": "passed"
     },
     {
@@ -436,7 +436,7 @@
         "verification_control_ui.json"
       ],
       "exit_code": 0,
-      "seconds": 0.081,
+      "seconds": 0.073,
       "status": "passed"
     },
     {
@@ -446,7 +446,7 @@
         "source/verify_global_motion_host.py"
       ],
       "exit_code": 0,
-      "seconds": 11.245,
+      "seconds": 10.992,
       "status": "passed"
     },
     {
@@ -456,7 +456,7 @@
         "source/audit_expanded_host.py"
       ],
       "exit_code": 0,
-      "seconds": 0.466,
+      "seconds": 0.442,
       "status": "passed"
     },
     {
@@ -466,7 +466,7 @@
         "source/stress_dsp.py"
       ],
       "exit_code": 0,
-      "seconds": 29.965,
+      "seconds": 29.312,
       "status": "passed"
     },
     {
@@ -476,7 +476,7 @@
         "source/stress_controller.cjs"
       ],
       "exit_code": 0,
-      "seconds": 10.766,
+      "seconds": 10.452,
       "status": "passed"
     },
     {
@@ -486,7 +486,7 @@
         "source/stress_materials.cjs"
       ],
       "exit_code": 0,
-      "seconds": 12.031,
+      "seconds": 11.768,
       "status": "passed"
     }
   ],
@@ -494,7 +494,7 @@
     "third_party_files": 15,
     "patch_json_files": 17
   },
-  "elapsed_seconds": 94.457,
+  "elapsed_seconds": 92.055,
   "suites_passed": 35,
   "suites_blocked": 0
 }
