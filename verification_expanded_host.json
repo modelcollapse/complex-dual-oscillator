@@ -4,20 +4,20 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 2271,
-      "connections": 3189,
-      "named_objects": 347
+      "boxes": 2656,
+      "connections": 3608,
+      "named_objects": 457
     },
     {
       "file": "Expanded_Oscillators_v061.maxpat",
-      "boxes": 563,
-      "connections": 463,
-      "named_objects": 325
+      "boxes": 840,
+      "connections": 563,
+      "named_objects": 508
     },
     {
       "file": "expanded_core_v061.gendsp",
-      "boxes": 15,
-      "connections": 14,
+      "boxes": 17,
+      "connections": 16,
       "named_objects": 0
     },
     {
@@ -40,9 +40,9 @@
     },
     {
       "file": "Expanded_Performance.maxpat",
-      "boxes": 301,
-      "connections": 257,
-      "named_objects": 167
+      "boxes": 565,
+      "connections": 346,
+      "named_objects": 343
     },
     {
       "file": "Monitor_Strip.maxpat",
@@ -52,7 +52,7 @@
     }
   ],
   "expanded_sound_parameters": 125,
-  "runtime_parameters": 33,
+  "runtime_parameters": 44,
   "source_modes": [
     "Classic",
     "Wavetable",
@@ -74,22 +74,23 @@
   "main_monitor_passive": true,
   "editor_side_selected_before_open": true,
   "shared_lfo_inputs_checked": 2,
-  "saved_global_route_parameters": 24,
-  "material_runtime_values_excluded_from_presets": 9,
+  "shared_envelope_inputs_checked": 2,
+  "saved_global_route_parameters": 33,
+  "material_runtime_values_excluded_from_presets": 11,
   "thumbnail_dependency_and_navigation_checked": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "8d4f38d26bf5126fcb1c37e03e94721c1acc5d2e4bbc6c871dfee48125cff5ec",
-    "Expanded_Oscillators_v061.maxpat": "680fca33b758dffdca6dd0e0cc43a428fc3a3796e99534877283e4122ce5159f",
-    "expanded_core_v061.gendsp": "e35b502f26b55cdd7811ae49d594e3efb056ab1599adf9057771d52e1fe12d90",
+    "Complex_Dual_Oscillator.maxpat": "a155ec2397fe6d5f356b2f480548bf6cecd77625955175d1c67456e58187c9fb",
+    "Expanded_Oscillators_v061.maxpat": "7ec9a8024c679a863bcc04e59fa44976e9ddbb97c81f515ca0912332e8f6d351",
+    "expanded_core_v061.gendsp": "734969798e7eb1172005113f28f6f6e0137a88ad7c22ac4dfbd4ed898c216b88",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
     "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
     "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
-    "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
+    "Expanded_Performance.maxpat": "fd74f5c43676edb9c9fc81a666793be1d3712843fbae961860249165f86b550a",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
-    "expanded_ui.js": "13e2424aa6e21da9666b16e79bc879b9adea1e32a2256e4df5355bdd3f894151",
+    "expanded_ui.js": "ee15dc1491956c5f90a483274b8936adee657192e207a90a77cf8d4fd62d1f3f",
     "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
-    "oscillator_presets.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
-    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
+    "oscillator_presets.js": "be5c6b83c886d23369d1ef9936a1756bb51bcdec5ddc994156336e93c7dd8e3b",
+    "performance_ui.js": "71312580b2faea23b652d3759a53c3e970259f2ce9da0159751ee9b267ec2b1c",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c"
   }

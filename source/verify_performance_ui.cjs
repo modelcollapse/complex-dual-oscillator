@@ -27,7 +27,7 @@ function harness(initialize=true){
  return {c,boxes,named,calls};
 }
 const controlName=key=>'ui_'+key;
-function visible(h){return h.boxes.filter(b=>b.presentation&&!b.hidden&&b.maxclass!=='panel');}
+function visible(h){return h.boxes.filter(b=>b.presentation&&!b.hidden&&b.maxclass!=='panel'&&!/^mod_(range|badge)_/.test(b.varname||''));}
 function overlap(a,b){const [x,y,w,h]=a.presentation_rect,[xx,yy,ww,hh]=b.presentation_rect;return x<xx+ww-1e-7&&xx<x+w-1e-7&&y<yy+hh-1e-7&&yy<y+h-1e-7;}
 
 check('All 125 proxy parameters route to the parent and accepted values reflect silently',()=>{
@@ -48,7 +48,7 @@ check('Initialization preserves values already accepted before the panel initial
  assert.equal(h.c.state.x_a_model,8);assert.equal(h.named.ui_x_a_level.value,.23);
  assert.equal(h.calls.length,0);
 });
-check('All 81 source pairs expose only their method controls with no foreground overlaps',()=>{
+check('All 81 source pairs expose only their method controls with no foreground overlaps beyond separately verified dial overlays',()=>{
  const h=harness();
  for(let a=0;a<9;a++)for(let b=0;b<9;b++){
   h.c.reflect('x_a_model',a);h.c.reflect('x_b_model',b);

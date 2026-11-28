@@ -1,3 +1,15 @@
+# v0.8.0 recovery, audition and expressive motion
+
+Saved sounds use `dual-oscillator/5`: 250 numeric parameters, including 54 global motion controls. Frozen v3/v4 key lists preserve strict imports of 196/231 fields, supplying defaults for additions. Existing factory indices 1–18 are unchanged; 12 examples append seven Drone and five Pulse sounds. The total is 21 Drone and nine Pulse sounds; Keys remains a manual performance choice.
+
+Global Motion generates two LFOs (seven shapes, optional slew) and two assignable ADSRs once. The Gen source takes conditioned trigger and gate, preserving the first four LFO value/phase outputs and appending envelopes at outputs five/six. Eight routes have independent source, target, amount and enabled state; master bypass preserves route settings. Core consumes ten signals. Expanded exposes eight host inputs and ten Gen inputs because decoded A/B audio occupies two internal inputs. Envelope gate/trigger returns cross control-rate edge boundaries to avoid an MSP graph cycle. Sources 1/2 are bipolar LFOs; sources 3/4 are unipolar envelopes.
+
+Save Sound stages immutable content-addressed WAV sidecars and commits the JSON last using Node for Max and atomic same-filesystem rename. Failure before commit preserves the previous JSON and sidecars. Scene-only audio is collected even without a memory cache. Workspace checkpoints store applied sound/materials, scene materials, unfinished draft maps and editor selection in the user's application support directory; recovery is explicit and remains stopped. A close-time journal can be completed on the next launch. Fresh startup does not replace an earlier recovery checkpoint.
+
+Frame audition uses an instance-local 22528-sample buffer (2048 samples ×11 mip levels), no bank frame stride. It previews a selected draft or committed cycle through an isolated signal path, preserving scan position, base sound, material Undo and sound Undo. Stop, Panic and newer sound/material operations cancel stale previews and pending restarts. Runtime audition_on/side are excluded from saved sound parameters.
+
+Assigned native dials retain their editable base values and show transparent range rings. Verified contained badges open the assigned target in Global Motion. Destination search and active-engine filtering retain stable target IDs and never write a replacement destination merely because a view is filtered.
+
 # v0.7.0 shared modulation and visible banks
 
 The main patch remains `Complex_Dual_Oscillator.maxpat`. Saved sounds now use `dual-oscillator/4`, with 231 numeric parameters: the original 196 meanings plus 35 global settings. The frozen `v3_parameters` list preserves strict 196-field imports of `dual-oscillator/3`; versions 1, 2 and 3 acquire disabled global routes in both current state and scenes. New factories leave all eight shared routes Off. Existing local modulation and the fourteen Drone/four Pulse articulation choices remain.

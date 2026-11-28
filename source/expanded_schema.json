@@ -1260,6 +1260,18 @@
       0,
       true
     ],
+    "audition_on": [
+      0,
+      1,
+      0,
+      true
+    ],
+    "audition_side": [
+      0,
+      1,
+      0,
+      true
+    ],
     "source_frames_a": [
       0,
       28800000,
@@ -1290,9 +1302,14 @@
       1000000,
       0
     ],
+    "gm_bypass": [
+      0,
+      1,
+      0
+    ],
     "gm_route1_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route1_target": [
@@ -1307,7 +1324,7 @@
     ],
     "gm_route2_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route2_target": [
@@ -1322,7 +1339,7 @@
     ],
     "gm_route3_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route3_target": [
@@ -1337,7 +1354,7 @@
     ],
     "gm_route4_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route4_target": [
@@ -1352,7 +1369,7 @@
     ],
     "gm_route5_source": [
       1,
-      2,
+      4,
       2
     ],
     "gm_route5_target": [
@@ -1367,7 +1384,7 @@
     ],
     "gm_route6_source": [
       1,
-      2,
+      4,
       2
     ],
     "gm_route6_target": [
@@ -1382,7 +1399,7 @@
     ],
     "gm_route7_source": [
       1,
-      2,
+      4,
       2
     ],
     "gm_route7_target": [
@@ -1397,7 +1414,7 @@
     ],
     "gm_route8_source": [
       1,
-      2,
+      4,
       2
     ],
     "gm_route8_target": [
@@ -1409,6 +1426,46 @@
       -1,
       1,
       0
+    ],
+    "gm_route1_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route2_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route3_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route4_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route5_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route6_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route7_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route8_enabled": [
+      0,
+      1,
+      1
     ]
   },
   "buffers": {
@@ -1418,6 +1475,10 @@
     ],
     "wtB": [
       720896,
+      1
+    ],
+    "auditionWT": [
+      22528,
       1
     ],
     "partialA": [
@@ -1453,7 +1514,9 @@
     "audioA",
     "audioB",
     "global_lfo1",
-    "global_lfo2"
+    "global_lfo2",
+    "global_env1",
+    "global_env2"
   ],
   "outputs": [
     "stereo_L",

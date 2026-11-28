@@ -11,18 +11,18 @@ function harness(initialize=true){
  const boxes=JSON.parse(JSON.stringify(patch.boxes.map(e=>e.box))),named={},calls=[];
  for(const b of boxes){
   b.messages=[];b.value=0;
-  b.message=function(...a){this.messages.push(a);if(a[0]==='set')this.value=a[1];if(a[0]==='sendbox')this[a[1]]=a[2];if(a[0]==='text'||a[0]==='texton')this[a[0]]=a[1];};
+  b.message=function(...a){this.messages.push(a);if(a[0]==='set')this.value=a[1];if(a[0]==='clear')this.menuItems=[];if(a[0]==='append')(this.menuItems||(this.menuItems=[])).push(a[1]);if(a[0]==='sendbox')this[a[1]]=a[2];if(a[0]==='text'||a[0]==='texton')this[a[0]]=a[1];};
   if(b.varname){assert(!named[b.varname],b.varname);named[b.varname]=b;}
  }
- const c={jsarguments:['global_motion_ui.js','motion-test'],Math,Number,String,Object,isFinite,
+ const c={arrayfromargs:a=>Array.from(a),jsarguments:['global_motion_ui.js','motion-test'],Math,Number,String,Object,isFinite,
   patcher:{getnamed:name=>named[name]||null},messnamed:(...a)=>calls.push(a)};
  vm.createContext(c);vm.runInContext(script,c);if(initialize)c.init();return {c,boxes,named,calls};
 }
 const idFor=key=>spec.targets.find(t=>t.key===key).id;
 const overlap=(a,b)=>{const [x,y,w,h]=a.presentation_rect,[xx,yy,ww,hh]=b.presentation_rect;return x<xx+ww-1e-7&&xx<x+w-1e-7&&y<yy+hh-1e-7&&yy<y+h-1e-7;};
 
-check('All 35 saved controls proxy to parent without optimistic writes and reflect silently',()=>{
- const h=harness();assert.equal(Object.keys(spec.schema).length,35);
+check('All 54 saved controls proxy to parent without optimistic writes and reflect silently',()=>{
+ const h=harness();h.c.filter_engine(0);assert.equal(Object.keys(spec.schema).length,54);
  assert.deepEqual(h.calls[0],['motion-test-global-motion-edit','query']);
  for(const [key,[lo,hi,integer]] of Object.entries(spec.schema)){
   const before=h.c.state[key],value=integer?Math.round((lo+hi)/2):(lo+hi)/2;
@@ -40,8 +40,8 @@ check('Percent amounts and source menu indices roundtrip independently on all ei
   const prefix='gm_route'+i+'_';const normalized=(i-4.5)/4;
   h.c.param(prefix+'amount',normalized*100);assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit',prefix+'amount',normalized]);
   h.c.reflect(prefix+'amount',normalized);assert.equal(h.named['ui_'+prefix+'amount'].value,normalized*100);
-  h.c.param(prefix+'source',i%2);assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit',prefix+'source',i%2+1]);
-  h.c.reflect(prefix+'source',i%2+1);assert.equal(h.named['ui_'+prefix+'source'].value,i%2);
+  h.c.param(prefix+'source',i%4);assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit',prefix+'source',i%4+1]);
+  h.c.reflect(prefix+'source',i%4+1);assert.equal(h.named['ui_'+prefix+'source'].value,i%4);
  }
  for(let i=1;i<=8;i++)assert.equal(h.c.state['gm_route'+i+'_amount'],(i-4.5)/4);
 });
@@ -88,20 +88,40 @@ check('Route notes precisely identify method, waveform and navigation requiremen
  c.reflect('gm_route1_amount',0);assert(c.routeContext(1).text.includes('Amount 0%'));
  c.reflect('gm_route1_target',0);assert.equal(c.routeContext(1).text,'Off');
 });
-check('Every catalog destination remains selectable regardless of current engine',()=>{
- const h=harness();assert.equal(spec.targets.length,Number(spec.schema.gm_route1_target[1])+1);
+check('Search and engine filters map visible choices back to stable IDs and preserve saved targets',()=>{
+ const h=harness(),c=h.c;assert.equal(spec.targets.length,Number(spec.schema.gm_route1_target[1])+1);
+ const saved=idFor('x_a_position');c.reflect('gm_route1_target',saved);c.reflect('gm_route1_amount',.37);
+ const before=JSON.stringify(c.state),calls=h.calls.length;
+ c.context('engine',0);c.search('pulse width');
+ assert.equal(JSON.stringify(c.state),before);assert.equal(h.calls.length,calls);
+ assert(c.visibleTargets[1].includes(saved));assert(h.named.ui_gm_route1_target.menuItems.at(-1).includes('saved selection'));
+ const target=idFor('c_pw_a'),index=c.visibleTargets[1].indexOf(target);assert(index>0);assert.notEqual(index,target);
+ c.param('gm_route1_target',index);assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit','gm_route1_target',target]);
+ assert.equal(c.state.gm_route1_target,saved); // Parent acceptance is still required.
+ const n=h.calls.length;c.param('gm_route1_target',999);c.param('gm_route1_target',.5);assert.equal(h.calls.length,n);
+ c.clear_search();c.filter_engine(0);
  for(const engine of [0,1,2])for(let row=1;row<=8;row++)for(const target of spec.targets){
-  h.c.context('engine',engine);h.c.reflect('gm_route'+row+'_target',target.id);
-  assert.equal(h.named['ui_gm_route'+row+'_target'].value,target.id);
-  assert.equal(h.c.state['gm_route'+row+'_target'],target.id);
+  c.context('engine',engine);c.reflect('gm_route'+row+'_target',target.id);
+  assert.equal(c.visibleTargets[row][h.named['ui_gm_route'+row+'_target'].value],target.id);
  }
+ c.search('no possible destination');assert.deepEqual(Array.from(c.visibleTargets[1]),[0,c.state.gm_route1_target]);
+ const n2=h.calls.length;c.focus_target('x_a_position');assert.equal(c.filterMode,0);assert(c.visibleTargets[1].includes(saved));assert.equal(h.calls.length,n2);
+});
+check('Global and row bypass retain settings while accepted envelope routes expose their source',()=>{
+ const h=harness(),c=h.c;c.context('engine',2);c.context('x_a_model',1);
+ c.reflect('gm_route1_target',idFor('x_a_position'));c.reflect('gm_route1_amount',.42);c.reflect('gm_route1_source',3);
+ assert(c.routeContext(1).text.includes('Envelope 1'));
+ c.reflect('gm_route1_enabled',0);assert(c.routeContext(1).text.includes('Bypassed'));assert.equal(c.state.gm_route1_amount,.42);
+ c.reflect('gm_route1_enabled',1);assert(c.routeContext(1).active);
+ c.reflect('gm_bypass',1);assert(c.routeContext(1).text.includes('all motion'));assert.equal(c.state.gm_route1_target,idFor('x_a_position'));
+ c.reflect('gm_bypass',0);assert(c.routeContext(1).active);
 });
 check('Actual meter reflection clamps malformed ranges without editing saved state or feedback',()=>{
  const h=harness(),before=JSON.stringify(h.c.state),n=h.calls.length;
- h.c.meter(1,.37,.62);assert.equal(h.c.meters[1].value,.37);assert.deepEqual(h.named.motion_meter_1.messages.at(-1),['meter',.37,.62]);
- h.c.meter(2,-5,2);assert.deepEqual(h.named.motion_meter_2.messages.at(-1),['meter',-1,1]);
- const count=h.named.motion_meter_1.messages.length;h.c.meter(1,NaN,0);h.c.meter(1,0,Infinity);h.c.meter(3,0,0);assert.equal(h.named.motion_meter_1.messages.length,count);
- assert.equal(JSON.stringify(h.c.state),before);assert.equal(h.calls.length,n);
+ h.c.meter(1,.37,.62);assert.equal(h.c.meters[1].value,.37);assert.deepEqual(h.named.motion_meter_1.messages.at(-1),['meter',.37,.62,0]);
+ h.c.meter(2,-5,2);assert.deepEqual(h.named.motion_meter_2.messages.at(-1),['meter',-1,1,0]);
+ const count=h.named.motion_meter_1.messages.length;h.c.meter(1,NaN,0);h.c.meter(1,0,Infinity);h.c.meter(5,0,0);assert.equal(h.named.motion_meter_1.messages.length,count);
+ h.c.meter(3,.8,.8);assert.deepEqual(h.named.motion_meter_3.messages.at(-1),['meter',.8,.8,1]);h.c.meter(4,-.4,2);assert.deepEqual(h.named.motion_meter_4.messages.at(-1),['meter',0,1,1]);assert.equal(JSON.stringify(h.c.state),before);assert.equal(h.calls.length,n);
 });
 check('Local transport uses parent requests and accurately reflects update cancellation',()=>{
  const h=harness(),c=h.c;
@@ -114,8 +134,8 @@ check('Local transport uses parent requests and accurately reflects update cance
 });
 check('The complete workspace has no foreground overlaps and stays within its window',()=>{
  const h=harness(),shown=h.boxes.filter(b=>b.presentation&&!b.hidden&&b.maxclass!=='panel');
- assert.deepEqual(patch.rect,[0,0,1120,760]);assert.equal(patch.enablehscroll,0);assert.equal(patch.enablevscroll,0);
- for(const b of shown){const [x,y,w,hh]=b.presentation_rect;assert(x>=0&&y>=0&&x+w<=1120&&y+hh<=760,b.varname||b.id);}
+ assert.deepEqual(patch.rect,[0,0,1120,900]);assert.equal(patch.enablehscroll,0);assert.equal(patch.enablevscroll,0);
+ for(const b of shown){const [x,y,w,hh]=b.presentation_rect;assert(x>=0&&y>=0&&x+w<=1120&&y+hh<=900,b.varname||b.id);}
  for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++)assert(!overlap(shown[i],shown[j]),(shown[i].varname||shown[i].id)+' overlaps '+(shown[j].varname||shown[j].id));
 });
 check('Every proxy and accepted-state bus is connected with one host inlet and no synthesis objects',()=>{
@@ -136,10 +156,10 @@ check('Read-only graphics draw only actual snapshots and have no timer or outgoi
  const g={init(){},redraw(){calls.push('redraw');},set_source_rgba(){},rectangle(){},fill(){},set_line_width(){},move_to(){},line_to(){},stroke(){}};
  const c={mgraphics:g,box:{rect:[0,0,260,26]},Number,Math,isFinite};vm.createContext(c);vm.runInContext(meter,c);c.paint();assert.equal(c.hasSample,false);
  c.meter(-.2,.75);assert.equal(c.output,-.2);assert.equal(c.cycle,.75);assert.equal(c.hasSample,true);c.paint();
- const n=calls.length;c.meter(NaN,0);assert.equal(calls.length,n);assert(!/new Task|setTimeout|setInterval|outlet\(/.test(meter));
+ c.meter(.7,.7,1);assert.equal(c.unipolar,true);c.paint();const n=calls.length;c.meter(NaN,0);assert.equal(calls.length,n);assert(!/new Task|setTimeout|setInterval|outlet\(/.test(meter));
 });
 
 const files=['Global_Motion.maxpat','global_motion_ui.js','global_motion_meter.js','source/global_motion_spec.json'];
-const report={status:'passed',scope:'Global Motion proxy routing, independent percent amounts, authoritative reflection, contextual availability, transport, actual-snapshot-only meters and serialized geometry; native Max rendering/DSP not executed.',parameters:Object.keys(spec.schema).length,routes:spec.route_count,destinations:spec.targets.length-1,presentation_size:[1120,760],checks,source_sha256:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')]))};
+const report={status:'passed',scope:'Global Motion proxy routing, independent percent amounts, authoritative reflection, contextual availability, transport, actual-snapshot-only meters and serialized geometry; native Max rendering/DSP not executed.',parameters:Object.keys(spec.schema).length,routes:spec.route_count,destinations:spec.targets.length-1,presentation_size:[1120,900],checks,source_sha256:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')]))};
 fs.writeFileSync(path.join(root,'verification_global_motion_ui.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({global_motion_ui_groups:checks.length,routes:spec.route_count,destinations:spec.targets.length-1,passed:true}));

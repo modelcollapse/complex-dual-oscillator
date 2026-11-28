@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "scope": "Exact delivered Gen arithmetic mechanically translated to C++; not native Max/Gen, host oversampling, Plaits/Warps or perceptual listening.",
   "checks": [
     {
@@ -12,7 +12,7 @@
       "passed": true
     },
     {
-      "name": "All six waveforms match their phase equations; sample and hold changes only on wraps and resets reproducibly",
+      "name": "All seven waveforms match their phase equations; held and smooth random streams are independent and reproducible",
       "passed": true
     },
     {
@@ -21,6 +21,14 @@
     },
     {
       "name": "Nonfinite trigger inputs cannot contaminate oscillator phases or outputs",
+      "passed": true
+    },
+    {
+      "name": "Slew follows its millisecond one-pole time constant and bounds square-wave transitions",
+      "passed": true
+    },
+    {
+      "name": "Two independent ADSRs meet attack, sustain and release times across sample rates and retrigger continuously from the current level",
       "passed": true
     },
     {
@@ -48,18 +56,22 @@
     {
       "name": "Off routes are bit-identically neutral and legacy six-input callers equal explicit zero-LFO inputs in both engines",
       "passed": true
+    },
+    {
+      "name": "Both engines consume unipolar envelopes, retain signed route amounts through row/global bypass and restore the same effective controls",
+      "passed": true
     }
   ],
   "source_sha256": {
-    "global_lfo.genexpr": "67de86ba9aa367b803840b3f5072fe7b2d431d5dcf6479579bb67174a2d0352e",
-    "global_lfo.gendsp": "ddee6983127e88a6452dd5d88af8f303881a891a0a0c2060010138871753fb1d",
-    "coupled_core.genexpr": "8405faddf81410f3c6ef1ca3a3d34ed88fc135dd62236a0ac188d6491b3dd94c",
-    "expanded_core_v061.genexpr": "77a7c7e494e9cc86684b5dbafb3ee52e3845e5c1f126b3c97dad675c66f64080",
-    "source/global_motion_spec.json": "fc318cc06b277a051496f31b77fc65351a69d59aadec3e93b1fcc3432352957c",
-    "source/global_motion_codegen.py": "6422c403c9ae1df11ca5cbdd2b30bc175f1a1d5ecbabbd4eadee67418a75eaeb",
-    "source/build_global_lfo.py": "23b48e84056542474dd14cfe5fd9e8071a30db94fbeaae1a522b5fdb1a0778ce",
-    "source/dsp_reference.py": "7f22740281955e7b8c449f45b1a52645c0447f6488dbb6c09aaf7d95c19c310f",
-    "source/verify_expanded_dsp.py": "a2f937c80a01fc3129d02e8335efab0d1d2a185864d54c9fae248a7e87f2d687",
-    "source/verify_global_motion.py": "7c251eb53fc56376cafd3288b2c8fa53da9d3848d0edb770d72c55c1c7532e57"
+    "global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",
+    "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
+    "coupled_core.genexpr": "317062ce58d891dd69a1cf1be7e8f537781ba21b6fca10b6351d4ea0850981e8",
+    "expanded_core_v061.genexpr": "5d9f06230e6c19d92c2b346ea1ad0f7bf12ac890ca5b60752629d36fa5947f81",
+    "source/global_motion_spec.json": "ebda379e8a6a337e40a79d14f107bfdad9548887a0fcffd826cd0110820a8f22",
+    "source/global_motion_codegen.py": "13534c956e22aed313933349b9609271e3380cb60e10c60a4f5c6329aac783bd",
+    "source/build_global_lfo.py": "50434671cc9573a621587def5042499239adfd51555b562b9f472a179cb76275",
+    "source/dsp_reference.py": "150e4217a588d387f1d6752104d161011f0b44fcc2ab30857a0a3d54e1f6f365",
+    "source/verify_expanded_dsp.py": "047ee8cc71f12fbbde986a1047f56c4953744e873707807098e3b2670f3411b2",
+    "source/verify_global_motion.py": "426903a9e1231b29891305609d35694da0c28f8031249c6ecdfde02713527f84"
   }
 }

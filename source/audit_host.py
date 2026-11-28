@@ -29,6 +29,29 @@ def audit_patch(path: Path) -> dict:
     return {'file': path.name, 'boxes': len(boxes), 'connections': len(p.get('lines', [])), 'named_objects': len(names)}
 
 
+def validated_motion_overlays(patcher: dict) -> set:
+    """Allow only exact, passive dial rings and their contained route badges."""
+    boxes=[e['box'] for e in patcher['boxes']]
+    named={b['varname']:b for b in boxes if b.get('varname')}
+    allowed=set()
+    for name,ring in named.items():
+        if not name.startswith('mod_range_'):continue
+        key=name[len('mod_range_'):]
+        dial=named.get(key) or named.get('ui_'+key)
+        badge=named.get('mod_badge_'+key)
+        assert dial and dial['maxclass']=='live.dial' and badge,(name,'missing native dial or badge')
+        assert ring['maxclass']=='jsui' and ring['filename']=='global_motion_range.js'
+        assert ring.get('ignoreclick')==1 and ring.get('numoutlets')==0 and ring.get('presentation')
+        assert ring['presentation_rect']==dial['presentation_rect'],name
+        x,y,w,h=dial['presentation_rect']
+        assert badge['maxclass']=='jsui' and badge['filename']=='global_motion_badge.js'
+        assert badge.get('numoutlets')==0 and badge.get('presentation')
+        assert badge['presentation_rect']==[x+1,y+h-11,9,9],badge['varname']
+        allowed.update([ring['id'],badge['id']])
+    assert all(b['id'] in allowed for b in boxes if b.get('varname','').startswith('mod_badge_')), 'Orphan modulation badge'
+    return allowed
+
+
 def clean_code(text: str) -> str:
     return re.sub(r'//[^\n]*|/\*.*?\*/', '', text, flags=re.S)
 
@@ -153,10 +176,10 @@ def audit(root: Path) -> dict:
     assert re.search(r'(?<!@)\bup\s+4\b', poly['text']), 'Use documented positional up 4'
     assert '@up' not in poly['text'], '@up is not a documented poly~ attribute'
     assert re.search(r'(?:@?args)\s+#0\s*$', poly['text']), 'Instance argument must be last'
-    assert poly['numinlets'] == 8 and poly['numoutlets'] == 7
+    assert poly['numinlets'] == 10 and poly['numoutlets'] == 7
     sender = next(b for b in main_boxes if b.get('text') == 's #0-core-params')
     assert any(b.get('text') == 'r #1-core-params' for b in voice_boxes)
-    for i in range(1,9):
+    for i in range(1,11):
         assert any(b.get('text') == f'in~ {i}' for b in voice_boxes), f'Missing voice input {i}'
     for i in range(1,8):
         assert any(b.get('text') == f'out~ {i}' for b in voice_boxes), f'Missing voice output {i}'
@@ -178,8 +201,8 @@ def audit(root: Path) -> dict:
     stripped = clean_code(code)
     inputs = sorted(set(map(int, re.findall(r'\bin([0-9]+)\b', stripped))))
     outputs = sorted(set(map(int, re.findall(r'\bout([0-9]+)\b', stripped))))
-    assert inputs == list(range(1,9)) and outputs == list(range(1,8))
-    assert codeboxes[0]['numinlets'] == 8 and codeboxes[0]['numoutlets'] == 7
+    assert inputs == list(range(1,11)) and outputs == list(range(1,8))
+    assert codeboxes[0]['numinlets'] == 10 and codeboxes[0]['numoutlets'] == 7
     params = re.findall(r'\bParam\s+([A-Za-z_]\w*)\s*\(', stripped)
     assert len(params) == len(set(params)), 'Duplicate Gen parameter declarations'
     named = {b['varname']: b for b in main_boxes if b.get('varname')}
@@ -222,10 +245,12 @@ def audit(root: Path) -> dict:
     assert signal.signal_input(poly['id'], 4) == cv[4]
     assert signal.signal_input(poly['id'], 5) == cv[5]
     shared_lfo=named['global_lfo']
-    assert shared_lfo['text']=='gen~ global_lfo' and shared_lfo['numinlets']==1 and shared_lfo['numoutlets']==4
-    shared_motion=signal.bridge_outputs(shared_lfo['id'],4)
+    assert shared_lfo['text']=='gen~ global_lfo' and shared_lfo['numinlets']==2 and shared_lfo['numoutlets']==6
+    shared_motion=signal.bridge_outputs(shared_lfo['id'],6)
     assert signal.signal_input(poly['id'],6)==shared_motion[0]
     assert signal.signal_input(poly['id'],7)==shared_motion[1]
+    assert signal.signal_input(poly['id'],8)==shared_motion[4]
+    assert signal.signal_input(poly['id'],9)==shared_motion[5]
     manual_hz = chain(named['note']['id'], ['mtof', 'pack 0. 5', 'line~ 130.81278265'])
     converted_cv = following(cv[0][0], 'mtof~')
     assert len(manual_hz) == len(converted_cv) == 1
@@ -270,8 +295,8 @@ def audit(root: Path) -> dict:
     gen_instance = next(b for b in voice_boxes if b.get('text') == 'gen~ coupled_core')
     receiver = next(b for b in voice_boxes if b.get('text') == 'r #1-core-params')
     assert voice_direct(receiver['id'], gen_instance['id'])
-    assert gen_instance['numinlets'] == 8 and gen_instance['numoutlets'] == 7
-    for i in range(8):
+    assert gen_instance['numinlets'] == 10 and gen_instance['numoutlets'] == 7
+    for i in range(10):
         inlet = next(b for b in voice_boxes if b.get('text') == f'in~ {i+1}')
         assert voice_direct(inlet['id'], gen_instance['id'], inlet=i)
     for i in range(7):
@@ -337,8 +362,9 @@ def audit(root: Path) -> dict:
                 assert not overlap, f'Page {page}: controls overlap: {a["varname"]}, {b["varname"]}'
 
     foreground_counts = {}
+    overlays=validated_motion_overlays(main)
     for page, members in page_names.items():
-        foreground = [b for b in ui if b['maxclass'] != 'panel' and
+        foreground = [b for b in ui if b['maxclass'] != 'panel' and b['id'] not in overlays and
                       visible_on_page(b,page,members)]
         foreground_counts[page] = len(foreground)
         for i, a in enumerate(foreground):
@@ -356,7 +382,7 @@ def audit(root: Path) -> dict:
         'gen_compiler_executed': False,
         'audio_device_tested': False,
         'patches': details,
-        'core_signal_inputs': 8,
+        'core_signal_inputs': 10,
         'core_signal_outputs': 7,
         'core_parameters': len(params),
         'documented_oversampling_factor': 4,

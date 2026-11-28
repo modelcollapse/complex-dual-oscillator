@@ -8,7 +8,9 @@
     "gesture_1_with_depth",
     "gesture_2_with_depth",
     "global_lfo1",
-    "global_lfo2"
+    "global_lfo2",
+    "global_env1",
+    "global_env2"
   ],
   "outputs": [
     "left",
@@ -292,9 +294,15 @@
       "default": 0,
       "integer": true
     },
+    "gm_bypass": {
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "integer": true
+    },
     "gm_route1_source": {
       "min": 1,
-      "max": 2,
+      "max": 4,
       "default": 1,
       "integer": true
     },
@@ -312,7 +320,7 @@
     },
     "gm_route2_source": {
       "min": 1,
-      "max": 2,
+      "max": 4,
       "default": 1,
       "integer": true
     },
@@ -330,7 +338,7 @@
     },
     "gm_route3_source": {
       "min": 1,
-      "max": 2,
+      "max": 4,
       "default": 1,
       "integer": true
     },
@@ -348,7 +356,7 @@
     },
     "gm_route4_source": {
       "min": 1,
-      "max": 2,
+      "max": 4,
       "default": 1,
       "integer": true
     },
@@ -366,7 +374,7 @@
     },
     "gm_route5_source": {
       "min": 1,
-      "max": 2,
+      "max": 4,
       "default": 2,
       "integer": true
     },
@@ -384,7 +392,7 @@
     },
     "gm_route6_source": {
       "min": 1,
-      "max": 2,
+      "max": 4,
       "default": 2,
       "integer": true
     },
@@ -402,7 +410,7 @@
     },
     "gm_route7_source": {
       "min": 1,
-      "max": 2,
+      "max": 4,
       "default": 2,
       "integer": true
     },
@@ -420,7 +428,7 @@
     },
     "gm_route8_source": {
       "min": 1,
-      "max": 2,
+      "max": 4,
       "default": 2,
       "integer": true
     },
@@ -435,6 +443,54 @@
       "max": 1,
       "default": 0,
       "integer": false
+    },
+    "gm_route1_enabled": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route2_enabled": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route3_enabled": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route4_enabled": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route5_enabled": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route6_enabled": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route7_enabled": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": true
+    },
+    "gm_route8_enabled": {
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "integer": true
     }
   },
   "gesture_targets": {

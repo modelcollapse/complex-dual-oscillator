@@ -1,7 +1,7 @@
 {
-  "version": 1,
-  "instrument_version": "0.7.0",
-  "sound_format": "dual-oscillator/4",
+  "version": 2,
+  "instrument_version": "0.8.0",
+  "sound_format": "dual-oscillator/5",
   "route_count": 8,
   "waveforms": [
     "Sine",
@@ -9,7 +9,8 @@
     "Ramp up",
     "Ramp down",
     "Square",
-    "Sample & hold"
+    "Sample & hold",
+    "Smooth random"
   ],
   "divisions": [
     {
@@ -57,7 +58,7 @@
     ],
     "gm_lfo1_wave": [
       0,
-      5,
+      6,
       1
     ],
     "gm_lfo1_rate": [
@@ -82,7 +83,7 @@
     ],
     "gm_lfo2_wave": [
       0,
-      5,
+      6,
       1
     ],
     "gm_lfo2_rate": [
@@ -107,7 +108,7 @@
     ],
     "gm_route1_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route1_target": [
@@ -122,7 +123,7 @@
     ],
     "gm_route2_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route2_target": [
@@ -137,7 +138,7 @@
     ],
     "gm_route3_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route3_target": [
@@ -152,7 +153,7 @@
     ],
     "gm_route4_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route4_target": [
@@ -167,7 +168,7 @@
     ],
     "gm_route5_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route5_target": [
@@ -182,7 +183,7 @@
     ],
     "gm_route6_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route6_target": [
@@ -197,7 +198,7 @@
     ],
     "gm_route7_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route7_target": [
@@ -212,7 +213,7 @@
     ],
     "gm_route8_source": [
       1,
-      2,
+      4,
       1
     ],
     "gm_route8_target": [
@@ -223,6 +224,101 @@
     "gm_route8_amount": [
       -1,
       1,
+      0
+    ],
+    "gm_bypass": [
+      0,
+      1,
+      1
+    ],
+    "gm_route1_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route2_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route3_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route4_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route5_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route6_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route7_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route8_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_lfo1_slew": [
+      0,
+      2000,
+      0
+    ],
+    "gm_lfo2_slew": [
+      0,
+      2000,
+      0
+    ],
+    "gm_env1_attack": [
+      1,
+      20000,
+      0
+    ],
+    "gm_env1_decay": [
+      1,
+      20000,
+      0
+    ],
+    "gm_env1_sustain": [
+      0,
+      1,
+      0
+    ],
+    "gm_env1_release": [
+      1,
+      30000,
+      0
+    ],
+    "gm_env2_attack": [
+      1,
+      20000,
+      0
+    ],
+    "gm_env2_decay": [
+      1,
+      20000,
+      0
+    ],
+    "gm_env2_sustain": [
+      0,
+      1,
+      0
+    ],
+    "gm_env2_release": [
+      1,
+      30000,
       0
     ]
   },
@@ -261,7 +357,26 @@
     "gm_route7_amount": 0,
     "gm_route8_source": 2,
     "gm_route8_target": 0,
-    "gm_route8_amount": 0
+    "gm_route8_amount": 0,
+    "gm_bypass": 0,
+    "gm_route1_enabled": 1,
+    "gm_route2_enabled": 1,
+    "gm_route3_enabled": 1,
+    "gm_route4_enabled": 1,
+    "gm_route5_enabled": 1,
+    "gm_route6_enabled": 1,
+    "gm_route7_enabled": 1,
+    "gm_route8_enabled": 1,
+    "gm_lfo1_slew": 0,
+    "gm_lfo2_slew": 0,
+    "gm_env1_attack": 10,
+    "gm_env1_decay": 400,
+    "gm_env1_sustain": 0,
+    "gm_env1_release": 300,
+    "gm_env2_attack": 2000,
+    "gm_env2_decay": 4000,
+    "gm_env2_sustain": 0.3,
+    "gm_env2_release": 3000
   },
   "targets": [
     {
@@ -1864,5 +1979,48 @@
       "side": "b"
     }
   ],
-  "notes": "Catalog IDs are append-only. Amounts are signed fractions of the documented target span; log targets scale multiplicatively. New routes default off and do not change stored base controls."
+  "notes": "Target IDs and original LFO/source IDs are append-only. Route enable and master bypass preserve destination and amount. Envelopes are unipolar ADSR; LFOs bipolar. Slew milliseconds defaults to zero to preserve existing sounds.",
+  "v4_global_parameters": [
+    "gm_tempo",
+    "gm_lfo1_wave",
+    "gm_lfo1_rate",
+    "gm_lfo1_sync",
+    "gm_lfo1_division",
+    "gm_lfo1_retrigger",
+    "gm_lfo2_wave",
+    "gm_lfo2_rate",
+    "gm_lfo2_sync",
+    "gm_lfo2_division",
+    "gm_lfo2_retrigger",
+    "gm_route1_source",
+    "gm_route1_target",
+    "gm_route1_amount",
+    "gm_route2_source",
+    "gm_route2_target",
+    "gm_route2_amount",
+    "gm_route3_source",
+    "gm_route3_target",
+    "gm_route3_amount",
+    "gm_route4_source",
+    "gm_route4_target",
+    "gm_route4_amount",
+    "gm_route5_source",
+    "gm_route5_target",
+    "gm_route5_amount",
+    "gm_route6_source",
+    "gm_route6_target",
+    "gm_route6_amount",
+    "gm_route7_source",
+    "gm_route7_target",
+    "gm_route7_amount",
+    "gm_route8_source",
+    "gm_route8_target",
+    "gm_route8_amount"
+  ],
+  "sources": [
+    "LFO 1",
+    "LFO 2",
+    "Envelope 1",
+    "Envelope 2"
+  ]
 }

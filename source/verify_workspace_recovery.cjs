@@ -1,0 +1,48 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),checks=[];
+function harness(){
+ let time=Date.parse('2026-11-27T12:00:00Z'),queue=[],named=[],saves=[],loads=[],files={},drafts={waves:{},partials:{}},objects={},failLoad=false;
+ let params={engine:0,timbre:.5},material={sides:[{frames:[Array(2048).fill(.1)],source:{frames:0,path:''}},{frames:[Array(2048).fill(.2)],source:{frames:0,path:''}}]};
+ const manager={initialized:true,selectedSide:0,selectedFrame:0,selectedPartial:0,assets:{busy:0,ux_serial:1,state:'initial',snapshot:()=>JSON.stringify(material)},draft_snapshot:()=>JSON.stringify(drafts),restore_drafts:t=>{const next=JSON.parse(t);Object.assign(drafts.waves,next.waves);Object.assign(drafts.partials,next.partials);},replace_drafts:t=>drafts=JSON.parse(t),select_side:n=>manager.selectedSide=n,select_frame:n=>manager.selectedFrame=n,select_partial:n=>manager.selectedPartial=n};
+ function object(name){return objects[name]||(objects[name]={value:{master:-18,view:0,scene_morph:0}[name]||0,message(command,value){if(['set','int','float'].includes(command))this.value=value;},getvalueof(){return this.value;}});}
+ const editorUI={currentPage:0,editorKind:'waves'},editor={getnamed:name=>name==='materials'?{js:manager}:name==='expanded_ui'?{js:editorUI,message(command,kind,side){if(command==='open_editor'){editorUI.editorKind=kind;manager.selectedSide=side;editorUI.currentPage=kind==='audio'?3:2;}if(command==='page')editorUI.currentPage=kind;}}:object(name)};
+ const controller={transitionPhase:'idle',currentPage:0,sceneA:null,sceneB:null,capture:()=>({...params}),workspace_prepare(id,bus,override){controller.prepared=[id,bus,override];c.workspace_ready('/isolated/session-current','','');},workspace_save_to(file,extra,bus,token){const document={format:'dual-oscillator/5',parameters:{...params},materials:JSON.parse(JSON.stringify(material)),workspace:JSON.parse(extra)};saves.push({file,document,bus,token});return 'controller-'+token;},readPresetText:f=>f.text,decodePreset:(data,file)=>({values:data.parameters,materials:data.materials,scenes:data.scenes||null}),panic(){object('play').value=0;controller.panics=(controller.panics||0)+1;},load_from(file){loads.push(file);if(failLoad)return;const doc=JSON.parse(files[file]);params={...doc.parameters};material=doc.materials;manager.assets.state=JSON.stringify(material);manager.assets.ux_serial++;controller.sceneA=doc.scenes?doc.scenes.a:null;controller.sceneB=doc.scenes?doc.scenes.b:null;},updatePage:n=>controller.currentPage=n};
+ function MockDate(){const d=arguments.length?new Date(...arguments):new Date(time);this.getTime=()=>d.getTime();this.toISOString=()=>d.toISOString();}MockDate.parse=Date.parse;
+ const c={jsarguments:['workspace_recovery.js',123,'/private/tmp/isolated-test-workspace'],Math,Number,String,isFinite,Date:MockDate,arrayfromargs:a=>Array.from(a),messnamed(...a){named.push(a);},Task:function(fn){this.valid=true;this.cancelled=false;this.schedule=ms=>{this.at=time+ms;queue.push(this);};this.cancel=()=>this.cancelled=true;this.freepeer=()=>this.valid=false;this.run=fn;},File:function(file){this.isopen=Object.hasOwn(files,file);this.text=files[file];this.close=()=>{};}};
+ c.patcher={getnamed:name=>name==='controller'?{js:controller}:name==='expanded_engine'?{subpatcher:()=>editor}:object(name)};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'workspace_recovery.js'),'utf8'),c);
+ function advance(ms){const until=time+ms;for(let guard=0;guard<1000;guard++){queue.sort((a,b)=>a.at-b.at);const task=queue[0];if(!task||task.at>until)break;queue.shift();time=task.at;if(task.valid&&!task.cancelled)task.run();}time=until;}
+ function complete(index=saves.length-1){const save=saves[index];files[save.file]=JSON.stringify(save.document);c.saved(save.token);return save;}
+ function prior(extra={}){const file='/isolated/session-previous/autosave-a.json',document={format:'dual-oscillator/5',parameters:{engine:2,timbre:.27},materials:JSON.parse(JSON.stringify(material)),workspace:{format:'dual-oscillator-workspace/1',savedAt:'2026-11-26T12:00:00Z',drafts:{waves:{'1:0':{values:Array(128).fill(.3),revision:2}},partials:{'0:5':{values:[2,.3,.1,-.1],revision:1}}},selection:{side:1,frame:0,partial:5,editorPage:2,editorKind:'waves',parentPage:3,master:-24,view:1,sceneMorph:.4}},...extra};files[file]=JSON.stringify(document);c.workspace_ready('/isolated/session-current',file,document.workspace.savedAt);return document;}
+ c.loadbang();advance(400);
+ return{c,manager,controller,saves,loads,files,named,objects,editorUI,advance,complete,prior,setParam:(k,v)=>params[k]=v,setDrafts:d=>drafts=d,getDrafts:()=>drafts,setFailLoad:v=>failLoad=v};
+}
+function check(name,fn){fn();checks.push({name,passed:true});}
+check('Fresh startup and navigation never arm autosave or overwrite prior recovery',()=>{
+ const h=harness();assert.equal(h.controller.prepared[2],'/private/tmp/isolated-test-workspace');h.prior();h.editorUI.currentPage=2;h.manager.selectedSide=1;h.advance(6000);assert.equal(h.saves.length,0);assert.equal(h.c.armed,false);assert(h.c.previousPath.includes('previous'));
+});
+check('Sound changes and all draft maps auto-save after debounce; completion alone marks durability',()=>{
+ const h=harness();h.setParam('timbre',.6);h.setDrafts({waves:{'0:0':{values:Array(128).fill(.2),revision:7}},partials:{'1:3':{values:[3,.2,.1,.4],revision:2}}});h.advance(1000);assert.equal(h.saves.length,0);h.advance(2000);assert.equal(h.saves.length,1);assert(h.c.inFlight);assert.equal(h.c.draftCount,2);const save=h.complete();assert.equal(save.document.workspace.drafts.waves['0:0'].revision,7);assert.equal(save.document.workspace.drafts.partials['1:3'].values[0],3);assert.equal(h.c.inFlight,null);assert.equal(h.c.dirty,false);
+ h.setParam('timbre',.7);h.advance(3000);assert(h.saves.at(-1).file.endsWith('autosave-b.json'));
+});
+check('Manual recovery preserves the current workspace first, restores applied sound/drafts/selection, and remains stopped',()=>{
+ const h=harness(),prior=h.prior();h.setDrafts({waves:{'0:3':{values:Array(128).fill(-.2),revision:90}},partials:{'1:7':{values:[4,.2,.1,.3],revision:91}}});h.objects.play={value:1,getvalueof(){return this.value;}};h.c.recover();assert.equal(h.loads.length,0);assert.equal(h.saves.length,1);assert.equal(h.saves[0].document.parameters.timbre,.5);assert(h.saves[0].document.workspace.drafts.waves['0:3']);h.complete();assert.equal(h.loads.length,1);h.advance(60);assert.equal(h.c.recovering,null);assert.equal(h.controller.capture().timbre,.27);assert.deepEqual(h.getDrafts(),prior.workspace.drafts);assert.equal(h.manager.selectedSide,1);assert.equal(h.manager.selectedPartial,5);assert.equal(h.editorUI.currentPage,2);assert.equal(h.controller.currentPage,3);assert.equal(h.objects.master.value,-24);assert.equal(h.objects.play.value,0);assert(h.c.lastStatus.includes('playback stopped'));
+});
+check('New edits or failed preservation cancel recovery before any saved sound is loaded',()=>{
+ const h=harness();h.prior();h.c.recover();h.setParam('timbre',.9);h.complete();assert.equal(h.loads.length,0);assert(h.c.lastStatus.includes('newer edits'));
+ const j=harness();j.prior();j.c.recover();j.c.failed(j.saves[0].token,'disk full');assert.equal(j.loads.length,0);assert(j.c.lastStatus.includes('could not be preserved'));
+});
+check('Malformed recovered drafts are rejected before the current workspace or playback is changed',()=>{
+ const h=harness(),doc=h.prior();doc.workspace.drafts.waves['0:0']={values:Array(128).fill(NaN)};h.files[h.c.previousPath]=JSON.stringify(doc);h.c.recover();assert.equal(h.saves.length,0);assert.equal(h.loads.length,0);assert.equal(h.controller.panics||0,0);
+});
+check('Close stages the latest draft snapshot, including edits newer than an in-flight autosave, in a separate slot',()=>{
+ const h=harness();h.c.save();h.setDrafts({waves:{'1:0':{values:Array(128).fill(.4),revision:8}},partials:{}});assert.equal(h.c.flush_on_close(),true);assert.equal(h.saves.length,2);assert.notEqual(h.saves[0].file,h.saves[1].file);assert.equal(h.saves[1].document.workspace.drafts.waves['1:0'].revision,8);
+ const fresh=harness();assert.equal(fresh.c.flush_on_close(),false);assert.equal(fresh.saves.length,0);
+});
+check('Material completion that leaves applied state unchanged does not arm recovery',()=>{
+ const h=harness();h.manager.assets.ux_serial++;h.advance(3000);assert.equal(h.c.armed,false);assert.equal(h.saves.length,0);h.manager.assets.state='changed applied state';h.manager.assets.ux_serial++;h.advance(3000);assert.equal(h.saves.length,1);
+});
+check('Master volume is a sound edit and arms recovery even before other edits',()=>{
+ const h=harness();h.objects.master.value=-30;h.advance(3000);assert.equal(h.saves.length,1);assert.equal(h.saves[0].document.workspace.selection.master,-30);
+});
+fs.writeFileSync(path.join(root,'verification_workspace_recovery.json'),JSON.stringify({status:'passed',scope:'Deterministic Max service callbacks, debounce, preservation and manual recovery; filesystem transaction and native integration verified separately.',checks,checks_passed:checks.length},null,2)+'\n');console.log(JSON.stringify({workspace_recovery_groups:checks.length,passed:true}));

@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT
+from global_motion_indicators import add_motion_indicator, build_indicator_script
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'source/expanded_schema.json').read_text())
@@ -42,6 +43,7 @@ def control(key, x, y, width=142, height=56, label=None, font=11):
         # Keep live.dial's established parameter metadata/range handling.
         # Distinct ui_x_* names identify these parent-controlled proxies.
         box_for(q).update(fontsize=font)
+        add_motion_indicator(p, key, box_for(q)['presentation_rect'], '#1')
     controls[key] = q
     send(q, 'param ' + key)
     return q
@@ -120,13 +122,16 @@ doc = {
     'openinpresentation': 1, 'bgcolor': BG, 'default_fontname': 'Arial',
     'default_fontsize': 11., 'enablehscroll': 0, 'enablevscroll': 0,
     'boxes': p.boxes, 'lines': p.lines, 'autosave': 0,
-    'dependency_cache': [{'name': 'performance_ui.js', 'type': 'TEXT', 'implicit': 1}]
+    'dependency_cache': [{'name': name, 'type': 'TEXT', 'implicit': 1} for name in
+                         ['performance_ui.js', 'global_motion_indicators.js',
+                          'global_motion_range.js', 'global_motion_badge.js']]
 }
 (ROOT / 'Expanded_Performance.maxpat').write_text(json.dumps({'patcher': doc}, indent=2) + '\n')
 header = ('autowatch=1; inlets=1; outlets=0;\nvar expandedSpec=' +
           json.dumps(SPEC, separators=(',', ':')) + ';\nvar modelGroups=' +
           json.dumps(groups, separators=(',', ':')) + ';\n')
 (ROOT / 'performance_ui.js').write_text(header + (ROOT / 'source/performance_ui_body.js').read_text())
+build_indicator_script()
 print(json.dumps({'performance_boxes': len(p.boxes), 'connections': len(p.lines),
                   'parameters': len(controls), 'model_groups': len(groups),
                   'presentation_size': [1240, 440], 'dsp_objects': 0}))

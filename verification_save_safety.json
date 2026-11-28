@@ -1,0 +1,21 @@
+{
+  "all_passed": true,
+  "groups": 12,
+  "real_filesystem": true,
+  "native_max_executed": false,
+  "native_max_volume_path_checked": true,
+  "tests": [
+    "Collects uncached current and unrecalled scene audio into portable relative WAVs",
+    "Missing or truncated scene audio preserves the previously saved JSON and every WAV",
+    "Partial WAV staging is detected before publishing the new JSON",
+    "WAV publication failure rolls back without modifying existing saved files",
+    "Truncated JSON staging and final rename failure retain the last complete bundle",
+    "Successful overwrite preserves immutable old WAVs and reuses identical audio across checkpoints",
+    "A missing source binding cannot commit an absolute external dependency",
+    "A damaged but parseable numeric or material journal cannot replace a complete checkpoint",
+    "Bounded decoding uses exactly the saved frame count and clamps/averages the first two channels",
+    "Filesystems without hard links retain overwrite safety and reuse verified copied sidecars",
+    "Native macOS Max volume paths resolve the actual boot volume and reject unknown volumes",
+    "Signed 24-bit AIFF source is collected to the same portable float WAV format"
+  ]
+}

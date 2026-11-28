@@ -10,7 +10,7 @@ import math
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'source/global_motion_spec.json').read_text())
 TARGETS = {entry['key']: entry for entry in SPEC['targets'] if entry['key']}
-ROUTE_KEYS = [key for key in SPEC['schema'] if key.startswith('gm_route')]
+ROUTE_KEYS = ['gm_bypass'] + [key for key in SPEC['schema'] if key.startswith('gm_route')]
 
 FUNCTIONS = '''
 gm_safe(value, limit) {
@@ -22,7 +22,7 @@ gm_safe(value, limit) {
 
 
 def route_parameters():
-    """Return only the 24 route parameters needed by each consuming engine."""
+    """Return route settings and bypass needed by each consuming engine."""
     return [(key, *SPEC['schema'][key][:2], SPEC['defaults'][key], bool(SPEC['schema'][key][2]))
             for key in ROUTE_KEYS]
 
@@ -37,14 +37,17 @@ def route_histories():
                    for index in range(1, SPEC['route_count'] + 1))
 
 
-def route_body(alpha, input1='in7', input2='in8'):
+def route_body(alpha, input1='in7', input2='in8', input3='in9', input4='in10'):
     chunks = [f'gm_signal1=clamp(gm_safe({input1},1000000),-1,1);\n',
-              f'gm_signal2=clamp(gm_safe({input2},1000000),-1,1);\n']
+              f'gm_signal2=clamp(gm_safe({input2},1000000),-1,1);\n',
+              f'gm_signal3=clamp(gm_safe({input3},1000000),0,1);\n',
+              f'gm_signal4=clamp(gm_safe({input4},1000000),0,1);\n']
     for index in range(1, SPEC['route_count'] + 1):
-        chunks.append(f'''gm_source{index}=floor(clamp(gm_safe(gm_route{index}_source,1000000),1,2)+.5);
+        chunks.append(f'''gm_source{index}=floor(clamp(gm_safe(gm_route{index}_source,1000000),1,4)+.5);
 gm_target{index}=floor(clamp(gm_safe(gm_route{index}_target,1000000),0,{len(SPEC['targets'])-1})+.5);
-gm_amount{index}=h_gm_amount{index}+{alpha}*(clamp(gm_safe(gm_route{index}_amount,1000000),-1,1)-h_gm_amount{index});
-gm_value{index}=(gm_source{index}==1 ? gm_signal1 : gm_signal2)*gm_amount{index};
+gm_want_amount{index}=gm_bypass<.5 && gm_route{index}_enabled>=.5 ? clamp(gm_safe(gm_route{index}_amount,1000000),-1,1) : 0;
+gm_amount{index}=h_gm_amount{index}+{alpha}*(gm_want_amount{index}-h_gm_amount{index});
+gm_value{index}=(gm_source{index}==1 ? gm_signal1 : gm_source{index}==2 ? gm_signal2 : gm_source{index}==3 ? gm_signal3 : gm_signal4)*gm_amount{index};
 ''')
     return ''.join(chunks)
 

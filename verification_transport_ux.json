@@ -11,12 +11,16 @@
     "Instance deletion invalidates callbacks without touching deleted UI objects",
     "Transport and engine reflection are instance scoped, queryable and silent toward playback",
     "The actual material manager protocol integrates keep, listen, Stop and rollback failure with the parent",
-    "Only accepted parent playback reaches the serialized main audio mute and DSP-start graph"
+    "Only accepted parent playback reaches the serialized main audio mute and DSP-start graph",
+    "Actual frame preview preserves complete sound, scene and history state while restoring prior playback",
+    "Actual preview preparation refuses busy materials, material operations and pending sound transitions",
+    "Stop, Panic, sound edits and material replacement invalidate stale preview starts and finishes",
+    "Preview token identity protects a newer preview from obsolete start and finish callbacks"
   ],
   "source_sha256": {
-    "oscillator_presets.js": "def0d5232a9f52a2c4e40f6b3b07cb53a7f08f58b7d9ae174515ec19df92f60e",
-    "oscillator_materials_v061.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
-    "source/controller_body.js": "47fe40c5f804a7106525bb9240db776398c8253fa19eebfe6a0e04ebda4e3839",
-    "source/verify_transport_ux.cjs": "af9e43f70f8ed7066cb0f9bb50c3510acac7b0ea2e88f7d12d2f39694c3e2047"
+    "oscillator_presets.js": "be5c6b83c886d23369d1ef9936a1756bb51bcdec5ddc994156336e93c7dd8e3b",
+    "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "source/controller_body.js": "bc21df4e68190db89b5cefc920976ef4a5ffb5314588b2c362bd6ee95d27e1b1",
+    "source/verify_transport_ux.cjs": "c1cfa42b7223b844486b9987b0c5de58a72bae7a41d4faa6bca963e636be742e"
   }
 }

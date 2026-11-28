@@ -4,6 +4,7 @@
  */
 const fs=require('node:fs'),path=require('node:path');
 const Module=require('node:module'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const portableMaterial=require('./material_bundle_fixture.cjs');
 const root=path.resolve(__dirname,'..'),seed=0x51a7e202,start=Date.now();
 const checks=[],counts={material_edits:0,busy_rejections:0,table_imports:0,invalid_inputs:0,
   source_imports:0,recording_transactions:0,portable_restores:0,failed_restores:0,
@@ -127,7 +128,7 @@ run('Portable sidecars round-trip both sources and spectral frames after relocat
     assert(c.begin_recording(side,44100));e.buffers['1234-record'+letter].channels[0].fill(.025*(i+1),0,n);c.recording_done(side,n,44100);e.flush();
     e.buffers['1234-spectral'+letter].channels[0][i*32+i]=.13*(i+1);
     const before=JSON.parse(c.snapshot()),snapshotPath='/sounds/recorded '+i+'.json';
-    const saved=JSON.parse(c.prepare_save(snapshotPath,JSON.stringify(before),'sound'));
+    const saved=JSON.parse(portableMaterial(e,snapshotPath,JSON.stringify(before)));
     for(let s=0;s<2;s++){const src=saved.sides[s].source;assert(!/[\\/:]/.test(src.path));e.files['/relocated/'+src.path]=Buffer.from(e.files['/sounds/'+src.path]);}
     const resolved=c.resolve_state(JSON.stringify(saved),'/relocated/recorded '+i+'.json');c.audioCache={};c.restore_state(resolved);e.flush();idle(e);
     assert.equal(e.globals.dualosc_assets_1234.restore_status,'success');const after=JSON.parse(c.snapshot());
@@ -144,7 +145,7 @@ run('Repeated asynchronous decoder changes abort before playable buffers change'
   const e=initialized(),c=e.context;
   for(let i=0;i<16;i++){
     const before=c.snapshot(),audio=playable(e),filename='/sounds/failure'+i+'.json';
-    const saved=JSON.parse(c.prepare_save(filename,before,'sound'));
+    const saved=JSON.parse(portableMaterial(e,filename,before));
     const resolved=c.resolve_state(JSON.stringify(saved),filename);c.audioCache={};c.restore_state(resolved);
     const file=e.files['/sounds/'+saved.sides[i%2].source.path],rate=file.readUInt32LE(24);file.writeUInt32LE(rate===48000?44100:48000,24);
     e.flush();assert.equal(e.globals.dualosc_assets_1234.restore_status,'error');assert(e.globals.dualosc_assets_1234.restore_error);assert.equal(c.snapshot(),before);samePlayable(e,audio);idle(e);counts.failed_restores++;
@@ -172,7 +173,7 @@ run('Timed-out decoders reject reuse until late callbacks drain without changing
     // Recording uses a separate staging buffer and remains available after timeout.
     assert(c.begin_recording(0,48000));c.cancel_recording();samePlayable(e,audio);
     if(kind==='source'){
-      const filename='/sounds/quarantine'+i+'.json',saved=c.prepare_save(filename,c.snapshot(),'sound'),resolved=c.resolve_state(saved,filename),cache=c.audioCache;
+      const filename='/sounds/quarantine'+i+'.json',saved=portableMaterial(e,filename,c.snapshot()),resolved=c.resolve_state(saved,filename),cache=c.audioCache;
       c.audioCache={};assert.throws(()=>c.restore_state(resolved),/still finishing/);c.audioCache=cache;
       assert.equal(c.pendingRead,null);assert.equal(e.globals.dualosc_assets_1234.busy,0);counts.quarantine_rejections++;
     }
@@ -189,7 +190,7 @@ run('Timed-out decoders reject reuse until late callbacks drain without changing
   // Exercise timeout after the first side staged successfully, and on the
   // first side. Neither case may expose a partly restored source pair.
   for(let i=0;i<8;i++){
-    const before=c.snapshot(),audio=playable(e),filename='/sounds/restore-timeout'+i+'.json',saved=c.prepare_save(filename,before,'sound'),resolved=c.resolve_state(saved,filename),base=e.now;
+    const before=c.snapshot(),audio=playable(e),filename='/sounds/restore-timeout'+i+'.json',saved=portableMaterial(e,filename,before),resolved=c.resolve_state(saved,filename),base=e.now;
     c.audioCache={};c.restore_state(resolved);if(i%2)e.advance(20);
     nextDecode().time=base+15010;e.advance(base+15001-e.now);
     assert.equal(e.globals.dualosc_assets_1234.restore_status,'error');assert(e.globals.dualosc_assets_1234.restore_error.includes('still finishing'));
@@ -228,7 +229,7 @@ run('Rapid record/stop/PANIC cycles invalidate stale callbacks and release nativ
   return {cycles:300,committed:commits,canceled,max_live_tasks_after_settle:maxLive,max_retained_task_references:maxRetained};
 });
 }catch(e){failure={message:e.message,stack:e.stack};console.error(e.stack);}
-const files=['oscillator_materials_v061.js','expanded_ui.js','source/materials_body.js','source/expanded_ui_body.js','source/verify_materials.cjs','source/verify_expanded_ui.cjs','source/stress_materials.cjs'];
+const files=['oscillator_materials_v061.js','expanded_ui.js','source/materials_body.js','source/expanded_ui_body.js','source/verify_materials.cjs','source/verify_expanded_ui.cjs','source/stress_materials.cjs','source/material_bundle_fixture.cjs'];
 const report={status:failure?'failed':'passed',seed,scope:'Delivered ES5 material math/state and recording UI under reused deterministic Max mocks; native buffer decoder, record~, Gen and Max runtime are not executed.',counts,total_operations:Object.values(counts).reduce((a,b)=>a+b,0),checks,elapsed_seconds:(Date.now()-start)/1000,source_sha256:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')])),native_max:false};
 if(failure)report.failure=failure;
 fs.writeFileSync(path.join(root,'verification_stress_materials.json'),JSON.stringify(report,null,2)+'\n');

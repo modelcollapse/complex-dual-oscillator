@@ -13,7 +13,7 @@
       40.0,
       40.0,
       1280.0,
-      910.0
+      944.0
     ],
     "openinpresentation": 1,
     "bgcolor": [
@@ -1008,10 +1008,132 @@
           "id": "obj-26",
           "maxclass": "newobj",
           "numinlets": 1,
-          "numoutlets": 1,
+          "numoutlets": 0,
           "patching_rect": [
             560.0,
             925.0,
+            165.0,
+            22.0
+          ],
+          "text": "js global_motion_indicators.js #1",
+          "varname": "motion_indicators"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-27",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            925.0,
+            165.0,
+            22.0
+          ],
+          "text": "r #1-global-motion-state",
+          "varname": "accepted_motion_indicators"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-28",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            925.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess init"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-29",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            36.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            36.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_semitones",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-30",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            37.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            37.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_semitones",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_semitones"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-31",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            925.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_semitones x_a_semitones -48.0 48.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-32",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            980.0,
             165.0,
             22.0
           ],
@@ -1020,7 +1142,7 @@
       },
       {
         "box": {
-          "id": "obj-27",
+          "id": "obj-33",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -1109,13 +1231,88 @@
       },
       {
         "box": {
-          "id": "obj-28",
+          "id": "obj-34",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            133.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            133.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_cents",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-35",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            134.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            134.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_cents",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_cents"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-36",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            925.0,
+            200.0,
+            980.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_cents x_a_cents -100.0 100.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-37",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            980.0,
             165.0,
             22.0
           ],
@@ -1124,7 +1321,7 @@
       },
       {
         "box": {
-          "id": "obj-29",
+          "id": "obj-38",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -1213,13 +1410,88 @@
       },
       {
         "box": {
-          "id": "obj-30",
+          "id": "obj-39",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            230.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            230.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_level",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-40",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            231.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            231.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_level",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_level"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-41",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            925.0,
+            560.0,
+            980.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_level x_a_level 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-42",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            980.0,
             165.0,
             22.0
           ],
@@ -1228,7 +1500,7 @@
       },
       {
         "box": {
-          "id": "obj-31",
+          "id": "obj-43",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -1317,13 +1589,88 @@
       },
       {
         "box": {
-          "id": "obj-32",
+          "id": "obj-44",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            327.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            327.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_pan",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-45",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_pan",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_pan"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-46",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            980.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_pan x_a_pan -1.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-47",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            925.0,
+            980.0,
             165.0,
             22.0
           ],
@@ -1332,7 +1679,7 @@
       },
       {
         "box": {
-          "id": "obj-33",
+          "id": "obj-48",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -1421,13 +1768,88 @@
       },
       {
         "box": {
-          "id": "obj-34",
+          "id": "obj-49",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            424.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            424.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_fold",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-50",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            425.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            425.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_fold",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_fold"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-51",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            980.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_fold x_a_fold 0.0 4.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-52",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1035.0,
             165.0,
             22.0
           ],
@@ -1436,7 +1858,7 @@
       },
       {
         "box": {
-          "id": "obj-35",
+          "id": "obj-53",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -1525,13 +1947,88 @@
       },
       {
         "box": {
-          "id": "obj-36",
+          "id": "obj-54",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            521.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            521.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_bias",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-55",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            522.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            522.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_bias",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_bias"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-56",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            980.0,
+            380.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_bias x_a_bias -0.8 0.8"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-57",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1035.0,
             165.0,
             22.0
           ],
@@ -1540,7 +2037,7 @@
       },
       {
         "box": {
-          "id": "obj-37",
+          "id": "obj-58",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -1566,13 +2063,13 @@
             0.43,
             1.0
           ],
-          "varname": "page0_obj-37",
+          "varname": "page0_obj-58",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-38",
+          "id": "obj-59",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -1604,7 +2101,7 @@
       },
       {
         "box": {
-          "id": "obj-39",
+          "id": "obj-60",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -1630,13 +2127,13 @@
             0.43,
             1.0
           ],
-          "varname": "page0_obj-39",
+          "varname": "page0_obj-60",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-40",
+          "id": "obj-61",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -1725,13 +2222,13 @@
       },
       {
         "box": {
-          "id": "obj-41",
+          "id": "obj-62",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            980.0,
+            740.0,
+            1035.0,
             165.0,
             22.0
           ],
@@ -1740,7 +2237,7 @@
       },
       {
         "box": {
-          "id": "obj-42",
+          "id": "obj-63",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -1829,13 +2326,13 @@
       },
       {
         "box": {
-          "id": "obj-43",
+          "id": "obj-64",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            980.0,
+            920.0,
+            1035.0,
             165.0,
             22.0
           ],
@@ -1844,7 +2341,7 @@
       },
       {
         "box": {
-          "id": "obj-44",
+          "id": "obj-65",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -1870,13 +2367,13 @@
             0.7,
             1.0
           ],
-          "varname": "page0_obj-44",
+          "varname": "page0_obj-65",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-45",
+          "id": "obj-66",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -1954,13 +2451,13 @@
       },
       {
         "box": {
-          "id": "obj-46",
+          "id": "obj-67",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            980.0,
+            1100.0,
+            1035.0,
             165.0,
             22.0
           ],
@@ -1969,7 +2466,7 @@
       },
       {
         "box": {
-          "id": "obj-47",
+          "id": "obj-68",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
@@ -2002,13 +2499,13 @@
           "rounded": 8,
           "background": 1,
           "ignoreclick": 1,
-          "varname": "page0_obj-47",
+          "varname": "page0_obj-68",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-48",
+          "id": "obj-69",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -2034,13 +2531,13 @@
             0.43,
             1.0
           ],
-          "varname": "page0_obj-48",
+          "varname": "page0_obj-69",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-49",
+          "id": "obj-70",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -2120,13 +2617,13 @@
       },
       {
         "box": {
-          "id": "obj-50",
+          "id": "obj-71",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            980.0,
+            20.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2135,7 +2632,7 @@
       },
       {
         "box": {
-          "id": "obj-51",
+          "id": "obj-72",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -2224,13 +2721,88 @@
       },
       {
         "box": {
-          "id": "obj-52",
+          "id": "obj-73",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            666.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            666.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_semitones",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-74",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            667.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            667.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_semitones",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_semitones"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-75",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            980.0,
+            200.0,
+            1090.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_semitones x_b_semitones -48.0 48.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-76",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2239,7 +2811,7 @@
       },
       {
         "box": {
-          "id": "obj-53",
+          "id": "obj-77",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -2328,13 +2900,88 @@
       },
       {
         "box": {
-          "id": "obj-54",
+          "id": "obj-78",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            763.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            763.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_cents",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-79",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            764.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            764.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_cents",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_cents"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-80",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1035.0,
+            560.0,
+            1090.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_cents x_b_cents -100.0 100.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-81",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2343,7 +2990,7 @@
       },
       {
         "box": {
-          "id": "obj-55",
+          "id": "obj-82",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -2432,13 +3079,88 @@
       },
       {
         "box": {
-          "id": "obj-56",
+          "id": "obj-83",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            860.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            860.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_level",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-84",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            861.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            861.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_level",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_level"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-85",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1035.0,
+            920.0,
+            1090.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_level x_b_level 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-86",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2447,7 +3169,7 @@
       },
       {
         "box": {
-          "id": "obj-57",
+          "id": "obj-87",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -2536,13 +3258,88 @@
       },
       {
         "box": {
-          "id": "obj-58",
+          "id": "obj-88",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            957.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            957.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_pan",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-89",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_pan",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_pan"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-90",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1035.0,
+            20.0,
+            1145.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_pan x_b_pan -1.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-91",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -2551,7 +3348,7 @@
       },
       {
         "box": {
-          "id": "obj-59",
+          "id": "obj-92",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -2640,13 +3437,88 @@
       },
       {
         "box": {
-          "id": "obj-60",
+          "id": "obj-93",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1054.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1054.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_fold",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-94",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1055.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1055.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_fold",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_fold"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-95",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1145.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_fold x_b_fold 0.0 4.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-96",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            1035.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -2655,7 +3527,7 @@
       },
       {
         "box": {
-          "id": "obj-61",
+          "id": "obj-97",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -2744,13 +3616,88 @@
       },
       {
         "box": {
-          "id": "obj-62",
+          "id": "obj-98",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1151.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1151.0,
+            222.0,
+            93.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_bias",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-99",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1152.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1152.0,
+            283.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_bias",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_bias"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-100",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            1035.0,
+            1145.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_bias x_b_bias -0.8 0.8"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-101",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -2759,7 +3706,7 @@
       },
       {
         "box": {
-          "id": "obj-63",
+          "id": "obj-102",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -2785,13 +3732,13 @@
             0.43,
             1.0
           ],
-          "varname": "page0_obj-63",
+          "varname": "page0_obj-102",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-64",
+          "id": "obj-103",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -2823,7 +3770,7 @@
       },
       {
         "box": {
-          "id": "obj-65",
+          "id": "obj-104",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -2849,13 +3796,13 @@
             0.43,
             1.0
           ],
-          "varname": "page0_obj-65",
+          "varname": "page0_obj-104",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-66",
+          "id": "obj-105",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -2944,13 +3891,13 @@
       },
       {
         "box": {
-          "id": "obj-67",
+          "id": "obj-106",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1035.0,
+            1100.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -2959,7 +3906,7 @@
       },
       {
         "box": {
-          "id": "obj-68",
+          "id": "obj-107",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -3048,13 +3995,13 @@
       },
       {
         "box": {
-          "id": "obj-69",
+          "id": "obj-108",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1035.0,
+            20.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -3063,7 +4010,7 @@
       },
       {
         "box": {
-          "id": "obj-70",
+          "id": "obj-109",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -3089,13 +4036,13 @@
             0.7,
             1.0
           ],
-          "varname": "page0_obj-70",
+          "varname": "page0_obj-109",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-71",
+          "id": "obj-110",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -3173,13 +4120,13 @@
       },
       {
         "box": {
-          "id": "obj-72",
+          "id": "obj-111",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1090.0,
+            200.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -3188,7 +4135,7 @@
       },
       {
         "box": {
-          "id": "obj-73",
+          "id": "obj-112",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -3214,13 +4161,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_0_obj-73",
+          "varname": "model_a_0_obj-112",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-74",
+          "id": "obj-113",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -3290,13 +4237,13 @@
       },
       {
         "box": {
-          "id": "obj-75",
+          "id": "obj-114",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1090.0,
+            380.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -3305,7 +4252,7 @@
       },
       {
         "box": {
-          "id": "obj-76",
+          "id": "obj-115",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -3394,13 +4341,88 @@
       },
       {
         "box": {
-          "id": "obj-77",
+          "id": "obj-116",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_pw",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-117",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_pw",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_pw"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-118",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1090.0,
+            560.0,
+            1200.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_pw x_a_pw 0.02 0.98"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-119",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -3409,7 +4431,7 @@
       },
       {
         "box": {
-          "id": "obj-78",
+          "id": "obj-120",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -3498,13 +4520,88 @@
       },
       {
         "box": {
-          "id": "obj-79",
+          "id": "obj-121",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_position",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-122",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_position",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_position"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-123",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1090.0,
+            920.0,
+            1200.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_position x_a_position 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-124",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -3513,7 +4610,7 @@
       },
       {
         "box": {
-          "id": "obj-80",
+          "id": "obj-125",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -3539,13 +4636,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_1_obj-80",
+          "varname": "model_a_1_obj-125",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-81",
+          "id": "obj-126",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -3611,13 +4708,13 @@
       },
       {
         "box": {
-          "id": "obj-82",
+          "id": "obj-127",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1090.0,
+            20.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -3626,7 +4723,7 @@
       },
       {
         "box": {
-          "id": "obj-83",
+          "id": "obj-128",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -3715,13 +4812,88 @@
       },
       {
         "box": {
-          "id": "obj-84",
+          "id": "obj-129",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_row",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-130",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_row",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_row"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-131",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1090.0,
+            200.0,
+            1255.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_row x_a_row 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-132",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -3730,7 +4902,7 @@
       },
       {
         "box": {
-          "id": "obj-85",
+          "id": "obj-133",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -3819,13 +4991,88 @@
       },
       {
         "box": {
-          "id": "obj-86",
+          "id": "obj-134",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_column",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-135",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_column",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_column"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-136",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1090.0,
+            560.0,
+            1255.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_column x_a_column 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-137",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -3834,7 +5081,7 @@
       },
       {
         "box": {
-          "id": "obj-87",
+          "id": "obj-138",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -3860,13 +5107,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_1_obj-87",
+          "varname": "model_a_1_obj-138",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-88",
+          "id": "obj-139",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -3932,13 +5179,13 @@
       },
       {
         "box": {
-          "id": "obj-89",
+          "id": "obj-140",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1145.0,
+            920.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -3947,7 +5194,7 @@
       },
       {
         "box": {
-          "id": "obj-90",
+          "id": "obj-141",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -3973,13 +5220,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_2_obj-90",
+          "varname": "model_a_2_obj-141",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-91",
+          "id": "obj-142",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -4022,13 +5269,13 @@
       },
       {
         "box": {
-          "id": "obj-92",
+          "id": "obj-143",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1145.0,
+            1100.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -4037,7 +5284,7 @@
       },
       {
         "box": {
-          "id": "obj-93",
+          "id": "obj-144",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -4126,13 +5373,88 @@
       },
       {
         "box": {
-          "id": "obj-94",
+          "id": "obj-145",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_stretch",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-146",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_stretch",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_stretch"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-147",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1145.0,
+            20.0,
+            1310.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_stretch x_a_stretch 0.25 3.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-148",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -4141,7 +5463,7 @@
       },
       {
         "box": {
-          "id": "obj-95",
+          "id": "obj-149",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -4230,13 +5552,88 @@
       },
       {
         "box": {
-          "id": "obj-96",
+          "id": "obj-150",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_tilt",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-151",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_tilt",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_tilt"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-152",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1310.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_tilt x_a_tilt -2.0 2.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-153",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            1145.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -4245,7 +5642,7 @@
       },
       {
         "box": {
-          "id": "obj-97",
+          "id": "obj-154",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -4334,13 +5731,88 @@
       },
       {
         "box": {
-          "id": "obj-98",
+          "id": "obj-155",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_odd_even",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-156",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_odd_even",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_odd_even"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-157",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            1145.0,
+            1310.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_odd_even x_a_odd_even -1.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-158",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -4349,7 +5821,7 @@
       },
       {
         "box": {
-          "id": "obj-99",
+          "id": "obj-159",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -4375,13 +5847,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_3_obj-99",
+          "varname": "model_a_3_obj-159",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-100",
+          "id": "obj-160",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -4424,13 +5896,13 @@
       },
       {
         "box": {
-          "id": "obj-101",
+          "id": "obj-161",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1145.0,
+            1100.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -4439,7 +5911,7 @@
       },
       {
         "box": {
-          "id": "obj-102",
+          "id": "obj-162",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -4528,13 +6000,88 @@
       },
       {
         "box": {
-          "id": "obj-103",
+          "id": "obj-163",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_ensemble_detune",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-164",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_ensemble_detune",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_ensemble_detune"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-165",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1145.0,
+            20.0,
+            1365.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_ensemble_detune x_a_ensemble_detune 0.0 100.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-166",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -4543,7 +6090,7 @@
       },
       {
         "box": {
-          "id": "obj-104",
+          "id": "obj-167",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -4632,13 +6179,88 @@
       },
       {
         "box": {
-          "id": "obj-105",
+          "id": "obj-168",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_ensemble_spread",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-169",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_ensemble_spread",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_ensemble_spread"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-170",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1200.0,
+            380.0,
+            1365.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_ensemble_spread x_a_ensemble_spread 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-171",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -4647,7 +6269,7 @@
       },
       {
         "box": {
-          "id": "obj-106",
+          "id": "obj-172",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -4673,13 +6295,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_3_obj-106",
+          "varname": "model_a_3_obj-172",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-107",
+          "id": "obj-173",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -4747,13 +6369,13 @@
       },
       {
         "box": {
-          "id": "obj-108",
+          "id": "obj-174",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1200.0,
+            740.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -4762,7 +6384,7 @@
       },
       {
         "box": {
-          "id": "obj-109",
+          "id": "obj-175",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -4851,13 +6473,88 @@
       },
       {
         "box": {
-          "id": "obj-110",
+          "id": "obj-176",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_pd_bend",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-177",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_pd_bend",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_pd_bend"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-178",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1200.0,
+            920.0,
+            1365.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_pd_bend x_a_pd_bend -0.95 0.95"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-179",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -4866,7 +6563,7 @@
       },
       {
         "box": {
-          "id": "obj-111",
+          "id": "obj-180",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -4892,13 +6589,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_4_obj-111",
+          "varname": "model_a_4_obj-180",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-112",
+          "id": "obj-181",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -4966,13 +6663,13 @@
       },
       {
         "box": {
-          "id": "obj-113",
+          "id": "obj-182",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1200.0,
+            20.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -4981,7 +6678,7 @@
       },
       {
         "box": {
-          "id": "obj-114",
+          "id": "obj-183",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -5070,13 +6767,88 @@
       },
       {
         "box": {
-          "id": "obj-115",
+          "id": "obj-184",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_pd_resonance",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-185",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_pd_resonance",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_pd_resonance"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-186",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1200.0,
+            200.0,
+            1420.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_pd_resonance x_a_pd_resonance 1.0 16.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-187",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -5085,7 +6857,7 @@
       },
       {
         "box": {
-          "id": "obj-116",
+          "id": "obj-188",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -5111,13 +6883,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_5_obj-116",
+          "varname": "model_a_5_obj-188",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-117",
+          "id": "obj-189",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -5187,13 +6959,13 @@
       },
       {
         "box": {
-          "id": "obj-118",
+          "id": "obj-190",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1200.0,
+            560.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -5202,7 +6974,7 @@
       },
       {
         "box": {
-          "id": "obj-119",
+          "id": "obj-191",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -5291,13 +7063,88 @@
       },
       {
         "box": {
-          "id": "obj-120",
+          "id": "obj-192",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_terrain_x",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-193",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_terrain_x",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_terrain_x"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-194",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1200.0,
+            740.0,
+            1420.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_terrain_x x_a_terrain_x -1.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-195",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -5306,7 +7153,7 @@
       },
       {
         "box": {
-          "id": "obj-121",
+          "id": "obj-196",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -5395,13 +7242,88 @@
       },
       {
         "box": {
-          "id": "obj-122",
+          "id": "obj-197",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_terrain_y",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-198",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_terrain_y",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_terrain_y"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-199",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1420.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_terrain_y x_a_terrain_y -1.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-200",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            1255.0,
+            1475.0,
             165.0,
             22.0
           ],
@@ -5410,7 +7332,7 @@
       },
       {
         "box": {
-          "id": "obj-123",
+          "id": "obj-201",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -5499,13 +7421,88 @@
       },
       {
         "box": {
-          "id": "obj-124",
+          "id": "obj-202",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_terrain_radius",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-203",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_terrain_radius",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_terrain_radius"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-204",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            1255.0,
+            1475.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_terrain_radius x_a_terrain_radius 0.01 2.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-205",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1475.0,
             165.0,
             22.0
           ],
@@ -5514,7 +7511,7 @@
       },
       {
         "box": {
-          "id": "obj-125",
+          "id": "obj-206",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -5603,13 +7600,88 @@
       },
       {
         "box": {
-          "id": "obj-126",
+          "id": "obj-207",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            38.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            38.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_terrain_ratio",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-208",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            39.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            39.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_terrain_ratio",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_terrain_ratio"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-209",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1255.0,
+            560.0,
+            1475.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_terrain_ratio x_a_terrain_ratio 0.125 8.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-210",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1475.0,
             165.0,
             22.0
           ],
@@ -5618,7 +7690,7 @@
       },
       {
         "box": {
-          "id": "obj-127",
+          "id": "obj-211",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -5707,13 +7779,88 @@
       },
       {
         "box": {
-          "id": "obj-128",
+          "id": "obj-212",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_terrain_warp",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-213",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_terrain_warp",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_terrain_warp"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-214",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1255.0,
+            920.0,
+            1475.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_terrain_warp x_a_terrain_warp 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-215",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1475.0,
             165.0,
             22.0
           ],
@@ -5722,7 +7869,7 @@
       },
       {
         "box": {
-          "id": "obj-129",
+          "id": "obj-216",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -5811,13 +7958,88 @@
       },
       {
         "box": {
-          "id": "obj-130",
+          "id": "obj-217",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_scan_speed",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-218",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_scan_speed",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_scan_speed"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-219",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1255.0,
+            20.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_scan_speed x_a_scan_speed 0.1 8.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-220",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1530.0,
             165.0,
             22.0
           ],
@@ -5826,7 +8048,7 @@
       },
       {
         "box": {
-          "id": "obj-131",
+          "id": "obj-221",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -5915,13 +8137,88 @@
       },
       {
         "box": {
-          "id": "obj-132",
+          "id": "obj-222",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_scan_tension",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-223",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_scan_tension",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_scan_tension"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-224",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1255.0,
+            380.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_scan_tension x_a_scan_tension 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-225",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1530.0,
             165.0,
             22.0
           ],
@@ -5930,7 +8227,7 @@
       },
       {
         "box": {
-          "id": "obj-133",
+          "id": "obj-226",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6019,13 +8316,88 @@
       },
       {
         "box": {
-          "id": "obj-134",
+          "id": "obj-227",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_scan_damping",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-228",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_scan_damping",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_scan_damping"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-229",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1255.0,
+            740.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_scan_damping x_a_scan_damping 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-230",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1530.0,
             165.0,
             22.0
           ],
@@ -6034,7 +8406,7 @@
       },
       {
         "box": {
-          "id": "obj-135",
+          "id": "obj-231",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6123,13 +8495,88 @@
       },
       {
         "box": {
-          "id": "obj-136",
+          "id": "obj-232",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_scan_strike",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-233",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_scan_strike",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_scan_strike"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-234",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_scan_strike x_a_scan_strike 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-235",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            1310.0,
+            1585.0,
             165.0,
             22.0
           ],
@@ -6138,7 +8585,7 @@
       },
       {
         "box": {
-          "id": "obj-137",
+          "id": "obj-236",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6227,13 +8674,88 @@
       },
       {
         "box": {
-          "id": "obj-138",
+          "id": "obj-237",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            38.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            38.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_scan_excite",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-238",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            39.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            39.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_scan_excite",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_scan_excite"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-239",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            1310.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_scan_excite x_a_scan_excite 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-240",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1585.0,
             165.0,
             22.0
           ],
@@ -6242,7 +8764,7 @@
       },
       {
         "box": {
-          "id": "obj-139",
+          "id": "obj-241",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6331,13 +8853,88 @@
       },
       {
         "box": {
-          "id": "obj-140",
+          "id": "obj-242",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_scan_input",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-243",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_scan_input",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_scan_input"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-244",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1310.0,
+            560.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_scan_input x_a_scan_input 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-245",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1585.0,
             165.0,
             22.0
           ],
@@ -6346,7 +8943,7 @@
       },
       {
         "box": {
-          "id": "obj-141",
+          "id": "obj-246",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6435,13 +9032,88 @@
       },
       {
         "box": {
-          "id": "obj-142",
+          "id": "obj-247",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_analysis_hz",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-248",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_analysis_hz",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_analysis_hz"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-249",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1310.0,
+            920.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_analysis_hz x_a_analysis_hz 20.0 2000.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-250",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1585.0,
             165.0,
             22.0
           ],
@@ -6450,7 +9122,7 @@
       },
       {
         "box": {
-          "id": "obj-143",
+          "id": "obj-251",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -6476,13 +9148,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_7_obj-143",
+          "varname": "model_a_7_obj-251",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-144",
+          "id": "obj-252",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -6550,13 +9222,13 @@
       },
       {
         "box": {
-          "id": "obj-145",
+          "id": "obj-253",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1310.0,
+            20.0,
+            1640.0,
             165.0,
             22.0
           ],
@@ -6565,7 +9237,7 @@
       },
       {
         "box": {
-          "id": "obj-146",
+          "id": "obj-254",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6654,13 +9326,88 @@
       },
       {
         "box": {
-          "id": "obj-147",
+          "id": "obj-255",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_spectral_time",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-256",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_spectral_time",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_spectral_time"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-257",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1310.0,
+            200.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_spectral_time x_a_spectral_time 5.0 2000.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-258",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1640.0,
             165.0,
             22.0
           ],
@@ -6669,7 +9416,7 @@
       },
       {
         "box": {
-          "id": "obj-148",
+          "id": "obj-259",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6758,13 +9505,88 @@
       },
       {
         "box": {
-          "id": "obj-149",
+          "id": "obj-260",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_spectral_scan",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-261",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_spectral_scan",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_spectral_scan"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-262",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1310.0,
+            560.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_spectral_scan x_a_spectral_scan 0.0 15.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-263",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1640.0,
             165.0,
             22.0
           ],
@@ -6773,7 +9595,7 @@
       },
       {
         "box": {
-          "id": "obj-150",
+          "id": "obj-264",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -6799,13 +9621,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_7_obj-150",
+          "varname": "model_a_7_obj-264",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-151",
+          "id": "obj-265",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6848,13 +9670,13 @@
       },
       {
         "box": {
-          "id": "obj-152",
+          "id": "obj-266",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1365.0,
+            920.0,
+            1640.0,
             165.0,
             22.0
           ],
@@ -6863,7 +9685,7 @@
       },
       {
         "box": {
-          "id": "obj-153",
+          "id": "obj-267",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -6952,13 +9774,88 @@
       },
       {
         "box": {
-          "id": "obj-154",
+          "id": "obj-268",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_spectral_tilt",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-269",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_spectral_tilt",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_spectral_tilt"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-270",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1365.0,
+            1100.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_spectral_tilt x_a_spectral_tilt -2.0 2.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-271",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1695.0,
             165.0,
             22.0
           ],
@@ -6967,7 +9864,7 @@
       },
       {
         "box": {
-          "id": "obj-155",
+          "id": "obj-272",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7056,13 +9953,88 @@
       },
       {
         "box": {
-          "id": "obj-156",
+          "id": "obj-273",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_spectral_blur",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-274",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_spectral_blur",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_spectral_blur"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-275",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_spectral_blur x_a_spectral_blur 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-276",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            1365.0,
+            1695.0,
             165.0,
             22.0
           ],
@@ -7071,7 +10043,7 @@
       },
       {
         "box": {
-          "id": "obj-157",
+          "id": "obj-277",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -7097,13 +10069,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_7_obj-157",
+          "varname": "model_a_7_obj-277",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-158",
+          "id": "obj-278",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7146,13 +10118,13 @@
       },
       {
         "box": {
-          "id": "obj-159",
+          "id": "obj-279",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            1365.0,
+            1695.0,
             165.0,
             22.0
           ],
@@ -7161,7 +10133,7 @@
       },
       {
         "box": {
-          "id": "obj-160",
+          "id": "obj-280",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7250,13 +10222,88 @@
       },
       {
         "box": {
-          "id": "obj-161",
+          "id": "obj-281",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            38.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_grain_position",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-282",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            39.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_grain_position",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_grain_position"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-283",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            1365.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_grain_position x_a_grain_position 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-284",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1695.0,
             165.0,
             22.0
           ],
@@ -7265,7 +10312,7 @@
       },
       {
         "box": {
-          "id": "obj-162",
+          "id": "obj-285",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7354,13 +10401,88 @@
       },
       {
         "box": {
-          "id": "obj-163",
+          "id": "obj-286",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            183.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_grain_ms",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-287",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            184.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_grain_ms",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_grain_ms"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-288",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1365.0,
+            1100.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_grain_ms x_a_grain_ms 5.0 1000.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-289",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1750.0,
             165.0,
             22.0
           ],
@@ -7369,7 +10491,7 @@
       },
       {
         "box": {
-          "id": "obj-164",
+          "id": "obj-290",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7458,13 +10580,88 @@
       },
       {
         "box": {
-          "id": "obj-165",
+          "id": "obj-291",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_grain_density",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-292",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_grain_density",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_grain_density"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-293",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1365.0,
+            200.0,
+            1750.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_grain_density x_a_grain_density 0.25 100.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-294",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1750.0,
             165.0,
             22.0
           ],
@@ -7473,7 +10670,7 @@
       },
       {
         "box": {
-          "id": "obj-166",
+          "id": "obj-295",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7562,13 +10759,88 @@
       },
       {
         "box": {
-          "id": "obj-167",
+          "id": "obj-296",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            473.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_grain_pitch",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-297",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            474.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_grain_pitch",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_grain_pitch"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-298",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1420.0,
+            560.0,
+            1750.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_grain_pitch x_a_grain_pitch -36.0 36.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-299",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1750.0,
             165.0,
             22.0
           ],
@@ -7577,7 +10849,7 @@
       },
       {
         "box": {
-          "id": "obj-168",
+          "id": "obj-300",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -7603,13 +10875,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_8_obj-168",
+          "varname": "model_a_8_obj-300",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-169",
+          "id": "obj-301",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7652,13 +10924,13 @@
       },
       {
         "box": {
-          "id": "obj-170",
+          "id": "obj-302",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1420.0,
+            920.0,
+            1750.0,
             165.0,
             22.0
           ],
@@ -7667,7 +10939,7 @@
       },
       {
         "box": {
-          "id": "obj-171",
+          "id": "obj-303",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -7693,13 +10965,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_a_8_obj-171",
+          "varname": "model_a_8_obj-303",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-172",
+          "id": "obj-304",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -7765,13 +11037,13 @@
       },
       {
         "box": {
-          "id": "obj-173",
+          "id": "obj-305",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1420.0,
+            1100.0,
+            1750.0,
             165.0,
             22.0
           ],
@@ -7780,7 +11052,7 @@
       },
       {
         "box": {
-          "id": "obj-174",
+          "id": "obj-306",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7869,13 +11141,88 @@
       },
       {
         "box": {
-          "id": "obj-175",
+          "id": "obj-307",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            328.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            328.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_grain_jitter",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-308",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            329.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            329.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_grain_jitter",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_grain_jitter"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-309",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1420.0,
+            20.0,
+            1805.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_grain_jitter x_a_grain_jitter 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-310",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1805.0,
             165.0,
             22.0
           ],
@@ -7884,7 +11231,7 @@
       },
       {
         "box": {
-          "id": "obj-176",
+          "id": "obj-311",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -7973,13 +11320,88 @@
       },
       {
         "box": {
-          "id": "obj-177",
+          "id": "obj-312",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            473.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            473.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_grain_pitchrand",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-313",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            474.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            474.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_grain_pitchrand",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_grain_pitchrand"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-314",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1420.0,
+            380.0,
+            1805.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_grain_pitchrand x_a_grain_pitchrand 0.0 24.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-315",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1805.0,
             165.0,
             22.0
           ],
@@ -7988,7 +11410,7 @@
       },
       {
         "box": {
-          "id": "obj-178",
+          "id": "obj-316",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -8077,13 +11499,88 @@
       },
       {
         "box": {
-          "id": "obj-179",
+          "id": "obj-317",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            38.0,
+            510.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            38.0,
+            510.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_a_grain_width",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-318",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            39.0,
+            571.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            39.0,
+            571.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_a_grain_width",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_a_grain_width"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-319",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1805.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_a_grain_width x_a_grain_width 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-320",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            1420.0,
+            1805.0,
             165.0,
             22.0
           ],
@@ -8092,7 +11589,7 @@
       },
       {
         "box": {
-          "id": "obj-180",
+          "id": "obj-321",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -8118,13 +11615,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_0_obj-180",
+          "varname": "model_b_0_obj-321",
           "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-181",
+          "id": "obj-322",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -8194,13 +11691,13 @@
       },
       {
         "box": {
-          "id": "obj-182",
+          "id": "obj-323",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            1420.0,
+            1805.0,
             165.0,
             22.0
           ],
@@ -8209,7 +11706,7 @@
       },
       {
         "box": {
-          "id": "obj-183",
+          "id": "obj-324",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -8298,13 +11795,88 @@
       },
       {
         "box": {
-          "id": "obj-184",
+          "id": "obj-325",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_pw",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-326",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_pw",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_pw"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 0
+        }
+      },
+      {
+        "box": {
+          "id": "obj-327",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            1475.0,
+            1860.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_pw x_b_pw 0.02 0.98"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-328",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1860.0,
             165.0,
             22.0
           ],
@@ -8313,7 +11885,7 @@
       },
       {
         "box": {
-          "id": "obj-185",
+          "id": "obj-329",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -8402,13 +11974,88 @@
       },
       {
         "box": {
-          "id": "obj-186",
+          "id": "obj-330",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_position",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-331",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_position",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_position"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-332",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1475.0,
+            380.0,
+            1860.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_position x_b_position 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-333",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1860.0,
             165.0,
             22.0
           ],
@@ -8417,7 +12064,7 @@
       },
       {
         "box": {
-          "id": "obj-187",
+          "id": "obj-334",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -8443,13 +12090,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_1_obj-187",
+          "varname": "model_b_1_obj-334",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-188",
+          "id": "obj-335",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -8515,13 +12162,13 @@
       },
       {
         "box": {
-          "id": "obj-189",
+          "id": "obj-336",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1475.0,
+            740.0,
+            1860.0,
             165.0,
             22.0
           ],
@@ -8530,7 +12177,7 @@
       },
       {
         "box": {
-          "id": "obj-190",
+          "id": "obj-337",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -8619,13 +12266,88 @@
       },
       {
         "box": {
-          "id": "obj-191",
+          "id": "obj-338",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_row",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-339",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_row",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_row"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-340",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1475.0,
+            920.0,
+            1860.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_row x_b_row 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-341",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1860.0,
             165.0,
             22.0
           ],
@@ -8634,7 +12356,7 @@
       },
       {
         "box": {
-          "id": "obj-192",
+          "id": "obj-342",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -8723,13 +12445,88 @@
       },
       {
         "box": {
-          "id": "obj-193",
+          "id": "obj-343",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_column",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-344",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_column",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_column"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-345",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1475.0,
+            20.0,
+            1915.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_column x_b_column 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-346",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1915.0,
             165.0,
             22.0
           ],
@@ -8738,7 +12535,7 @@
       },
       {
         "box": {
-          "id": "obj-194",
+          "id": "obj-347",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -8764,13 +12561,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_1_obj-194",
+          "varname": "model_b_1_obj-347",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-195",
+          "id": "obj-348",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -8836,13 +12633,13 @@
       },
       {
         "box": {
-          "id": "obj-196",
+          "id": "obj-349",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1475.0,
+            380.0,
+            1915.0,
             165.0,
             22.0
           ],
@@ -8851,7 +12648,7 @@
       },
       {
         "box": {
-          "id": "obj-197",
+          "id": "obj-350",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -8877,13 +12674,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_2_obj-197",
+          "varname": "model_b_2_obj-350",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-198",
+          "id": "obj-351",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -8926,13 +12723,13 @@
       },
       {
         "box": {
-          "id": "obj-199",
+          "id": "obj-352",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1475.0,
+            560.0,
+            1915.0,
             165.0,
             22.0
           ],
@@ -8941,7 +12738,7 @@
       },
       {
         "box": {
-          "id": "obj-200",
+          "id": "obj-353",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -9030,13 +12827,88 @@
       },
       {
         "box": {
-          "id": "obj-201",
+          "id": "obj-354",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_stretch",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-355",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_stretch",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_stretch"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-356",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1530.0,
+            740.0,
+            1915.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_stretch x_b_stretch 0.25 3.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-357",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1915.0,
             165.0,
             22.0
           ],
@@ -9045,7 +12917,7 @@
       },
       {
         "box": {
-          "id": "obj-202",
+          "id": "obj-358",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -9134,13 +13006,88 @@
       },
       {
         "box": {
-          "id": "obj-203",
+          "id": "obj-359",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_tilt",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-360",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_tilt",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_tilt"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-361",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1530.0,
+            1100.0,
+            1915.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_tilt x_b_tilt -2.0 2.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-362",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1970.0,
             165.0,
             22.0
           ],
@@ -9149,7 +13096,7 @@
       },
       {
         "box": {
-          "id": "obj-204",
+          "id": "obj-363",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -9238,13 +13185,88 @@
       },
       {
         "box": {
-          "id": "obj-205",
+          "id": "obj-364",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_odd_even",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-365",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_odd_even",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_odd_even"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-366",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1970.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_odd_even x_b_odd_even -1.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-367",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            1530.0,
+            1970.0,
             165.0,
             22.0
           ],
@@ -9253,7 +13275,7 @@
       },
       {
         "box": {
-          "id": "obj-206",
+          "id": "obj-368",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -9279,13 +13301,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_3_obj-206",
+          "varname": "model_b_3_obj-368",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-207",
+          "id": "obj-369",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -9328,13 +13350,13 @@
       },
       {
         "box": {
-          "id": "obj-208",
+          "id": "obj-370",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            1530.0,
+            1970.0,
             165.0,
             22.0
           ],
@@ -9343,7 +13365,7 @@
       },
       {
         "box": {
-          "id": "obj-209",
+          "id": "obj-371",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -9432,13 +13454,88 @@
       },
       {
         "box": {
-          "id": "obj-210",
+          "id": "obj-372",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_ensemble_detune",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-373",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_ensemble_detune",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_ensemble_detune"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-374",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            1530.0,
+            1970.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_ensemble_detune x_b_ensemble_detune 0.0 100.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-375",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1970.0,
             165.0,
             22.0
           ],
@@ -9447,7 +13544,7 @@
       },
       {
         "box": {
-          "id": "obj-211",
+          "id": "obj-376",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -9536,13 +13633,88 @@
       },
       {
         "box": {
-          "id": "obj-212",
+          "id": "obj-377",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_ensemble_spread",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-378",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_ensemble_spread",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_ensemble_spread"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-379",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1530.0,
+            1100.0,
+            1970.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_ensemble_spread x_b_ensemble_spread 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-380",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            2025.0,
             165.0,
             22.0
           ],
@@ -9551,7 +13723,7 @@
       },
       {
         "box": {
-          "id": "obj-213",
+          "id": "obj-381",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -9577,13 +13749,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_3_obj-213",
+          "varname": "model_b_3_obj-381",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-214",
+          "id": "obj-382",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -9651,13 +13823,13 @@
       },
       {
         "box": {
-          "id": "obj-215",
+          "id": "obj-383",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1530.0,
+            200.0,
+            2025.0,
             165.0,
             22.0
           ],
@@ -9666,7 +13838,7 @@
       },
       {
         "box": {
-          "id": "obj-216",
+          "id": "obj-384",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -9755,13 +13927,88 @@
       },
       {
         "box": {
-          "id": "obj-217",
+          "id": "obj-385",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_pd_bend",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-386",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_pd_bend",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_pd_bend"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-387",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1585.0,
+            380.0,
+            2025.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_pd_bend x_b_pd_bend -0.95 0.95"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-388",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            2025.0,
             165.0,
             22.0
           ],
@@ -9770,7 +14017,7 @@
       },
       {
         "box": {
-          "id": "obj-218",
+          "id": "obj-389",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -9796,13 +14043,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_4_obj-218",
+          "varname": "model_b_4_obj-389",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-219",
+          "id": "obj-390",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -9870,13 +14117,13 @@
       },
       {
         "box": {
-          "id": "obj-220",
+          "id": "obj-391",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1585.0,
+            740.0,
+            2025.0,
             165.0,
             22.0
           ],
@@ -9885,7 +14132,7 @@
       },
       {
         "box": {
-          "id": "obj-221",
+          "id": "obj-392",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -9974,13 +14221,88 @@
       },
       {
         "box": {
-          "id": "obj-222",
+          "id": "obj-393",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_pd_resonance",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-394",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_pd_resonance",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_pd_resonance"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-395",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1585.0,
+            920.0,
+            2025.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_pd_resonance x_b_pd_resonance 1.0 16.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-396",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            2025.0,
             165.0,
             22.0
           ],
@@ -9989,7 +14311,7 @@
       },
       {
         "box": {
-          "id": "obj-223",
+          "id": "obj-397",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -10015,13 +14337,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_5_obj-223",
+          "varname": "model_b_5_obj-397",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-224",
+          "id": "obj-398",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -10091,13 +14413,13 @@
       },
       {
         "box": {
-          "id": "obj-225",
+          "id": "obj-399",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1585.0,
+            20.0,
+            2080.0,
             165.0,
             22.0
           ],
@@ -10106,7 +14428,7 @@
       },
       {
         "box": {
-          "id": "obj-226",
+          "id": "obj-400",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -10195,13 +14517,88 @@
       },
       {
         "box": {
-          "id": "obj-227",
+          "id": "obj-401",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_terrain_x",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-402",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_terrain_x",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_terrain_x"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-403",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1585.0,
+            200.0,
+            2080.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_terrain_x x_b_terrain_x -1.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-404",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            2080.0,
             165.0,
             22.0
           ],
@@ -10210,7 +14607,7 @@
       },
       {
         "box": {
-          "id": "obj-228",
+          "id": "obj-405",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -10299,13 +14696,88 @@
       },
       {
         "box": {
-          "id": "obj-229",
+          "id": "obj-406",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_terrain_y",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-407",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_terrain_y",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_terrain_y"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-408",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1585.0,
+            560.0,
+            2080.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_terrain_y x_b_terrain_y -1.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-409",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            2080.0,
             165.0,
             22.0
           ],
@@ -10314,7 +14786,7 @@
       },
       {
         "box": {
-          "id": "obj-230",
+          "id": "obj-410",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -10403,13 +14875,88 @@
       },
       {
         "box": {
-          "id": "obj-231",
+          "id": "obj-411",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_terrain_radius",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-412",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_terrain_radius",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_terrain_radius"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-413",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            2080.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_terrain_radius x_b_terrain_radius 0.01 2.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-414",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            1585.0,
+            2080.0,
             165.0,
             22.0
           ],
@@ -10418,7 +14965,7 @@
       },
       {
         "box": {
-          "id": "obj-232",
+          "id": "obj-415",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -10507,13 +15054,88 @@
       },
       {
         "box": {
-          "id": "obj-233",
+          "id": "obj-416",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            668.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            668.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_terrain_ratio",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-417",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            669.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            669.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_terrain_ratio",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_terrain_ratio"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-418",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            1640.0,
+            2135.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_terrain_ratio x_b_terrain_ratio 0.125 8.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-419",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            2135.0,
             165.0,
             22.0
           ],
@@ -10522,7 +15144,7 @@
       },
       {
         "box": {
-          "id": "obj-234",
+          "id": "obj-420",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -10611,13 +15233,88 @@
       },
       {
         "box": {
-          "id": "obj-235",
+          "id": "obj-421",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_terrain_warp",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-422",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_terrain_warp",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_terrain_warp"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-423",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1640.0,
+            380.0,
+            2135.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_terrain_warp x_b_terrain_warp 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-424",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            2135.0,
             165.0,
             22.0
           ],
@@ -10626,7 +15323,7 @@
       },
       {
         "box": {
-          "id": "obj-236",
+          "id": "obj-425",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -10715,13 +15412,88 @@
       },
       {
         "box": {
-          "id": "obj-237",
+          "id": "obj-426",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_scan_speed",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-427",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_scan_speed",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_scan_speed"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-428",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1640.0,
+            740.0,
+            2135.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_scan_speed x_b_scan_speed 0.1 8.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-429",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            2135.0,
             165.0,
             22.0
           ],
@@ -10730,7 +15502,7 @@
       },
       {
         "box": {
-          "id": "obj-238",
+          "id": "obj-430",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -10819,13 +15591,88 @@
       },
       {
         "box": {
-          "id": "obj-239",
+          "id": "obj-431",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_scan_tension",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-432",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_scan_tension",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_scan_tension"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-433",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1640.0,
+            1100.0,
+            2135.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_scan_tension x_b_scan_tension 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-434",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            2190.0,
             165.0,
             22.0
           ],
@@ -10834,7 +15681,7 @@
       },
       {
         "box": {
-          "id": "obj-240",
+          "id": "obj-435",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -10923,13 +15770,88 @@
       },
       {
         "box": {
-          "id": "obj-241",
+          "id": "obj-436",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_scan_damping",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-437",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_scan_damping",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_scan_damping"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-438",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1640.0,
+            200.0,
+            2190.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_scan_damping x_b_scan_damping 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-439",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            2190.0,
             165.0,
             22.0
           ],
@@ -10938,7 +15860,7 @@
       },
       {
         "box": {
-          "id": "obj-242",
+          "id": "obj-440",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11027,13 +15949,88 @@
       },
       {
         "box": {
-          "id": "obj-243",
+          "id": "obj-441",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_scan_strike",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-442",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_scan_strike",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_scan_strike"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-443",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1640.0,
+            560.0,
+            2190.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_scan_strike x_b_scan_strike 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-444",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            2190.0,
             165.0,
             22.0
           ],
@@ -11042,7 +16039,7 @@
       },
       {
         "box": {
-          "id": "obj-244",
+          "id": "obj-445",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11131,13 +16128,88 @@
       },
       {
         "box": {
-          "id": "obj-245",
+          "id": "obj-446",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            668.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            668.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_scan_excite",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-447",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            669.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            669.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_scan_excite",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_scan_excite"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-448",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            2190.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_scan_excite x_b_scan_excite 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-449",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            1640.0,
+            2190.0,
             165.0,
             22.0
           ],
@@ -11146,7 +16218,7 @@
       },
       {
         "box": {
-          "id": "obj-246",
+          "id": "obj-450",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11235,13 +16307,88 @@
       },
       {
         "box": {
-          "id": "obj-247",
+          "id": "obj-451",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_scan_input",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-452",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_scan_input",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_scan_input"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-453",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            1695.0,
+            2245.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_scan_input x_b_scan_input 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-454",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            2245.0,
             165.0,
             22.0
           ],
@@ -11250,7 +16397,7 @@
       },
       {
         "box": {
-          "id": "obj-248",
+          "id": "obj-455",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11339,13 +16486,88 @@
       },
       {
         "box": {
-          "id": "obj-249",
+          "id": "obj-456",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_analysis_hz",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-457",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_analysis_hz",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_analysis_hz"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-458",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1695.0,
+            380.0,
+            2245.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_analysis_hz x_b_analysis_hz 20.0 2000.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-459",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            2245.0,
             165.0,
             22.0
           ],
@@ -11354,7 +16576,7 @@
       },
       {
         "box": {
-          "id": "obj-250",
+          "id": "obj-460",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -11380,13 +16602,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_7_obj-250",
+          "varname": "model_b_7_obj-460",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-251",
+          "id": "obj-461",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -11454,13 +16676,13 @@
       },
       {
         "box": {
-          "id": "obj-252",
+          "id": "obj-462",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1695.0,
+            740.0,
+            2245.0,
             165.0,
             22.0
           ],
@@ -11469,7 +16691,7 @@
       },
       {
         "box": {
-          "id": "obj-253",
+          "id": "obj-463",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11558,13 +16780,88 @@
       },
       {
         "box": {
-          "id": "obj-254",
+          "id": "obj-464",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_spectral_time",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-465",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_spectral_time",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_spectral_time"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-466",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1695.0,
+            920.0,
+            2245.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_spectral_time x_b_spectral_time 5.0 2000.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-467",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            2245.0,
             165.0,
             22.0
           ],
@@ -11573,7 +16870,7 @@
       },
       {
         "box": {
-          "id": "obj-255",
+          "id": "obj-468",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11662,13 +16959,88 @@
       },
       {
         "box": {
-          "id": "obj-256",
+          "id": "obj-469",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_spectral_scan",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-470",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_spectral_scan",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_spectral_scan"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-471",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1695.0,
+            20.0,
+            2300.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_spectral_scan x_b_spectral_scan 0.0 15.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-472",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            2300.0,
             165.0,
             22.0
           ],
@@ -11677,7 +17049,7 @@
       },
       {
         "box": {
-          "id": "obj-257",
+          "id": "obj-473",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -11703,13 +17075,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_7_obj-257",
+          "varname": "model_b_7_obj-473",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-258",
+          "id": "obj-474",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11752,13 +17124,13 @@
       },
       {
         "box": {
-          "id": "obj-259",
+          "id": "obj-475",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1695.0,
+            380.0,
+            2300.0,
             165.0,
             22.0
           ],
@@ -11767,7 +17139,7 @@
       },
       {
         "box": {
-          "id": "obj-260",
+          "id": "obj-476",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11856,13 +17228,88 @@
       },
       {
         "box": {
-          "id": "obj-261",
+          "id": "obj-477",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_spectral_tilt",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-478",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_spectral_tilt",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_spectral_tilt"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-479",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1695.0,
+            560.0,
+            2300.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_spectral_tilt x_b_spectral_tilt -2.0 2.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-480",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            2300.0,
             165.0,
             22.0
           ],
@@ -11871,7 +17318,7 @@
       },
       {
         "box": {
-          "id": "obj-262",
+          "id": "obj-481",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -11960,13 +17407,88 @@
       },
       {
         "box": {
-          "id": "obj-263",
+          "id": "obj-482",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_spectral_blur",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-483",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_spectral_blur",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_spectral_blur"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-484",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1750.0,
+            920.0,
+            2300.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_spectral_blur x_b_spectral_blur 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-485",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            2300.0,
             165.0,
             22.0
           ],
@@ -11975,7 +17497,7 @@
       },
       {
         "box": {
-          "id": "obj-264",
+          "id": "obj-486",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -12001,13 +17523,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_7_obj-264",
+          "varname": "model_b_7_obj-486",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-265",
+          "id": "obj-487",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12050,13 +17572,13 @@
       },
       {
         "box": {
-          "id": "obj-266",
+          "id": "obj-488",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1750.0,
+            20.0,
+            2355.0,
             165.0,
             22.0
           ],
@@ -12065,7 +17587,7 @@
       },
       {
         "box": {
-          "id": "obj-267",
+          "id": "obj-489",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12154,13 +17676,88 @@
       },
       {
         "box": {
-          "id": "obj-268",
+          "id": "obj-490",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            668.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_grain_position",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-491",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            669.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_grain_position",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_grain_position"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-492",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            2355.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_grain_position x_b_grain_position 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-493",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            1750.0,
+            2355.0,
             165.0,
             22.0
           ],
@@ -12169,7 +17766,7 @@
       },
       {
         "box": {
-          "id": "obj-269",
+          "id": "obj-494",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12258,13 +17855,88 @@
       },
       {
         "box": {
-          "id": "obj-270",
+          "id": "obj-495",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            813.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_grain_ms",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-496",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            814.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_grain_ms",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_grain_ms"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-497",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            1750.0,
+            2355.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_grain_ms x_b_grain_ms 5.0 1000.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-498",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            2355.0,
             165.0,
             22.0
           ],
@@ -12273,7 +17945,7 @@
       },
       {
         "box": {
-          "id": "obj-271",
+          "id": "obj-499",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12362,13 +18034,88 @@
       },
       {
         "box": {
-          "id": "obj-272",
+          "id": "obj-500",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_grain_density",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-501",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_grain_density",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_grain_density"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-502",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1750.0,
+            920.0,
+            2355.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_grain_density x_b_grain_density 0.25 100.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-503",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            2355.0,
             165.0,
             22.0
           ],
@@ -12377,7 +18124,7 @@
       },
       {
         "box": {
-          "id": "obj-273",
+          "id": "obj-504",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12466,13 +18213,88 @@
       },
       {
         "box": {
-          "id": "obj-274",
+          "id": "obj-505",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1103.0,
+            334.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_grain_pitch",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-506",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1104.0,
+            395.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_grain_pitch",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_grain_pitch"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-507",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1750.0,
+            20.0,
+            2410.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_grain_pitch x_b_grain_pitch -36.0 36.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-508",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            2410.0,
             165.0,
             22.0
           ],
@@ -12481,7 +18303,7 @@
       },
       {
         "box": {
-          "id": "obj-275",
+          "id": "obj-509",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -12507,13 +18329,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_8_obj-275",
+          "varname": "model_b_8_obj-509",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-276",
+          "id": "obj-510",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12556,13 +18378,13 @@
       },
       {
         "box": {
-          "id": "obj-277",
+          "id": "obj-511",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1750.0,
+            380.0,
+            2410.0,
             165.0,
             22.0
           ],
@@ -12571,7 +18393,7 @@
       },
       {
         "box": {
-          "id": "obj-278",
+          "id": "obj-512",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -12597,13 +18419,13 @@
             0.7,
             1.0
           ],
-          "varname": "model_b_8_obj-278",
+          "varname": "model_b_8_obj-512",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-279",
+          "id": "obj-513",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -12669,13 +18491,13 @@
       },
       {
         "box": {
-          "id": "obj-280",
+          "id": "obj-514",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1805.0,
+            560.0,
+            2410.0,
             165.0,
             22.0
           ],
@@ -12684,7 +18506,7 @@
       },
       {
         "box": {
-          "id": "obj-281",
+          "id": "obj-515",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12773,13 +18595,88 @@
       },
       {
         "box": {
-          "id": "obj-282",
+          "id": "obj-516",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_grain_jitter",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-517",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            959.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            959.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_grain_jitter",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_grain_jitter"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-518",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1805.0,
+            740.0,
+            2410.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_grain_jitter x_b_grain_jitter 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-519",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            2410.0,
             165.0,
             22.0
           ],
@@ -12788,7 +18685,7 @@
       },
       {
         "box": {
-          "id": "obj-283",
+          "id": "obj-520",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12877,13 +18774,88 @@
       },
       {
         "box": {
-          "id": "obj-284",
+          "id": "obj-521",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1103.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1103.0,
+            422.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_grain_pitchrand",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-522",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1104.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            1104.0,
+            483.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_grain_pitchrand",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_grain_pitchrand"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-523",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1805.0,
+            1100.0,
+            2410.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_grain_pitchrand x_b_grain_pitchrand 0.0 24.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-524",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            2465.0,
             165.0,
             22.0
           ],
@@ -12892,7 +18864,7 @@
       },
       {
         "box": {
-          "id": "obj-285",
+          "id": "obj-525",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -12981,13 +18953,88 @@
       },
       {
         "box": {
-          "id": "obj-286",
+          "id": "obj-526",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            668.0,
+            510.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            668.0,
+            510.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_b_grain_width",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-527",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            669.0,
+            571.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            669.0,
+            571.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_b_grain_width",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_b_grain_width"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-528",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1805.0,
+            200.0,
+            2465.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_b_grain_width x_b_grain_width 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-529",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            2465.0,
             165.0,
             22.0
           ],
@@ -12996,7 +19043,7 @@
       },
       {
         "box": {
-          "id": "obj-287",
+          "id": "obj-530",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
@@ -13029,13 +19076,13 @@
           "rounded": 8,
           "background": 1,
           "ignoreclick": 1,
-          "varname": "page1_obj-287",
+          "varname": "page1_obj-530",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-288",
+          "id": "obj-531",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
@@ -13068,13 +19115,13 @@
           "rounded": 8,
           "background": 1,
           "ignoreclick": 1,
-          "varname": "page1_obj-288",
+          "varname": "page1_obj-531",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-289",
+          "id": "obj-532",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -13100,13 +19147,13 @@
             0.43,
             1.0
           ],
-          "varname": "page1_obj-289",
+          "varname": "page1_obj-532",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-290",
+          "id": "obj-533",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -13195,13 +19242,88 @@
       },
       {
         "box": {
-          "id": "obj-291",
+          "id": "obj-534",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            46.0,
+            204.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            46.0,
+            204.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_ratio",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-535",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            47.0,
+            265.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            47.0,
+            265.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_ratio",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_ratio"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-536",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            2465.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_ratio x_ratio 0.125 8.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-537",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            1805.0,
+            2465.0,
             165.0,
             22.0
           ],
@@ -13210,7 +19332,7 @@
       },
       {
         "box": {
-          "id": "obj-292",
+          "id": "obj-538",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -13299,13 +19421,88 @@
       },
       {
         "box": {
-          "id": "obj-293",
+          "id": "obj-539",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            240.0,
+            204.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            240.0,
+            204.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_fm_ab",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-540",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            241.0,
+            265.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            241.0,
+            265.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_fm_ab",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_fm_ab"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-541",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            1805.0,
+            2465.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_fm_ab x_fm_ab 0.0 4.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-542",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            2465.0,
             165.0,
             22.0
           ],
@@ -13314,7 +19511,7 @@
       },
       {
         "box": {
-          "id": "obj-294",
+          "id": "obj-543",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -13403,13 +19600,88 @@
       },
       {
         "box": {
-          "id": "obj-295",
+          "id": "obj-544",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            434.0,
+            204.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            434.0,
+            204.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_fm_ba",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-545",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            435.0,
+            265.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            435.0,
+            265.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_fm_ba",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_fm_ba"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-546",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1805.0,
+            20.0,
+            2520.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_fm_ba x_fm_ba 0.0 4.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-547",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            2520.0,
             165.0,
             22.0
           ],
@@ -13418,7 +19690,7 @@
       },
       {
         "box": {
-          "id": "obj-296",
+          "id": "obj-548",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -13507,13 +19779,88 @@
       },
       {
         "box": {
-          "id": "obj-297",
+          "id": "obj-549",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            628.0,
+            204.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            628.0,
+            204.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_pm_ab",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-550",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            629.0,
+            265.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            629.0,
+            265.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_pm_ab",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_pm_ab"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-551",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1860.0,
+            380.0,
+            2520.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_pm_ab x_pm_ab 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-552",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            2520.0,
             165.0,
             22.0
           ],
@@ -13522,7 +19869,7 @@
       },
       {
         "box": {
-          "id": "obj-298",
+          "id": "obj-553",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -13611,13 +19958,88 @@
       },
       {
         "box": {
-          "id": "obj-299",
+          "id": "obj-554",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            46.0,
+            316.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            46.0,
+            316.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_pm_ba",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-555",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            47.0,
+            377.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            47.0,
+            377.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_pm_ba",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_pm_ba"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-556",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1860.0,
+            740.0,
+            2520.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_pm_ba x_pm_ba 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-557",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            2520.0,
             165.0,
             22.0
           ],
@@ -13626,7 +20048,7 @@
       },
       {
         "box": {
-          "id": "obj-300",
+          "id": "obj-558",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -13715,13 +20137,88 @@
       },
       {
         "box": {
-          "id": "obj-301",
+          "id": "obj-559",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            240.0,
+            316.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            240.0,
+            316.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_feedback",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-560",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            241.0,
+            377.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            241.0,
+            377.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_feedback",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_feedback"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-561",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1860.0,
+            1100.0,
+            2520.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_feedback x_feedback 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-562",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            2575.0,
             165.0,
             22.0
           ],
@@ -13730,7 +20227,7 @@
       },
       {
         "box": {
-          "id": "obj-302",
+          "id": "obj-563",
           "maxclass": "live.dial",
           "numinlets": 1,
           "numoutlets": 2,
@@ -13819,13 +20316,88 @@
       },
       {
         "box": {
-          "id": "obj-303",
+          "id": "obj-564",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            434.0,
+            316.0,
+            110.0,
+            72.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            434.0,
+            316.0,
+            110.0,
+            72.0
+          ],
+          "varname": "mod_range_x_index",
+          "filename": "global_motion_range.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "background": 0,
+          "hint": "Assigned global modulation range. The base dial remains editable.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-565",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            435.0,
+            377.0,
+            9.0,
+            9.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            435.0,
+            377.0,
+            9.0,
+            9.0
+          ],
+          "varname": "mod_badge_x_index",
+          "filename": "global_motion_badge.js",
+          "jsarguments": [
+            "#1",
+            "x_index"
+          ],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Show the global modulation routes assigned to this dial.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-566",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1860.0,
+            200.0,
+            2575.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess register x_index x_index 0.0 1.0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-567",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            2575.0,
             165.0,
             22.0
           ],
@@ -13834,7 +20406,7 @@
       },
       {
         "box": {
-          "id": "obj-304",
+          "id": "obj-568",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -13860,13 +20432,13 @@
             0.7,
             1.0
           ],
-          "varname": "page1_obj-304",
+          "varname": "page1_obj-568",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-305",
+          "id": "obj-569",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -13934,13 +20506,13 @@
       },
       {
         "box": {
-          "id": "obj-306",
+          "id": "obj-570",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1860.0,
+            560.0,
+            2575.0,
             165.0,
             22.0
           ],
@@ -13949,7 +20521,7 @@
       },
       {
         "box": {
-          "id": "obj-307",
+          "id": "obj-571",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -13975,13 +20547,13 @@
             0.7,
             1.0
           ],
-          "varname": "page1_obj-307",
+          "varname": "page1_obj-571",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-308",
+          "id": "obj-572",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -14047,13 +20619,13 @@
       },
       {
         "box": {
-          "id": "obj-309",
+          "id": "obj-573",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1860.0,
+            740.0,
+            2575.0,
             165.0,
             22.0
           ],
@@ -14062,7 +20634,7 @@
       },
       {
         "box": {
-          "id": "obj-310",
+          "id": "obj-574",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14088,13 +20660,13 @@
             0.7,
             1.0
           ],
-          "varname": "page1_obj-310",
+          "varname": "page1_obj-574",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-311",
+          "id": "obj-575",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14120,13 +20692,13 @@
             0.43,
             1.0
           ],
-          "varname": "page1_obj-311",
+          "varname": "page1_obj-575",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-312",
+          "id": "obj-576",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14152,13 +20724,13 @@
             0.7,
             1.0
           ],
-          "varname": "page1_obj-312",
+          "varname": "page1_obj-576",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-313",
+          "id": "obj-577",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -14242,13 +20814,13 @@
       },
       {
         "box": {
-          "id": "obj-314",
+          "id": "obj-578",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1860.0,
+            920.0,
+            2575.0,
             165.0,
             22.0
           ],
@@ -14257,7 +20829,7 @@
       },
       {
         "box": {
-          "id": "obj-315",
+          "id": "obj-579",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14283,13 +20855,13 @@
             0.7,
             1.0
           ],
-          "varname": "page1_obj-315",
+          "varname": "page1_obj-579",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-316",
+          "id": "obj-580",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -14373,13 +20945,13 @@
       },
       {
         "box": {
-          "id": "obj-317",
+          "id": "obj-581",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1915.0,
+            1100.0,
+            2575.0,
             165.0,
             22.0
           ],
@@ -14388,7 +20960,7 @@
       },
       {
         "box": {
-          "id": "obj-318",
+          "id": "obj-582",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14414,13 +20986,13 @@
             0.7,
             1.0
           ],
-          "varname": "page1_obj-318",
+          "varname": "page1_obj-582",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-319",
+          "id": "obj-583",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14453,13 +21025,13 @@
           "rounded": 8,
           "background": 1,
           "ignoreclick": 1,
-          "varname": "page2_obj-319",
+          "varname": "page2_obj-583",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-320",
+          "id": "obj-584",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14492,13 +21064,13 @@
           "rounded": 8,
           "background": 1,
           "ignoreclick": 1,
-          "varname": "page2_obj-320",
+          "varname": "page2_obj-584",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-321",
+          "id": "obj-585",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14530,7 +21102,7 @@
       },
       {
         "box": {
-          "id": "obj-322",
+          "id": "obj-586",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -14596,13 +21168,13 @@
       },
       {
         "box": {
-          "id": "obj-323",
+          "id": "obj-587",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1915.0,
+            20.0,
+            2630.0,
             165.0,
             22.0
           ],
@@ -14611,13 +21183,13 @@
       },
       {
         "box": {
-          "id": "obj-324",
+          "id": "obj-588",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1915.0,
+            200.0,
+            2630.0,
             165.0,
             22.0
           ],
@@ -14626,7 +21198,7 @@
       },
       {
         "box": {
-          "id": "obj-325",
+          "id": "obj-589",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14652,13 +21224,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-325",
+          "varname": "page2_obj-589",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-326",
+          "id": "obj-590",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -14701,13 +21273,13 @@
       },
       {
         "box": {
-          "id": "obj-327",
+          "id": "obj-591",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1915.0,
+            380.0,
+            2630.0,
             165.0,
             22.0
           ],
@@ -14716,13 +21288,13 @@
       },
       {
         "box": {
-          "id": "obj-328",
+          "id": "obj-592",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1915.0,
+            560.0,
+            2630.0,
             165.0,
             22.0
           ],
@@ -14731,7 +21303,7 @@
       },
       {
         "box": {
-          "id": "obj-329",
+          "id": "obj-593",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -14757,13 +21329,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-329",
+          "varname": "page2_obj-593",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-330",
+          "id": "obj-594",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -14806,13 +21378,13 @@
       },
       {
         "box": {
-          "id": "obj-331",
+          "id": "obj-595",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1915.0,
+            740.0,
+            2630.0,
             165.0,
             22.0
           ],
@@ -14821,7 +21393,7 @@
       },
       {
         "box": {
-          "id": "obj-332",
+          "id": "obj-596",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -14884,13 +21456,13 @@
       },
       {
         "box": {
-          "id": "obj-333",
+          "id": "obj-597",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1915.0,
+            920.0,
+            2630.0,
             165.0,
             22.0
           ],
@@ -14902,7 +21474,7 @@
       },
       {
         "box": {
-          "id": "obj-334",
+          "id": "obj-598",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -14965,13 +21537,13 @@
       },
       {
         "box": {
-          "id": "obj-335",
+          "id": "obj-599",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1970.0,
+            1100.0,
+            2630.0,
             165.0,
             22.0
           ],
@@ -14983,25 +21555,106 @@
       },
       {
         "box": {
-          "id": "obj-336",
+          "id": "obj-600",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            42.0,
+            226.0,
+            180.0,
+            32.0
+          ],
+          "text": "AUDITION FRAME",
+          "outlettype": [
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            42.0,
+            226.0,
+            180.0,
+            32.0
+          ],
+          "mode": 0,
+          "texton": "AUDITION FRAME",
+          "rounded": 6,
+          "fontsize": 12,
+          "activebgcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "activebgoncolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "activetextcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "activetextoncolor": [
+            0.055,
+            0.065,
+            0.08,
+            1.0
+          ],
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "varname": "wave_audition",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-601",
+          "maxclass": "message",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            2685.0,
+            165.0,
+            22.0
+          ],
+          "text": "audition_frame",
+          "outlettype": [
+            ""
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-602",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            42.0,
-            232.0,
-            280.0,
-            22.0
+            234.0,
+            222.0,
+            552.0,
+            18.0
           ],
           "text": "Applied",
           "presentation": 1,
           "presentation_rect": [
-            42.0,
-            232.0,
-            280.0,
-            22.0
+            234.0,
+            222.0,
+            552.0,
+            18.0
           ],
-          "fontsize": 12,
+          "fontsize": 11,
           "fontname": "Arial",
           "textcolor": [
             0.61,
@@ -15015,25 +21668,25 @@
       },
       {
         "box": {
-          "id": "obj-337",
+          "id": "obj-603",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            338.0,
-            232.0,
-            448.0,
-            22.0
+            234.0,
+            240.0,
+            552.0,
+            18.0
           ],
           "text": "Editing frame 0",
           "presentation": 1,
           "presentation_rect": [
-            338.0,
-            232.0,
-            448.0,
-            22.0
+            234.0,
+            240.0,
+            552.0,
+            18.0
           ],
-          "fontsize": 11,
+          "fontsize": 10,
           "fontname": "Arial",
           "textcolor": [
             0.61,
@@ -15047,7 +21700,7 @@
       },
       {
         "box": {
-          "id": "obj-338",
+          "id": "obj-604",
           "maxclass": "jsui",
           "numinlets": 1,
           "numoutlets": 1,
@@ -15076,13 +21729,13 @@
       },
       {
         "box": {
-          "id": "obj-339",
+          "id": "obj-605",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            1970.0,
+            2685.0,
             165.0,
             22.0
           ],
@@ -15091,7 +21744,7 @@
       },
       {
         "box": {
-          "id": "obj-340",
+          "id": "obj-606",
           "maxclass": "multislider",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15139,13 +21792,13 @@
       },
       {
         "box": {
-          "id": "obj-341",
+          "id": "obj-607",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            1970.0,
+            2685.0,
             165.0,
             22.0
           ],
@@ -15154,7 +21807,7 @@
       },
       {
         "box": {
-          "id": "obj-342",
+          "id": "obj-608",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15217,13 +21870,13 @@
       },
       {
         "box": {
-          "id": "obj-343",
+          "id": "obj-609",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            1970.0,
+            2685.0,
             165.0,
             22.0
           ],
@@ -15235,7 +21888,7 @@
       },
       {
         "box": {
-          "id": "obj-344",
+          "id": "obj-610",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15298,13 +21951,13 @@
       },
       {
         "box": {
-          "id": "obj-345",
+          "id": "obj-611",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            1970.0,
+            2685.0,
             165.0,
             22.0
           ],
@@ -15316,7 +21969,7 @@
       },
       {
         "box": {
-          "id": "obj-346",
+          "id": "obj-612",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15379,13 +22032,13 @@
       },
       {
         "box": {
-          "id": "obj-347",
+          "id": "obj-613",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            1970.0,
+            2685.0,
             165.0,
             22.0
           ],
@@ -15397,7 +22050,7 @@
       },
       {
         "box": {
-          "id": "obj-348",
+          "id": "obj-614",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15460,13 +22113,13 @@
       },
       {
         "box": {
-          "id": "obj-349",
+          "id": "obj-615",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            1970.0,
+            2685.0,
             165.0,
             22.0
           ],
@@ -15478,7 +22131,7 @@
       },
       {
         "box": {
-          "id": "obj-350",
+          "id": "obj-616",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15541,13 +22194,13 @@
       },
       {
         "box": {
-          "id": "obj-351",
+          "id": "obj-617",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            2025.0,
+            2740.0,
             165.0,
             22.0
           ],
@@ -15559,7 +22212,7 @@
       },
       {
         "box": {
-          "id": "obj-352",
+          "id": "obj-618",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15622,13 +22275,13 @@
       },
       {
         "box": {
-          "id": "obj-353",
+          "id": "obj-619",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            2025.0,
+            2740.0,
             165.0,
             22.0
           ],
@@ -15640,7 +22293,7 @@
       },
       {
         "box": {
-          "id": "obj-354",
+          "id": "obj-620",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -15650,7 +22303,7 @@
             744.0,
             20.0
           ],
-          "text": "Apply keeps playback. Apply & Listen starts the current mix.",
+          "text": "Audition Frame solos this draft for 3 seconds. Apply & Listen starts the mix.",
           "presentation": 1,
           "presentation_rect": [
             42.0,
@@ -15672,7 +22325,7 @@
       },
       {
         "box": {
-          "id": "obj-355",
+          "id": "obj-621",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15735,13 +22388,13 @@
       },
       {
         "box": {
-          "id": "obj-356",
+          "id": "obj-622",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            2025.0,
+            2740.0,
             165.0,
             22.0
           ],
@@ -15753,7 +22406,7 @@
       },
       {
         "box": {
-          "id": "obj-357",
+          "id": "obj-623",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -15779,13 +22432,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-357",
+          "varname": "page2_obj-623",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-358",
+          "id": "obj-624",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15828,7 +22481,7 @@
       },
       {
         "box": {
-          "id": "obj-359",
+          "id": "obj-625",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -15854,13 +22507,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-359",
+          "varname": "page2_obj-625",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-360",
+          "id": "obj-626",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -15903,7 +22556,7 @@
       },
       {
         "box": {
-          "id": "obj-361",
+          "id": "obj-627",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -15929,13 +22582,13 @@
             0.43,
             1.0
           ],
-          "varname": "page2_obj-361",
+          "varname": "page2_obj-627",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-362",
+          "id": "obj-628",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -16003,7 +22656,7 @@
       },
       {
         "box": {
-          "id": "obj-363",
+          "id": "obj-629",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16029,13 +22682,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-363",
+          "varname": "page2_obj-629",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-364",
+          "id": "obj-630",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16078,7 +22731,7 @@
       },
       {
         "box": {
-          "id": "obj-365",
+          "id": "obj-631",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16104,13 +22757,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-365",
+          "varname": "page2_obj-631",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-366",
+          "id": "obj-632",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16153,7 +22806,7 @@
       },
       {
         "box": {
-          "id": "obj-367",
+          "id": "obj-633",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16216,13 +22869,13 @@
       },
       {
         "box": {
-          "id": "obj-368",
+          "id": "obj-634",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            2025.0,
+            2740.0,
             165.0,
             22.0
           ],
@@ -16234,7 +22887,7 @@
       },
       {
         "box": {
-          "id": "obj-369",
+          "id": "obj-635",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16297,13 +22950,13 @@
       },
       {
         "box": {
-          "id": "obj-370",
+          "id": "obj-636",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            2025.0,
+            2740.0,
             165.0,
             22.0
           ],
@@ -16315,7 +22968,7 @@
       },
       {
         "box": {
-          "id": "obj-371",
+          "id": "obj-637",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16341,13 +22994,13 @@
             0.43,
             1.0
           ],
-          "varname": "page2_obj-371",
+          "varname": "page2_obj-637",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-372",
+          "id": "obj-638",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16373,13 +23026,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-372",
+          "varname": "page2_obj-638",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-373",
+          "id": "obj-639",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16422,7 +23075,7 @@
       },
       {
         "box": {
-          "id": "obj-374",
+          "id": "obj-640",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16448,13 +23101,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-374",
+          "varname": "page2_obj-640",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-375",
+          "id": "obj-641",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16497,7 +23150,7 @@
       },
       {
         "box": {
-          "id": "obj-376",
+          "id": "obj-642",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16560,13 +23213,13 @@
       },
       {
         "box": {
-          "id": "obj-377",
+          "id": "obj-643",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            2025.0,
+            2740.0,
             165.0,
             22.0
           ],
@@ -16578,7 +23231,7 @@
       },
       {
         "box": {
-          "id": "obj-378",
+          "id": "obj-644",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16604,13 +23257,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-378",
+          "varname": "page2_obj-644",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-379",
+          "id": "obj-645",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16642,7 +23295,7 @@
       },
       {
         "box": {
-          "id": "obj-380",
+          "id": "obj-646",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16668,13 +23321,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-380",
+          "varname": "page2_obj-646",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-381",
+          "id": "obj-647",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16717,13 +23370,13 @@
       },
       {
         "box": {
-          "id": "obj-382",
+          "id": "obj-648",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            2025.0,
+            2740.0,
             165.0,
             22.0
           ],
@@ -16732,7 +23385,7 @@
       },
       {
         "box": {
-          "id": "obj-383",
+          "id": "obj-649",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16758,13 +23411,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-383",
+          "varname": "page2_obj-649",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-384",
+          "id": "obj-650",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16807,13 +23460,13 @@
       },
       {
         "box": {
-          "id": "obj-385",
+          "id": "obj-651",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            2080.0,
+            2795.0,
             165.0,
             22.0
           ],
@@ -16822,7 +23475,7 @@
       },
       {
         "box": {
-          "id": "obj-386",
+          "id": "obj-652",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16848,13 +23501,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-386",
+          "varname": "page2_obj-652",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-387",
+          "id": "obj-653",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16897,13 +23550,13 @@
       },
       {
         "box": {
-          "id": "obj-388",
+          "id": "obj-654",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            2080.0,
+            2795.0,
             165.0,
             22.0
           ],
@@ -16912,7 +23565,7 @@
       },
       {
         "box": {
-          "id": "obj-389",
+          "id": "obj-655",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -16938,13 +23591,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-389",
+          "varname": "page2_obj-655",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-390",
+          "id": "obj-656",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -16987,13 +23640,13 @@
       },
       {
         "box": {
-          "id": "obj-391",
+          "id": "obj-657",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            2080.0,
+            2795.0,
             165.0,
             22.0
           ],
@@ -17002,7 +23655,7 @@
       },
       {
         "box": {
-          "id": "obj-392",
+          "id": "obj-658",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -17028,13 +23681,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-392",
+          "varname": "page2_obj-658",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-393",
+          "id": "obj-659",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17077,13 +23730,13 @@
       },
       {
         "box": {
-          "id": "obj-394",
+          "id": "obj-660",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            2080.0,
+            2795.0,
             165.0,
             22.0
           ],
@@ -17092,7 +23745,7 @@
       },
       {
         "box": {
-          "id": "obj-395",
+          "id": "obj-661",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -17124,7 +23777,7 @@
       },
       {
         "box": {
-          "id": "obj-396",
+          "id": "obj-662",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17187,13 +23840,13 @@
       },
       {
         "box": {
-          "id": "obj-397",
+          "id": "obj-663",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            2080.0,
+            2795.0,
             165.0,
             22.0
           ],
@@ -17205,7 +23858,7 @@
       },
       {
         "box": {
-          "id": "obj-398",
+          "id": "obj-664",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17268,13 +23921,13 @@
       },
       {
         "box": {
-          "id": "obj-399",
+          "id": "obj-665",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            2080.0,
+            2795.0,
             165.0,
             22.0
           ],
@@ -17286,7 +23939,7 @@
       },
       {
         "box": {
-          "id": "obj-400",
+          "id": "obj-666",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17349,13 +24002,13 @@
       },
       {
         "box": {
-          "id": "obj-401",
+          "id": "obj-667",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            2080.0,
+            2795.0,
             165.0,
             22.0
           ],
@@ -17367,7 +24020,7 @@
       },
       {
         "box": {
-          "id": "obj-402",
+          "id": "obj-668",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17430,13 +24083,13 @@
       },
       {
         "box": {
-          "id": "obj-403",
+          "id": "obj-669",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            2135.0,
+            2850.0,
             165.0,
             22.0
           ],
@@ -17448,7 +24101,7 @@
       },
       {
         "box": {
-          "id": "obj-404",
+          "id": "obj-670",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17511,13 +24164,13 @@
       },
       {
         "box": {
-          "id": "obj-405",
+          "id": "obj-671",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            2135.0,
+            2850.0,
             165.0,
             22.0
           ],
@@ -17529,7 +24182,7 @@
       },
       {
         "box": {
-          "id": "obj-406",
+          "id": "obj-672",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17592,13 +24245,13 @@
       },
       {
         "box": {
-          "id": "obj-407",
+          "id": "obj-673",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            2135.0,
+            2850.0,
             165.0,
             22.0
           ],
@@ -17610,7 +24263,7 @@
       },
       {
         "box": {
-          "id": "obj-408",
+          "id": "obj-674",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17673,13 +24326,13 @@
       },
       {
         "box": {
-          "id": "obj-409",
+          "id": "obj-675",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            2135.0,
+            2850.0,
             165.0,
             22.0
           ],
@@ -17691,7 +24344,7 @@
       },
       {
         "box": {
-          "id": "obj-410",
+          "id": "obj-676",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -17723,7 +24376,7 @@
       },
       {
         "box": {
-          "id": "obj-411",
+          "id": "obj-677",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -17749,13 +24402,13 @@
             0.7,
             1.0
           ],
-          "varname": "page2_obj-411",
+          "varname": "page2_obj-677",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-412",
+          "id": "obj-678",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
@@ -17788,13 +24441,13 @@
           "rounded": 8,
           "background": 1,
           "ignoreclick": 1,
-          "varname": "page3_obj-412",
+          "varname": "page3_obj-678",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-413",
+          "id": "obj-679",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -17826,7 +24479,7 @@
       },
       {
         "box": {
-          "id": "obj-414",
+          "id": "obj-680",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -17858,7 +24511,7 @@
       },
       {
         "box": {
-          "id": "obj-415",
+          "id": "obj-681",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -17921,13 +24574,13 @@
       },
       {
         "box": {
-          "id": "obj-416",
+          "id": "obj-682",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            2135.0,
+            2850.0,
             165.0,
             22.0
           ],
@@ -17939,7 +24592,7 @@
       },
       {
         "box": {
-          "id": "obj-417",
+          "id": "obj-683",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -18002,13 +24655,13 @@
       },
       {
         "box": {
-          "id": "obj-418",
+          "id": "obj-684",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            2135.0,
+            2850.0,
             165.0,
             22.0
           ],
@@ -18020,7 +24673,7 @@
       },
       {
         "box": {
-          "id": "obj-419",
+          "id": "obj-685",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -18083,13 +24736,13 @@
       },
       {
         "box": {
-          "id": "obj-420",
+          "id": "obj-686",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            2135.0,
+            2850.0,
             165.0,
             22.0
           ],
@@ -18101,7 +24754,7 @@
       },
       {
         "box": {
-          "id": "obj-421",
+          "id": "obj-687",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -18164,13 +24817,13 @@
       },
       {
         "box": {
-          "id": "obj-422",
+          "id": "obj-688",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            2190.0,
+            2905.0,
             165.0,
             22.0
           ],
@@ -18182,7 +24835,7 @@
       },
       {
         "box": {
-          "id": "obj-423",
+          "id": "obj-689",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -18208,13 +24861,13 @@
             0.7,
             1.0
           ],
-          "varname": "page3_obj-423",
+          "varname": "page3_obj-689",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-424",
+          "id": "obj-690",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -18281,13 +24934,13 @@
       },
       {
         "box": {
-          "id": "obj-425",
+          "id": "obj-691",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            2190.0,
+            2905.0,
             165.0,
             22.0
           ],
@@ -18296,7 +24949,7 @@
       },
       {
         "box": {
-          "id": "obj-426",
+          "id": "obj-692",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -18322,13 +24975,13 @@
             0.7,
             1.0
           ],
-          "varname": "page3_obj-426",
+          "varname": "page3_obj-692",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-427",
+          "id": "obj-693",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -18397,13 +25050,13 @@
       },
       {
         "box": {
-          "id": "obj-428",
+          "id": "obj-694",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            2190.0,
+            2905.0,
             165.0,
             22.0
           ],
@@ -18412,7 +25065,7 @@
       },
       {
         "box": {
-          "id": "obj-429",
+          "id": "obj-695",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -18444,7 +25097,7 @@
       },
       {
         "box": {
-          "id": "obj-430",
+          "id": "obj-696",
           "maxclass": "waveform~",
           "numinlets": 5,
           "numoutlets": 6,
@@ -18494,7 +25147,7 @@
       },
       {
         "box": {
-          "id": "obj-431",
+          "id": "obj-697",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -18557,13 +25210,13 @@
       },
       {
         "box": {
-          "id": "obj-432",
+          "id": "obj-698",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            2190.0,
+            2905.0,
             165.0,
             22.0
           ],
@@ -18575,7 +25228,7 @@
       },
       {
         "box": {
-          "id": "obj-433",
+          "id": "obj-699",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -18638,13 +25291,13 @@
       },
       {
         "box": {
-          "id": "obj-434",
+          "id": "obj-700",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            2190.0,
+            2905.0,
             165.0,
             22.0
           ],
@@ -18656,7 +25309,7 @@
       },
       {
         "box": {
-          "id": "obj-435",
+          "id": "obj-701",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -18719,13 +25372,13 @@
       },
       {
         "box": {
-          "id": "obj-436",
+          "id": "obj-702",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            2190.0,
+            2905.0,
             165.0,
             22.0
           ],
@@ -18737,7 +25390,7 @@
       },
       {
         "box": {
-          "id": "obj-437",
+          "id": "obj-703",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -18769,7 +25422,7 @@
       },
       {
         "box": {
-          "id": "obj-438",
+          "id": "obj-704",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -18795,13 +25448,13 @@
             0.43,
             1.0
           ],
-          "varname": "page3_obj-438",
+          "varname": "page3_obj-704",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-439",
+          "id": "obj-705",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -18827,13 +25480,13 @@
             0.7,
             1.0
           ],
-          "varname": "page3_obj-439",
+          "varname": "page3_obj-705",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-440",
+          "id": "obj-706",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -18876,13 +25529,13 @@
       },
       {
         "box": {
-          "id": "obj-441",
+          "id": "obj-707",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            2190.0,
+            2905.0,
             165.0,
             22.0
           ],
@@ -18891,7 +25544,7 @@
       },
       {
         "box": {
-          "id": "obj-442",
+          "id": "obj-708",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -18954,13 +25607,13 @@
       },
       {
         "box": {
-          "id": "obj-443",
+          "id": "obj-709",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            2245.0,
+            2960.0,
             165.0,
             22.0
           ],
@@ -18972,7 +25625,7 @@
       },
       {
         "box": {
-          "id": "obj-444",
+          "id": "obj-710",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -18998,13 +25651,13 @@
             0.7,
             1.0
           ],
-          "varname": "page3_obj-444",
+          "varname": "page3_obj-710",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-445",
+          "id": "obj-711",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
@@ -19037,13 +25690,13 @@
           "rounded": 8,
           "background": 1,
           "ignoreclick": 1,
-          "varname": "page3_obj-445",
+          "varname": "page3_obj-711",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-446",
+          "id": "obj-712",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -19075,7 +25728,7 @@
       },
       {
         "box": {
-          "id": "obj-447",
+          "id": "obj-713",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -19107,7 +25760,7 @@
       },
       {
         "box": {
-          "id": "obj-448",
+          "id": "obj-714",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -19170,13 +25823,13 @@
       },
       {
         "box": {
-          "id": "obj-449",
+          "id": "obj-715",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            2245.0,
+            2960.0,
             165.0,
             22.0
           ],
@@ -19188,7 +25841,7 @@
       },
       {
         "box": {
-          "id": "obj-450",
+          "id": "obj-716",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -19251,13 +25904,13 @@
       },
       {
         "box": {
-          "id": "obj-451",
+          "id": "obj-717",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            2245.0,
+            2960.0,
             165.0,
             22.0
           ],
@@ -19269,7 +25922,7 @@
       },
       {
         "box": {
-          "id": "obj-452",
+          "id": "obj-718",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -19332,13 +25985,13 @@
       },
       {
         "box": {
-          "id": "obj-453",
+          "id": "obj-719",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            2245.0,
+            2960.0,
             165.0,
             22.0
           ],
@@ -19350,7 +26003,7 @@
       },
       {
         "box": {
-          "id": "obj-454",
+          "id": "obj-720",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -19413,13 +26066,13 @@
       },
       {
         "box": {
-          "id": "obj-455",
+          "id": "obj-721",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            2245.0,
+            2960.0,
             165.0,
             22.0
           ],
@@ -19431,7 +26084,7 @@
       },
       {
         "box": {
-          "id": "obj-456",
+          "id": "obj-722",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -19457,13 +26110,13 @@
             0.7,
             1.0
           ],
-          "varname": "page3_obj-456",
+          "varname": "page3_obj-722",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-457",
+          "id": "obj-723",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -19530,13 +26183,13 @@
       },
       {
         "box": {
-          "id": "obj-458",
+          "id": "obj-724",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            2245.0,
+            2960.0,
             165.0,
             22.0
           ],
@@ -19545,7 +26198,7 @@
       },
       {
         "box": {
-          "id": "obj-459",
+          "id": "obj-725",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -19571,13 +26224,13 @@
             0.7,
             1.0
           ],
-          "varname": "page3_obj-459",
+          "varname": "page3_obj-725",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-460",
+          "id": "obj-726",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -19646,13 +26299,13 @@
       },
       {
         "box": {
-          "id": "obj-461",
+          "id": "obj-727",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            2245.0,
+            2960.0,
             165.0,
             22.0
           ],
@@ -19661,7 +26314,7 @@
       },
       {
         "box": {
-          "id": "obj-462",
+          "id": "obj-728",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -19693,7 +26346,7 @@
       },
       {
         "box": {
-          "id": "obj-463",
+          "id": "obj-729",
           "maxclass": "waveform~",
           "numinlets": 5,
           "numoutlets": 6,
@@ -19743,7 +26396,7 @@
       },
       {
         "box": {
-          "id": "obj-464",
+          "id": "obj-730",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -19806,13 +26459,13 @@
       },
       {
         "box": {
-          "id": "obj-465",
+          "id": "obj-731",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            2300.0,
+            3015.0,
             165.0,
             22.0
           ],
@@ -19824,7 +26477,7 @@
       },
       {
         "box": {
-          "id": "obj-466",
+          "id": "obj-732",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -19887,13 +26540,13 @@
       },
       {
         "box": {
-          "id": "obj-467",
+          "id": "obj-733",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            2300.0,
+            3015.0,
             165.0,
             22.0
           ],
@@ -19905,7 +26558,7 @@
       },
       {
         "box": {
-          "id": "obj-468",
+          "id": "obj-734",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -19968,13 +26621,13 @@
       },
       {
         "box": {
-          "id": "obj-469",
+          "id": "obj-735",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            2300.0,
+            3015.0,
             165.0,
             22.0
           ],
@@ -19986,7 +26639,7 @@
       },
       {
         "box": {
-          "id": "obj-470",
+          "id": "obj-736",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20018,7 +26671,7 @@
       },
       {
         "box": {
-          "id": "obj-471",
+          "id": "obj-737",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20044,13 +26697,13 @@
             0.43,
             1.0
           ],
-          "varname": "page3_obj-471",
+          "varname": "page3_obj-737",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-472",
+          "id": "obj-738",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20076,13 +26729,13 @@
             0.7,
             1.0
           ],
-          "varname": "page3_obj-472",
+          "varname": "page3_obj-738",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-473",
+          "id": "obj-739",
           "maxclass": "number",
           "numinlets": 1,
           "numoutlets": 2,
@@ -20125,13 +26778,13 @@
       },
       {
         "box": {
-          "id": "obj-474",
+          "id": "obj-740",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            2300.0,
+            3015.0,
             165.0,
             22.0
           ],
@@ -20140,7 +26793,7 @@
       },
       {
         "box": {
-          "id": "obj-475",
+          "id": "obj-741",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -20203,13 +26856,13 @@
       },
       {
         "box": {
-          "id": "obj-476",
+          "id": "obj-742",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            2300.0,
+            3015.0,
             165.0,
             22.0
           ],
@@ -20221,7 +26874,7 @@
       },
       {
         "box": {
-          "id": "obj-477",
+          "id": "obj-743",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20247,13 +26900,13 @@
             0.7,
             1.0
           ],
-          "varname": "page3_obj-477",
+          "varname": "page3_obj-743",
           "hidden": 1
         }
       },
       {
         "box": {
-          "id": "obj-478",
+          "id": "obj-744",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20284,7 +26937,7 @@
       },
       {
         "box": {
-          "id": "obj-479",
+          "id": "obj-745",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20315,13 +26968,204 @@
       },
       {
         "box": {
-          "id": "obj-480",
-          "maxclass": "newobj",
-          "numinlets": 8,
-          "numoutlets": 6,
+          "id": "obj-746",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            24.0,
+            908.0,
+            168.0,
+            32.0
+          ],
+          "text": "SAVE WORKSPACE",
+          "outlettype": [
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            908.0,
+            168.0,
+            32.0
+          ],
+          "mode": 0,
+          "texton": "SAVE WORKSPACE",
+          "rounded": 6,
+          "fontsize": 12,
+          "activebgcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "activebgoncolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "activetextcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "activetextoncolor": [
+            0.055,
+            0.065,
+            0.08,
+            1.0
+          ],
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "varname": "workspace_save"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-747",
+          "maxclass": "message",
+          "numinlets": 2,
+          "numoutlets": 1,
           "patching_rect": [
             920.0,
-            2300.0,
+            3015.0,
+            165.0,
+            22.0
+          ],
+          "text": "save_workspace",
+          "outlettype": [
+            ""
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-748",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            204.0,
+            908.0,
+            184.0,
+            32.0
+          ],
+          "text": "RECOVER WORKSPACE",
+          "outlettype": [
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            204.0,
+            908.0,
+            184.0,
+            32.0
+          ],
+          "mode": 0,
+          "texton": "RECOVER WORKSPACE",
+          "rounded": 6,
+          "fontsize": 12,
+          "activebgcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "activebgoncolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "activetextcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "activetextoncolor": [
+            0.055,
+            0.065,
+            0.08,
+            1.0
+          ],
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "varname": "workspace_recover"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-749",
+          "maxclass": "message",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            3015.0,
+            165.0,
+            22.0
+          ],
+          "text": "recover_workspace",
+          "outlettype": [
+            ""
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-750",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            402.0,
+            912.0,
+            842.0,
+            22.0
+          ],
+          "text": "Preparing workspace recovery\u2026",
+          "presentation": 1,
+          "presentation_rect": [
+            402.0,
+            912.0,
+            842.0,
+            22.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "workspace_status"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-751",
+          "maxclass": "newobj",
+          "numinlets": 10,
+          "numoutlets": 6,
+          "patching_rect": [
+            20.0,
+            3070.0,
             165.0,
             22.0
           ],
@@ -20339,7 +27183,7 @@
       },
       {
         "box": {
-          "id": "obj-481",
+          "id": "obj-752",
           "maxclass": "inlet",
           "numinlets": 0,
           "numoutlets": 1,
@@ -20357,7 +27201,7 @@
       },
       {
         "box": {
-          "id": "obj-482",
+          "id": "obj-753",
           "maxclass": "inlet",
           "numinlets": 0,
           "numoutlets": 1,
@@ -20375,7 +27219,7 @@
       },
       {
         "box": {
-          "id": "obj-483",
+          "id": "obj-754",
           "maxclass": "inlet",
           "numinlets": 0,
           "numoutlets": 1,
@@ -20393,7 +27237,7 @@
       },
       {
         "box": {
-          "id": "obj-484",
+          "id": "obj-755",
           "maxclass": "inlet",
           "numinlets": 0,
           "numoutlets": 1,
@@ -20411,7 +27255,7 @@
       },
       {
         "box": {
-          "id": "obj-485",
+          "id": "obj-756",
           "maxclass": "inlet",
           "numinlets": 0,
           "numoutlets": 1,
@@ -20429,7 +27273,7 @@
       },
       {
         "box": {
-          "id": "obj-486",
+          "id": "obj-757",
           "maxclass": "inlet",
           "numinlets": 0,
           "numoutlets": 1,
@@ -20447,7 +27291,43 @@
       },
       {
         "box": {
-          "id": "obj-487",
+          "id": "obj-758",
+          "maxclass": "inlet",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            500.0,
+            920.0,
+            30.0,
+            30.0
+          ],
+          "outlettype": [
+            "signal"
+          ],
+          "index": 7
+        }
+      },
+      {
+        "box": {
+          "id": "obj-759",
+          "maxclass": "inlet",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            580.0,
+            920.0,
+            30.0,
+            30.0
+          ],
+          "outlettype": [
+            "signal"
+          ],
+          "index": 8
+        }
+      },
+      {
+        "box": {
+          "id": "obj-760",
           "maxclass": "outlet",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20462,7 +27342,7 @@
       },
       {
         "box": {
-          "id": "obj-488",
+          "id": "obj-761",
           "maxclass": "outlet",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20477,7 +27357,7 @@
       },
       {
         "box": {
-          "id": "obj-489",
+          "id": "obj-762",
           "maxclass": "outlet",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20492,7 +27372,7 @@
       },
       {
         "box": {
-          "id": "obj-490",
+          "id": "obj-763",
           "maxclass": "outlet",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20507,7 +27387,7 @@
       },
       {
         "box": {
-          "id": "obj-491",
+          "id": "obj-764",
           "maxclass": "outlet",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20522,7 +27402,7 @@
       },
       {
         "box": {
-          "id": "obj-492",
+          "id": "obj-765",
           "maxclass": "outlet",
           "numinlets": 1,
           "numoutlets": 0,
@@ -20537,13 +27417,13 @@
       },
       {
         "box": {
-          "id": "obj-493",
+          "id": "obj-766",
           "maxclass": "newobj",
           "numinlets": 0,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2300.0,
+            200.0,
+            3070.0,
             165.0,
             22.0
           ],
@@ -20552,13 +27432,13 @@
       },
       {
         "box": {
-          "id": "obj-494",
+          "id": "obj-767",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            2355.0,
+            380.0,
+            3070.0,
             165.0,
             22.0
           ],
@@ -20567,13 +27447,13 @@
       },
       {
         "box": {
-          "id": "obj-495",
+          "id": "obj-768",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            200.0,
-            2355.0,
+            560.0,
+            3070.0,
             165.0,
             22.0
           ],
@@ -20587,13 +27467,13 @@
       },
       {
         "box": {
-          "id": "obj-496",
+          "id": "obj-769",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            2355.0,
+            740.0,
+            3070.0,
             165.0,
             22.0
           ],
@@ -20602,13 +27482,13 @@
       },
       {
         "box": {
-          "id": "obj-497",
+          "id": "obj-770",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            560.0,
-            2355.0,
+            920.0,
+            3070.0,
             165.0,
             22.0
           ],
@@ -20622,13 +27502,13 @@
       },
       {
         "box": {
-          "id": "obj-498",
+          "id": "obj-771",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            2355.0,
+            1100.0,
+            3070.0,
             165.0,
             22.0
           ],
@@ -20637,13 +27517,48 @@
       },
       {
         "box": {
-          "id": "obj-499",
+          "id": "obj-772",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            920.0,
-            2355.0,
+            20.0,
+            3125.0,
+            165.0,
+            22.0
+          ],
+          "text": "buffer~ #1-auditionWT 1. 1",
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "varname": "buffer_auditionWT"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-773",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            3125.0,
+            165.0,
+            22.0
+          ],
+          "text": "loadmess auditionWT #1-auditionWT"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-774",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            380.0,
+            3125.0,
             165.0,
             22.0
           ],
@@ -20657,13 +27572,13 @@
       },
       {
         "box": {
-          "id": "obj-500",
+          "id": "obj-775",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2355.0,
+            560.0,
+            3125.0,
             165.0,
             22.0
           ],
@@ -20672,13 +27587,13 @@
       },
       {
         "box": {
-          "id": "obj-501",
+          "id": "obj-776",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            20.0,
-            2410.0,
+            740.0,
+            3125.0,
             165.0,
             22.0
           ],
@@ -20692,13 +27607,13 @@
       },
       {
         "box": {
-          "id": "obj-502",
+          "id": "obj-777",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            2410.0,
+            920.0,
+            3125.0,
             165.0,
             22.0
           ],
@@ -20707,13 +27622,13 @@
       },
       {
         "box": {
-          "id": "obj-503",
+          "id": "obj-778",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            380.0,
-            2410.0,
+            1100.0,
+            3125.0,
             165.0,
             22.0
           ],
@@ -20727,13 +27642,13 @@
       },
       {
         "box": {
-          "id": "obj-504",
+          "id": "obj-779",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            2410.0,
+            20.0,
+            3180.0,
             165.0,
             22.0
           ],
@@ -20742,13 +27657,13 @@
       },
       {
         "box": {
-          "id": "obj-505",
+          "id": "obj-780",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            740.0,
-            2410.0,
+            200.0,
+            3180.0,
             165.0,
             22.0
           ],
@@ -20762,13 +27677,13 @@
       },
       {
         "box": {
-          "id": "obj-506",
+          "id": "obj-781",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            2410.0,
+            380.0,
+            3180.0,
             165.0,
             22.0
           ],
@@ -20777,13 +27692,13 @@
       },
       {
         "box": {
-          "id": "obj-507",
+          "id": "obj-782",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            1100.0,
-            2410.0,
+            560.0,
+            3180.0,
             165.0,
             22.0
           ],
@@ -20797,13 +27712,13 @@
       },
       {
         "box": {
-          "id": "obj-508",
+          "id": "obj-783",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            2465.0,
+            740.0,
+            3180.0,
             165.0,
             22.0
           ],
@@ -20812,13 +27727,13 @@
       },
       {
         "box": {
-          "id": "obj-509",
+          "id": "obj-784",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            200.0,
-            2465.0,
+            920.0,
+            3180.0,
             165.0,
             22.0
           ],
@@ -20832,13 +27747,13 @@
       },
       {
         "box": {
-          "id": "obj-510",
+          "id": "obj-785",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            2465.0,
+            1100.0,
+            3180.0,
             165.0,
             22.0
           ],
@@ -20847,13 +27762,13 @@
       },
       {
         "box": {
-          "id": "obj-511",
+          "id": "obj-786",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            560.0,
-            2465.0,
+            20.0,
+            3235.0,
             165.0,
             22.0
           ],
@@ -20867,13 +27782,13 @@
       },
       {
         "box": {
-          "id": "obj-512",
+          "id": "obj-787",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            2465.0,
+            200.0,
+            3235.0,
             165.0,
             22.0
           ],
@@ -20885,13 +27800,13 @@
       },
       {
         "box": {
-          "id": "obj-513",
+          "id": "obj-788",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            920.0,
-            2465.0,
+            380.0,
+            3235.0,
             165.0,
             22.0
           ],
@@ -20905,13 +27820,13 @@
       },
       {
         "box": {
-          "id": "obj-514",
+          "id": "obj-789",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2465.0,
+            560.0,
+            3235.0,
             165.0,
             22.0
           ],
@@ -20923,13 +27838,13 @@
       },
       {
         "box": {
-          "id": "obj-515",
+          "id": "obj-790",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            20.0,
-            2520.0,
+            740.0,
+            3235.0,
             165.0,
             22.0
           ],
@@ -20943,13 +27858,13 @@
       },
       {
         "box": {
-          "id": "obj-516",
+          "id": "obj-791",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            200.0,
-            2520.0,
+            920.0,
+            3235.0,
             165.0,
             22.0
           ],
@@ -20963,13 +27878,13 @@
       },
       {
         "box": {
-          "id": "obj-517",
+          "id": "obj-792",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            380.0,
-            2520.0,
+            1100.0,
+            3235.0,
             165.0,
             22.0
           ],
@@ -20983,13 +27898,13 @@
       },
       {
         "box": {
-          "id": "obj-518",
+          "id": "obj-793",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 8,
           "patching_rect": [
-            560.0,
-            2520.0,
+            20.0,
+            3290.0,
             165.0,
             22.0
           ],
@@ -21009,13 +27924,13 @@
       },
       {
         "box": {
-          "id": "obj-519",
+          "id": "obj-794",
           "maxclass": "newobj",
           "numinlets": 3,
           "numoutlets": 2,
           "patching_rect": [
-            740.0,
-            2520.0,
+            200.0,
+            3290.0,
             165.0,
             22.0
           ],
@@ -21029,13 +27944,13 @@
       },
       {
         "box": {
-          "id": "obj-520",
+          "id": "obj-795",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            2520.0,
+            380.0,
+            3290.0,
             165.0,
             22.0
           ],
@@ -21047,13 +27962,13 @@
       },
       {
         "box": {
-          "id": "obj-521",
+          "id": "obj-796",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2520.0,
+            560.0,
+            3290.0,
             165.0,
             22.0
           ],
@@ -21062,13 +27977,13 @@
       },
       {
         "box": {
-          "id": "obj-522",
+          "id": "obj-797",
           "maxclass": "newobj",
           "numinlets": 4,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            2575.0,
+            740.0,
+            3290.0,
             165.0,
             22.0
           ],
@@ -21081,13 +27996,13 @@
       },
       {
         "box": {
-          "id": "obj-523",
+          "id": "obj-798",
           "maxclass": "newobj",
           "numinlets": 3,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            2575.0,
+            920.0,
+            3290.0,
             165.0,
             22.0
           ],
@@ -21100,13 +28015,13 @@
       },
       {
         "box": {
-          "id": "obj-524",
+          "id": "obj-799",
           "maxclass": "newobj",
           "numinlets": 3,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            2575.0,
+            1100.0,
+            3290.0,
             165.0,
             22.0
           ],
@@ -21119,13 +28034,13 @@
       },
       {
         "box": {
-          "id": "obj-525",
+          "id": "obj-800",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            2575.0,
+            20.0,
+            3345.0,
             165.0,
             22.0
           ],
@@ -21138,13 +28053,13 @@
       },
       {
         "box": {
-          "id": "obj-526",
+          "id": "obj-801",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            2575.0,
+            200.0,
+            3345.0,
             165.0,
             22.0
           ],
@@ -21153,13 +28068,13 @@
       },
       {
         "box": {
-          "id": "obj-527",
+          "id": "obj-802",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            2575.0,
+            380.0,
+            3345.0,
             165.0,
             22.0
           ],
@@ -21168,13 +28083,13 @@
       },
       {
         "box": {
-          "id": "obj-528",
+          "id": "obj-803",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2575.0,
+            560.0,
+            3345.0,
             165.0,
             22.0
           ],
@@ -21187,13 +28102,13 @@
       },
       {
         "box": {
-          "id": "obj-529",
+          "id": "obj-804",
           "maxclass": "newobj",
           "numinlets": 3,
           "numoutlets": 2,
           "patching_rect": [
-            20.0,
-            2630.0,
+            740.0,
+            3345.0,
             165.0,
             22.0
           ],
@@ -21207,13 +28122,13 @@
       },
       {
         "box": {
-          "id": "obj-530",
+          "id": "obj-805",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            2630.0,
+            920.0,
+            3345.0,
             165.0,
             22.0
           ],
@@ -21225,13 +28140,13 @@
       },
       {
         "box": {
-          "id": "obj-531",
+          "id": "obj-806",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            2630.0,
+            1100.0,
+            3345.0,
             165.0,
             22.0
           ],
@@ -21240,13 +28155,13 @@
       },
       {
         "box": {
-          "id": "obj-532",
+          "id": "obj-807",
           "maxclass": "newobj",
           "numinlets": 4,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            2630.0,
+            20.0,
+            3400.0,
             165.0,
             22.0
           ],
@@ -21259,13 +28174,13 @@
       },
       {
         "box": {
-          "id": "obj-533",
+          "id": "obj-808",
           "maxclass": "newobj",
           "numinlets": 3,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            2630.0,
+            200.0,
+            3400.0,
             165.0,
             22.0
           ],
@@ -21278,13 +28193,13 @@
       },
       {
         "box": {
-          "id": "obj-534",
+          "id": "obj-809",
           "maxclass": "newobj",
           "numinlets": 3,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            2630.0,
+            380.0,
+            3400.0,
             165.0,
             22.0
           ],
@@ -21297,13 +28212,13 @@
       },
       {
         "box": {
-          "id": "obj-535",
+          "id": "obj-810",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2630.0,
+            560.0,
+            3400.0,
             165.0,
             22.0
           ],
@@ -21316,13 +28231,13 @@
       },
       {
         "box": {
-          "id": "obj-536",
+          "id": "obj-811",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            2685.0,
+            740.0,
+            3400.0,
             165.0,
             22.0
           ],
@@ -21331,13 +28246,13 @@
       },
       {
         "box": {
-          "id": "obj-537",
+          "id": "obj-812",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            2685.0,
+            920.0,
+            3400.0,
             165.0,
             22.0
           ],
@@ -21346,13 +28261,13 @@
       },
       {
         "box": {
-          "id": "obj-538",
+          "id": "obj-813",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            2685.0,
+            1100.0,
+            3400.0,
             165.0,
             22.0
           ],
@@ -21365,13 +28280,13 @@
       },
       {
         "box": {
-          "id": "obj-539",
+          "id": "obj-814",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            2685.0,
+            20.0,
+            3455.0,
             165.0,
             22.0
           ],
@@ -21380,13 +28295,13 @@
       },
       {
         "box": {
-          "id": "obj-540",
+          "id": "obj-815",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            2685.0,
+            200.0,
+            3455.0,
             165.0,
             22.0
           ],
@@ -21395,13 +28310,13 @@
       },
       {
         "box": {
-          "id": "obj-541",
+          "id": "obj-816",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            2685.0,
+            380.0,
+            3455.0,
             165.0,
             22.0
           ],
@@ -21410,13 +28325,13 @@
       },
       {
         "box": {
-          "id": "obj-542",
+          "id": "obj-817",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2685.0,
+            560.0,
+            3455.0,
             165.0,
             22.0
           ],
@@ -21425,13 +28340,13 @@
       },
       {
         "box": {
-          "id": "obj-543",
+          "id": "obj-818",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 6,
           "patching_rect": [
-            20.0,
-            2740.0,
+            740.0,
+            3455.0,
             165.0,
             22.0
           ],
@@ -21448,13 +28363,67 @@
       },
       {
         "box": {
-          "id": "obj-544",
+          "id": "obj-819",
+          "maxclass": "newobj",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            3455.0,
+            165.0,
+            22.0
+          ],
+          "text": "snapshot~",
+          "outlettype": [
+            "float"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-820",
+          "maxclass": "newobj",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            3455.0,
+            165.0,
+            22.0
+          ],
+          "text": "snapshot~",
+          "outlettype": [
+            "float"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-821",
+          "maxclass": "newobj",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            3510.0,
+            165.0,
+            22.0
+          ],
+          "text": "snapshot~",
+          "outlettype": [
+            "float"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-822",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            2740.0,
+            3510.0,
             165.0,
             22.0
           ],
@@ -21466,67 +28435,13 @@
       },
       {
         "box": {
-          "id": "obj-545",
-          "maxclass": "newobj",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "patching_rect": [
-            380.0,
-            2740.0,
-            165.0,
-            22.0
-          ],
-          "text": "snapshot~",
-          "outlettype": [
-            "float"
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "obj-546",
-          "maxclass": "newobj",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "patching_rect": [
-            560.0,
-            2740.0,
-            165.0,
-            22.0
-          ],
-          "text": "snapshot~",
-          "outlettype": [
-            "float"
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "obj-547",
-          "maxclass": "newobj",
-          "numinlets": 2,
-          "numoutlets": 1,
-          "patching_rect": [
-            740.0,
-            2740.0,
-            165.0,
-            22.0
-          ],
-          "text": "snapshot~",
-          "outlettype": [
-            "float"
-          ]
-        }
-      },
-      {
-        "box": {
-          "id": "obj-548",
+          "id": "obj-823",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            2740.0,
+            380.0,
+            3510.0,
             165.0,
             22.0
           ],
@@ -21535,13 +28450,13 @@
       },
       {
         "box": {
-          "id": "obj-549",
+          "id": "obj-824",
           "maxclass": "newobj",
           "numinlets": 0,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2740.0,
+            560.0,
+            3510.0,
             165.0,
             22.0
           ],
@@ -21550,13 +28465,13 @@
       },
       {
         "box": {
-          "id": "obj-550",
+          "id": "obj-825",
           "maxclass": "newobj",
           "numinlets": 0,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            2795.0,
+            740.0,
+            3510.0,
             165.0,
             22.0
           ],
@@ -21566,13 +28481,45 @@
       },
       {
         "box": {
-          "id": "obj-551",
+          "id": "obj-826",
           "maxclass": "newobj",
           "numinlets": 0,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            2795.0,
+            920.0,
+            3510.0,
+            165.0,
+            22.0
+          ],
+          "text": "r #1-frame-audition-state",
+          "varname": "frame_audition_state_receive"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-827",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            3510.0,
+            165.0,
+            22.0
+          ],
+          "text": "r #1-workspace-state",
+          "varname": "workspace_state_receive"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-828",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            3565.0,
             165.0,
             22.0
           ],
@@ -21582,13 +28529,13 @@
       },
       {
         "box": {
-          "id": "obj-552",
+          "id": "obj-829",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            2795.0,
+            200.0,
+            3565.0,
             165.0,
             22.0
           ],
@@ -21600,13 +28547,13 @@
       },
       {
         "box": {
-          "id": "obj-553",
+          "id": "obj-830",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
-            560.0,
-            2795.0,
+            380.0,
+            3565.0,
             165.0,
             22.0
           ],
@@ -21615,13 +28562,13 @@
       },
       {
         "box": {
-          "id": "obj-554",
+          "id": "obj-831",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            740.0,
-            2795.0,
+            560.0,
+            3565.0,
             165.0,
             22.0
           ],
@@ -21635,13 +28582,13 @@
       },
       {
         "box": {
-          "id": "obj-555",
+          "id": "obj-832",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            2795.0,
+            740.0,
+            3565.0,
             165.0,
             22.0
           ],
@@ -21650,13 +28597,13 @@
       },
       {
         "box": {
-          "id": "obj-556",
+          "id": "obj-833",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2795.0,
+            920.0,
+            3565.0,
             165.0,
             22.0
           ],
@@ -21668,13 +28615,13 @@
       },
       {
         "box": {
-          "id": "obj-557",
+          "id": "obj-834",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
-            20.0,
-            2850.0,
+            1100.0,
+            3565.0,
             165.0,
             22.0
           ],
@@ -21688,13 +28635,13 @@
       },
       {
         "box": {
-          "id": "obj-558",
+          "id": "obj-835",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            2850.0,
+            20.0,
+            3620.0,
             165.0,
             22.0
           ],
@@ -21703,13 +28650,13 @@
       },
       {
         "box": {
-          "id": "obj-559",
+          "id": "obj-836",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            2850.0,
+            200.0,
+            3620.0,
             165.0,
             22.0
           ],
@@ -21721,13 +28668,13 @@
       },
       {
         "box": {
-          "id": "obj-560",
+          "id": "obj-837",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            2850.0,
+            380.0,
+            3620.0,
             165.0,
             22.0
           ],
@@ -21736,13 +28683,13 @@
       },
       {
         "box": {
-          "id": "obj-561",
+          "id": "obj-838",
           "maxclass": "newobj",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            2850.0,
+            560.0,
+            3620.0,
             165.0,
             22.0
           ],
@@ -21751,13 +28698,13 @@
       },
       {
         "box": {
-          "id": "obj-562",
+          "id": "obj-839",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            2850.0,
+            740.0,
+            3620.0,
             165.0,
             22.0
           ],
@@ -21769,13 +28716,13 @@
       },
       {
         "box": {
-          "id": "obj-563",
+          "id": "obj-840",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            2850.0,
+            920.0,
+            3620.0,
             165.0,
             22.0
           ],
@@ -21982,35 +28929,11 @@
       {
         "patchline": {
           "source": [
-            "obj-25",
-            0
-          ],
-          "destination": [
-            "obj-26",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-26",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-27",
             0
           ],
           "destination": [
-            "obj-28",
+            "obj-26",
             0
           ]
         }
@@ -22022,31 +28945,7 @@
             0
           ],
           "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-29",
-            0
-          ],
-          "destination": [
-            "obj-30",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-30",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-26",
             0
           ]
         }
@@ -22058,6 +28957,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-25",
+            0
+          ],
+          "destination": [
             "obj-32",
             0
           ]
@@ -22071,6 +28982,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-36",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -22082,7 +29005,7 @@
             0
           ],
           "destination": [
-            "obj-34",
+            "obj-37",
             0
           ]
         }
@@ -22090,47 +29013,11 @@
       {
         "patchline": {
           "source": [
-            "obj-34",
+            "obj-37",
             0
           ],
           "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-35",
-            0
-          ],
-          "destination": [
-            "obj-36",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-36",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-40",
-            0
-          ],
-          "destination": [
-            "obj-41",
             0
           ]
         }
@@ -22142,7 +29029,19 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-38",
+            0
+          ],
+          "destination": [
+            "obj-42",
             0
           ]
         }
@@ -22154,31 +29053,7 @@
             0
           ],
           "destination": [
-            "obj-43",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-43",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-45",
-            0
-          ],
-          "destination": [
-            "obj-46",
             0
           ]
         }
@@ -22190,7 +29065,7 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-26",
             0
           ]
         }
@@ -22198,11 +29073,11 @@
       {
         "patchline": {
           "source": [
-            "obj-49",
+            "obj-43",
             0
           ],
           "destination": [
-            "obj-50",
+            "obj-47",
             0
           ]
         }
@@ -22210,7 +29085,7 @@
       {
         "patchline": {
           "source": [
-            "obj-50",
+            "obj-47",
             0
           ],
           "destination": [
@@ -22226,6 +29101,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-48",
+            0
+          ],
+          "destination": [
             "obj-52",
             0
           ]
@@ -22239,6 +29126,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-56",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -22250,43 +29149,7 @@
             0
           ],
           "destination": [
-            "obj-54",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-54",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-55",
-            0
-          ],
-          "destination": [
-            "obj-56",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-56",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-57",
             0
           ]
         }
@@ -22295,42 +29158,6 @@
         "patchline": {
           "source": [
             "obj-57",
-            0
-          ],
-          "destination": [
-            "obj-58",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-58",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-59",
-            0
-          ],
-          "destination": [
-            "obj-60",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-60",
             0
           ],
           "destination": [
@@ -22366,6 +29193,30 @@
       {
         "patchline": {
           "source": [
+            "obj-63",
+            0
+          ],
+          "destination": [
+            "obj-64",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-64",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
             "obj-66",
             0
           ],
@@ -22390,23 +29241,11 @@
       {
         "patchline": {
           "source": [
-            "obj-68",
+            "obj-70",
             0
           ],
           "destination": [
-            "obj-69",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-69",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-71",
             0
           ]
         }
@@ -22418,31 +29257,7 @@
             0
           ],
           "destination": [
-            "obj-72",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-72",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-74",
-            0
-          ],
-          "destination": [
-            "obj-75",
             0
           ]
         }
@@ -22454,7 +29269,19 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-72",
+            0
+          ],
+          "destination": [
+            "obj-76",
             0
           ]
         }
@@ -22466,18 +29293,6 @@
             0
           ],
           "destination": [
-            "obj-77",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-77",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -22486,11 +29301,11 @@
       {
         "patchline": {
           "source": [
-            "obj-78",
+            "obj-80",
             0
           ],
           "destination": [
-            "obj-79",
+            "obj-26",
             0
           ]
         }
@@ -22498,11 +29313,11 @@
       {
         "patchline": {
           "source": [
-            "obj-79",
+            "obj-77",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-81",
             0
           ]
         }
@@ -22511,42 +29326,6 @@
         "patchline": {
           "source": [
             "obj-81",
-            0
-          ],
-          "destination": [
-            "obj-82",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-82",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-83",
-            0
-          ],
-          "destination": [
-            "obj-84",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-84",
             0
           ],
           "destination": [
@@ -22562,6 +29341,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-82",
+            0
+          ],
+          "destination": [
             "obj-86",
             0
           ]
@@ -22582,11 +29373,11 @@
       {
         "patchline": {
           "source": [
-            "obj-88",
+            "obj-90",
             0
           ],
           "destination": [
-            "obj-89",
+            "obj-26",
             0
           ]
         }
@@ -22594,11 +29385,11 @@
       {
         "patchline": {
           "source": [
-            "obj-89",
+            "obj-87",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-91",
             0
           ]
         }
@@ -22607,42 +29398,6 @@
         "patchline": {
           "source": [
             "obj-91",
-            0
-          ],
-          "destination": [
-            "obj-92",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-92",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-93",
-            0
-          ],
-          "destination": [
-            "obj-94",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-94",
             0
           ],
           "destination": [
@@ -22658,6 +29413,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-92",
+            0
+          ],
+          "destination": [
             "obj-96",
             0
           ]
@@ -22667,30 +29434,6 @@
         "patchline": {
           "source": [
             "obj-96",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-97",
-            0
-          ],
-          "destination": [
-            "obj-98",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-98",
             0
           ],
           "destination": [
@@ -22706,6 +29449,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-97",
+            0
+          ],
+          "destination": [
             "obj-101",
             0
           ]
@@ -22726,43 +29481,19 @@
       {
         "patchline": {
           "source": [
-            "obj-102",
-            0
-          ],
-          "destination": [
-            "obj-103",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-103",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-104",
-            0
-          ],
-          "destination": [
             "obj-105",
             0
+          ],
+          "destination": [
+            "obj-106",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-105",
+            "obj-106",
             0
           ],
           "destination": [
@@ -22798,11 +29529,11 @@
       {
         "patchline": {
           "source": [
-            "obj-109",
+            "obj-110",
             0
           ],
           "destination": [
-            "obj-110",
+            "obj-111",
             0
           ]
         }
@@ -22810,7 +29541,7 @@
       {
         "patchline": {
           "source": [
-            "obj-110",
+            "obj-111",
             0
           ],
           "destination": [
@@ -22822,23 +29553,11 @@
       {
         "patchline": {
           "source": [
-            "obj-112",
-            0
-          ],
-          "destination": [
-            "obj-113",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-113",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-114",
             0
           ]
         }
@@ -22850,31 +29569,7 @@
             0
           ],
           "destination": [
-            "obj-115",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-115",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-117",
-            0
-          ],
-          "destination": [
-            "obj-118",
             0
           ]
         }
@@ -22886,7 +29581,19 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-115",
+            0
+          ],
+          "destination": [
+            "obj-119",
             0
           ]
         }
@@ -22895,42 +29602,6 @@
         "patchline": {
           "source": [
             "obj-119",
-            0
-          ],
-          "destination": [
-            "obj-120",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-120",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-121",
-            0
-          ],
-          "destination": [
-            "obj-122",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-122",
             0
           ],
           "destination": [
@@ -22946,6 +29617,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-120",
+            0
+          ],
+          "destination": [
             "obj-124",
             0
           ]
@@ -22966,23 +29649,11 @@
       {
         "patchline": {
           "source": [
-            "obj-125",
-            0
-          ],
-          "destination": [
-            "obj-126",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-126",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-127",
             0
           ]
         }
@@ -22991,42 +29662,6 @@
         "patchline": {
           "source": [
             "obj-127",
-            0
-          ],
-          "destination": [
-            "obj-128",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-128",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-129",
-            0
-          ],
-          "destination": [
-            "obj-130",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-130",
             0
           ],
           "destination": [
@@ -23042,6 +29677,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-128",
+            0
+          ],
+          "destination": [
             "obj-132",
             0
           ]
@@ -23055,6 +29702,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-136",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -23066,43 +29725,7 @@
             0
           ],
           "destination": [
-            "obj-134",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-134",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-135",
-            0
-          ],
-          "destination": [
-            "obj-136",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-136",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-137",
             0
           ]
         }
@@ -23111,18 +29734,6 @@
         "patchline": {
           "source": [
             "obj-137",
-            0
-          ],
-          "destination": [
-            "obj-138",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-138",
             0
           ],
           "destination": [
@@ -23158,11 +29769,11 @@
       {
         "patchline": {
           "source": [
-            "obj-141",
+            "obj-142",
             0
           ],
           "destination": [
-            "obj-142",
+            "obj-143",
             0
           ]
         }
@@ -23170,11 +29781,23 @@
       {
         "patchline": {
           "source": [
-            "obj-142",
+            "obj-143",
             0
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-147",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -23186,43 +29809,7 @@
             0
           ],
           "destination": [
-            "obj-145",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-145",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-146",
-            0
-          ],
-          "destination": [
-            "obj-147",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-147",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-148",
             0
           ]
         }
@@ -23234,31 +29821,7 @@
             0
           ],
           "destination": [
-            "obj-149",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-149",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-151",
-            0
-          ],
-          "destination": [
-            "obj-152",
             0
           ]
         }
@@ -23270,7 +29833,19 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-149",
+            0
+          ],
+          "destination": [
+            "obj-153",
             0
           ]
         }
@@ -23282,18 +29857,6 @@
             0
           ],
           "destination": [
-            "obj-154",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-154",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -23302,11 +29865,11 @@
       {
         "patchline": {
           "source": [
-            "obj-155",
+            "obj-157",
             0
           ],
           "destination": [
-            "obj-156",
+            "obj-26",
             0
           ]
         }
@@ -23314,11 +29877,11 @@
       {
         "patchline": {
           "source": [
-            "obj-156",
+            "obj-154",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-158",
             0
           ]
         }
@@ -23327,18 +29890,6 @@
         "patchline": {
           "source": [
             "obj-158",
-            0
-          ],
-          "destination": [
-            "obj-159",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-159",
             0
           ],
           "destination": [
@@ -23374,47 +29925,23 @@
       {
         "patchline": {
           "source": [
+            "obj-165",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
             "obj-162",
             0
           ],
           "destination": [
-            "obj-163",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-163",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-164",
-            0
-          ],
-          "destination": [
-            "obj-165",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-165",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-166",
             0
           ]
         }
@@ -23426,31 +29953,7 @@
             0
           ],
           "destination": [
-            "obj-167",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-167",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-169",
-            0
-          ],
-          "destination": [
-            "obj-170",
             0
           ]
         }
@@ -23462,6 +29965,30 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-167",
+            0
+          ],
+          "destination": [
+            "obj-171",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-171",
+            0
+          ],
+          "destination": [
             "obj-1",
             0
           ]
@@ -23470,23 +29997,11 @@
       {
         "patchline": {
           "source": [
-            "obj-172",
-            0
-          ],
-          "destination": [
-            "obj-173",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-173",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-174",
             0
           ]
         }
@@ -23495,42 +30010,6 @@
         "patchline": {
           "source": [
             "obj-174",
-            0
-          ],
-          "destination": [
-            "obj-175",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-175",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-176",
-            0
-          ],
-          "destination": [
-            "obj-177",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-177",
             0
           ],
           "destination": [
@@ -23543,6 +30022,18 @@
         "patchline": {
           "source": [
             "obj-178",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-175",
             0
           ],
           "destination": [
@@ -23590,11 +30081,23 @@
       {
         "patchline": {
           "source": [
+            "obj-186",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
             "obj-183",
             0
           ],
           "destination": [
-            "obj-184",
+            "obj-187",
             0
           ]
         }
@@ -23602,47 +30105,11 @@
       {
         "patchline": {
           "source": [
-            "obj-184",
+            "obj-187",
             0
           ],
           "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-185",
-            0
-          ],
-          "destination": [
-            "obj-186",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-186",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-188",
-            0
-          ],
-          "destination": [
-            "obj-189",
             0
           ]
         }
@@ -23654,7 +30121,7 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-190",
             0
           ]
         }
@@ -23666,18 +30133,6 @@
             0
           ],
           "destination": [
-            "obj-191",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-191",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -23686,11 +30141,11 @@
       {
         "patchline": {
           "source": [
-            "obj-192",
+            "obj-194",
             0
           ],
           "destination": [
-            "obj-193",
+            "obj-26",
             0
           ]
         }
@@ -23698,11 +30153,11 @@
       {
         "patchline": {
           "source": [
-            "obj-193",
+            "obj-191",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-195",
             0
           ]
         }
@@ -23714,31 +30169,7 @@
             0
           ],
           "destination": [
-            "obj-196",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-196",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-198",
-            0
-          ],
-          "destination": [
-            "obj-199",
             0
           ]
         }
@@ -23750,7 +30181,19 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-196",
+            0
+          ],
+          "destination": [
+            "obj-200",
             0
           ]
         }
@@ -23759,42 +30202,6 @@
         "patchline": {
           "source": [
             "obj-200",
-            0
-          ],
-          "destination": [
-            "obj-201",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-201",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-202",
-            0
-          ],
-          "destination": [
-            "obj-203",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-203",
             0
           ],
           "destination": [
@@ -23810,6 +30217,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-201",
+            0
+          ],
+          "destination": [
             "obj-205",
             0
           ]
@@ -23819,30 +30238,6 @@
         "patchline": {
           "source": [
             "obj-205",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-207",
-            0
-          ],
-          "destination": [
-            "obj-208",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-208",
             0
           ],
           "destination": [
@@ -23858,6 +30253,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-206",
+            0
+          ],
+          "destination": [
             "obj-210",
             0
           ]
@@ -23867,30 +30274,6 @@
         "patchline": {
           "source": [
             "obj-210",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-211",
-            0
-          ],
-          "destination": [
-            "obj-212",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-212",
             0
           ],
           "destination": [
@@ -23906,6 +30289,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-211",
+            0
+          ],
+          "destination": [
             "obj-215",
             0
           ]
@@ -23915,30 +30310,6 @@
         "patchline": {
           "source": [
             "obj-215",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-216",
-            0
-          ],
-          "destination": [
-            "obj-217",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-217",
             0
           ],
           "destination": [
@@ -23954,6 +30325,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-216",
+            0
+          ],
+          "destination": [
             "obj-220",
             0
           ]
@@ -23963,30 +30346,6 @@
         "patchline": {
           "source": [
             "obj-220",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-221",
-            0
-          ],
-          "destination": [
-            "obj-222",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-222",
             0
           ],
           "destination": [
@@ -24002,6 +30361,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-221",
+            0
+          ],
+          "destination": [
             "obj-225",
             0
           ]
@@ -24015,6 +30386,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-229",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -24026,43 +30409,7 @@
             0
           ],
           "destination": [
-            "obj-227",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-227",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-228",
-            0
-          ],
-          "destination": [
-            "obj-229",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-229",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-230",
             0
           ]
         }
@@ -24071,42 +30418,6 @@
         "patchline": {
           "source": [
             "obj-230",
-            0
-          ],
-          "destination": [
-            "obj-231",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-231",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-232",
-            0
-          ],
-          "destination": [
-            "obj-233",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-233",
             0
           ],
           "destination": [
@@ -24122,6 +30433,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-231",
+            0
+          ],
+          "destination": [
             "obj-235",
             0
           ]
@@ -24135,6 +30458,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-239",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -24146,43 +30481,7 @@
             0
           ],
           "destination": [
-            "obj-237",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-237",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-238",
-            0
-          ],
-          "destination": [
-            "obj-239",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-239",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-240",
             0
           ]
         }
@@ -24191,42 +30490,6 @@
         "patchline": {
           "source": [
             "obj-240",
-            0
-          ],
-          "destination": [
-            "obj-241",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-241",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-242",
-            0
-          ],
-          "destination": [
-            "obj-243",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-243",
             0
           ],
           "destination": [
@@ -24242,6 +30505,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-241",
+            0
+          ],
+          "destination": [
             "obj-245",
             0
           ]
@@ -24255,6 +30530,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-249",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -24266,7 +30553,7 @@
             0
           ],
           "destination": [
-            "obj-247",
+            "obj-250",
             0
           ]
         }
@@ -24274,47 +30561,11 @@
       {
         "patchline": {
           "source": [
-            "obj-247",
+            "obj-250",
             0
           ],
           "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-248",
-            0
-          ],
-          "destination": [
-            "obj-249",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-249",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-251",
-            0
-          ],
-          "destination": [
-            "obj-252",
             0
           ]
         }
@@ -24326,7 +30577,7 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-253",
             0
           ]
         }
@@ -24338,18 +30589,6 @@
             0
           ],
           "destination": [
-            "obj-254",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-254",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -24358,11 +30597,11 @@
       {
         "patchline": {
           "source": [
-            "obj-255",
+            "obj-257",
             0
           ],
           "destination": [
-            "obj-256",
+            "obj-26",
             0
           ]
         }
@@ -24370,11 +30609,11 @@
       {
         "patchline": {
           "source": [
-            "obj-256",
+            "obj-254",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-258",
             0
           ]
         }
@@ -24383,42 +30622,6 @@
         "patchline": {
           "source": [
             "obj-258",
-            0
-          ],
-          "destination": [
-            "obj-259",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-259",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-260",
-            0
-          ],
-          "destination": [
-            "obj-261",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-261",
             0
           ],
           "destination": [
@@ -24431,6 +30634,18 @@
         "patchline": {
           "source": [
             "obj-262",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-259",
             0
           ],
           "destination": [
@@ -24478,47 +30693,23 @@
       {
         "patchline": {
           "source": [
+            "obj-270",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
             "obj-267",
             0
           ],
           "destination": [
-            "obj-268",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-268",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-269",
-            0
-          ],
-          "destination": [
-            "obj-270",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-270",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-271",
             0
           ]
         }
@@ -24530,18 +30721,6 @@
             0
           ],
           "destination": [
-            "obj-272",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-272",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -24550,11 +30729,11 @@
       {
         "patchline": {
           "source": [
-            "obj-273",
+            "obj-275",
             0
           ],
           "destination": [
-            "obj-274",
+            "obj-26",
             0
           ]
         }
@@ -24562,11 +30741,11 @@
       {
         "patchline": {
           "source": [
-            "obj-274",
+            "obj-272",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-276",
             0
           ]
         }
@@ -24578,7 +30757,7 @@
             0
           ],
           "destination": [
-            "obj-277",
+            "obj-1",
             0
           ]
         }
@@ -24586,11 +30765,11 @@
       {
         "patchline": {
           "source": [
-            "obj-277",
+            "obj-278",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-279",
             0
           ]
         }
@@ -24599,42 +30778,6 @@
         "patchline": {
           "source": [
             "obj-279",
-            0
-          ],
-          "destination": [
-            "obj-280",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-280",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-281",
-            0
-          ],
-          "destination": [
-            "obj-282",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-282",
             0
           ],
           "destination": [
@@ -24650,6 +30793,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-280",
+            0
+          ],
+          "destination": [
             "obj-284",
             0
           ]
@@ -24663,6 +30818,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-288",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -24674,7 +30841,7 @@
             0
           ],
           "destination": [
-            "obj-286",
+            "obj-289",
             0
           ]
         }
@@ -24682,11 +30849,23 @@
       {
         "patchline": {
           "source": [
-            "obj-286",
+            "obj-289",
             0
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-293",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -24698,43 +30877,7 @@
             0
           ],
           "destination": [
-            "obj-291",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-291",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-292",
-            0
-          ],
-          "destination": [
-            "obj-293",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-293",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-294",
             0
           ]
         }
@@ -24743,42 +30886,6 @@
         "patchline": {
           "source": [
             "obj-294",
-            0
-          ],
-          "destination": [
-            "obj-295",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-295",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-296",
-            0
-          ],
-          "destination": [
-            "obj-297",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-297",
             0
           ],
           "destination": [
@@ -24794,6 +30901,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-295",
+            0
+          ],
+          "destination": [
             "obj-299",
             0
           ]
@@ -24814,23 +30933,11 @@
       {
         "patchline": {
           "source": [
-            "obj-300",
-            0
-          ],
-          "destination": [
-            "obj-301",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-301",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-302",
             0
           ]
         }
@@ -24842,7 +30949,7 @@
             0
           ],
           "destination": [
-            "obj-303",
+            "obj-1",
             0
           ]
         }
@@ -24850,11 +30957,11 @@
       {
         "patchline": {
           "source": [
-            "obj-303",
+            "obj-304",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-305",
             0
           ]
         }
@@ -24866,31 +30973,7 @@
             0
           ],
           "destination": [
-            "obj-306",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-306",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-308",
-            0
-          ],
-          "destination": [
-            "obj-309",
             0
           ]
         }
@@ -24902,6 +30985,30 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-306",
+            0
+          ],
+          "destination": [
+            "obj-310",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-310",
+            0
+          ],
+          "destination": [
             "obj-1",
             0
           ]
@@ -24910,11 +31017,11 @@
       {
         "patchline": {
           "source": [
-            "obj-313",
+            "obj-314",
             0
           ],
           "destination": [
-            "obj-314",
+            "obj-26",
             0
           ]
         }
@@ -24922,11 +31029,35 @@
       {
         "patchline": {
           "source": [
-            "obj-314",
+            "obj-311",
+            0
+          ],
+          "destination": [
+            "obj-315",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-315",
             0
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-319",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -24938,7 +31069,7 @@
             0
           ],
           "destination": [
-            "obj-317",
+            "obj-320",
             0
           ]
         }
@@ -24946,7 +31077,7 @@
       {
         "patchline": {
           "source": [
-            "obj-317",
+            "obj-320",
             0
           ],
           "destination": [
@@ -24974,30 +31105,6 @@
             0
           ],
           "destination": [
-            "obj-2",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-322",
-            0
-          ],
-          "destination": [
-            "obj-324",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-324",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -25006,11 +31113,11 @@
       {
         "patchline": {
           "source": [
-            "obj-326",
+            "obj-327",
             0
           ],
           "destination": [
-            "obj-327",
+            "obj-26",
             0
           ]
         }
@@ -25018,19 +31125,7 @@
       {
         "patchline": {
           "source": [
-            "obj-327",
-            0
-          ],
-          "destination": [
-            "obj-2",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-326",
+            "obj-324",
             0
           ],
           "destination": [
@@ -25047,30 +31142,6 @@
           ],
           "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-330",
-            0
-          ],
-          "destination": [
-            "obj-331",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-331",
-            0
-          ],
-          "destination": [
-            "obj-2",
             0
           ]
         }
@@ -25082,6 +31153,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-329",
+            0
+          ],
+          "destination": [
             "obj-333",
             0
           ]
@@ -25094,19 +31177,7 @@
             0
           ],
           "destination": [
-            "obj-2",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-334",
-            0
-          ],
-          "destination": [
-            "obj-335",
+            "obj-1",
             0
           ]
         }
@@ -25118,7 +31189,7 @@
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-336",
             0
           ]
         }
@@ -25126,19 +31197,7 @@
       {
         "patchline": {
           "source": [
-            "obj-338",
-            0
-          ],
-          "destination": [
-            "obj-339",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-339",
+            "obj-336",
             0
           ],
           "destination": [
@@ -25154,6 +31213,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-337",
+            0
+          ],
+          "destination": [
             "obj-341",
             0
           ]
@@ -25166,7 +31237,19 @@
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-345",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -25178,43 +31261,7 @@
             0
           ],
           "destination": [
-            "obj-343",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-343",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-344",
-            0
-          ],
-          "destination": [
-            "obj-345",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-345",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-346",
             0
           ]
         }
@@ -25223,18 +31270,6 @@
         "patchline": {
           "source": [
             "obj-346",
-            0
-          ],
-          "destination": [
-            "obj-347",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-347",
             0
           ],
           "destination": [
@@ -25270,23 +31305,11 @@
       {
         "patchline": {
           "source": [
-            "obj-350",
-            0
-          ],
-          "destination": [
-            "obj-351",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-351",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-352",
             0
           ]
         }
@@ -25298,31 +31321,7 @@
             0
           ],
           "destination": [
-            "obj-353",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-353",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-355",
-            0
-          ],
-          "destination": [
-            "obj-356",
             0
           ]
         }
@@ -25334,7 +31333,91 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-353",
+            0
+          ],
+          "destination": [
+            "obj-357",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-357",
+            0
+          ],
+          "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-361",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-358",
+            0
+          ],
+          "destination": [
+            "obj-362",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-362",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-366",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-363",
+            0
+          ],
+          "destination": [
+            "obj-367",
             0
           ]
         }
@@ -25343,18 +31426,6 @@
         "patchline": {
           "source": [
             "obj-367",
-            0
-          ],
-          "destination": [
-            "obj-368",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-368",
             0
           ],
           "destination": [
@@ -25390,11 +31461,11 @@
       {
         "patchline": {
           "source": [
-            "obj-376",
+            "obj-374",
             0
           ],
           "destination": [
-            "obj-377",
+            "obj-26",
             0
           ]
         }
@@ -25402,7 +31473,19 @@
       {
         "patchline": {
           "source": [
-            "obj-377",
+            "obj-371",
+            0
+          ],
+          "destination": [
+            "obj-375",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-375",
             0
           ],
           "destination": [
@@ -25414,11 +31497,35 @@
       {
         "patchline": {
           "source": [
-            "obj-381",
+            "obj-379",
             0
           ],
           "destination": [
-            "obj-382",
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-376",
+            0
+          ],
+          "destination": [
+            "obj-380",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-380",
+            0
+          ],
+          "destination": [
+            "obj-1",
             0
           ]
         }
@@ -25430,7 +31537,7 @@
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-383",
             0
           ]
         }
@@ -25438,23 +31545,11 @@
       {
         "patchline": {
           "source": [
-            "obj-384",
+            "obj-383",
             0
           ],
           "destination": [
-            "obj-385",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-385",
-            0
-          ],
-          "destination": [
-            "obj-2",
+            "obj-1",
             0
           ]
         }
@@ -25466,6 +31561,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-384",
+            0
+          ],
+          "destination": [
             "obj-388",
             0
           ]
@@ -25478,7 +31585,7 @@
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-1",
             0
           ]
         }
@@ -25502,7 +31609,7 @@
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-1",
             0
           ]
         }
@@ -25510,11 +31617,11 @@
       {
         "patchline": {
           "source": [
-            "obj-393",
+            "obj-395",
             0
           ],
           "destination": [
-            "obj-394",
+            "obj-26",
             0
           ]
         }
@@ -25522,11 +31629,11 @@
       {
         "patchline": {
           "source": [
-            "obj-394",
+            "obj-392",
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-396",
             0
           ]
         }
@@ -25535,18 +31642,6 @@
         "patchline": {
           "source": [
             "obj-396",
-            0
-          ],
-          "destination": [
-            "obj-397",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-397",
             0
           ],
           "destination": [
@@ -25582,47 +31677,23 @@
       {
         "patchline": {
           "source": [
+            "obj-403",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
             "obj-400",
             0
           ],
           "destination": [
-            "obj-401",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-401",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-402",
-            0
-          ],
-          "destination": [
-            "obj-403",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-403",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-404",
             0
           ]
         }
@@ -25631,42 +31702,6 @@
         "patchline": {
           "source": [
             "obj-404",
-            0
-          ],
-          "destination": [
-            "obj-405",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-405",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-406",
-            0
-          ],
-          "destination": [
-            "obj-407",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-407",
             0
           ],
           "destination": [
@@ -25682,6 +31717,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-405",
+            0
+          ],
+          "destination": [
             "obj-409",
             0
           ]
@@ -25695,6 +31742,54 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-413",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-410",
+            0
+          ],
+          "destination": [
+            "obj-414",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-414",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-418",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -25706,43 +31801,7 @@
             0
           ],
           "destination": [
-            "obj-416",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-416",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-417",
-            0
-          ],
-          "destination": [
-            "obj-418",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-418",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-419",
             0
           ]
         }
@@ -25754,18 +31813,6 @@
             0
           ],
           "destination": [
-            "obj-420",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-420",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -25774,11 +31821,11 @@
       {
         "patchline": {
           "source": [
-            "obj-421",
+            "obj-423",
             0
           ],
           "destination": [
-            "obj-422",
+            "obj-26",
             0
           ]
         }
@@ -25786,11 +31833,11 @@
       {
         "patchline": {
           "source": [
-            "obj-422",
+            "obj-420",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-424",
             0
           ]
         }
@@ -25802,31 +31849,7 @@
             0
           ],
           "destination": [
-            "obj-425",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-425",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-427",
-            0
-          ],
-          "destination": [
-            "obj-428",
             0
           ]
         }
@@ -25838,7 +31861,7 @@
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-26",
             0
           ]
         }
@@ -25846,11 +31869,11 @@
       {
         "patchline": {
           "source": [
-            "obj-431",
+            "obj-425",
             0
           ],
           "destination": [
-            "obj-432",
+            "obj-429",
             0
           ]
         }
@@ -25858,7 +31881,7 @@
       {
         "patchline": {
           "source": [
-            "obj-432",
+            "obj-429",
             0
           ],
           "destination": [
@@ -25874,6 +31897,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-430",
+            0
+          ],
+          "destination": [
             "obj-434",
             0
           ]
@@ -25887,6 +31922,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-438",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -25898,7 +31945,7 @@
             0
           ],
           "destination": [
-            "obj-436",
+            "obj-439",
             0
           ]
         }
@@ -25906,11 +31953,23 @@
       {
         "patchline": {
           "source": [
-            "obj-436",
+            "obj-439",
             0
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-443",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -25922,7 +31981,7 @@
             0
           ],
           "destination": [
-            "obj-441",
+            "obj-444",
             0
           ]
         }
@@ -25930,31 +31989,7 @@
       {
         "patchline": {
           "source": [
-            "obj-441",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-442",
-            0
-          ],
-          "destination": [
-            "obj-443",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-443",
+            "obj-444",
             0
           ],
           "destination": [
@@ -25970,6 +32005,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-445",
+            0
+          ],
+          "destination": [
             "obj-449",
             0
           ]
@@ -25983,6 +32030,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-453",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -25994,43 +32053,7 @@
             0
           ],
           "destination": [
-            "obj-451",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-451",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-452",
-            0
-          ],
-          "destination": [
-            "obj-453",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-453",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-454",
             0
           ]
         }
@@ -26042,31 +32065,7 @@
             0
           ],
           "destination": [
-            "obj-455",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-455",
-            0
-          ],
-          "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-457",
-            0
-          ],
-          "destination": [
-            "obj-458",
             0
           ]
         }
@@ -26078,6 +32077,30 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-455",
+            0
+          ],
+          "destination": [
+            "obj-459",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-459",
+            0
+          ],
+          "destination": [
             "obj-1",
             0
           ]
@@ -26086,23 +32109,11 @@
       {
         "patchline": {
           "source": [
-            "obj-460",
-            0
-          ],
-          "destination": [
-            "obj-461",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-461",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-462",
             0
           ]
         }
@@ -26110,19 +32121,7 @@
       {
         "patchline": {
           "source": [
-            "obj-464",
-            0
-          ],
-          "destination": [
-            "obj-465",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-465",
+            "obj-462",
             0
           ],
           "destination": [
@@ -26138,6 +32137,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-463",
+            0
+          ],
+          "destination": [
             "obj-467",
             0
           ]
@@ -26151,6 +32162,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-471",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -26162,7 +32185,7 @@
             0
           ],
           "destination": [
-            "obj-469",
+            "obj-472",
             0
           ]
         }
@@ -26170,7 +32193,7 @@
       {
         "patchline": {
           "source": [
-            "obj-469",
+            "obj-472",
             0
           ],
           "destination": [
@@ -26182,23 +32205,11 @@
       {
         "patchline": {
           "source": [
-            "obj-473",
-            0
-          ],
-          "destination": [
-            "obj-474",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-474",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-475",
             0
           ]
         }
@@ -26210,7 +32221,19 @@
             0
           ],
           "destination": [
-            "obj-476",
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-479",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -26222,7 +32245,31 @@
             0
           ],
           "destination": [
+            "obj-480",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-480",
+            0
+          ],
+          "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-484",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -26234,44 +32281,8 @@
             0
           ],
           "destination": [
-            "obj-480",
+            "obj-485",
             0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-482",
-            0
-          ],
-          "destination": [
-            "obj-480",
-            1
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-483",
-            0
-          ],
-          "destination": [
-            "obj-480",
-            2
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-484",
-            0
-          ],
-          "destination": [
-            "obj-480",
-            3
           ]
         }
       },
@@ -26279,126 +32290,6 @@
         "patchline": {
           "source": [
             "obj-485",
-            0
-          ],
-          "destination": [
-            "obj-480",
-            6
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-486",
-            0
-          ],
-          "destination": [
-            "obj-480",
-            7
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-480",
-            0
-          ],
-          "destination": [
-            "obj-487",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-480",
-            1
-          ],
-          "destination": [
-            "obj-488",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-480",
-            2
-          ],
-          "destination": [
-            "obj-489",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-480",
-            3
-          ],
-          "destination": [
-            "obj-490",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-480",
-            4
-          ],
-          "destination": [
-            "obj-491",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-480",
-            5
-          ],
-          "destination": [
-            "obj-492",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-493",
-            0
-          ],
-          "destination": [
-            "obj-480",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-493",
-            0
-          ],
-          "destination": [
-            "obj-494",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-494",
             0
           ],
           "destination": [
@@ -26410,11 +32301,83 @@
       {
         "patchline": {
           "source": [
-            "obj-496",
+            "obj-487",
             0
           ],
           "destination": [
-            "obj-480",
+            "obj-488",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-488",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-492",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-489",
+            0
+          ],
+          "destination": [
+            "obj-493",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-493",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-497",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-494",
+            0
+          ],
+          "destination": [
+            "obj-498",
             0
           ]
         }
@@ -26426,19 +32389,7 @@
             0
           ],
           "destination": [
-            "obj-480",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-500",
-            0
-          ],
-          "destination": [
-            "obj-480",
+            "obj-1",
             0
           ]
         }
@@ -26450,7 +32401,43 @@
             0
           ],
           "destination": [
-            "obj-480",
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-499",
+            0
+          ],
+          "destination": [
+            "obj-503",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-503",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-507",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -26462,19 +32449,7 @@
             0
           ],
           "destination": [
-            "obj-480",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-506",
-            0
-          ],
-          "destination": [
-            "obj-480",
+            "obj-508",
             0
           ]
         }
@@ -26486,7 +32461,7 @@
             0
           ],
           "destination": [
-            "obj-480",
+            "obj-1",
             0
           ]
         }
@@ -26498,7 +32473,7 @@
             0
           ],
           "destination": [
-            "obj-480",
+            "obj-511",
             0
           ]
         }
@@ -26507,22 +32482,10 @@
         "patchline": {
           "source": [
             "obj-511",
-            1
-          ],
-          "destination": [
-            "obj-512",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-512",
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-1",
             0
           ]
         }
@@ -26531,7 +32494,7 @@
         "patchline": {
           "source": [
             "obj-513",
-            1
+            0
           ],
           "destination": [
             "obj-514",
@@ -26546,7 +32509,55 @@
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-518",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-515",
+            0
+          ],
+          "destination": [
+            "obj-519",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-519",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-523",
+            0
+          ],
+          "destination": [
+            "obj-26",
             0
           ]
         }
@@ -26558,102 +32569,6 @@
             0
           ],
           "destination": [
-            "obj-519",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-521",
-            0
-          ],
-          "destination": [
-            "obj-519",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-519",
-            0
-          ],
-          "destination": [
-            "obj-522",
-            1
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-517",
-            0
-          ],
-          "destination": [
-            "obj-522",
-            2
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-517",
-            1
-          ],
-          "destination": [
-            "obj-522",
-            3
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-522",
-            0
-          ],
-          "destination": [
-            "obj-480",
-            4
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-517",
-            0
-          ],
-          "destination": [
-            "obj-523",
-            1
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-517",
-            1
-          ],
-          "destination": [
-            "obj-523",
-            2
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-523",
-            0
-          ],
-          "destination": [
             "obj-524",
             0
           ]
@@ -26663,30 +32578,6 @@
         "patchline": {
           "source": [
             "obj-524",
-            0
-          ],
-          "destination": [
-            "obj-518",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-526",
-            0
-          ],
-          "destination": [
-            "obj-527",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-527",
             0
           ],
           "destination": [
@@ -26698,23 +32589,11 @@
       {
         "patchline": {
           "source": [
-            "obj-518",
-            0
-          ],
-          "destination": [
-            "obj-528",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-528",
             0
           ],
           "destination": [
-            "obj-526",
+            "obj-26",
             0
           ]
         }
@@ -26722,19 +32601,7 @@
       {
         "patchline": {
           "source": [
-            "obj-530",
-            0
-          ],
-          "destination": [
-            "obj-529",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-531",
+            "obj-525",
             0
           ],
           "destination": [
@@ -26750,92 +32617,8 @@
             0
           ],
           "destination": [
-            "obj-532",
-            1
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-517",
+            "obj-1",
             0
-          ],
-          "destination": [
-            "obj-532",
-            2
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-517",
-            1
-          ],
-          "destination": [
-            "obj-532",
-            3
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-532",
-            0
-          ],
-          "destination": [
-            "obj-480",
-            5
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-517",
-            0
-          ],
-          "destination": [
-            "obj-533",
-            1
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-517",
-            1
-          ],
-          "destination": [
-            "obj-533",
-            2
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-533",
-            0
-          ],
-          "destination": [
-            "obj-534",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-534",
-            0
-          ],
-          "destination": [
-            "obj-518",
-            1
           ]
         }
       },
@@ -26843,6 +32626,18 @@
         "patchline": {
           "source": [
             "obj-536",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-533",
             0
           ],
           "destination": [
@@ -26866,11 +32661,11 @@
       {
         "patchline": {
           "source": [
-            "obj-518",
-            1
+            "obj-541",
+            0
           ],
           "destination": [
-            "obj-538",
+            "obj-26",
             0
           ]
         }
@@ -26882,31 +32677,7 @@
             0
           ],
           "destination": [
-            "obj-536",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-539",
-            0
-          ],
-          "destination": [
-            "obj-540",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-540",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-542",
             0
           ]
         }
@@ -26918,210 +32689,6 @@
             0
           ],
           "destination": [
-            "obj-541",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-541",
-            0
-          ],
-          "destination": [
-            "obj-543",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-518",
-            5
-          ],
-          "destination": [
-            "obj-544",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-544",
-            0
-          ],
-          "destination": [
-            "obj-539",
-            1
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-543",
-            5
-          ],
-          "destination": [
-            "obj-544",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-518",
-            6
-          ],
-          "destination": [
-            "obj-545",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-545",
-            0
-          ],
-          "destination": [
-            "obj-526",
-            1
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-543",
-            4
-          ],
-          "destination": [
-            "obj-545",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-518",
-            7
-          ],
-          "destination": [
-            "obj-546",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-546",
-            0
-          ],
-          "destination": [
-            "obj-536",
-            1
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-543",
-            3
-          ],
-          "destination": [
-            "obj-546",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-518",
-            4
-          ],
-          "destination": [
-            "obj-547",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-547",
-            0
-          ],
-          "destination": [
-            "obj-539",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-543",
-            2
-          ],
-          "destination": [
-            "obj-547",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-543",
-            1
-          ],
-          "destination": [
-            "obj-538",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-543",
-            0
-          ],
-          "destination": [
-            "obj-528",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-2",
-            2
-          ],
-          "destination": [
-            "obj-548",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-548",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -27130,11 +32697,11 @@
       {
         "patchline": {
           "source": [
-            "obj-549",
+            "obj-546",
             0
           ],
           "destination": [
-            "obj-2",
+            "obj-26",
             0
           ]
         }
@@ -27142,7 +32709,19 @@
       {
         "patchline": {
           "source": [
-            "obj-550",
+            "obj-543",
+            0
+          ],
+          "destination": [
+            "obj-547",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-547",
             0
           ],
           "destination": [
@@ -27158,6 +32737,18 @@
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-548",
+            0
+          ],
+          "destination": [
             "obj-552",
             0
           ]
@@ -27178,59 +32769,23 @@
       {
         "patchline": {
           "source": [
-            "obj-1",
+            "obj-556",
             0
           ],
           "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
             "obj-553",
             0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-554",
-            0
           ],
           "destination": [
-            "obj-555",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-555",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-554",
-            1
-          ],
-          "destination": [
-            "obj-556",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-556",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-557",
             0
           ]
         }
@@ -27242,18 +32797,6 @@
             0
           ],
           "destination": [
-            "obj-558",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-558",
-            0
-          ],
-          "destination": [
             "obj-1",
             0
           ]
@@ -27262,43 +32805,19 @@
       {
         "patchline": {
           "source": [
-            "obj-557",
-            1
-          ],
-          "destination": [
-            "obj-559",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-559",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-560",
-            0
-          ],
-          "destination": [
             "obj-561",
             0
+          ],
+          "destination": [
+            "obj-26",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-561",
+            "obj-558",
             0
           ],
           "destination": [
@@ -27311,6 +32830,162 @@
         "patchline": {
           "source": [
             "obj-562",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-566",
+            0
+          ],
+          "destination": [
+            "obj-26",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-563",
+            0
+          ],
+          "destination": [
+            "obj-567",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-567",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-569",
+            0
+          ],
+          "destination": [
+            "obj-570",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-570",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-572",
+            0
+          ],
+          "destination": [
+            "obj-573",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-573",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-577",
+            0
+          ],
+          "destination": [
+            "obj-578",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-578",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-580",
+            0
+          ],
+          "destination": [
+            "obj-581",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-581",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-586",
+            0
+          ],
+          "destination": [
+            "obj-587",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-587",
             0
           ],
           "destination": [
@@ -27322,11 +32997,11 @@
       {
         "patchline": {
           "source": [
-            "obj-561",
+            "obj-586",
             0
           ],
           "destination": [
-            "obj-563",
+            "obj-588",
             0
           ]
         }
@@ -27334,7 +33009,2479 @@
       {
         "patchline": {
           "source": [
-            "obj-563",
+            "obj-588",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-590",
+            0
+          ],
+          "destination": [
+            "obj-591",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-591",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-590",
+            0
+          ],
+          "destination": [
+            "obj-592",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-592",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-594",
+            0
+          ],
+          "destination": [
+            "obj-595",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-595",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-596",
+            0
+          ],
+          "destination": [
+            "obj-597",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-597",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-598",
+            0
+          ],
+          "destination": [
+            "obj-599",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-599",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-600",
+            0
+          ],
+          "destination": [
+            "obj-601",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-601",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-604",
+            0
+          ],
+          "destination": [
+            "obj-605",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-605",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-606",
+            0
+          ],
+          "destination": [
+            "obj-607",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-607",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-608",
+            0
+          ],
+          "destination": [
+            "obj-609",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-609",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-610",
+            0
+          ],
+          "destination": [
+            "obj-611",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-611",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-612",
+            0
+          ],
+          "destination": [
+            "obj-613",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-613",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-614",
+            0
+          ],
+          "destination": [
+            "obj-615",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-615",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-616",
+            0
+          ],
+          "destination": [
+            "obj-617",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-617",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-618",
+            0
+          ],
+          "destination": [
+            "obj-619",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-619",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-621",
+            0
+          ],
+          "destination": [
+            "obj-622",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-622",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-633",
+            0
+          ],
+          "destination": [
+            "obj-634",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-634",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-635",
+            0
+          ],
+          "destination": [
+            "obj-636",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-636",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-642",
+            0
+          ],
+          "destination": [
+            "obj-643",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-643",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-647",
+            0
+          ],
+          "destination": [
+            "obj-648",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-648",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-650",
+            0
+          ],
+          "destination": [
+            "obj-651",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-651",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-653",
+            0
+          ],
+          "destination": [
+            "obj-654",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-654",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-656",
+            0
+          ],
+          "destination": [
+            "obj-657",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-657",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-659",
+            0
+          ],
+          "destination": [
+            "obj-660",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-660",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-662",
+            0
+          ],
+          "destination": [
+            "obj-663",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-663",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-664",
+            0
+          ],
+          "destination": [
+            "obj-665",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-665",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-666",
+            0
+          ],
+          "destination": [
+            "obj-667",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-667",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-668",
+            0
+          ],
+          "destination": [
+            "obj-669",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-669",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-670",
+            0
+          ],
+          "destination": [
+            "obj-671",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-671",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-672",
+            0
+          ],
+          "destination": [
+            "obj-673",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-673",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-674",
+            0
+          ],
+          "destination": [
+            "obj-675",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-675",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-681",
+            0
+          ],
+          "destination": [
+            "obj-682",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-682",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-683",
+            0
+          ],
+          "destination": [
+            "obj-684",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-684",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-685",
+            0
+          ],
+          "destination": [
+            "obj-686",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-686",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-687",
+            0
+          ],
+          "destination": [
+            "obj-688",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-688",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-690",
+            0
+          ],
+          "destination": [
+            "obj-691",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-691",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-693",
+            0
+          ],
+          "destination": [
+            "obj-694",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-694",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-697",
+            0
+          ],
+          "destination": [
+            "obj-698",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-698",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-699",
+            0
+          ],
+          "destination": [
+            "obj-700",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-700",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-701",
+            0
+          ],
+          "destination": [
+            "obj-702",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-702",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-706",
+            0
+          ],
+          "destination": [
+            "obj-707",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-707",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-708",
+            0
+          ],
+          "destination": [
+            "obj-709",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-709",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-714",
+            0
+          ],
+          "destination": [
+            "obj-715",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-715",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-716",
+            0
+          ],
+          "destination": [
+            "obj-717",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-717",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-718",
+            0
+          ],
+          "destination": [
+            "obj-719",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-719",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-720",
+            0
+          ],
+          "destination": [
+            "obj-721",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-721",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-723",
+            0
+          ],
+          "destination": [
+            "obj-724",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-724",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-726",
+            0
+          ],
+          "destination": [
+            "obj-727",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-727",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-730",
+            0
+          ],
+          "destination": [
+            "obj-731",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-731",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-732",
+            0
+          ],
+          "destination": [
+            "obj-733",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-733",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-734",
+            0
+          ],
+          "destination": [
+            "obj-735",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-735",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-739",
+            0
+          ],
+          "destination": [
+            "obj-740",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-740",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-741",
+            0
+          ],
+          "destination": [
+            "obj-742",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-742",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-746",
+            0
+          ],
+          "destination": [
+            "obj-747",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-747",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-748",
+            0
+          ],
+          "destination": [
+            "obj-749",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-749",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-752",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-753",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-754",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            2
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-755",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            3
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-756",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            6
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-757",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            7
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-758",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            8
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-759",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            9
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-751",
+            0
+          ],
+          "destination": [
+            "obj-760",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-751",
+            1
+          ],
+          "destination": [
+            "obj-761",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-751",
+            2
+          ],
+          "destination": [
+            "obj-762",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-751",
+            3
+          ],
+          "destination": [
+            "obj-763",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-751",
+            4
+          ],
+          "destination": [
+            "obj-764",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-751",
+            5
+          ],
+          "destination": [
+            "obj-765",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-766",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-766",
+            0
+          ],
+          "destination": [
+            "obj-767",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-767",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-769",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-771",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-773",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-775",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-777",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-779",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-781",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-783",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-785",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-786",
+            1
+          ],
+          "destination": [
+            "obj-787",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-787",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-788",
+            1
+          ],
+          "destination": [
+            "obj-789",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-789",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-795",
+            0
+          ],
+          "destination": [
+            "obj-794",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-796",
+            0
+          ],
+          "destination": [
+            "obj-794",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-794",
+            0
+          ],
+          "destination": [
+            "obj-797",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-792",
+            0
+          ],
+          "destination": [
+            "obj-797",
+            2
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-792",
+            1
+          ],
+          "destination": [
+            "obj-797",
+            3
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-797",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            4
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-792",
+            0
+          ],
+          "destination": [
+            "obj-798",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-792",
+            1
+          ],
+          "destination": [
+            "obj-798",
+            2
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-798",
+            0
+          ],
+          "destination": [
+            "obj-799",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-799",
+            0
+          ],
+          "destination": [
+            "obj-793",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-801",
+            0
+          ],
+          "destination": [
+            "obj-802",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-802",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-793",
+            0
+          ],
+          "destination": [
+            "obj-803",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-803",
+            0
+          ],
+          "destination": [
+            "obj-801",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-805",
+            0
+          ],
+          "destination": [
+            "obj-804",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-806",
+            0
+          ],
+          "destination": [
+            "obj-804",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-804",
+            0
+          ],
+          "destination": [
+            "obj-807",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-792",
+            0
+          ],
+          "destination": [
+            "obj-807",
+            2
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-792",
+            1
+          ],
+          "destination": [
+            "obj-807",
+            3
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-807",
+            0
+          ],
+          "destination": [
+            "obj-751",
+            5
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-792",
+            0
+          ],
+          "destination": [
+            "obj-808",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-792",
+            1
+          ],
+          "destination": [
+            "obj-808",
+            2
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-808",
+            0
+          ],
+          "destination": [
+            "obj-809",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-809",
+            0
+          ],
+          "destination": [
+            "obj-793",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-811",
+            0
+          ],
+          "destination": [
+            "obj-812",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-812",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-793",
+            1
+          ],
+          "destination": [
+            "obj-813",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-813",
+            0
+          ],
+          "destination": [
+            "obj-811",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-814",
+            0
+          ],
+          "destination": [
+            "obj-815",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-815",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-817",
+            0
+          ],
+          "destination": [
+            "obj-816",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-816",
+            0
+          ],
+          "destination": [
+            "obj-818",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-793",
+            5
+          ],
+          "destination": [
+            "obj-819",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-819",
+            0
+          ],
+          "destination": [
+            "obj-814",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-818",
+            5
+          ],
+          "destination": [
+            "obj-819",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-793",
+            6
+          ],
+          "destination": [
+            "obj-820",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-820",
+            0
+          ],
+          "destination": [
+            "obj-801",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-818",
+            4
+          ],
+          "destination": [
+            "obj-820",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-793",
+            7
+          ],
+          "destination": [
+            "obj-821",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-821",
+            0
+          ],
+          "destination": [
+            "obj-811",
+            1
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-818",
+            3
+          ],
+          "destination": [
+            "obj-821",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-793",
+            4
+          ],
+          "destination": [
+            "obj-822",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-822",
+            0
+          ],
+          "destination": [
+            "obj-814",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-818",
+            2
+          ],
+          "destination": [
+            "obj-822",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-818",
+            1
+          ],
+          "destination": [
+            "obj-813",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-818",
+            0
+          ],
+          "destination": [
+            "obj-803",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-2",
+            2
+          ],
+          "destination": [
+            "obj-823",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-823",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-824",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-825",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-826",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-827",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-828",
+            0
+          ],
+          "destination": [
+            "obj-829",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-829",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-1",
+            0
+          ],
+          "destination": [
+            "obj-830",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-831",
+            0
+          ],
+          "destination": [
+            "obj-832",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-832",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-831",
+            1
+          ],
+          "destination": [
+            "obj-833",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-833",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-834",
+            0
+          ],
+          "destination": [
+            "obj-835",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-835",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-834",
+            1
+          ],
+          "destination": [
+            "obj-836",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-836",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-837",
+            0
+          ],
+          "destination": [
+            "obj-838",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-838",
+            0
+          ],
+          "destination": [
+            "obj-839",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-839",
+            0
+          ],
+          "destination": [
+            "obj-2",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-838",
+            0
+          ],
+          "destination": [
+            "obj-840",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-840",
             0
           ],
           "destination": [

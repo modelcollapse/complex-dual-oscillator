@@ -224,6 +224,28 @@ check('Editor actions, transport and material history stay together and every dr
  assert(wire(thumbs,thumbRoute)&&wire(thumbRoute,obj('expanded_ui')));
  assert(thumbs.presentation_rect[1]+thumbs.presentation_rect[3]<=obj('mat_points').presentation_rect[1]);
 });
+check('Selected-frame audition and workspace actions send explicit service commands without applying or changing sound',h=>{
+ const {c,object,named,matCalls,outputs}=h;c.open_editor('waves','b');object('mat_frame').value=7;
+ const sound=JSON.stringify(c.state),materialCount=matCalls.length,outputCount=outputs.length;
+ c.audition_frame();assert.deepStrictEqual(named.at(-1),['123-frame-audition-command','preview',1,7]);
+ c.audition_state(1,1,7,1,'Previewing B frame7 draft');assert(object('wave_audition').messages.some(a=>a[0]==='text'&&a[1]==='STOP PREVIEW'));
+ c.audition_frame();assert.equal(named.at(-1)[1],'stop');c.audition_state(0,1,7,1,'Preview ended');
+ c.save_workspace();assert.deepStrictEqual(named.at(-1),['123-workspace-command','save']);c.recover_workspace();assert.deepStrictEqual(named.at(-1),['123-workspace-command','recover']);
+ c.workspace_state(0,0,2,'Workspace ready');assert.equal(object('workspace_recover').ignoreclick,1);assert(object('workspace_status').value.includes('2 unfinished edits'));
+ c.workspace_state(1,1,2,'Saving');assert.equal(object('workspace_save').ignoreclick,1);assert.equal(object('workspace_recover').ignoreclick,1);
+ c.workspace_state(1,0,0,'Saved');assert.equal(object('workspace_recover').ignoreclick,0);assert.equal(object('workspace_save').ignoreclick,0);
+ assert.equal(JSON.stringify(c.state),sound);assert.equal(matCalls.length,materialCount);assert.equal(outputs.length,outputCount);
+});
+check('Frame audition sits beside selected-frame context, workspace controls remain visible, and preview receives an isolated buffer',()=>{
+ const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators_v061.maxpat'),'utf8')).patcher,boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),named=n=>boxes.find(b=>b.varname===n);
+ const audition=named('wave_audition'),context=named('wave_scan_context'),thumbs=named('wave_bank_thumbnails');
+ assert(audition.presentation_rect[1]>=named('mat_frame').presentation_rect[1]);assert(audition.presentation_rect[1]+audition.presentation_rect[3]<=thumbs.presentation_rect[1]);assert(context.presentation_rect[0]>audition.presentation_rect[0]+audition.presentation_rect[2]);
+ for(const name of ['workspace_save','workspace_recover','workspace_status']){assert(named(name));for(const group of Object.values(harness().c.pageGroups))assert(!group.includes(name));assert(named(name).presentation_rect[1]+named(name).presentation_rect[3]<=p.rect[3]);}
+ for(const bus of ['frame_audition_state_receive','workspace_state_receive'])assert(lines.some(l=>l.source[0]===named(bus).id&&l.destination[0]===named('expanded_ui').id));
+ assert.equal(named('buffer_auditionWT').text,'buffer~ #1-auditionWT 1. 1');assert(boxes.some(b=>b.text==='loadmess auditionWT #1-auditionWT'));
+ assert.equal(named('expanded_gen').numinlets,10);assert.equal(boxes.filter(b=>b.maxclass==='inlet').length,8);
+ for(let i=1;i<=8;i++){const inlet=boxes.find(b=>b.maxclass==='inlet'&&b.index===i);assert(lines.some(l=>l.source[0]===inlet.id&&l.destination[0]===named('expanded_gen').id&&l.destination[1]===(i<=4?i-1:i+1)));}
+});
 check('record sync, clock/epoch snapshot ordering, staging callbacks and sample metadata are wired',()=>{
  const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators_v061.maxpat'),'utf8')).patcher,boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),named=n=>boxes.find(b=>b.varname===n);
  const conn=(a,b,so=0,di=0)=>lines.some(l=>l.source[0]===a.id&&l.source[1]===so&&l.destination[0]===b.id&&l.destination[1]===di);

@@ -24,8 +24,8 @@ function routes(h){
 }
 
 check('All existing factories preserve their sound values and add disabled shared routes',()=>{
- assert.equal(spec.format,'dual-oscillator/4');assert.equal(spec.v3_parameters.length,196);assert.equal(spec.global_parameters.length,35);
- assert.equal(Object.keys(spec.schema).length,231);assert.equal(new Set([...spec.v3_parameters,...spec.global_parameters]).size,231);
+ assert.equal(spec.format,'dual-oscillator/5');assert.equal(spec.v3_parameters.length,196);assert.equal(spec.v4_parameters.length,231);assert.equal(spec.global_parameters.length,54);
+ assert.equal(Object.keys(spec.schema).length,250);assert.equal(new Set([...spec.v3_parameters,...spec.global_parameters]).size,250);
  const h=setup();routes(h);
  for(let i=0;i<18;i++){
   h.c.factory(i);h.flush();assert.deepEqual(gm(h.state()),motion.defaults,'Factory '+(i+1)+' accidentally enables global motion');
@@ -37,7 +37,7 @@ check('Eight routes, independent amounts and both LFO configurations roundtrip t
  h.c.global_edit('gm_lfo2_rate',.024);h.flush();h.c.capture_scene(1);const b=h.state();
  h.c.global_edit('gm_route1_amount',.03);h.flush();const current=h.state();
  h.c.save_to('global sound.json');const saved=JSON.parse(h.files['global sound.json']);
- assert.equal(saved.format,'dual-oscillator/4');assert.equal(saved.version,'0.7.0');assert.deepEqual(saved.parameters,current);assert.deepEqual(saved.scene_a,a);assert.deepEqual(saved.scene_b,b);
+ assert.equal(saved.format,'dual-oscillator/5');assert.equal(saved.version,'0.8.0');assert.deepEqual(saved.parameters,current);assert.deepEqual(saved.scene_a,a);assert.deepEqual(saved.scene_b,b);
  h.c.factory(0);h.flush();h.c.load_from('global sound.json');h.flush();
  assert.deepEqual(h.state(),current);assert.deepEqual(h.scenes(),{a,b});
  for(let i=1;i<=8;i++)assert.equal(h.values['gm_route'+i+'_amount'],current['gm_route'+i+'_amount']);
@@ -85,7 +85,27 @@ check('Version 3 missing original current or scene parameters rejects atomically
   assert.match(h.last(1),/Missing version 3 parameter/);assert.equal(h.c.transitionPhase,'idle');
  }
 });
-check('Version 4 rejects incomplete or nonnumeric global fields and scenes without partial mutation',()=>{
+check('Version 4 keeps original motion routes and scenes while supplying enabled switches and silent envelopes',()=>{
+ const h=setup();routes(h);const current=projection(h.state(),spec.v4_parameters),scene=plain(current);scene.note=77;
+ h.loadDocument({format:'dual-oscillator/4',parameters:current,scene_a:scene,scene_b:current});h.flush();
+ for(const key of spec.v4_parameters)assert.equal(h.state()[key],current[key],key);
+ for(const key of spec.global_parameters.filter(k=>!spec.v4_parameters.includes(k)))assert.equal(h.state()[key],motion.defaults[key],key);
+ assert.equal(h.scenes().a.note,77);assert.equal(h.values.play,0);
+ for(const field of ['parameters','scene_a','scene_b']){
+  const document={format:'dual-oscillator/4',parameters:plain(current),scene_a:plain(scene),scene_b:plain(current)};
+  delete document[field].gm_route8_amount;const before=h.state();h.loadDocument(document);h.flush();assert.deepEqual(h.state(),before);assert.match(h.last(1),/Missing version 4 parameter/);
+ }
+});
+check('New factory examples declare suitable Drone or Pulse and route original material to usable destinations',()=>{
+ const h=setup(),examples=spec.factories.slice(18);assert.equal(examples.length,12);
+ assert.equal(examples.filter(f=>f.values.mode===0).length,7);assert.equal(examples.filter(f=>f.values.mode===2).length,5);
+ for(let i=18;i<30;i++){
+  h.c.factory(i);h.flush();assert.equal(h.values.play,0);const values=h.state();
+  assert.equal(values.mode,examples[i-18].values.mode);assert.equal(values.gm_bypass,0);
+  assert(Array.from({length:8},(_,n)=>n+1).some(n=>values['gm_route'+n+'_target']>0&&values['gm_route'+n+'_amount']!==0));
+ }
+});
+check('Version 5 rejects incomplete or nonnumeric global fields and scenes without partial mutation',()=>{
  const h=setup();routes(h);const before=h.state(),scenes=h.scenes();
  for(const field of ['parameters','scene_a','scene_b']){
   const missing=h.document();delete missing[field].gm_route8_amount;missing.parameters.note=90;
@@ -135,7 +155,7 @@ check('Panel queries reflect saved intent and full context silently while preser
  h.c.jsarguments=['oscillator_presets.js','global-test'];const messages=[];h.c.messnamed=(...a)=>messages.push(a);
  const before=h.state(),scenes=h.scenes(),history=h.c.soundUndoStack.length;h.clear();h.c.global_edit('query');
  const reflected=messages.filter(a=>a[0]==='global-test-global-motion-state'&&a[1]==='reflect'),context=messages.filter(a=>a[0]==='global-test-global-motion-state'&&a[1]==='context');
- assert.equal(reflected.length,35);assert.equal(context.length,196);
+ assert.equal(reflected.length,54);assert.equal(context.length,196);
  for(const key of spec.global_parameters)assert.deepEqual(reflected.find(a=>a[2]===key),['global-test-global-motion-state','reflect',key,before[key]]);
  assert(messages.some(a=>a[0]==='global-test-expanded-editor-command'&&a[1]==='transport_state'&&a[2]===1));
  assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.equal(h.c.soundUndoStack.length,history);assert.equal(h.values.play,1);
@@ -150,7 +170,7 @@ check('Panel edits cannot mutate non-global fields or accept non-finite saved va
 });
 
 const files=['oscillator_presets.js','instrument_spec.json','source/global_motion_spec.json','source/controller_body.js','source/validate_controller.cjs','source/verify_global_motion_controller.cjs'];
-const report={status:'passed',scope:'Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/4 migration, strict old/current validation, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.',parameters:231,global_parameters:35,legacy_v3_parameters:196,checks,
+const report={status:'passed',scope:'Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/5 migration, strict old/current validation, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.',parameters:250,global_parameters:54,legacy_v3_parameters:196,checks,
  source_sha256:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')]))};
 fs.writeFileSync(path.join(root,'verification_global_motion_controller.json'),JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({global_motion_controller_groups:checks.length,parameters:231,formats:4,passed:true}));
+console.log(JSON.stringify({global_motion_controller_groups:checks.length,parameters:250,formats:5,passed:true}));

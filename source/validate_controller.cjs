@@ -143,10 +143,23 @@ function instrument() {
         Task: MockTask, File: MockFile,
         arrayfromargs:args => Array.from(args),
         outlet:(outlet, value) => event({kind:'outlet', outlet, value}),
-        error:message => { throw new Error(message); }
+        error:message => { throw new Error(message); },
+        messnamed:(bus,...args)=>event({kind:'named',bus,args})
     };
     vm.createContext(context);
     vm.runInContext(source, context, {filename:'oscillator_presets.js'});
+    // The production bridge uses real atomic filesystem operations, verified by
+    // verify_save_safety.cjs. Here it commits the captured manifest so controller
+    // tests can exercise the callback protocol without launching Node for Max.
+    named.save_bundle_node={message(type,requestPath){
+        assert.equal(type,'commit');
+        const request=JSON.parse(files[requestPath]);
+        event({kind:'save-request',request:plain(request)});
+        files[request.destination]=JSON.stringify(request.document,null,2).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+        delete files[requestPath];
+        context.save_bundle_event('saved',request.token,'[]');
+    }};
+    context.save_bundle_event('ready');
     const result = {
         c:context, values, named, labels, events, files, tasks, advance, flush, addObject,
         get now() { return now; },
@@ -204,15 +217,15 @@ test('Schema, defaults and all factories contain valid complete sound states', (
     const h = instrument().initialize();
     assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length + specification.global_parameters.length);
     assert.equal(specification.core_parameters.length, 41);
-    assert.equal(specification.factories.length, 18);
+    assert.equal(specification.factories.length, 30);
     assert.deepEqual(h.state(), specification.defaults);
     assert.equal(h.values.play, 0);
     assert.equal(h.values.master, -18);
     assert.equal(h.values.view, 0);
     for (const name of specification.excluded_from_presets) assert(!(name in h.state()), name);
-    const expectedModes = [0,0,0,0,2,0,0,2,0,2,0,0,0,0,0,2,0,0];
+    const expectedModes = [0,0,0,0,2,0,0,2,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2,2,2,2,2,0];
     assert.deepEqual(specification.factories.map(f => f.values.mode), expectedModes,
-        'Only FM envelope, string/resonator, percussion and Scanned string default to Pulse');
+        'Envelope, plucked and struck factories declare Pulse; sustained textures declare Drone');
     for (let index = 0; index < specification.factories.length; index++) {
         h.values.play = index % 2;
         h.values.master = -23;
@@ -884,7 +897,8 @@ function attachMaterialManager(h, initial={tag:'initial'}) {
         snapshot(){if(this.busy)throw Error('busy');return JSON.stringify(material);},
         validate_state(text){const d=JSON.parse(text);calls.push(['validate',d.tag]);return typeof d.tag==='string'&&d.tag!=='invalid'?'':'invalid material';},
         resolve_state(text,filename){calls.push(['resolve',filename]);return text;},
-        prepare_save(filename,text,label){calls.push(['save',filename,label]);return text;},
+        prepare_bundle_save(filename,text,token){const states=JSON.parse(text);calls.push(['save',filename,token]);return JSON.stringify({states,assets:[],bindings:[]});},
+        bundle_committed(text){calls.push(['committed',JSON.parse(text)]);},
         restore_state(text){calls.push(['restore',JSON.parse(text).tag]);this.busy=1;this.restore_status='pending';this.restore_error='';
             h.c.scheduleOnce(()=>{this.busy=0;if(this.fail){this.restore_status='error';this.restore_error='decoder failed';}
                 else{material=JSON.parse(text);this.restore_status='success';}h.c.materials_changed(1);},100);}
@@ -985,8 +999,8 @@ test('Save preflights states before sidecars and persists current plus both scen
     const h=instrument().initialize(),m=attachMaterialManager(h);
     h.c.capture_scene(0);m.edit({tag:'sceneB'});h.c.capture_scene(1);m.edit({tag:'current'});
     h.c.save_to('/tmp/material sound.json');const d=JSON.parse(h.files['/tmp/material sound.json']);
-    assert.equal(d.format,'dual-oscillator/4');assert.equal(d.materials.tag,'current');assert.equal(d.scene_materials_a.tag,'initial');assert.equal(d.scene_materials_b.tag,'sceneB');
-    assert.deepEqual(m.calls.filter(c=>c[0]==='save').map(c=>c[2]),['sound','sceneA','sceneB']);
+    assert.equal(d.format,specification.format);assert.equal(d.materials.tag,'current');assert.equal(d.scene_materials_a.tag,'initial');assert.equal(d.scene_materials_b.tag,'sceneB');
+    assert.equal(m.calls.filter(c=>c[0]==='save').length,1,'All three material banks must share one transaction');
     m.calls.length=0;h.c.sceneB.note=NaN;h.c.save_to('bad.json');assert(!('bad.json' in h.files));assert.equal(m.calls.filter(c=>c[0]==='save').length,0);
 });
 test('Scene material changes happen at midpoint once with playback muted during replacement',()=>{
@@ -996,6 +1010,48 @@ test('Scene material changes happen at midpoint once with playback muted during 
     h.c.morph(0.49);assert.equal(m.calls.filter(c=>c[0]==='restore').length,0);
     h.c.morph(0.5);h.advance(25);assert.equal(h.values.play,0);h.flush();assert.equal(m.current.tag,'other');
     h.c.morph(0.7);h.flush();assert.equal(m.calls.filter(c=>c[0]==='restore').length,1);
+});
+
+test('Version 4 imports exactly its frozen 231 parameters and fills new motion defaults in every scene',()=>{
+    const h=instrument().initialize(),old={};assert.equal(specification.v4_parameters.length,231);
+    for(const key of specification.v4_parameters)old[key]=specification.defaults[key];
+    old.note=77;old.gm_lfo1_rate=.23;old.gm_route1_target=5;old.gm_route1_amount=.42;
+    const a={...old,note:55},b={...old,note:89};
+    h.loadDocument({format:'dual-oscillator/4',engine_models:16,parameters:old,scene_a:a,scene_b:b});h.flush();
+    for(const [key,value] of Object.entries(old))assert.equal(h.values[key],value,key);
+    for(const key of Object.keys(specification.schema).filter(k=>!specification.v4_parameters.includes(k))){assert.equal(h.values[key],specification.defaults[key]);assert.equal(h.c.sceneA[key],specification.defaults[key]);assert.equal(h.c.sceneB[key],specification.defaults[key]);}
+    assert.equal(h.c.sceneA.note,55);assert.equal(h.c.sceneB.note,89);
+    const before=h.state(),bad={...old};delete bad.gm_route1_amount;h.loadDocument({format:'dual-oscillator/4',parameters:bad});h.flush();assert.deepEqual(h.state(),before);
+});
+
+test('Queued workspace saves capture immutable sound and draft data before Node starts',()=>{
+    const h=instrument().initialize(10),m=attachMaterialManager(h,{tag:'snapshot'}),captured=[];
+    h.c.capture_scene(0);const capturedNote=h.values.note;h.c.saveBundleReady=false;
+    h.named.save_bundle_node.message=(type,requestPath)=>{assert.equal(type,'commit');captured.push(JSON.parse(h.files[requestPath]));};
+    const extra={format:'dual-oscillator-workspace/1',drafts:{wave:[.2,.3]},selection:{side:1,frame:4}};
+    const token=h.c.workspace_save_to('/workspaces/autosave-a.json',JSON.stringify(extra),'workspace-test','checkpoint-1');
+    assert.equal(h.c.save_status(token),'pending');assert.equal(captured.length,0);
+    h.values.note=93;m.edit({tag:'newer'});extra.drafts.wave[0]=9;
+    h.c.save_bundle_event('ready');assert.equal(captured.length,1);
+    assert.equal(captured[0].document.parameters.note,capturedNote);assert.equal(captured[0].document.materials.tag,'snapshot');assert.equal(captured[0].document.workspace.drafts.wave[0],.2);
+    h.c.save_bundle_event('saved',token,'[]');assert.equal(h.c.save_status(token),'saved');
+    assert(h.events.some(e=>e.kind==='named'&&e.bus==='workspace-test'&&e.args[0]==='saved'&&e.args[1]==='checkpoint-1'));
+    assert.equal(h.values.note,93);assert.equal(h.values.play,0);
+});
+
+test('Worker failures are correlated to their request without changing audio or the last saved file',()=>{
+    const h=instrument().initialize(),before=h.state();let pending;
+    h.files['sound.json']='known complete sound';h.named.save_bundle_node.message=(type,requestPath)=>{pending=JSON.parse(h.files[requestPath]);};
+    const token=h.c.save_to('sound.json');assert.equal(h.c.save_status(token),'pending');
+    h.c.save_bundle_event('failed','unrelated-token','other failure');assert.equal(h.c.save_status(token),'pending');
+    h.c.save_bundle_event('failed',pending.token,'disk full');assert.equal(h.c.save_status(token),'failed');assert.equal(h.c.save_error(token),'disk full');assert.equal(h.files['sound.json'],'known complete sound');assert.deepEqual(h.state(),before);
+});
+
+test('A short Max request write cannot truncate an existing saved sound or dispatch a commit',()=>{
+    const h=instrument().initialize(),original=h.c.File.prototype.writestring;let commits=0;
+    h.files['sound.json']='known complete sound';h.named.save_bundle_node.message=()=>{commits++;};
+    h.c.File.prototype.writestring=function(text){if(this.name.endsWith('.request.json'))return original.call(this,text.slice(0,7));return original.call(this,text);};
+    const token=h.c.save_to('sound.json');assert.equal(h.c.save_status(token),'failed');assert.match(h.c.save_error(token),/completely/);assert.equal(h.files['sound.json'],'known complete sound');assert.equal(commits,0);
 });
 
 console.log(JSON.stringify({status:'passed',

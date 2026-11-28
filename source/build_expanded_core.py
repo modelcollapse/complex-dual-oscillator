@@ -83,6 +83,7 @@ for i in [1,2]:
 RUNTIME={
     'x_a_frames':[1,32,1,True], 'x_b_frames':[1,32,1,True],
     'x_ready':[0,1,0,True],
+    'audition_on':[0,1,0,True], 'audition_side':[0,1,0,True],
 }
 
 def sample_module():
@@ -100,11 +101,11 @@ def schema():
          'groups':dict(GROUPS),'menus':dict(MENUS),
          'log_parameters':['x_ratio']+[f'x_{s}_'+k for s in ['a','b'] for k in ['lfo_rate','terrain_ratio','scan_speed']],
          'runtime_parameters':dict(RUNTIME),
-         'buffers':{'wtA':[720896,1],'wtB':[720896,1],
+         'buffers':{'wtA':[720896,1],'wtB':[720896,1], 'auditionWT':[22528,1],
                     'partialA':[32,4],'partialB':[32,4],
                     'sourceA':[0,1],'sourceB':[0,1],
                     'spectralA':[512,1],'spectralB':[512,1]},
-         'inputs':['frequency_hz','trigger','gesture1','gesture2','audioA','audioB','global_lfo1','global_lfo2'],
+         'inputs':['frequency_hz','trigger','gesture1','gesture2','audioA','audioB','global_lfo1','global_lfo2','global_env1','global_env2'],
          'outputs':['stereo_L','stereo_R','source_A','source_B','carrier_A','carrier_B']}
     out['modulation_map']={
         '0':{'position':'Unused','column':'Unused','shape':'Pulse width (Pulse waveform)'},
@@ -349,7 +350,8 @@ def code(spec):
         chunks.append(f'Buffer {name}("{name}");\n')
     histories={'h_init':0,'h_trigger':0,'h_phaseA':0,'h_phaseB':0,'h_directionB':1,
                'h_modA':0,'h_modB':0,'h_pmA':0,'h_pmB':0,'h_dcL':0,'h_dcR':0,
-               'h_lastL':0,'h_lastR':0,'h_ready':0,'h_material_ready':0}
+               'h_lastL':0,'h_lastR':0,'h_ready':0,'h_material_ready':0,
+               'h_auditionPhase':0,'h_auditionOn':0}
     for S in ['A','B']:
         histories.update({f'h_mode{S}':0,f'h_fade{S}':0,f'h_lfo{S}':0,
                           f'h_terrainPY{S}':0,f'h_scanClock{S}':0})
@@ -459,6 +461,33 @@ out2=clamp(ec_safe(dcR,1000),-2,2)*readyGain;
 out3=modA*readyGain;out4=modB*readyGain;
 out5=sin(6.283185307179586*phaseA)*readyGain;
 out6=sin(6.283185307179586*phaseB)*readyGain;
+// Isolated selected-frame audition. Read one eleven-mip cycle, independent of
+// normal table navigation, source models, modulation, folding and stereo pan.
+auditionActive=audition_on>=.5;
+auditionB=audition_side>=.5;
+auditionHz=baseHz*pow(2,(clamp(ec_safe(x_a_semitones,1000000),-48,48)+clamp(ec_safe(x_a_cents,1000000),-100,100)*.01)/12);
+if (auditionB) {
+    auditionHz=auditionHz*clamp(ec_safe(x_ratio,1000000),.125,8)*pow(2,(clamp(ec_safe(x_b_semitones,1000000),-48,48)+clamp(ec_safe(x_b_cents,1000000),-100,100)*.01)/12);
+}
+auditionHz=clamp(auditionHz,.001,samplerate*.45);
+auditionPhase=auditionActive ? ec_phase(h_auditionPhase+auditionHz/samplerate) : 0;
+if (auditionActive && !h_auditionOn) { auditionPhase=0; }
+auditionMip=clamp(log2(max(1,2048*auditionHz/(samplerate*.45))),0,10);
+auditionLo=floor(auditionMip);auditionHi=min(10,auditionLo+1);auditionMF=auditionMip-auditionLo;
+auditionIndex=auditionPhase*2048;auditionI=floor(auditionIndex);auditionJ=auditionI+1;
+if (auditionJ>=2048) { auditionJ=0; }
+auditionSF=auditionIndex-auditionI;
+auditionLow=peek(auditionWT,auditionLo*2048+auditionI,0);
+auditionLow=auditionLow+(peek(auditionWT,auditionLo*2048+auditionJ,0)-auditionLow)*auditionSF;
+auditionHigh=peek(auditionWT,auditionHi*2048+auditionI,0);
+auditionHigh=auditionHigh+(peek(auditionWT,auditionHi*2048+auditionJ,0)-auditionHigh)*auditionSF;
+auditionSample=dim(auditionWT)>=22528 ? clamp(ec_safe(auditionLow+(auditionHigh-auditionLow)*auditionMF,1000),-1,1) : 0;
+if (auditionActive) {
+    out1=.35*auditionSample;out2=out1;
+    out3=auditionB ? 0 : auditionSample;out4=auditionB ? auditionSample : 0;
+    out5=auditionB ? 0 : sin(6.283185307179586*auditionPhase);
+    out6=auditionB ? sin(6.283185307179586*auditionPhase) : 0;
+}
 // STATE COMMITS: cross-feedback reads the preceding sample until here.
 h_phaseA=phaseA;h_phaseB=phaseB;h_pmA=pmA;h_pmB=pmB;
 h_modA=modA;h_modB=modB;h_directionB=directionB;
@@ -466,6 +495,7 @@ h_modeA=modeA;h_modeB=modeB;h_fadeA=fadeA;h_fadeB=fadeB;
 h_lfoA=lfoA;h_lfoB=lfoB;h_ready=readyGain;
 h_material_ready=ready;
 h_trigger=triggerHigh;h_init=1;
+h_auditionPhase=auditionPhase;h_auditionOn=auditionActive;
 h_lastL=preL;h_lastR=preR;h_dcL=ec_safe(dcL,1000);h_dcR=ec_safe(dcR,1000);
 ''')
     for k,(lo,hi,isint) in spec['schema'].items():
@@ -478,8 +508,8 @@ def build(spec):
     src=code(spec)
     (ROOT/'expanded_core_v061.genexpr').write_text(src)
     p=Patch()
-    ins=[p.obj('in '+str(i+1),ins=0,types=[''],rect=[20+i*110,20,70,22]) for i in range(8)]
-    cb=p.box('codebox',[20,80,960,560],ins=8,outs=6,types=['']*6,code=src,fontname='Menlo',fontsize=11)
+    ins=[p.obj('in '+str(i+1),ins=0,types=[''],rect=[20+i*110,20,70,22]) for i in range(10)]
+    cb=p.box('codebox',[20,80,960,560],ins=10,outs=6,types=['']*6,code=src,fontname='Menlo',fontsize=11)
     outs=[p.obj('out '+str(i+1),outs=0,rect=[20+i*110,680,70,22]) for i in range(6)]
     for i,o in enumerate(ins): p.wire(o,cb,di=i)
     for i,o in enumerate(outs):p.wire(cb,o,so=i)

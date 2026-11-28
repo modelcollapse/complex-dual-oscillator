@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "scope": "Deterministic Max service callbacks, debounce, preservation and manual recovery; filesystem transaction and native integration verified separately.",
+  "checks": [
+    {
+      "name": "Fresh startup and navigation never arm autosave or overwrite prior recovery",
+      "passed": true
+    },
+    {
+      "name": "Sound changes and all draft maps auto-save after debounce; completion alone marks durability",
+      "passed": true
+    },
+    {
+      "name": "Manual recovery preserves the current workspace first, restores applied sound/drafts/selection, and remains stopped",
+      "passed": true
+    },
+    {
+      "name": "New edits or failed preservation cancel recovery before any saved sound is loaded",
+      "passed": true
+    },
+    {
+      "name": "Malformed recovered drafts are rejected before the current workspace or playback is changed",
+      "passed": true
+    },
+    {
+      "name": "Close stages the latest draft snapshot, including edits newer than an in-flight autosave, in a separate slot",
+      "passed": true
+    },
+    {
+      "name": "Material completion that leaves applied state unchanged does not arm recovery",
+      "passed": true
+    },
+    {
+      "name": "Master volume is a sound edit and arms recovery even before other edits",
+      "passed": true
+    }
+  ],
+  "checks_passed": 8
+}

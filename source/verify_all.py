@@ -61,6 +61,11 @@ def main():
         ('Global Motion DSP', [py, 'source/verify_global_motion.py'], None),
         ('sample, spectral and monitor DSP', [py, 'source/verify_sample_spectral.py'], None),
         ('recording counter', [py, 'source/verify_recording_counter.py'], None),
+        ('atomic portable sound saves', ['node', 'source/verify_save_safety.cjs'], None),
+        ('workspace recovery paths', ['node', 'source/verify_workspace_paths.cjs'], None),
+        ('workspace recovery', ['node', 'source/verify_workspace_recovery.cjs'], None),
+        ('selected frame audition', ['node', 'source/verify_frame_audition.cjs'], None),
+        ('motion indicators', ['node', 'source/verify_global_motion_indicators.cjs'], None),
         ('main controller', ['node', 'source/validate_controller.cjs'], 'source/controller_validation.json'),
         ('Global Motion controller', ['node', 'source/verify_global_motion_controller.cjs'], None),
         ('Global Motion UI', ['node', 'source/verify_global_motion_ui.cjs'], None),
@@ -84,7 +89,7 @@ def main():
         ('material and recording stress', ['node', 'source/stress_materials.cjs'], None),
     ]
     start = time.perf_counter()
-    report = {'status': 'running', 'version': '0.7.0',
+    report = {'status': 'running', 'version': '0.8.0',
               'scope': 'Offline numerical references, deterministic Max API mocks and serialized graph audits.',
               'native_max_executed': False, 'native_externals_executed': False,
               'hardware_tested': False, 'realtime_cpu_tested': False,

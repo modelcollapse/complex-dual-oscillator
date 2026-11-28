@@ -2,7 +2,7 @@
 
 A Max/MSP instrument with three selectable engines: a coupled oscillator core, two Plaits sources with Warps, and an independently selectable nine-method A/B synthesis section. The Expanded playing controls, shared amplitude envelope, measured tuner and stereo output meters are on the main screen. The FLUX/ES-8 connection is optional.
 
-**Version 0.7.0** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.7.0/Complex_Dual_Oscillator_v0_7_0.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
+**Version 0.8.0** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.8.0/Complex_Dual_Oscillator_v0_8_0.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
@@ -56,6 +56,34 @@ The audio examples and their original source-hash manifest are retained historic
 
 Start with [Classic dual FM](media/audio/01_classic_dual_fm.mp3), [Wavetable scan](media/audio/02_wavetable_scan.mp3), or [Granular](media/audio/09_granular_factory_source.mp3). Each clip is eight seconds; the full set covers 72 seconds at 48 kHz stereo, encoded as 256 kbps MP3.
 
+## What changed in 0.8.0
+
+- Added **12 Factory sound presets**, bringing the pulldown to 30: **21 Drone and nine Pulse**. The original 18 entries retain their indices and values.
+- Added **two assignable ADSR envelopes**, **Smooth random**, LFO slew, separate route bypasses and a master bypass that preserves every destination and amount.
+- Added destination search, active-engine filtering, and range rings on assigned knobs. Click an assignment badge to open its route.
+- Added **Save Workspace / Recover Workspace** for unfinished edits and editor selection. Recovery stays stopped; fresh startup leaves the previous checkpoint available.
+- Added **Audition Frame / Stop Preview** beside the wave editor. It plays the selected unfinished or committed cycle without applying it, moving the audible scan, or editing the saved sound.
+- Made sound saving portable across current and captured scene audio, with staged WAVs and an atomic final JSON commit.
+
+## New factory examples
+
+| Preset | Mode | Demonstrates |
+|---|---|---|
+| 19 Full-bank slow sweep | Drone | Independent A/B wavetable scans |
+| 20 Harmonic tides | Drone | Smooth random spectral tilt |
+| 21 Stereo breathing | Drone | Opposite level movement and gentle pitch drift |
+| 22 Orbit drift | Drone | Multiple terrain destinations |
+| 23 Soft grain cloud | Drone | Grain source movement |
+| 24 Spectral shimmer | Drone | Spectral tilt and blur |
+| 25 Wavetable pluck | Pulse | Envelope-driven scan |
+| 26 Metallic envelope | Pulse | FM index articulation |
+| 27 Bouncing scanned string | Pulse | Tension and strike envelopes |
+| 28 Grain pitch drop | Pulse | Falling grain pitch |
+| 29 Resonant window | Pulse | Resonance and bend envelopes |
+| 30 Quiet interval ensemble | Drone | Slowly shifting detune |
+
+Preset selection leaves playback under your control. Keys / MIDI remains available for playing any sound from notes or HOLD.
+
 ## What changed in 0.7.0
 
 - Added **two shared LFOs**, six waveforms and eight routes with separate signed amounts, across **132 musical destinations** in the active engine.
@@ -79,7 +107,7 @@ Start with [Classic dual FM](media/audio/01_classic_dual_fm.mp3), [Wavetable sca
 - Made all 18 factory presets open in Drone in 0.6.2. Version 0.6.3 replaces that blanket default with the per-preset modes below while preserving loaded user modes.
 - Fixed large sound JSON truncation and fresh audio loads that retained a one-millisecond staging buffer, including saved WAV sidecar restoration.
 
-The saved sound identifier is `dual-oscillator/4`; versions 1, 2 and 3 import with their original parameter meanings and disabled shared modulation. The methods are original implementations and credited Mutable Instruments ports; this project does not claim measured emulation of individual Eurorack modules.
+The saved sound identifier is `dual-oscillator/5`; versions 1–4 import with their original parameter meanings and defaults for added controls. The methods are original implementations and credited Mutable Instruments ports; this project does not claim measured emulation of individual Eurorack modules.
 
 ## Direct controls
 
@@ -92,16 +120,16 @@ The patch opens directly to Expanded, using starting sound 11 (Wavetable A / Cla
 | Set amplitude | Attack, Decay, Sustain and Release stay below every engine. They articulate Keys/Pulse; Drone sustains continuously. |
 | Check tuning and level | Tuner, source selector, stereo peak/RMS meters and guard status remain visible. DETAILS opens the full monitor; RESET clears held peaks and guard counts. |
 | Edit source material | The contextual button on A or B opens that source’s waves, partials or audio workspace directly. |
-| Hear or recover material edits | Local Apply, Apply & Listen, Play/Stop, Revert and material Undo/Redo sit beside the editor. |
+| Hear or recover material edits | Local Apply, Apply & Listen, Play/Stop, Audition Frame, Revert and material Undo/Redo sit beside the editor. Save Workspace / Recover Workspace retains unfinished edits across sessions. |
 | Recover a sound-control change | UNDO SOUND and REDO near the factory menu affect numeric sound controls. |
-| Coordinate movement | GLOBAL MOTION opens the two shared LFOs and eight destination routes from every engine. |
+| Coordinate movement | GLOBAL MOTION opens two shared LFOs, two assignable envelopes and eight destination routes from every engine. |
 | Edit Core modulation | CORE MOTION appears when Coupled is selected. Loading another engine reveals that engine’s controls. |
 
 The source editors retain their detailed pages, but opening them no longer requires a separate performance window. Editor navigation selects A/B and its workspace without changing engine, method, PLAY or recording state. Existing sound parameters and material formats remain compatible.
 
 ## Start here
 
-1. Use one active top-level instrument copy at a time. Save applied material before closing the previous patch; drafts and histories belong to that open instance. Extract this complete folder and open **Complex_Dual_Oscillator.maxpat** from it. Keep its Gen, JavaScript, external bundles and companion patches together.
+1. Use one active top-level instrument copy at a time. Workspace checkpoints retain applied sound, scenes, unfinished edits and editor selection; **Recover Workspace** restores them explicitly with playback stopped. Undo histories belong to the open instance. Extract this complete folder and open **Complex_Dual_Oscillator.maxpat** from it. Keep its Gen, JavaScript, external bundles and companion patches together.
 2. Use desktop Max with Gen available. The supplied Plaits/Warps externals contain macOS arm64/x86_64 and Windows x86_64 binaries. No new third-party external is required for the expanded engines or tuner.
 3. Choose your audio device with **AUDIO SETTINGS**. Your computer audio output works with **Manual / MIDI** selected; ES-8 and the breakout box are not required.
 4. The patch opens to **EXPANDED**, with **11 Editable wavetable + sine** selected. Wait for material initialization, then press **PLAY**. It starts muted at −18 dB.
@@ -133,12 +161,18 @@ Existing controls are described in **source/LEGACY_INSTRUMENT_GUIDE.md**. FLUX w
 
 ## Shared Global Motion
 
-Click **GLOBAL MOTION** from the main screen. The panel has **two shared LFOs** and **eight routing rows**. A single LFO can move several controls on A and B, with an independent amount on each row.
+Click **GLOBAL MOTION** from the main screen. The panel has **two shared LFOs**, **two assignable envelopes**, and **eight routing rows**. Any source can move several controls on A and B, with an independent amount on each row.
 
-1. Choose a waveform: **Sine, Triangle, Ramp up, Ramp down, Square**, or **Sample & hold**.
+1. Choose a waveform: **Sine, Triangle, Ramp up, Ramp down, Square, Sample & hold**, or **Smooth random**. Increase **Slew ms** to soften changes in any waveform; zero preserves its original shape.
 2. Choose **Free Hz** and set Rate, or **Tempo sync** and set a Division. The saved **Tempo BPM** controls both synchronized LFOs. Divisions are 4 bars, 2 bars, 1 bar, 1/2, 1/4, 1/8, 1/16, 1/8 triplet and 1/16 triplet; a bar is four beats.
 3. Keep **Free running** for continuous motion, or choose **On note / HIT / Pulse** to restart that LFO on the shared trigger.
-4. In a route, select **LFO 1** or **LFO 2**, a Destination, and its **Amount %**. Negative amounts reverse the source. Zero amount or Off destination makes that row silent. Several rows may address one destination; their contributions add before bounds are applied.
+4. In a route, select **LFO 1, LFO 2, Envelope 1**, or **Envelope 2**, a Destination, and its **Amount %**. Negative amounts reverse the source. Zero amount or Off destination makes that row silent. Several rows may address one destination; their contributions add before bounds are applied.
+
+Each envelope has **Attack ms, Decay ms, Sustain 0–1**, and **Release ms**. It follows the shared note gate and restarts on note / HIT / Pulse events. Keys/MIDI follows held notes; Pulse repeats the envelope automatically. Drone holds the gate and settles at Sustain, so use Pulse or HIT for repeated articulation. The envelopes output 0–1 and affect a sound only through assigned routes. For example, route Envelope 1 to Wavetable A Position with a positive amount for an upward scan, or to Shared Pitch with a negative amount for a pitch drop.
+
+Type a destination name into **Search destinations**. **Current engine + shared** narrows the menus to that engine and shared controls; choose **All engines** when planning another engine's routes. Filtering keeps an existing selection visible and preserves its saved destination. **CLEAR** clears the search. The route status explains when a destination needs a different source method or setting.
+
+Uncheck a route's **ON** box to bypass it while retaining its source, destination and amount. **Bypass all motion** suspends all eight global routes; select **Motion active** to restore them. Assigned knobs show a range ring and a small badge. Click the badge to open Global Motion with matching destinations visible. The ring shows the assigned range while the knob continues to edit its base value.
 
 The 132 destinations include shared pitch and amplitude-envelope controls, Coupled timbre, Plaits/Warps controls, and Expanded source/interaction controls. Routes follow the selected engine and method. A route targeting another engine or an unavailable method remains saved and shows why it is inactive. Ordinary sound controls keep their base values and remain editable; the LFO does not write animated values into them or into Undo history.
 
@@ -146,7 +180,7 @@ Amount is a percentage of the destination's documented range. Positive-valued lo
 
 For a full-bank wavetable sweep, use Expanded Wavetable A with **Position 0.5**, route **LFO 1 → Expanded · A Position** at **50%**, and reduce A's local LFO amount to zero if only the shared sweep is wanted. Add another row from LFO 1 to B's Pan at a smaller amount to hear coordinated motion.
 
-All factory presets start with the new routing rows Off. SAVE SOUND and scene capture store the LFO settings and routes; sound Undo/Redo covers intentional panel edits. The existing local engine LFOs remain available and add their own movement.
+The original 18 factory presets keep their global routes Off. The 12 new examples demonstrate LFO and envelope assignments. SAVE SOUND and scene capture store source settings, routes and bypasses; sound Undo/Redo covers intentional panel edits. The existing local engine LFOs remain available and add their own movement.
 
 ## Expanded source methods
 
@@ -192,7 +226,9 @@ Choose a frame and draw in the 128-point editor. **APPLY** commits the draft and
 
 The context line distinguishes the frame being edited from the audible Position or grid scan, including motion and an inactive engine/method. Editing frame 3 does not itself select frame 3 for playback. Imported cycles retain 2048-sample storage; the drawing display is a reduced editable view.
 
-Waveform drafts stay with each A/B frame; partial drafts stay with each A/B row. Navigation, unrelated commits and host material restores retain them. **REVERT** discards only the selected draft. Drafts and both histories last while this instrument instance remains open. **SAVE SOUND** stores applied material, so apply a draft before saving it.
+Use **AUDITION FRAME** beside the frame context to hear exactly that cycle for three seconds. It previews an unfinished drawing when one exists, otherwise the applied frame. It temporarily solos the selected A/B wave through the preview path, including when that source normally uses another method or engine. Linear/grid scanning and timbre modulation do not move the preview. No draft is applied or discarded, and neither Undo history changes. Normal completion restores the prior playing/stopped state; **STOP PREVIEW**, Stop, PANIC or a newer sound/material change cancels it and keeps playback stopped.
+
+Waveform drafts stay with each A/B frame; partial drafts stay with each A/B row. Navigation, unrelated commits and host material restores retain them. **REVERT** discards only the selected draft. **SAVE SOUND** stores applied material, so apply a draft before including it in a sound preset. **SAVE WORKSPACE** and automatic workspace checkpoints also preserve unfinished drafts for explicit recovery after closing. Both Undo/Redo histories remain limited to the open instance.
 
 **IMPORT TABLE** accepts WAV/AIFF audio with explicit samples-per-frame (16–16384) and frame-count (1–32) settings. The file must have exactly that shape; unrelated proprietary wavetable container formats are not guessed. Cycles are periodically resampled, DC removed and normalized. The frame arrows reorder adjacent frames. Increasing Frames in bank copies the final existing frame.
 
@@ -261,11 +297,15 @@ These presets are parameter starting points; their listening quality requires au
 
 ## Save sounds and scenes
 
-**SAVE SOUND** uses format `dual-oscillator/4`, storing 231 sound parameters (the original 196 plus 35 shared-modulation settings) plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Source audio is written as 32-bit float WAV files beside the preset. Keep the JSON and its WAV sidecars together when moving a sound.
+**SAVE SOUND** uses format `dual-oscillator/5`, storing 250 sound parameters (the original 196 plus 54 global motion settings) plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Current and scene-only source audio is collected into immutable 32-bit float WAV files beside the preset. The JSON commits last; an interrupted or failed save preserves the previous saved sound. Keep the JSON and its WAV sidecars together when moving a sound. Saving uses the Node for Max runtime included with desktop Max; no package installation is needed.
 
-Only applied material is saved or captured into scenes. Unfinished editor drafts remain in the open instance; draft and Undo/Redo histories are not part of the sound file.
+Only applied material is saved or captured into scenes. Unfinished drafts and Undo/Redo histories are excluded from sound presets. Use **SAVE WORKSPACE** in the source editor to preserve the current applied sound, captured scenes and their audio, every unfinished wave/partial edit, and editor selection together.
 
-Versions 1, 2 and 3 import with their original parameter meanings. Older files and scenes acquire disabled global routes, preserving their sound; version 3 still requires all 196 original controls. Version 4 stores all 231 controls, including independent destination amounts. Hardware calibration and input-routing choices remain separate from sound presets. SAVE SOUND does not save PLAY, master volume or monitoring choices.
+Workspace changes are saved automatically after edits settle. Its footer reports pending saves, completion and unfinished-edit counts. On macOS, checkpoints live under `~/Library/Application Support/Complex Dual Oscillator/Workspaces`, separate from your sound presets. Closing stages the latest checkpoint; the next launch can complete an interrupted disk commit. A fresh instance leaves the previous checkpoint available and starts with normal defaults.
+
+Click **RECOVER WORKSPACE** to restore that earlier workspace. Recovery first preserves the current workspace, then restores the previous applied sound and drafts with playback stopped. It also restores the selected editor, frame/partial, master level and display choices. Recovery is manual and does not restore Undo/Redo history. Hardware calibration and audio-input routing remain separate settings.
+
+Versions 1–4 import with their original parameter meanings. Formats 1–3 acquire disabled global routes, preserving their sound; version 3 still requires all 196 original controls. Version 4 retains all 231 original controls and routes; the new enabled switches default on, master bypass defaults off, and slew defaults to zero. New envelopes remain inaudible until assigned. Hardware calibration and input-routing choices remain separate from sound presets. SAVE SOUND does not save PLAY, master volume or monitoring choices.
 
 Scene morphing interpolates numeric controls with appropriate logarithmic scaling where specified. Discrete methods switch at the midpoint. When scene materials differ, their midpoint replacement stops playback and leaves it stopped; press Play after completion. Host material restores, initialization and recording do not inherit an editor's Apply & Listen request. The numeric state commits only after its corresponding material restore succeeds. Invalid or missing source files are reported.
 

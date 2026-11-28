@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
 from global_motion_host import GlobalMotion
+from global_motion_indicators import add_motion_indicator, build_indicator_script
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'instrument_spec.json').read_text())
@@ -15,6 +16,7 @@ def dial(key, title, x, y, w=76, h=64):
     lo, hi, integer = SPEC['schema'][key]
     obj = p.dial(key, title, x, y, lo, hi, SPEC['defaults'][key], 1, w, h)
     controls[key] = obj
+    add_motion_indicator(p,key,[x,y,w,h],'#0')
     return obj
 
 def menu(key, labels, x, y, w):
@@ -61,7 +63,7 @@ def xfade(a, b, weight):
 
 # Common header and performance controls.
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
-p.label('A + B · sound shaping, articulation and measurement · v0.7.0', 24, 51, 610, 20, 12, MUTED)
+p.label('A + B · sound shaping, articulation and measurement · v0.8.0', 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
 play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='STOP')
 hit = p.button('HIT', 934, 22, 80, 'hit_button')
@@ -258,17 +260,28 @@ spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='sp
                bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
 status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
 p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
-p.label('v0.7.0 · shared modulation · waveform thumbnails · editors retain drafts and history',24,880,1236,16,10,MUTED)
+p.label('v0.8.0 · 30 factory sounds · global motion and envelopes · workspace recovery',24,880,1236,16,10,MUTED)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 
 # Controller and the coupled DSP voice.
 ctrl=p.obj('js oscillator_presets.js #0',outs=5,types=['','','','bang','float'],varname='controller')
+save_worker=p.obj('node.script save_bundle_node.js @autostart 1 @watch 0',outs=2,varname='save_bundle_node')
+send_to(save_worker,'save_bundle_event',ctrl)
+workspace=p.obj('js workspace_recovery.js #0',outs=0,varname='workspace_recovery')
+for bus in ['workspace-command','workspace-result']:
+    receive=p.obj('r #0-'+bus,ins=0);p.wire(receive,workspace)
+audition=p.obj('js frame_audition.js #0',outs=0,varname='frame_audition')
+audition_command=p.obj('r #0-frame-audition-command',ins=0);p.wire(audition_command,audition)
 gm=GlobalMotion(p,controls)
 global_window=p.obj('Global_Motion #0',ins=1,outs=0,varname='global_motion_window')
 global_open=p.msg('open');global_pcontrol=p.obj('pcontrol')
 p.wire(global_button,global_open);p.wire(global_open,global_pcontrol);p.wire(global_pcontrol,global_window)
 global_state=p.obj('s #0-global-motion-state',outs=0,varname='global_motion_state_send')
+global_focus=p.obj('r #0-global-motion-open',ins=0,varname='global_motion_open_receive')
+focus_order=p.obj('t b l',outs=2,types=['bang','list'])
+p.wire(global_focus,focus_order);p.wire(focus_order,global_open)
+send_to(focus_order,'focus_target',global_state,outlet=1)
 for key in SPEC['schema']:
     send_to(controls[key],('reflect ' if key.startswith('gm_') else 'context ')+key,global_state)
 gm.meters(global_state)
@@ -295,19 +308,20 @@ flux_stop=p.msg('0'); p.wire(flux_mute,flux_stop); p.wire(flux_stop,play)
 flux_targets=p.obj('r #0-flux-targets',ins=0)
 flux_target_route=p.obj('route cv_target1 cv_target2',outs=3,types=['','',''])
 p.wire(flux_targets,flux_target_route)
-core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=8,outs=7,types=['signal']*7,varname='coupled_engine')
+core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=10,outs=7,types=['signal']*7,varname='coupled_engine')
 core_out=[signal_out(core,i) for i in range(7)]
 core_send=p.obj('s #0-core-params',outs=0)
 for key in SPEC['core_parameters']+['mode','pulse_rate']:
     send_to(controls[key],key,core_send)
 for key in SPEC['global_parameters']:
-    if key.startswith('gm_route'):send_to(controls[key],key,core_send)
-for i in range(2):p.wire(gm.outputs[i],core,di=6+i)
+    if key.startswith('gm_route') or key=='gm_bypass':send_to(controls[key],key,core_send)
+for i,output in enumerate([0,1,4,5]):p.wire(gm.outputs[output],core,di=6+i)
 freq=p.obj('mtof')
 p.wire(controls['note'],freq)
 freq_sig=p.smooth(freq,130.81278265,5)
 cv_hz=p.unary('mtof~',flux_out[0])
 selected_hz=xfade(freq_sig,cv_hz,flux_active)
+base_selected_hz=selected_hz
 global_pitch=p.unary('clip~ -48. 48.',gm.delta('pitch'))
 pitch_factor=p.obj('pow~ 2.',ins=2,types=['signal'],varname='global_pitch_factor')
 p.wire(p.unary('*~ 0.08333333333333333',global_pitch),pitch_factor)
@@ -413,6 +427,14 @@ p.wire(pulse_mul,trigger,di=1)
 global_trigger_edge=p.obj('edge~',outs=2,types=['bang','bang'],varname='global_trigger_edge')
 global_trigger_click=p.obj('click~',types=['signal'],varname='global_trigger_click')
 p.wire(trigger,global_trigger_edge);p.wire(global_trigger_edge,global_trigger_click);p.wire(global_trigger_click,gm.gen)
+# Gate edges cross the scheduler boundary before returning to the global source
+# generator. A direct signal return would form an MSP loop through Core routes.
+global_gate_edge=p.obj('edge~',outs=2,types=['bang','bang'],varname='global_gate_edge')
+global_gate=p.obj('sig~ 0.',types=['signal'],varname='global_envelope_gate')
+p.wire(core_out[6],global_gate_edge)
+for outlet_index,value in [(0,'1'),(1,'0')]:
+    message=p.msg(value);p.wire(global_gate_edge,message,so=outlet_index);p.wire(message,global_gate)
+p.wire(global_gate,gm.gen,di=1)
 for e in engines.values(): p.wire(trigger,e,di=6)
 
 warps=p.obj('vb.mi.wrps~',ins=6,outs=2,types=['signal','signal'],varname='warps')
@@ -480,14 +502,17 @@ engine_mix=p.smooth(legacy_selected,0.,25)
 mix_l=xfade(core_out[0],legacy_l,engine_mix)
 mix_r=xfade(core_out[1],legacy_r,engine_mix)
 
-expanded=p.obj('Expanded_Oscillators_v061 #0',ins=6,outs=6,types=['signal']*6,varname='expanded_engine')
+audition_runtime=p.obj('r #0-frame-audition-runtime',ins=0,varname='frame_audition_runtime')
+audition_signal=p.smooth(audition_runtime,0.,8)
+expanded_hz=xfade(selected_hz,base_selected_hz,audition_signal)
+expanded=p.obj('Expanded_Oscillators_v061 #0',ins=8,outs=6,types=['signal']*6,varname='expanded_engine')
 expanded_out=[signal_out(expanded,i) for i in range(6)]
-for i,source in enumerate([selected_hz,trigger,flux_out[4],flux_out[5]]): p.wire(source,expanded,di=i)
-for i in range(2):p.wire(gm.outputs[i],expanded,di=4+i)
+for i,source in enumerate([expanded_hz,trigger,flux_out[4],flux_out[5]]): p.wire(source,expanded,di=i)
+for i,output in enumerate([0,1,4,5]):p.wire(gm.outputs[output],expanded,di=4+i)
 expanded_send=p.obj('s #0-expanded-params',outs=0)
 for key in SPEC['expanded_parameters']: send_to(controls[key],key,expanded_send)
 for key in SPEC['global_parameters']:
-    if key.startswith('gm_route'):send_to(controls[key],key,expanded_send)
+    if key.startswith('gm_route') or key=='gm_bypass':send_to(controls[key],key,expanded_send)
 expanded_edits=p.obj('r #0-expanded-edit',ins=0); send_to(expanded_edits,'expanded_edit',ctrl)
 expanded_commands=p.obj('r #0-expanded-host-command',ins=0); send_to(expanded_commands,'expanded_command',ctrl)
 material_edits=p.obj('r #0-expanded-ui',ins=0); send_to(material_edits,'material_param',ctrl)
@@ -504,13 +529,18 @@ send_to(editor_order,'open_editor',editor_send,outlet=1)
 expanded_open=p.msg('open'); expanded_pcontrol=p.obj('pcontrol')
 p.wire(editor_order,expanded_open); p.wire(expanded_open,expanded_pcontrol); p.wire(expanded_pcontrol,expanded)
 expanded_on=p.obj('== 2',ins=2); p.wire(controls['engine'],expanded_on)
-expanded_weight=p.smooth(expanded_on,0.,25)
-expanded_l=p.binary('*~',expanded_out[0],core_out[4])
-expanded_r=p.binary('*~',expanded_out[1],core_out[4])
+expanded_selection=p.obj('pak 0 0',ins=2)
+p.wire(expanded_on,expanded_selection);p.wire(audition_runtime,expanded_selection,di=1)
+expanded_selected=p.obj('maximum 0',ins=2);p.wire(expanded_selection,expanded_selected)
+expanded_weight=p.smooth(expanded_selected,0.,25)
+expanded_amp=xfade(core_out[4],unity,audition_signal)
+expanded_l=p.binary('*~',expanded_out[0],expanded_amp)
+expanded_r=p.binary('*~',expanded_out[1],expanded_amp)
 mix_l=xfade(mix_l,expanded_l,expanded_weight)
 mix_r=xfade(mix_r,expanded_r,expanded_weight)
-mix_l=p.binary('*~',mix_l,expression)
-mix_r=p.binary('*~',mix_r,expression)
+listening_expression=xfade(expression,unity,audition_signal)
+mix_l=p.binary('*~',mix_l,listening_expression)
+mix_r=p.binary('*~',mix_r,listening_expression)
 
 # Global master, sound-change duck, and explicit output guard.
 db=p.obj('dbtoa')
@@ -602,11 +632,16 @@ patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architectu
                                {'name':'Monitor_Strip.maxpat','bootpath':'.','type':'JSON','implicit':1},
                                {'name':'vb.mi.plts~.mxo','type':'iLaX'},
                                {'name':'vb.mi.wrps~.mxo','type':'iLaX'}],autosave=0)
+patcher['dependency_cache'] += [{'name':name,'bootpath':'.','type':'TEXT' if name.endswith(('.js','.cjs')) else 'JSON','implicit':1}
+    for name in ['save_bundle_node.js','save_bundle_store.cjs','workspace_paths.cjs',
+                 'workspace_recovery.js','frame_audition.js','global_motion_indicators.js',
+                 'global_motion_range.js','global_motion_badge.js','Global_Motion.maxpat']]
+build_indicator_script()
 (ROOT/'Complex_Dual_Oscillator.maxpat').write_text(json.dumps({'patcher':patcher},indent=2)+'\n')
 (ROOT/'parameter_schema.json').write_text(json.dumps(dict(schema=SPEC['format'],model_count=16,
     controls=list(controls),excluded_from_presets=SPEC['excluded_from_presets'],
     hardware_settings='dual-oscillator-flux/1',
-    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':8,'FLUX_ES8':1,'Global_Motion':1},
+    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':10,'FLUX_ES8':1,'Global_Motion':1},
     external_outputs={'vb.mi.plts~':3,'vb.mi.wrps~':2,'poly~ complex_voice':7},
     pages=pages,initial_page=3,startup_factory=SPEC['startup_factory'],
     common_amplitude_controls=['c_attack','c_decay','c_sustain','c_release']),indent=2)+'\n')

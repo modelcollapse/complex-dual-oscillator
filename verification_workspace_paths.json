@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "scope": "Node filesystem workspace discovery and isolation; not native Max.",
+  "checks": [
+    {
+      "name": "Fresh startup creates a private empty session without a recovery candidate",
+      "passed": true
+    },
+    {
+      "name": "Startup discovers an earlier completed checkpoint without modifying it",
+      "passed": true
+    },
+    {
+      "name": "Malformed or incomplete newer files do not hide a good older checkpoint",
+      "passed": true
+    },
+    {
+      "name": "Current session is excluded from previous-session discovery",
+      "passed": true
+    },
+    {
+      "name": "Missing or escaping source audio rejects that checkpoint for recovery",
+      "passed": true
+    },
+    {
+      "name": "Portable source sidecars are checked before offering recovery",
+      "passed": true
+    },
+    {
+      "name": "Session traversal and symlink destinations are rejected",
+      "passed": true
+    },
+    {
+      "name": "Discovery never follows symlink checkpoints",
+      "passed": true
+    },
+    {
+      "name": "Latest capture wins even when an older snapshot completes later",
+      "passed": true
+    },
+    {
+      "name": "Pending close journal replays before discovery; stale, escaped and incomplete requests are ignored",
+      "passed": true
+    },
+    {
+      "name": "Sidecar symlinks cannot escape the workspace session",
+      "passed": true
+    }
+  ],
+  "checks_passed": 11
+}

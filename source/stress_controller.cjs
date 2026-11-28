@@ -113,7 +113,7 @@ check('Ten thousand MIDI, HIT, HOLD, input-switch and PANIC events never leave a
   if(i%100===0)h.clear();
  }
  call(()=>h.c.expanded_command('panic'));h.advance(500);settled(h);assert.equal(h.c.lastGate,0);
- assert(h.bus.every(e=>e[0]==='stress-expanded-cancel-recording'||e[0]==='stress-expanded-editor-command'||e[0]==='stress-transport-output'));counts.midi_events=10000;
+ assert(h.bus.every(e=>e[0]==='stress-expanded-cancel-recording'||e[0]==='stress-expanded-editor-command'||e[0]==='stress-transport-output'||(e[0]==='stress-workspace-command'&&e[1]==='changed')));counts.midi_events=10000;
  return {events:10000,reference_model:'Independent channel/pitch note stack, manual gate and 120 ms HIT deadline'};
 });
 

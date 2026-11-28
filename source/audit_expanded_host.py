@@ -1,7 +1,7 @@
 """Check saved host wiring, shared modulation inputs and Expanded editor layouts."""
 import hashlib,json,re
 from pathlib import Path
-from audit_host import audit_patch, graph_helpers, SignalGraph
+from audit_host import audit_patch, graph_helpers, SignalGraph, validated_motion_overlays
 ROOT=Path(__file__).resolve().parents[1]
 def read(name):return json.loads((ROOT/name).read_text())['patcher']
 def named(p):return {b['box']['varname']:b['box'] for b in p['boxes'] if b['box'].get('varname')}
@@ -31,17 +31,20 @@ def run():
     assert len(opening)==1 and mg.direct(opening[0],mn['expanded_engine']['id'])
     editor_receive=next(b for b in eg.boxes.values() if b.get('text')=='r #1-expanded-editor-command')
     assert eg.direct(editor_receive['id'],en['expanded_ui']['id'])
-    assert mn['expanded_engine']['numinlets']==6 and mn['expanded_engine']['numoutlets']==6
-    assert en['expanded_gen']['numinlets']==8 and en['expanded_gen']['numoutlets']==6
+    assert mn['expanded_engine']['numinlets']==8 and mn['expanded_engine']['numoutlets']==6
+    assert en['expanded_gen']['numinlets']==10 and en['expanded_gen']['numoutlets']==6
     ex=mn['expanded_engine']['id'];ge=en['expanded_gen']['id']
     core=mn['coupled_engine']['id'];flux=mg.bridge_outputs(mn['flux_bridge']['id'],7)
-    assert mg.signal_input(ex)==mg.signal_input(core)
+    audition=mg.chain(mn['frame_audition_runtime']['id'],['pack 0. 8','line~ 0.0'])
+    assert len(audition)==1
+    core_hz=mg.signal_input(core);base_hz=mg.signal_input(core_hz[0])
+    mg.assert_xfade(mg.signal_input(ex),core_hz,base_hz,audition[0])
     assert mg.signal_input(ex,1)==(mn['legacy_trigger']['id'],0)
     assert mg.signal_input(ex,2)==flux[4] and mg.signal_input(ex,3)==flux[5]
     for side,inlet in [('a',4),('b',5)]:assert eg.signal_input(ge,inlet)==(en['analysis_selector_'+side]['id'],0)
-    shared_motion=mg.bridge_outputs(mn['global_lfo']['id'],4)
-    for index in range(2):
-        assert mg.signal_input(ex,4+index)==shared_motion[index]
+    shared_motion=mg.bridge_outputs(mn['global_lfo']['id'],6)
+    for index,output in enumerate([0,1,4,5]):
+        assert mg.signal_input(ex,4+index)==shared_motion[output]
         inlet=next(b for b in eg.boxes.values() if b['maxclass']=='inlet' and b.get('index')==5+index)
         assert eg.signal_input(ge,6+index)==(inlet['id'],0)
     spec=json.loads((ROOT/'source/expanded_schema.json').read_text())
@@ -58,18 +61,21 @@ def run():
         routes=mg.following(mn[key]['id'],'prepend '+key)
         assert len(routes)==1 and mg.direct(routes[0]['id'],send['id'])
         assert eg.following(en[key]['id'],'prepend param '+key)
+    assert spec['buffers']['auditionWT']==[22528,1]
+    assert set(spec['runtime_parameters'])>= {'audition_on','audition_side'}
+    assert not {'audition_on','audition_side'} & set(sound['schema'])
     for name in spec['buffers']:
         assert en['buffer_'+name]['text'].startswith('buffer~ #1-'+name+' ')
         bindings=[b for b in eg.boxes.values() if b.get('text')=='loadmess '+name+' #1-'+name]
         assert len(bindings)==1 and eg.direct(bindings[0]['id'],ge)
     motion=json.loads((ROOT/'source/global_motion_spec.json').read_text())
-    route_keys={key for key in motion['schema'] if key.startswith('gm_route')}
-    assert len(route_keys)==24
+    route_keys={key for key in motion['schema'] if key.startswith('gm_route') or key=='gm_bypass'}
+    assert len(route_keys)==33
     assert set(spec['runtime_parameters'])&set(sound['schema'])==route_keys
     material_runtime=set(spec['runtime_parameters'])-route_keys
     assert material_runtime.isdisjoint(sound['schema'])
     assert all(spec['runtime_parameters'][key][:2]==motion['schema'][key][:2] for key in route_keys)
-    assert spec['inputs']==['frequency_hz','trigger','gesture1','gesture2','audioA','audioB','global_lfo1','global_lfo2']
+    assert spec['inputs']==['frequency_hz','trigger','gesture1','gesture2','audioA','audioB','global_lfo1','global_lfo2','global_env1','global_env2']
     assert mn['monitor']['text']=='Monitor #0'
     assert len([b for b in mg.boxes.values() if b.get('text')=='Monitor #0'])==1
     assert mg.signal_input(mn['monitor']['id'],0)==mg.signal_input(mn['audio_out']['id'],0)
@@ -100,10 +106,11 @@ def run():
         for b in range(9):contexts.append((0,a,b))
     contexts.extend([(1,0,0),(2,0,0),(3,0,0)])
     counts=[]
+    overlays=validated_motion_overlays(expanded)
     for page,a,b in contexts:
         allowed=set(groups['page'+str(page)])
         if page==0:allowed.update(groups['model_a_'+str(a)]);allowed.update(groups['model_b_'+str(b)])
-        visible=[x for x in ui if x['maxclass']!='panel' and (x.get('varname') not in grouped or x.get('varname') in allowed)]
+        visible=[x for x in ui if x['maxclass']!='panel' and x['id'] not in overlays and (x.get('varname') not in grouped or x.get('varname') in allowed)]
         for i,x in enumerate(visible):
             for y in visible[i+1:]:
                 assert not rectangle_overlap(x['presentation_rect'],y['presentation_rect']),(page,a,b,x.get('varname',x['id']),y.get('varname',y['id']))
@@ -114,7 +121,7 @@ def run():
         'all_visible_foreground_rectangles_nonoverlapping':True,'monitor_uses_actual_output_and_pre_guard_taps':True,
         'numeric_host_state_matches_expanded_ui':True,'runtime_buffer_sizes_excluded_from_sound_knobs':True,
         'main_expanded_ui_only':True,'main_monitor_passive':True,'editor_side_selected_before_open':True,
-        'shared_lfo_inputs_checked':2,'saved_global_route_parameters':len(route_keys),'material_runtime_values_excluded_from_presets':len(material_runtime),
+        'shared_lfo_inputs_checked':2,'shared_envelope_inputs_checked':2,'saved_global_route_parameters':len(route_keys),'material_runtime_values_excluded_from_presets':len(material_runtime),
         'thumbnail_dependency_and_navigation_checked':True,
         'source_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files+['expanded_ui.js','wave_bank_thumbnails.js','oscillator_presets.js','performance_ui.js','monitor_strip.js','monitor.js']}}
 if __name__=='__main__':

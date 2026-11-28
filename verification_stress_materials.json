@@ -91,15 +91,16 @@
       "max_retained_task_references": 0
     }
   ],
-  "elapsed_seconds": 11.758,
+  "elapsed_seconds": 12.348,
   "source_sha256": {
-    "oscillator_materials_v061.js": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
-    "expanded_ui.js": "13e2424aa6e21da9666b16e79bc879b9adea1e32a2256e4df5355bdd3f894151",
-    "source/materials_body.js": "c32b7c4bee18ae10ba57a50a8cc003974b2d0a9580329fed3489a5ff94a44a46",
-    "source/expanded_ui_body.js": "8d8f27cdcdc343d5a2a87ea705dec3f227c5754a84d38f38c408cca4e2e5d809",
-    "source/verify_materials.cjs": "db8c511ecb4279a719e748a3ca335648d28fd53de77d7c0976b47d2ebf859053",
-    "source/verify_expanded_ui.cjs": "7ecd92c6194e6b0290a0166c2ded518fb4011d2f2841d2ce60aa3bd7c1e93a2f",
-    "source/stress_materials.cjs": "0310490e4aea062cf1177851da469394f7ae867ab907d429f7d590a4069a1f6c"
+    "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "expanded_ui.js": "ee15dc1491956c5f90a483274b8936adee657192e207a90a77cf8d4fd62d1f3f",
+    "source/materials_body.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "source/expanded_ui_body.js": "e36ab5205a1122b9b80d2f76fc947da210b4f481fffee6b60199e858fd12fbfc",
+    "source/verify_materials.cjs": "493da05dde62c0d191598fce32ab009d5be51358500499c33830a2d45752ac3d",
+    "source/verify_expanded_ui.cjs": "ed67bc5a417fc57c71549d7cfe3939a0f87c68e860b57a050ed1fc1377efc19b",
+    "source/stress_materials.cjs": "642577e42818aaa984106daa890e5aee1d40fbf18e43e26fd150bb5dcdcac5ed",
+    "source/material_bundle_fixture.cjs": "4c667db2c75f46dca6976d1705a20f4ef1e461591280188fbe0c4250415ddd5e"
   },
   "native_max": false
 }

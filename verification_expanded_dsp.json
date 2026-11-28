@@ -1,9 +1,9 @@
 {
   "status": "passed",
   "verification": "same-source C++ numerical reference; not native Max/Gen execution",
-  "genexpr_sha256": "77a7c7e494e9cc86684b5dbafb3ee52e3845e5c1f126b3c97dad675c66f64080",
-  "schema_sha256": "213d005b2fdb38e4e6143c7d218c2be816ff63795f0670208e93f9ffbb2edd51",
-  "materials_js_sha256": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
+  "genexpr_sha256": "5d9f06230e6c19d92c2b346ea1ad0f7bf12ac890ca5b60752629d36fa5947f81",
+  "schema_sha256": "360afb29af8fa9960b81129d8d932d690e08e84bf5cc667bbbff033cce9e8f63",
+  "materials_js_sha256": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
   "checks": [
     {
       "name": "Classic carrier pitch at 44.1/48/96 kHz",
@@ -123,7 +123,26 @@
       "name": "Factory final frame agrees between linear and grid navigation",
       "passed": true,
       "maximum_difference": 0.0
+    },
+    {
+      "name": "Selected-frame audition is exact, centered and independent of source mode, materials readiness and all modulation",
+      "passed": true,
+      "maximum_sample_error": 1.4637180356658064e-12
+    },
+    {
+      "name": "B frame audition uses stored pair transposition, B interval and B/A ratio",
+      "passed": true,
+      "dominant_hz": 1320.0
+    },
+    {
+      "name": "Audition uses single-frame mip stride and crossfades the restricted mip at high pitches",
+      "passed": true,
+      "expected_sample": 0.311113904066394
+    },
+    {
+      "name": "Unprepared audition buffer produces silence",
+      "passed": true
     }
   ],
-  "check_count": 14
+  "check_count": 18
 }

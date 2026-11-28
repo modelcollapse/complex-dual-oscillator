@@ -3,6 +3,7 @@
  */
 const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
 const assert=require('node:assert/strict');
+const portableMaterial=require('./material_bundle_fixture.cjs');
 const filename=path.join(__dirname,'verify_materials.cjs');
 const harness=fs.readFileSync(filename,'utf8');
 const boundary=harness.indexOf('const e=environment(),c=e.context;');
@@ -87,7 +88,9 @@ test('Async imports carry their own policy and undo restores cached source audio
 });
 test('Fresh-cache saved WAV restoration reads all frames even when native import retains its original allocation',()=>{
  const e=ready(),c=e.context,before=plain(c.material);
- const saved=c.prepare_save('/sounds/fresh.json',c.snapshot(),'sound');
+ draw(e,wave);c.draft_partial('ratio',2.25);const unfinished=c.draft_snapshot();
+ const saved=portableMaterial(e,'/sounds/fresh.json',c.snapshot());
+ assert.equal(c.draft_snapshot(),unfinished,'Saving must retain the unfinished wave and partial edits');
  const resolved=c.resolve_state(saved,'/sounds/fresh.json');
  c.audioCache={};const staging=c.buffer('sourceImport');staging.send('sizeinsamps',48,1);
  const original=staging.send;staging.send=function(message,...args){
@@ -95,6 +98,7 @@ test('Fresh-cache saved WAV restoration reads all frames even when native import
   return original.call(this,message,...args);
  };
  c.restore_state(resolved);e.flush();assert.equal(c.assets.restore_status,'success',c.assets.restore_error);
+ assert.equal(c.draft_snapshot(),unfinished,'Fresh-cache restoration must also retain unfinished edits');
  for(let side=0;side<2;side++){
   const letter=side?'B':'A';assert.equal(c.material.sides[side].source.frames,48000);
   assert.equal(c.material.sides[side].source.sample_rate,48000);
@@ -176,6 +180,30 @@ test('Host restores retain drafts; recording cancellation is a terminal none-pol
  assert.deepEqual(tx(e).map(x=>x.values[0]),['material_begin','material_failure']);assert.equal(tx(e)[0].values[2],'none');
  const exported=c.draft_snapshot(),fresh=ready();fresh.context.restore_drafts(exported);
  assert.deepEqual(plain(fresh.ui.mat_points),wave);
+});
+test('Explicit workspace draft replacement removes current-only keys and restores every saved value with fresh revisions',()=>{
+ const e=ready(),c=e.context;draw(e,wave);c.draft_partial('ratio',2.25);
+ c.select_side(1);c.select_frame(3);draw(e,wave.map(v=>v*.5));c.select_partial(7);c.draft_partial('pan',-.35);
+ const saved=JSON.parse(c.draft_snapshot()),applied=c.snapshot(),history=[c.assets.undo_count,c.assets.redo_count];
+ c.select_side(0);c.select_frame(0);draw(e,wave.map(v=>-v));const obsolete=c.draftMarker('wave','0:0');
+ c.select_frame(6);draw(e,wave.map(v=>v*.2));c.select_partial(12);c.draft_partial('ratio',6.5);
+ const priorSerial=c.draftSerial;c.replace_drafts(JSON.stringify(saved));
+ const actual=JSON.parse(c.draft_snapshot());
+ for(const kind of ['waves','partials']){
+  assert.deepEqual(Object.keys(actual[kind]).sort(),Object.keys(saved[kind]).sort());
+  for(const key of Object.keys(saved[kind])){assert.deepEqual(actual[kind][key].values,saved[kind][key].values);assert(actual[kind][key].revision>priorSerial);}
+ }
+ assert(!Object.hasOwn(actual.waves,'0:6'));assert(!Object.hasOwn(actual.partials,'0:12'));
+ c.clearAppliedDraft(obsolete);assert.deepEqual(JSON.parse(c.draft_snapshot()).waves['0:0'].values,wave,'An old Apply marker must not clear recovered content');
+ c.select_side(0);c.select_frame(0);c.select_partial(0);assert.deepEqual(plain(e.ui.mat_points),wave);assert.equal(e.ui.mat_ratio,2.25);
+ assert.equal(c.snapshot(),applied);assert.deepEqual([c.assets.undo_count,c.assets.redo_count],history);
+});
+test('Invalid or busy workspace draft replacement leaves all current maps and displayed edits untouched',()=>{
+ const e=ready(),c=e.context;draw(e,wave);c.draft_partial('pan',.4);const before=c.draft_snapshot(),serial=c.draftSerial;
+ const invalids=[{}, {waves:[],partials:{}},{waves:{'2:0':{values:wave}},partials:{}},{waves:{'0:0':{values:wave}},partials:{'1:5':{values:[2,.3,.1,9]}}},{waves:{'0:0':{values:wave.map((v,i)=>i===12?'0.1':v)}},partials:{}}];
+ for(const invalid of invalids){assert.throws(()=>c.replace_drafts(JSON.stringify(invalid)));assert.equal(c.draft_snapshot(),before);assert.equal(c.draftSerial,serial);assert.deepEqual(plain(e.ui.mat_points),wave);}
+ c.assets.busy=1;assert.throws(()=>c.replace_drafts(JSON.stringify({waves:{},partials:{}})));c.assets.busy=0;assert.equal(c.draft_snapshot(),before);
+ c.replace_drafts(JSON.stringify({waves:{},partials:{}}));assert.deepEqual(JSON.parse(c.draft_snapshot()),{waves:{},partials:{}});assert.equal(c.assets.wave_dirty,0);assert.equal(c.assets.partial_dirty,0);
 });
 test('Spectrum capture requires advancing audio, commits stored values, and supports Undo',()=>{
  const e=ready(),c=e.context,before=c.snapshot();

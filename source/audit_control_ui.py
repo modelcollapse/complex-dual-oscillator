@@ -42,8 +42,8 @@ def audit(root: Path):
     pages = json.loads((root/'parameter_schema.json').read_text())['pages']
     controller = named['controller']
     motion=json.loads((root/'source/global_motion_spec.json').read_text())
-    assert spec['version']=='0.7.0' and spec['format']=='dual-oscillator/4'
-    assert len(spec['schema'])==231 and len(motion['schema'])==35
+    assert spec['version']=='0.8.0' and spec['format']=='dual-oscillator/5'
+    assert len(spec['schema'])==250 and len(motion['schema'])==54
     original=set(spec['v2_parameters'])|set(spec['expanded_parameters'])
     assert set(spec['schema'])==original|set(motion['schema'])
     assert original.isdisjoint(motion['schema'])
@@ -129,10 +129,10 @@ def audit(root: Path):
     # Each factory declares a usable audition articulation. Preserve the frozen
     # legacy comparison for every other field by projecting only these approved
     # mode choices and the fifth factory's label back to the original values.
-    assert len(spec['factories']) == 18
-    expected_modes = [0,0,0,0,2,0,0,2,0,2,0,0,0,0,0,2,0,0]
+    assert len(spec['factories']) == 30
+    expected_modes = [0,0,0,0,2,0,0,2,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2,2,2,2,2,0]
     assert [factory['values']['mode'] for factory in spec['factories']] == expected_modes, \
-        'Factory articulation must use the reviewed 14 Drone / 4 Pulse policy without a silent Keys default'
+        'Factory articulation must use the reviewed 21 Drone / 9 Pulse policy without a silent Keys default'
     assert spec['factories'][4]['name'] == '05  FM envelope'
     # Project v0.4 additions back to the original v0.2 sound contract.
     original_keys=spec['v2_parameters']
@@ -172,8 +172,8 @@ def audit(root: Path):
         'unchanged_from_v020': checked,
         'sound_schema_defaults_factories_hash': state_hash,
         'factory_recall_mode': 'Per preset: Drone or Pulse',
-        'pulse_factory_numbers': [5, 8, 10, 16],
-        'drone_factory_count': 14,
+        'pulse_factory_numbers': [5, 8, 10, 16, 25, 26, 27, 28, 29],
+        'drone_factory_count': 21,
         'keys_factory_count': 0,
         'factory_modes_checked': len(spec['factories']),
         'dependency_hashes_verified': len(dependencies),

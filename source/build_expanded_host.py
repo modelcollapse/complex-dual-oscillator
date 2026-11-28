@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
+from global_motion_indicators import add_motion_indicator
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=json.loads((ROOT/'source/expanded_schema.json').read_text())
@@ -37,7 +38,9 @@ def control(key,x,y,width=130):
         p.label(label,x,y,width,24,11,MUTED)
         q=p.box('number',[x,y+26,width-12,28],ins=1,outs=2,types=['int','bang'],ui=True,
                 varname=key,minimum=lo,maximum=hi,bgcolor=PANEL,textcolor=FG,fontsize=15,parameter_enable=0)
-    else:q=p.dial(key,label,x,y,lo,hi,SPEC['defaults'][key],1,min(width,110),72)
+    else:
+        q=p.dial(key,label,x,y,lo,hi,SPEC['defaults'][key],1,min(width,110),72)
+        add_motion_indicator(p,key,[x,y,min(width,110),72],'#1')
     controls[key]=q;send(q,'param '+key);return q
 
 def button(title,x,y,w,command,dst=ui,name=None):
@@ -100,8 +103,9 @@ send(frame,'selection_context')
 count=number('mat_count','Frames in bank',438,164,138,1,32,True);send(count,'frame_count',materials)
 button('FRAME ←',600,188,84,'move_selected -1',materials)
 button('FRAME →',696,188,90,'move_selected 1',materials)
-p.label('Applied',42,232,280,22,12,MUTED,varname='wave_edit_status')
-p.label('Editing frame 0',338,232,448,22,11,MUTED,varname='wave_scan_context')
+button('AUDITION FRAME',42,226,180,'audition_frame',name='wave_audition')
+p.label('Applied',234,222,552,18,11,MUTED,varname='wave_edit_status')
+p.label('Editing frame 0',234,240,552,18,10,MUTED,varname='wave_scan_context')
 thumbnails=p.box('jsui',[42,264,744,72],ins=1,outs=1,types=['int'],ui=True,varname='wave_bank_thumbnails',
     filename='wave_bank_thumbnails.js',parameter_enable=0,
     hint='Select a waveform thumbnail to edit its frame. The audible Position stays unchanged. A dot marks an unfinished draft. Arrows show the next eight frames.')
@@ -115,7 +119,7 @@ button('PLAY',350,526,100,'play_stop',name='wave_play')
 button('UNDO',462,526,78,'undo_material',name='wave_undo')
 button('REDO',552,526,78,'redo_material',name='wave_redo')
 button('REVERT',642,526,100,'revert_wave',name='wave_revert')
-p.label('Apply keeps playback. Apply & Listen starts the current mix.',42,563,744,20,11,MUTED,varname='wave_operation_status')
+p.label('Audition Frame solos this draft for 3 seconds. Apply & Listen starts the mix.',42,563,744,20,11,MUTED,varname='wave_operation_status')
 button('IMPORT TABLE',42,616,154,'open_table')
 isize=number('mat_import_size','Samples / frame',218,592,164,16,16384,True)
 iframes=number('mat_import_frames','Frames in file',402,592,152,1,32,True)
@@ -181,10 +185,13 @@ mark(start,'page3')
 
 p.label('No material changes to undo',24,849,1220,18,11,MUTED,varname='history_status')
 p.label('Preparing editable material banks…',24,874,1220,30,12,FG,varname='mat_status')
+button('SAVE WORKSPACE',24,908,168,'save_workspace',name='workspace_save')
+button('RECOVER WORKSPACE',204,908,184,'recover_workspace',name='workspace_recover')
+p.label('Preparing workspace recovery…',402,912,842,22,11,MUTED,varname='workspace_status')
 
 # DSP, parameter reflection and instance-scoped buffers.
-gen=p.obj('gen~ expanded_core_v061',ins=8,outs=6,types=['signal']*6,varname='expanded_gen')
-for i in range(6):
+gen=p.obj('gen~ expanded_core_v061',ins=10,outs=6,types=['signal']*6,varname='expanded_gen')
+for i in range(8):
     inlet=p.box('inlet',[20+i*80,920,30,30],ins=0,outs=1,types=['signal'],index=i+1)
     p.wire(inlet,gen,di=i if i<4 else i+2)
 for i in range(6):
@@ -233,6 +240,8 @@ p.wire(poll_order,record_snapshots[1],so=1);p.wire(poll_order,record_snapshots[0
 materialEvents=p.obj('prepend material_event');p.wire(materials,materialEvents,so=2);p.wire(materialEvents,ui)
 matReceive=p.obj('r #1-material-control',ins=0);p.wire(matReceive,materials)
 editorReceive=p.obj('r #1-expanded-editor-command',ins=0,varname='editor_command_receive');p.wire(editorReceive,ui)
+for bus in ['frame-audition-state','workspace-state']:
+    p.wire(p.obj('r #1-'+bus,ins=0,varname=bus.replace('-','_')+'_receive'),ui)
 cancelReceive=p.obj('r #1-expanded-cancel-recording',ins=0,varname='parent_record_cancel')
 message(cancelReceive,'cancel_recording')
 mainSend=p.obj('s #1-expanded-host-command',outs=0);p.wire(ui,mainSend)
@@ -244,7 +253,7 @@ message(delay,'init',materials);message(delay,'init',ui)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls))
 doc={'fileversion':1,'appversion':{'major':8,'minor':6,'revision':5,'architecture':'x64','modernui':1},
-    'classnamespace':'box','rect':[40.,40.,1280.,910.],'openinpresentation':1,'bgcolor':BG,
+    'classnamespace':'box','rect':[40.,40.,1280.,944.],'openinpresentation':1,'bgcolor':BG,
     'default_fontname':'Arial','default_fontsize':12.,'enablehscroll':0,'enablevscroll':1,
     'boxes':p.boxes,'lines':p.lines,'autosave':0}
 (ROOT/'Expanded_Oscillators_v061.maxpat').write_text(json.dumps({'patcher':doc},indent=2)+'\n')

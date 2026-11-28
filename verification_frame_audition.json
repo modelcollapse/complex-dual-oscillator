@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "scope": "Deterministic mocked Max service lifecycle, draft selection and complete mip preparation; native DSP is verified separately.",
+  "checks": [
+    {
+      "name": "B selected frame overrides inactive source only after all eleven mips are ready, without editing sound or material",
+      "passed": true
+    },
+    {
+      "name": "Unfinished drawing auditions from its draft without applying, discarding or adding history",
+      "passed": true
+    },
+    {
+      "name": "Stop during preparation prevents start and delayed finish; stop during playback never resumes",
+      "passed": true
+    },
+    {
+      "name": "Panic, material update and sound change cancellation invalidate all pending preview work",
+      "passed": true
+    },
+    {
+      "name": "Original stopped transport remains stopped after a normal preview; invalid and busy selections cannot start",
+      "passed": true
+    }
+  ],
+  "checks_passed": 5
+}

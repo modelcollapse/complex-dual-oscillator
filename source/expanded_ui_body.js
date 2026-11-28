@@ -13,6 +13,7 @@ var recordEpochs=[0,0],recordStartEpochs=[0,0];
 var pendingRecord=null,recordGeneration=0;
 var transportPlaying=0,transportUpdating=0,transportResume=0,parentEngine=2;
 var undoCount=0,redoCount=0,waveDirty=0,partialDirty=0;
+var framePreviewActive=0,workspaceAvailable=0,workspaceBusy=0;
 var descriptions=[
  'Classic periodic waves. Shape modulation changes pulse width only for Pulse.',
  'Editable band-limited tables. Linear Position or grid Row / Column selects frames.',
@@ -43,6 +44,8 @@ function init(){
  set('mat_capture_length',1000/110);set('record_input_a',0);set('record_input_b',1);
  page(0);
  sendParent('transport_query');
+ messnamed(parentId+'-frame-audition-command','query');
+ messnamed(parentId+'-workspace-command','query');
 }
 function page(index){currentPage=Math.max(0,Math.min(3,Math.round(Number(index)||0)));refresh();}
 function editor_context(){
@@ -87,6 +90,21 @@ function scan_context(){
  set('wave_scan_context',text);
 }
 function selection_context(){scan_context();}
+function audition_frame(){messnamed(parentId+'-frame-audition-command',framePreviewActive?'stop':'preview',editorSide,Math.round(value('mat_frame',0)));}
+function audition_state(active,side,frame,draft,text){
+ framePreviewActive=Number(active)>0?1:0;
+ var o=obj('wave_audition'),label=framePreviewActive?'STOP PREVIEW':'AUDITION FRAME';
+ if(o){o.message('text',label);o.message('texton',label);}
+ if(text)set('wave_operation_status',String(text));
+}
+function save_workspace(){messnamed(parentId+'-workspace-command','save');}
+function recover_workspace(){messnamed(parentId+'-workspace-command','recover');}
+function workspace_state(available,saving,drafts,text){
+ workspaceAvailable=Number(available)>0?1:0;workspaceBusy=Number(saving)>0?1:0;
+ var count=Math.max(0,Math.round(Number(drafts)||0)),message=String(text||'Workspace recovery ready.');
+ if(count&&message.indexOf('unfinished')<0)message+=' · '+count+' unfinished edit'+(count===1?'':'s')+' kept only in Workspace.';
+ set('workspace_status',message);ui_enabled('workspace_save',!workspaceBusy);ui_enabled('workspace_recover',workspaceAvailable&&!workspaceBusy);
+}
 function thumbnail_frame(frame){
  frame=Number(frame);var count=Math.max(1,value('mat_count',1));
  if(!isFinite(frame)||Math.floor(frame)!==frame||frame<0||frame>=count)return;
@@ -159,6 +177,7 @@ function refresh_transport(){
  set('transport_status',transportUpdating?(transportResume?'Updating · playback will resume':'Updating · playback stopped'):(transportPlaying?'Playing':'Stopped'));
  var actions=['mat_count','action_move_selected_minus_1','action_move_selected_1','action_open_table','action_generate_frame','action_generate_bank','action_capture_cycle','action_harmonic_bank','action_open_source_a','action_open_source_b','action_open_source_listen_a','action_open_source_listen_b'];
  for(var a=0;a<actions.length;a++)ui_enabled(actions[a],!transportUpdating);
+ ui_enabled('wave_audition',framePreviewActive||!transportUpdating);
  for(var d=0;d<3;d++){
   ui_enabled(['wave_apply','wave_apply_listen','wave_revert'][d],!transportUpdating&&waveDirty>0);
   ui_enabled(['partial_apply','partial_apply_listen','partial_revert'][d],!transportUpdating&&partialDirty>0);

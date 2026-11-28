@@ -35,6 +35,50 @@ var soundUndoStack = [], soundRedoStack = [], soundObserved = null;
 var soundGesture = null, soundHistoryTask = null, soundHistoryGeneration = 0;
 var soundHistoryMuted = 0, pendingSoundHistory = null;
 var SOUND_HISTORY_LIMIT = 32;
+var frameAudition = null;
+
+function auditionRuntime(on, side) {
+    if (typeof messnamed !== 'function' || typeof jsarguments === 'undefined') return;
+    var prefix = String(jsarguments[1]);
+    messnamed(prefix+'-expanded-params', 'audition_side', side ? 1 : 0);
+    messnamed(prefix+'-expanded-params', 'audition_on', on ? 1 : 0);
+    messnamed(prefix+'-frame-audition-runtime', 'int', on ? 1 : 0);
+}
+function auditionInvalidate(reason, stop) {
+    var previous = frameAudition;
+    frameAudition = null;
+    if (!previous) return;
+    auditionRuntime(0, 0);
+    if (previous && typeof messnamed === 'function' && typeof jsarguments !== 'undefined')
+        messnamed(String(jsarguments[1])+'-frame-audition-command','cancelled',previous.token,String(reason||'cancelled'));
+    if (previous && stop) transportWrite(0);
+}
+function audition_prepare(token) {
+    if (!transportAlive || transportUpdating() || transitionPhase !== 'idle') return false;
+    var resume = frameAudition ? frameAudition.resume : uiValue('play') > 0;
+    auditionInvalidate('replaced', false);
+    frameAudition = {token:String(token), epoch:transportEpoch, resume:resume};
+    transportWrite(0);
+    return true;
+}
+function audition_start(token, side) {
+    if (!frameAudition || frameAudition.token !== String(token) || frameAudition.epoch !== transportEpoch || transportUpdating()) return false;
+    auditionRuntime(1, Number(side) > 0);
+    transportWrite(1);
+    return true;
+}
+function audition_finish(token) {
+    if (!frameAudition || frameAudition.token !== String(token)) return false;
+    var previous=frameAudition;
+    frameAudition=null;
+    auditionRuntime(0,0);
+    if (previous.epoch === transportEpoch && !transportUpdating()) transportWrite(previous.resume ? 1 : 0);
+    return true;
+}
+function audition_cancel() {
+    auditionInvalidate('stopped',true);
+    transportCancelResume();
+}
 
 function soundHistoryReflect() {
     var canUndo = soundUndoStack.length > 0 || !!soundGesture;
@@ -102,6 +146,8 @@ function sound_edit(name) {
         soundObserved[name] = value; return;
     }
     if (soundObserved[name] === value) return;
+    auditionInvalidate('sound edited',true);
+    if (typeof messnamed === 'function' && typeof jsarguments !== 'undefined') messnamed(String(jsarguments[1])+'-workspace-command','changed');
     if (soundGesture && soundGesture.key !== name) soundHistoryFlush();
     if (!soundGesture) soundGesture = {key:name, before:clone(soundObserved), after:null};
     soundObserved[name] = value; soundGesture.after = clone(soundObserved);
@@ -182,6 +228,7 @@ function transportOutput() {
 }
 
 function transportCancelResume() {
+    auditionInvalidate('transport or sound changed', true);
     transportEpoch++;
     if (transportOperation) transportOperation.resume = false;
 }
@@ -227,15 +274,20 @@ function material_begin(token, policy) {
     token = Number(token); policy = String(policy);
     if (!transportAlive || !isFinite(token) || token !== Math.floor(token) || token <= transportLastToken) return;
     transportLastToken = token;
+    auditionInvalidate('materials changed', true);
     var resume = policy === 'listen' || (policy === 'keep' && uiValue('play') > 0);
-    transportOperation = {token:token, epoch:transportEpoch, resume:resume};
+    var manager=materialsManager(false);
+    var initializing=!!(manager && typeof manager.is_initialized === 'function' && !manager.is_initialized());
+    transportOperation = {token:token, epoch:transportEpoch, resume:resume, initializing:initializing};
     transportWrite(0);
 }
 
 function material_success(token) {
     if (!transportAlive || !transportOperation || Number(token) !== transportOperation.token) return;
     var resume = transportOperation.resume && transportOperation.epoch === transportEpoch;
+    var initializing=transportOperation.initializing;
     transportOperation = null;
+    if (!initializing && typeof messnamed === 'function' && typeof jsarguments !== 'undefined') messnamed(String(jsarguments[1])+'-workspace-command','changed');
     // The manager emits success only after x_ready=1 and busy=false. Still
     // refuse to start if another operation is already busy in this instance.
     if (resume && !transportUpdating()) transportWrite(1);
@@ -718,6 +770,7 @@ function commitPending(generation) {
 }
 
 function queueValues(values, message, scenes, materials, historyChange) {
+    auditionInvalidate('sound changed', true);
     var clean = validate(values);
     preflight();
     validateMaterials(materials);
@@ -808,6 +861,7 @@ function page(index) {
 
 function engine_changed(value) {
     if (mutating) return;
+    auditionInvalidate('engine changed', true);
     var engine = sanitize('engine', Number(value));
     mergePendingParameter('engine', engine);
     updatePage(currentPage === 1 && engine === 0 ? 1 : enginePage(engine));
@@ -830,6 +884,7 @@ function capture_scene(index) {
         else { sceneB = values; sceneMaterialsB = materials; }
         optionalSet('scene_morph', selected);
         notify('Scene ' + (selected === 0 ? 'A' : 'B') + ' captured.');
+        if (typeof messnamed === 'function' && typeof jsarguments !== 'undefined') messnamed(String(jsarguments[1])+'-workspace-command','changed');
     } catch (err) {
         notify('Scene capture failed: ' + err.message);
     }
@@ -1040,6 +1095,17 @@ function importVersion3(values) {
     return validate(result);
 }
 
+function importVersion4(values) {
+    if (!values || typeof values !== 'object' || values instanceof Array) throw new Error('Version 4 parameters are required');
+    var result=clone(base);
+    for (var i=0;i<v4Parameters.length;i++) {
+        var key=v4Parameters[i];
+        if (!own(values,key)) throw new Error('Missing version 4 parameter: '+key);
+        result[key]=sanitize(key,values[key]);
+    }
+    return validate(result);
+}
+
 function decodePreset(data, filename) {
     if (!data || typeof data !== 'object' || !data.parameters) throw new Error('Choose a Complex Dual Oscillator sound JSON file');
     if (own(data, 'engine_models') && data.engine_models !== 16) throw new Error('This sound expects a different Plaits model set');
@@ -1048,8 +1114,9 @@ function decodePreset(data, filename) {
     }
     var old = data.format === 'dual-oscillator/2';
     var v3 = data.format === 'dual-oscillator/3';
-    if (!old && !v3 && data.format !== 'dual-oscillator/4') throw new Error('Unsupported sound format');
-    var reader = old ? importVersion2 : v3 ? importVersion3 : validate;
+    var v4 = data.format === 'dual-oscillator/4';
+    if (!old && !v3 && !v4 && data.format !== 'dual-oscillator/5') throw new Error('Unsupported sound format');
+    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : validate;
     var values = reader(data.parameters);
     if (!old && filename && (data.materials || data.scene_materials_a || data.scene_materials_b)) {
         var gm = materialsManager(true);
@@ -1118,35 +1185,92 @@ function readPresetText(file) {
     return parts.join('').replace(/^\ufeff/, '');
 }
 
-function save_to() {
-    var filename = arrayfromargs(arguments).join(' ');
-    if (!filename) return;
-    var file = null;
-    try {
-        // Preflight every numeric state before writing any source sidecar.
-        var numeric = validate(capture());
-        var numericA = sceneA ? validate(sceneA) : null;
-        var numericB = sceneB ? validate(sceneB) : null;
-        var g = materialsManager(false);
-        if (g && g.busy) throw new Error('Wait for the material edit or recording to finish');
-        var material = g ? JSON.parse(g.prepare_save(filename, g.snapshot(), 'sound')) : null;
-        var ma = g && sceneMaterialsA ? JSON.parse(g.prepare_save(filename, JSON.stringify(sceneMaterialsA), 'sceneA')) : null;
-        var mb = g && sceneMaterialsB ? JSON.parse(g.prepare_save(filename, JSON.stringify(sceneMaterialsB), 'sceneB')) : null;
-        var data = {format:'dual-oscillator/4', version:'0.7.0', engine_models:16, parameters:numeric,
-                    scene_a:numericA, scene_b:numericB,
-                    materials:material, scene_materials_a:ma, scene_materials_b:mb};
-        var content = JSON.stringify(data, null, 2);
-        file = new File(filename, 'write');
-        if (!file.isopen) throw new Error('File could not be opened');
-        file.eof = 0;
-        file.position = 0;
-        writePresetText(file, content);
-        file.close();
-        notify('Sound, scenes and material references saved. Keep the WAV sidecars with the JSON.');
-    } catch (err) {
-        if (file && file.isopen) file.close();
-        notify('Save failed: ' + err.message);
+// Save requests are immutable snapshots. The Node worker stages and verifies
+// every WAV and the JSON, then atomically replaces only the final JSON.
+var saveBundleReady = false, saveBundleSerial = 0, saveBundleJobs = {}, saveBundleQueue = [], workspacePrepareQueue = [];
+var saveBundleSession = new Date().getTime().toString(36) + '-' + Math.floor(Math.random()*1000000000).toString(36);
+function save_status(token) {return own(saveBundleJobs,String(token))?saveBundleJobs[String(token)].status:'unknown';}
+function save_error(token) {return own(saveBundleJobs,String(token))?saveBundleJobs[String(token)].error:'';}
+function saveBundleSend(job) {
+    var bridge=control('save_bundle_node',false);
+    if(!bridge)throw new Error('The save worker is not available');
+    bridge.message('commit',job.requestPath);
+}
+function saveBundleComplete(token,ok,message,pathsJson) {
+    var job=saveBundleJobs[String(token)];if(!job||job.status!=='pending')return;
+    job.status=ok?'saved':'failed';job.error=ok?'':String(message||'Save failed');
+    if(ok){var g=materialsManager(false);if(g&&typeof g.bundle_committed==='function'&&pathsJson){try{g.bundle_committed(pathsJson);}catch(ignored){}}}
+    if(job.replyBus&&typeof messnamed==='function')messnamed(job.replyBus,ok?'saved':'failed',job.replyToken,job.error);
+    if(!job.silent)notify(ok?'Sound, scenes and audio saved. Keep the WAV sidecars with the JSON.':'Save failed: '+job.error);
+    // Retain recent completion statuses without accumulating autosave snapshots.
+    job.document=null;
+    var keys=[],key;for(key in saveBundleJobs)if(own(saveBundleJobs,key)&&saveBundleJobs[key].status!=='pending')keys.push(key);
+    while(keys.length>64)delete saveBundleJobs[keys.shift()];
+}
+function save_bundle_event() {
+    var args=arrayfromargs(arguments),event=String(args.shift());
+    if(event==='ready'){
+        saveBundleReady=true;
+        var waiting=saveBundleQueue;saveBundleQueue=[];
+        for(var i=0;i<waiting.length;i++){try{saveBundleSend(waiting[i]);}catch(error){saveBundleComplete(waiting[i].token,false,error.message);}}
+        var prepares=workspacePrepareQueue;workspacePrepareQueue=[];
+        for(var j=0;j<prepares.length;j++)workspace_prepare(prepares[j][0],prepares[j][1],prepares[j][2]);
     }
+    else if(event==='saved')saveBundleComplete(String(args[0]),true,'',String(args[1]||'[]'));
+    else if(event==='failed')saveBundleComplete(String(args[0]),false,args.slice(1).join(' '));
+    else if((event==='workspace_ready'||event==='workspace_failed')&&typeof messnamed==='function'){
+        var bus=String(args.shift());
+        if(event==='workspace_ready')messnamed(bus,'workspace_ready',String(args[0]||''),String(args[1]||''),String(args[2]||''));
+        else messnamed(bus,'workspace_failed',args.join(' '));
+    }
+}
+function workspace_prepare(sessionId,replyBus,recoveryRoot) {
+    var bridge=control('save_bundle_node',false);
+    if(!bridge)throw new Error('The save worker is not available');
+    if(!saveBundleReady){workspacePrepareQueue.push([String(sessionId),String(replyBus),recoveryRoot?String(recoveryRoot):'']);return true;}
+    bridge.message('workspace_prepare',String(sessionId),String(replyBus),recoveryRoot?String(recoveryRoot):'');return true;
+}
+function workspace_document() {
+    var g=materialsManager(false);
+    if(g&&g.busy)throw new Error('Wait for the material edit or recording to finish');
+    var data={format:'dual-oscillator/5',version:'0.8.0',engine_models:16,parameters:validate(capture()),
+              scene_a:sceneA?validate(sceneA):null,scene_b:sceneB?validate(sceneB):null,
+              materials:g?validateMaterials(JSON.parse(g.snapshot())):null,
+              scene_materials_a:sceneMaterialsA?validateMaterials(sceneMaterialsA):null,
+              scene_materials_b:sceneMaterialsB?validateMaterials(sceneMaterialsB):null};
+    return JSON.stringify(data);
+}
+function save_snapshot_to(filename,documentJson,replyBus,replyToken) {
+    filename=String(filename||'');if(!filename)return null;
+    var token=saveBundleSession+'-'+(++saveBundleSerial),file=null;
+    var job={token:token,status:'pending',error:'',replyBus:replyBus?String(replyBus):'',replyToken:replyToken===undefined?token:String(replyToken),silent:!!replyBus};
+    saveBundleJobs[token]=job;
+    try{
+        if(!control('save_bundle_node',false))throw new Error('The save worker is not available');
+        var data=JSON.parse(String(documentJson));
+        data.parameters=validate(data.parameters);
+        if(data.scene_a)data.scene_a=validate(data.scene_a);if(data.scene_b)data.scene_b=validate(data.scene_b);
+        var g=materialsManager(false),prepared={states:{materials:null,scene_materials_a:null,scene_materials_b:null},assets:[],bindings:[]};
+        var states={materials:data.materials||null,scene_materials_a:data.scene_materials_a||null,scene_materials_b:data.scene_materials_b||null};
+        if(g){if(g.busy)throw new Error('Wait for the material edit or recording to finish');if(typeof g.prepare_bundle_save!=='function')throw new Error('Reload the updated material manager before saving');prepared=JSON.parse(g.prepare_bundle_save(filename,JSON.stringify(states),token));}
+        else if(states.materials||states.scene_materials_a||states.scene_materials_b)throw new Error('The material manager is not available');
+        data.materials=prepared.states.materials;data.scene_materials_a=prepared.states.scene_materials_a;data.scene_materials_b=prepared.states.scene_materials_b;
+        var split=Math.max(filename.lastIndexOf('/'),filename.lastIndexOf('\\'),filename.lastIndexOf(':'));
+        var requestPath=(split<0?'':filename.slice(0,split+1))+'.dualosc-save-'+token+'.request.json';
+        var request={format:'dual-oscillator-save/1',token:token,destination:filename,document:data,assets:prepared.assets,bindings:prepared.bindings};
+        file=new File(requestPath,'write');if(!file.isopen)throw new Error('Save folder could not be opened');file.eof=0;file.position=0;writePresetText(file,JSON.stringify(request));file.close();file=null;
+        job.requestPath=requestPath;
+        if(saveBundleReady)saveBundleSend(job);else saveBundleQueue.push(job);
+    }catch(error){if(file&&file.isopen)file.close();saveBundleComplete(token,false,error.message);}
+    return token;
+}
+function workspace_save_to(filename,extraJson,replyBus,replyToken) {
+    try{var data=JSON.parse(workspace_document()),extra=JSON.parse(String(extraJson||'{}'));if(!extra||typeof extra!=='object'||extra instanceof Array)throw new Error('Workspace data must be an object');data.workspace=extra;return save_snapshot_to(filename,JSON.stringify(data),replyBus,replyToken);}
+    catch(error){if(replyBus&&typeof messnamed==='function')messnamed(String(replyBus),'failed',String(replyToken||''),String(error.message||error));else notify('Save failed: '+error.message);return null;}
+}
+function save_to() {
+    var filename=arrayfromargs(arguments).join(' ');if(!filename)return null;
+    try{return save_snapshot_to(filename,workspace_document());}catch(error){notify('Save failed: '+error.message);return null;}
 }
 
 function load_from() {
@@ -1199,6 +1323,7 @@ function init(startupFactory) {
 }
 
 function notifydeleted() {
+    try { var workspace=host.patcher.getnamed('workspace_recovery'); if(workspace && workspace.js) workspace.js.flush_on_close(); } catch (ignored) {}
     transportCancelResume(); transportOperation = null; transportAlive = false;
     soundHistoryCancelGesture(); pendingSoundHistory = null;
     transitionGeneration++;

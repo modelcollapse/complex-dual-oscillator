@@ -1,3 +1,13 @@
+# Changes in v0.8.0
+
+- Appended 12 factory examples: slow wavetable sweep, harmonic tides, stereo breathing, orbit drift, grain cloud, spectral shimmer, wavetable pluck, metallic envelope, scanned string, grain pitch drop, resonant window and interval ensemble. Presets now total 21 Drone and nine Pulse sounds; original indices remain stable.
+- Added two assignable ADSR modulation envelopes, Smooth random LFO shape, per-LFO slew, eight independent route bypasses and a master bypass that retains all routing settings.
+- Added searchable destinations, active-engine filtering, and modulation range rings with route shortcuts on assigned dials.
+- Added durable workspace checkpoints and explicit stopped recovery of unfinished edits and editor selection. The latest edits are journaled on close.
+- Added isolated selected-frame audition for draft or committed waveforms without applying edits or moving the sound's scan position.
+- Reworked Save Sound to collect scene-only audio and commit staged WAV/JSON bundles atomically, retaining the previous save on failure.
+- Added sound format `dual-oscillator/5` with 250 parameters. Formats 1–4 import with their original values and safe defaults for new controls.
+
 # Changes in v0.7.0
 
 - Added two shared LFOs and eight independently assigned routing rows across 132 musical destinations. Each row chooses its source, target and signed amount, while the saved base controls remain editable.

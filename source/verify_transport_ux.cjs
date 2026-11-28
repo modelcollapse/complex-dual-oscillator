@@ -117,5 +117,62 @@ check('Only accepted parent playback reaches the serialized main audio mute and 
     const raw=following(play.id);assert.equal(raw.length,1);assert.equal(raw[0].text,'prepend play_changed');
     const outputs=following(accepted.id).map(b=>b.text);assert(outputs.includes('pack 0. 35'));assert(outputs.includes('sel 1'));
 });
+check('Actual frame preview preserves complete sound, scene and history state while restoring prior playback',()=>{
+    for(const playing of [0,1])for(const side of [0,1]){
+        const h=setup('preview-preserve-'+playing+'-'+side);
+        h.named.x_a_level.message('float',h.values.x_a_level-.1);h.flush();
+        assert.equal(h.c.soundUndoStack.length,1,'Use a real prior edit to exercise existing Undo history');
+        if(playing){h.c.undo_sound();h.flush();assert.equal(h.c.soundRedoStack.length,1);}
+        h.c.capture_scene(0);h.c.capture_scene(1);h.named.play.message('int',playing);
+        const before=h.c.workspace_document(),base=JSON.stringify(h.c.base);
+        const undo=JSON.stringify(h.c.soundUndoStack),redo=JSON.stringify(h.c.soundRedoStack),token='preview-'+playing+'-'+side;
+        assert.equal(h.c.audition_prepare(token),true);assert.equal(h.values.play,0);
+        assert.equal(h.c.audition_start(token,side),true);assert.equal(h.values.play,1);
+        assert(h.bus.some(m=>m[0]===h.id+'-expanded-params'&&m[1]==='audition_on'&&m[2]===1));
+        assert(h.bus.some(m=>m[0]===h.id+'-expanded-params'&&m[1]==='audition_side'&&m[2]===side));
+        assert.equal(h.c.audition_finish(token),true);h.flush();assert.equal(h.values.play,playing);
+        assert.equal(h.c.frameAudition,null);assert.equal(h.c.workspace_document(),before);assert.equal(JSON.stringify(h.c.base),base);
+        assert.equal(JSON.stringify(h.c.soundUndoStack),undo);assert.equal(JSON.stringify(h.c.soundRedoStack),redo);
+        assert.equal(h.bus.filter(m=>m[0]===h.id+'-frame-audition-runtime').at(-1)[2],0);
+        const events=h.events.length;assert.equal(h.c.audition_finish(token),false);assert.equal(h.events.length,events);
+    }
+});
+check('Actual preview preparation refuses busy materials, material operations and pending sound transitions',()=>{
+    const h=setup();h.named.play.message('int',1);h.g.busy=1;
+    const before=h.state(),bus=h.bus.length;assert.equal(h.c.audition_prepare('busy'),false);assert.equal(h.values.play,1);assert.equal(h.bus.length,bus);assert.deepEqual(h.state(),before);
+    h.g.busy=0;begin(h,1,'keep');assert.equal(h.c.audition_prepare('operation'),false);assert.equal(h.c.frameAudition,null);success(h,1);
+    h.c.factory(0);assert.notEqual(h.c.transitionPhase,'idle');assert.equal(h.c.audition_prepare('transition'),false);h.flush();assert.equal(h.c.transitionPhase,'idle');
+    assert.equal(h.c.audition_prepare('ready'),true);h.c.audition_cancel();h.c.notifydeleted();assert.equal(h.c.audition_prepare('deleted'),false);
+});
+check('Stop, Panic, sound edits and material replacement invalidate stale preview starts and finishes',()=>{
+    const actions=[
+        ['main Stop',h=>h.named.play.message('int',0)],
+        ['editor Stop',h=>h.c.expanded_command('stop')],
+        ['Panic',h=>h.c.panic()],
+        ['sound edit',h=>h.named.x_a_level.message('float',h.values.x_a_level-.1)],
+        ['material replacement',h=>begin(h,1,'listen')]
+    ];
+    for(const [label,action] of actions)for(const started of [false,true])for(const priorPlay of [0,1]){
+        const h=setup();h.named.play.message('int',priorPlay);assert.equal(h.c.audition_prepare('stale'),true);
+        if(started)assert.equal(h.c.audition_start('stale',1),true);
+        action(h);assert.equal(h.c.frameAudition,null,label);assert.equal(h.values.play,0,label);
+        const at=h.bus.length;assert.equal(h.c.audition_start('stale',0),false,label);assert.equal(h.c.audition_finish('stale'),false,label);assert.equal(h.values.play,0,label);
+        assert(!h.bus.slice(at).some(m=>m[0]===h.id+'-transport-output'&&m[2]===1),label+' must not emit a delayed start');
+        if(label==='material replacement'){assert.equal(h.c.transportOperation.token,1);success(h,1);assert.equal(h.values.play,1,'A new material Listen request retains its own authorization');}
+        else {h.flush();assert.equal(h.values.play,0,label);}
+    }
+});
+check('Preview token identity protects a newer preview from obsolete start and finish callbacks',()=>{
+    for(const playing of [0,1]){
+        const h=setup();h.named.play.message('int',playing);
+        assert.equal(h.c.audition_prepare('old'),true);assert.equal(h.c.audition_start('old',0),true);
+        assert.equal(h.c.audition_prepare('new'),true);assert.equal(h.values.play,0);assert.equal(h.c.frameAudition.token,'new');
+        assert.equal(h.c.audition_finish('old'),false);assert.equal(h.c.audition_start('old',1),false);assert.equal(h.values.play,0);
+        assert.equal(h.c.audition_start('new',1),true);assert.equal(h.values.play,1);
+        assert.equal(h.c.audition_finish('old'),false);assert.equal(h.c.audition_start('old',0),false);assert.equal(h.values.play,1);
+        assert.equal(h.c.frameAudition.token,'new');assert.equal(h.c.audition_finish('new'),true);assert.equal(h.values.play,playing);
+        assert(h.bus.some(m=>m[0]===h.id+'-frame-audition-command'&&m[1]==='cancelled'&&m[2]==='old'));
+    }
+});
 console.log(JSON.stringify({status:'passed',scope:'Parent transport state and operation identity under deterministic Max API mocks; not native Max/audio.',
     checks,source_sha256:Object.fromEntries(['oscillator_presets.js','oscillator_materials_v061.js','source/controller_body.js','source/verify_transport_ux.cjs'].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')]))},null,2));

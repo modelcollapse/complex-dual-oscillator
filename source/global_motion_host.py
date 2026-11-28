@@ -8,20 +8,28 @@ class GlobalMotion:
     def __init__(self,patch,controls):
         self.p=patch;self.controls=controls;self.cache={};self.targets={t['key']:t for t in SPEC['targets'] if t['id']}
         p=patch
-        self.gen=p.obj('gen~ global_lfo',ins=1,outs=4,types=['signal']*4,varname='global_lfo')
+        self.gen=p.obj('gen~ global_lfo',ins=2,outs=6,types=['signal']*6,varname='global_lfo')
         self.outputs=[]
-        for n in range(4):
+        for n in range(6):
             q=p.obj('*~ 1.',ins=2,types=['signal']);p.wire(self.gen,q,so=n);self.outputs.append(q)
         for key in SPEC['schema']:
-            if key.startswith('gm_route'):continue
+            if key.startswith('gm_route') or key=='gm_bypass':continue
             q=p.obj('prepend '+key);p.wire(controls[key],q);p.wire(q,self.gen)
         self.rows=[]
+        bypass=p.obj('< 1',ins=2);p.wire(controls['gm_bypass'],bypass)
+        master=p.smooth(bypass,1.,10)
+        source_outputs=[self.outputs[i] for i in (0,1,4,5)]
         for n in range(1,9):
-            choose=p.obj('== 1',ins=2);p.wire(controls[f'gm_route{n}_source'],choose)
-            select=p.smooth(choose,1. if n<=4 else 0.,10)
-            a=p.binary('*~',self.outputs[0],select)
-            b=p.binary('*~',self.outputs[1],p.unary('!-~ 1.',select))
-            value=p.binary('*~',p.binary('+~',a,b),p.smooth(controls[f'gm_route{n}_amount'],0.,10))
+            sources=[]
+            for source,output in enumerate(source_outputs,1):
+                choose=p.obj('== '+str(source),ins=2);p.wire(controls[f'gm_route{n}_source'],choose)
+                select=p.smooth(choose,1. if SPEC['defaults'][f'gm_route{n}_source']==source else 0.,10)
+                sources.append(p.binary('*~',output,select))
+            total=sources[0]
+            for item in sources[1:]:total=p.binary('+~',total,item)
+            amount=p.smooth(controls[f'gm_route{n}_amount'],0.,10)
+            enabled=p.smooth(controls[f'gm_route{n}_enabled'],1.,10)
+            value=p.binary('*~',p.binary('*~',p.binary('*~',total,amount),enabled),master)
             self.rows.append((value,controls[f'gm_route{n}_target']))
     def normalized(self,key):
         if key in self.cache:return self.cache[key]
@@ -48,10 +56,12 @@ class GlobalMotion:
     def meters(self,destination):
         p=self.p
         clock=p.obj('qmetro 50');p.wire(p.obj('loadmess 1'),clock)
-        for n in (1,2):
+        for n in (1,2,3,4):
             order=p.obj('t b b',outs=2,types=['bang','bang']);p.wire(clock,order)
             value=p.obj('snapshot~',ins=2,types=['float']);phase=p.obj('snapshot~',ins=2,types=['float'])
-            p.wire(self.outputs[n-1],value);p.wire(self.outputs[n+1],phase)
+            source=n-1 if n<=2 else n+1
+            cycle=n+1 if n<=2 else source
+            p.wire(self.outputs[source],value);p.wire(self.outputs[cycle],phase)
             p.wire(order,phase,so=1);p.wire(order,value)
             pair=p.obj('pack 0. 0.',ins=2);p.wire(value,pair);p.wire(phase,pair,di=1)
             q=p.obj('prepend meter '+str(n));p.wire(pair,q);p.wire(q,destination)

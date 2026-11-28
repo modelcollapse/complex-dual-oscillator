@@ -12,11 +12,11 @@ import zipfile
 from verify_all import bundle_check, source_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.7.0'
-STEM = 'Complex_Dual_Oscillator_v0_7_0'
-NATIVE_SCREENSHOTS = ['media/images/screenshots/04-global-motion.jpg',
-                      'media/images/screenshots/05-wave-thumbnails.jpg',
-                      'media/images/screenshots/06-main-shared-motion.jpg']
+VERSION = '0.8.0'
+STEM = 'Complex_Dual_Oscillator_v0_8_0'
+NATIVE_SCREENSHOTS = ['media/images/screenshots/07-expressive-motion.jpg',
+                      'media/images/screenshots/08-wave-recovery-preview.jpg',
+                      'media/images/screenshots/09-main-factory-motion.jpg']
 
 
 def digest(data):
@@ -40,7 +40,10 @@ def native_evidence():
                 'Global_Motion.maxpat', 'global_motion_ui.js', 'global_motion_meter.js',
                 'global_lfo.gendsp', 'global_lfo.genexpr', 'wave_bank_thumbnails.js',
                 'oscillator_materials_v061.js', 'Expanded_Oscillators_v061.maxpat', 'expanded_ui.js',
-                'coupled_core.gendsp', 'expanded_core_v061.gendsp'}
+                'coupled_core.gendsp', 'expanded_core_v061.gendsp',
+                'save_bundle_node.js', 'save_bundle_store.cjs', 'workspace_paths.cjs',
+                'workspace_recovery.js', 'frame_audition.js', 'global_motion_indicators.js',
+                'global_motion_range.js', 'global_motion_badge.js'}
     assert required.issubset(hashes), 'Native UX report must bind the current modulation and thumbnail runtime files.'
     for relative, expected in hashes.items():
         source = ROOT / relative
@@ -55,13 +58,13 @@ def native_evidence():
 def offline_evidence(report, allow_environment_blocked, native):
     suites = report.get('suites', [])
     passed = [suite for suite in suites if suite.get('status') == 'passed' and suite.get('exit_code') == 0]
-    assert report.get('version') == VERSION and len(suites) == 30, 'Expected the complete v0.7.0 30-suite run.'
+    assert report.get('version') == VERSION and len(suites) == 35, 'Expected the complete v0.8.0 35-suite run.'
     if report.get('status') == 'passed':
         assert len(passed) == len(suites), 'A passed gate contains an incomplete suite.'
         return {'status': 'passed', 'passed': len(passed), 'total': len(suites), 'environment_blocked': []}
     assert allow_environment_blocked, 'Full gate did not pass. The explicit environment-block exception was not requested.'
     other = [suite for suite in suites if suite not in passed]
-    assert len(passed) == 29 and len(other) == 1, 'Environment exception requires exactly 29 passed suites and one blocked suite.'
+    assert len(passed) == 34 and len(other) == 1, 'Environment exception requires exactly 34 passed suites and one blocked suite.'
     blocked = other[0]
     tail = blocked.get('output_tail', '')
     assert blocked.get('name') == 'DSP stress' and blocked.get('status') in {'blocked', 'environment-blocked'}, 'Only the recognized DSP stress environment block is eligible.'
@@ -75,7 +78,7 @@ def offline_evidence(report, allow_environment_blocked, native):
     for relative, expected in hashes.items():
         source = ROOT / relative
         assert source.is_file() and digest(source.read_bytes()) == expected, f'Blocked DSP evidence is stale: {relative}'
-    return {'status': 'incomplete', 'passed': 29, 'total': 30,
+    return {'status': 'incomplete', 'passed': 34, 'total': 35,
             'environment_blocked': [{'suite': 'DSP stress', 'reason': stress['reason'], 'cases_executed': 0,
                                      'report': 'verification_stress_dsp.json'}]}
 
@@ -84,7 +87,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=ROOT / 'dist' / (STEM + '.zip'))
     parser.add_argument('--allow-environment-blocked', action='store_true',
-                        help='Allow only the disclosed macOS UBSan loader block after 29 other suites and current native UX checks pass.')
+                        help='Allow only the disclosed macOS UBSan loader block after 34 other suites and current native UX checks pass.')
     args = parser.parse_args()
     output = args.output.resolve()
     for relative in NATIVE_SCREENSHOTS:
@@ -109,7 +112,7 @@ def main():
                 'repository': 'https://github.com/modelcollapse/complex-dual-oscillator',
                 'main_patch': 'Complex_Dual_Oscillator.maxpat',
                 'status': ('Offline release verification passed; ' if offline['status'] == 'passed' else
-                           'Offline gate incomplete: 29/30 suites passed; DSP stress could not run because macOS blocked the UBSan runtime; ')+
+                           'Offline gate incomplete: 34/35 suites passed; DSP stress could not run because macOS blocked the UBSan runtime; ')+
                           ('native UX fixture checks passed within the recorded scope.' if native else 'no current native UX report supplied.'),
                 'native_max_executed': native is not None,
                 'native_ui_rendered': native['native_ui_rendered'] if native else False,
@@ -120,9 +123,9 @@ def main():
                 'historical_evidence': ['verification_native_fix4.json', 'verification_drone_defaults.json'],
                 'layout_preview': 'UX_Overview.png', 'layout_preview_version': '0.6.2',
                 'native_interface_screenshots': NATIVE_SCREENSHOTS,
-                'sound_format': 'dual-oscillator/4',
-                'sound_parameters': 231, 'expanded_sound_parameters': 125, 'global_motion_parameters': 35,
-                'global_lfos': 2, 'global_motion_routes': 8, 'global_motion_destinations': 132, 'factory_sounds': 18,
+                'sound_format': 'dual-oscillator/5',
+                'sound_parameters': 250, 'expanded_sound_parameters': 125, 'global_motion_parameters': 54,
+                'global_lfos': 2, 'global_envelopes': 2, 'global_motion_routes': 8, 'global_motion_destinations': 132, 'factory_sounds': 30,
                 'startup_factory': 11, 'startup_engine': 'Expanded',
                 'main_presentation_size': [1280, 900],
                 'files': [{'path': p.relative_to(ROOT).as_posix(), 'bytes': p.stat().st_size,

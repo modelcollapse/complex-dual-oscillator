@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "scope": "Read-only global modulation ranges, source aggregation, unipolar envelope math, accepted snapshots, bypass retention, native-dial overlay containment and assignment shortcuts; native Max rendering not executed.",
+  "checks": [
+    {
+      "name": "Signed amounts aggregate per source so equal opposite assignments cancel rather than exaggerate ranges",
+      "passed": true
+    },
+    {
+      "name": "Envelope range is unipolar, actual source snapshots move only the read-only current indicator",
+      "passed": true
+    },
+    {
+      "name": "Logarithmic destinations report proportional ranges and clip at actual knob limits",
+      "passed": true
+    },
+    {
+      "name": "Bypass and model changes retain the assignment shortcut but suppress inactive ranges",
+      "passed": true
+    },
+    {
+      "name": "Played pitch ranges align with the real note control range and accepted note baseline",
+      "passed": true
+    },
+    {
+      "name": "Graphics clear to transparent, have no timers, and badges only reveal assigned routes",
+      "passed": true
+    },
+    {
+      "name": "Every performance overlay is contained in its native dial and method visibility follows that dial",
+      "passed": true
+    }
+  ]
+}

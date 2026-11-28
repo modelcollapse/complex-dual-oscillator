@@ -51,7 +51,7 @@ def cpp(source):
     fields=[f'double {k}={d};' for k,d,*_ in params+hist]
     fields += [f'Buf {k}{{{n},{c or 1}}};' for k,n,c in data]
     fields += [f'Buf {k}{{0,1}};' for k in bufs]
-    known={'samplerate'}|{f'in{i}' for i in range(1,9)}|{x[0] for x in params+hist+data}|set(bufs)
+    known={'samplerate'}|{f'in{i}' for i in range(1,11)}|{x[0] for x in params+hist+data}|set(bufs)
     locals_='\n'.join('double '+x+'=0;' for x in sorted(assigned(body)-known))
     setters='\n'.join(f'if(!strcmp(k,"{k}")){{{k}=rclamp(v,{lo},{hi});return 1;}}' for k,d,lo,hi in params)
     bufset='\n'.join(f'if(!strcmp(k,"{k}")){{{k}.assign(v,n,c);return 1;}}' for k in bufs)
@@ -83,7 +83,7 @@ double samplerate;
 Engine(double sr):samplerate(sr){{}}
 int set(const char*k,double v){{{setters}return 0;}}
 int buffer(const char*k,const double*v,int n,int c){{{bufset}return 0;}}
-void step(double in1,double in2,double in3,double in4,double in5,double in6,double in7,double in8,double*o,double*t){{
+void step(double in1,double in2,double in3,double in4,double in5,double in6,double in7,double in8,double in9,double in10,double*o,double*t){{
 {locals_}
 {rewrite(body)}
 {out}
@@ -98,7 +98,7 @@ int ex_buffer(void*p,const char*k,const double*v,int n,int c){{return static_cas
 const char* ex_hash(){{return "{digest}";}}
 void ex_render(void*p,const double*x,double*y,double*t,int n){{
 auto*e=static_cast<Engine*>(p);
-for(int i=0;i<n;++i)e->step(x[8*i],x[8*i+1],x[8*i+2],x[8*i+3],x[8*i+4],x[8*i+5],x[8*i+6],x[8*i+7],y+6*i,t?t+{len(TRACE_NAMES)}*i:nullptr);
+for(int i=0;i<n;++i)e->step(x[10*i],x[10*i+1],x[10*i+2],x[10*i+3],x[10*i+4],x[10*i+5],x[10*i+6],x[10*i+7],x[10*i+8],x[10*i+9],y+6*i,t?t+{len(TRACE_NAMES)}*i:nullptr);
 }}
 }}
 '''
@@ -132,8 +132,8 @@ class Expanded:
         if v.ndim==1:v=v[:,None]
         if not self.lib.ex_buffer(self.ptr,name.encode(),v.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),v.shape[0],v.shape[1]):raise KeyError(name)
     def render(self,inputs,traces=False):
-        x=np.ascontiguousarray(inputs,dtype=np.float64);assert x.ndim==2 and x.shape[1] in (6,8)
-        if x.shape[1]==6:x=np.pad(x,((0,0),(0,2)))
+        x=np.ascontiguousarray(inputs,dtype=np.float64);assert x.ndim==2 and x.shape[1] in (6,8,10)
+        if x.shape[1]<10:x=np.pad(x,((0,0),(0,10-x.shape[1])))
         y=np.empty((len(x),6));t=np.empty((len(x),len(TRACE_NAMES))) if traces else None
         P=ctypes.POINTER(ctypes.c_double)
         self.lib.ex_render(self.ptr,x.ctypes.data_as(P),y.ctypes.data_as(P),t.ctypes.data_as(P) if traces else None,len(x))
@@ -262,6 +262,31 @@ def main():
         e=engine(1);e.set_buffer('wtA',f['wavetable']);e.set_params({'x_a_frames':f['frames'],**settings});variants.append(e.render(inputs(seconds=.6,hz=110))[-8000:,2]);e.close()
     difference=float(np.max(abs(variants[0]-variants[1])))
     check('Factory final frame agrees between linear and grid navigation',difference<1e-10,maximum_difference=difference)
+    # Audition reads one separate frame, including its own mips, and bypasses
+    # every normal oscillator choice, table position and modulation path.
+    cycle=np.sin(2*np.pi*2*np.arange(2048)/2048)
+    preview=np.tile(cycle,11)
+    rendered=[]
+    for noisy in (False,True):
+        e=engine(8 if noisy else 1);e.set_buffer('auditionWT',preview)
+        settings={'audition_on':1,'audition_side':0,'x_a_semitones':12,'x_a_cents':0,'x_ready':0}
+        if noisy:settings.update({'x_b_model':7,'x_a_position':1,'x_a_navigation':1,'x_a_fold':4,'x_a_bias':.8,'x_a_pan':-1,'x_a_level':0,'x_fm_ab':4,'x_fm_ba':4,'x_pm_ab':1,'x_pm_ba':1,'x_feedback':1,'x_index':1,'x_ratio':7,'gm_route1_target':53,'gm_route1_source':3,'gm_route1_amount':1})
+        e.set_params(settings);x=inputs(seconds=.3,hz=110)
+        if noisy:x=np.pad(x,((0,0),(0,4)));x[:,2:4]=.9;x[:,6:]=1
+        y=e.render(x);rendered.append(y[:,:2]);e.close()
+    phase=np.arange(len(rendered[0]))*220/48000;idx=(phase%1)*2048;i=np.floor(idx).astype(int);j=(i+1)%2048
+    expected=.35*(cycle[i]+(cycle[j]-cycle[i])*(idx-i))
+    audition_error=float(np.max(abs(rendered[0][:,0]-expected)))
+    check('Selected-frame audition is exact, centered and independent of source mode, materials readiness and all modulation',
+          audition_error<1e-10 and np.array_equal(rendered[0][:,0],rendered[0][:,1]) and np.array_equal(rendered[0],rendered[1]),maximum_sample_error=audition_error)
+    e=engine(1);e.set_buffer('auditionWT',preview)
+    e.set_params({'audition_on':1,'audition_side':1,'x_a_semitones':12,'x_b_semitones':12,'x_ratio':1.5})
+    y=e.render(inputs(seconds=.6,hz=110));f=peak_frequency(y[-24000:,0],48000)
+    check('B frame audition uses stored pair transposition, B interval and B/A ratio',abs(f-1320)<2.1 and np.max(abs(y[:,2]))==0 and np.max(abs(y[:,3]))>.9,dominant_hz=f);e.close()
+    e=engine(1);e.set_buffer('auditionWT',np.concatenate([np.full(2048,k/10) for k in range(11)]));e.set_params({'audition_on':1})
+    y=e.render(inputs(seconds=.02,hz=5000));expected=.35*min(10,max(0,np.log2(2048*5000/(48000*.45))))/10
+    check('Audition uses single-frame mip stride and crossfades the restricted mip at high pitches',np.max(abs(y[:,0]-expected))<1e-12,expected_sample=float(expected));e.close()
+    e=engine(1);e.set_params({'audition_on':1});y=e.render(inputs(seconds=.02));check('Unprepared audition buffer produces silence',np.max(abs(y[:,:4]))==0);e.close()
     report={'status':'passed','verification':'same-source C++ numerical reference; not native Max/Gen execution',
             'genexpr_sha256':hashlib.sha256(PATH.read_bytes()).hexdigest(),
             'schema_sha256':hashlib.sha256(SPEC_PATH.read_bytes()).hexdigest(),

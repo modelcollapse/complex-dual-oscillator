@@ -25,6 +25,7 @@ var waveDrafts = {}, partialDrafts = {}, undoStates = [], redoStates = [];
 var HISTORY_LIMIT = 16;
 var shownWaveKey = null, shownPartialKey = null, shownWave = null, shownPartial = null;
 var audioClock = -1, audioClockAt = 0, audioRate = 0;
+var starterFrames = null, starterBankCache = [null,null];
 
 function audio_clock(clock,rate) {
     clock=Number(clock);rate=Number(rate);
@@ -50,6 +51,30 @@ function draftLabels() {
     assets.wave_dirty=waveDirty;assets.partial_dirty=partialDirty;
     outlet(2,'history',undoStates.length,redoStates.length);
     outlet(2,'draft',waveDirty,partialDirty);
+    refreshThumbnails();
+}
+function starterBank(side) {
+    var cached=starterBankCache[selectedSide];
+    if(cached&&cached.frames===side.frames)return cached.matches;
+    var matches=!!starterFrames&&side.frames.length===starterFrames.length;
+    for(var i=0;matches&&i<side.frames.length;i++)matches=sameValues(side.frames[i],starterFrames[i]);
+    starterBankCache[selectedSide]={frames:side.frames,matches:matches};return matches;
+}
+function refreshThumbnails() {
+    if(!material)return;
+    var o=null;try{o=host.patcher.getnamed('wave_bank_thumbnails');}catch(ignored){}
+    if(!o)return;
+    var side=material.sides[selectedSide],count=side.frames.length,pending=false;
+    for(var i=0;i<count;i++)if(own(waveDrafts,selectedSide+':'+i))pending=true;
+    var label=(starterBank(side)?'Starter bank':'Custom bank')+' · '+count+' frame'+(count===1?'':'s')+(pending?' · edits pending':'');
+    o.message('begin_bank',label,count,selectedFrame);
+    for(i=0;i<count;i++){
+        var key=selectedSide+':'+i,dirty=own(waveDrafts,key),wave=dirty?waveDrafts[key].values:side.frames[i];
+        var samples=resampleCycle(wave,64),args=['wave',i,dirty?1:0];
+        for(var j=0;j<samples.length;j++)args.push(samples[j]);
+        o.message.apply(o,args);
+    }
+    o.message('end_bank');
 }
 function storeDraft(kind,key,values) {
     var drafts=kind==='wave'?waveDrafts:partialDrafts;
@@ -168,6 +193,31 @@ function restore_drafts(text) {
         }
     }
     for(var type=0;type<2;type++){source=parsed[keys[type]]||{};for(k in source)if(own(source,k))storeDraft(type===0?'wave':'partial',k,source[k].values);}
+    refreshUI();return true;
+}
+// Explicit workspace recovery replaces the whole draft set after the current
+// workspace has been preserved. Live handoffs keep restore_drafts' merge policy.
+function replace_drafts(text) {
+    if(!initialized||assets.busy)throw new Error('Wait for materials before replacing workspace drafts.');
+    text=String(text);if(text.length>MAX_STATE_CHARS)throw new Error('Draft snapshot is too large.');
+    var parsed=JSON.parse(text),next={waves:{},partials:{}},keys=['waves','partials'],serial=draftSerial,count=0;
+    if(!parsed||typeof parsed!=='object'||parsed instanceof Array)throw new Error('Invalid workspace draft snapshot.');
+    for(var kind=0;kind<2;kind++){
+        var source=parsed[keys[kind]];
+        if(!source||typeof source!=='object'||source instanceof Array)throw new Error('Both workspace draft maps are required.');
+        for(var key in source)if(own(source,key)){
+            if(!/^[01]:([0-9]|[12][0-9]|3[01])$/.test(key)||++count>128)throw new Error('Invalid workspace draft address.');
+            var entry=source[key],values=entry&&entry.values;
+            if(!(values instanceof Array)||values.length!==(kind===0?128:4))throw new Error('Invalid workspace draft values.');
+            var copy=[];
+            for(var i=0;i<values.length;i++)copy[i]=finite(values[i],'workspace draft value',kind===0?-1:[.0625,0,0,-1][i],kind===0?1:[64,1,1,1][i]);
+            // Revisions identify this live edit incarnation, not saved content.
+            // They must stay newer than markers from any earlier Apply callback.
+            next[keys[kind]][key]={values:copy,revision:++serial};
+        }
+    }
+    waveDrafts=next.waves;partialDrafts=next.partials;draftSerial=serial;
+    shownWaveKey=null;shownPartialKey=null;shownWave=null;shownPartial=null;
     refreshUI();return true;
 }
 
@@ -352,6 +402,7 @@ function initialAudio(side) {
 function initialState() {
     var sides=[],frames=[],i;
     for(i=0;i<8;i++)frames.push(generatedWave(0,i/7,i/7));
+    starterFrames=clone(frames);
     for(i=0;i<2;i++)sides.push({frames:clone(frames),partials:initialPartials(),spectra:emptySpectrum(),source:initialAudio(i)});
     return {format:FORMAT,cycle_size:N,sides:sides};
 }
@@ -731,11 +782,7 @@ function capture_spectrum(sideValue,frame) {
 }
 function writeWave(path,samples,sr) {
     var f=new File(path,'write');if(!f.isopen)throw new Error('Cannot write source audio: '+path);
-    try{f.eof=0;f.byteorder='little';f.writechars(['R','I','F','F']);f.writeint32([48+samples.length*4]);f.writechars(['W','A','V','E','f','m','t',' ']);f.writeint32([16]);f.writeint16([3,1]);f.writeint32([Math.round(sr),Math.round(sr)*4]);f.writeint16([4,32]);f.writechars(['f','a','c','t']);f.writeint32([4,samples.length]);f.writechars(['d','a','t','a']);f.writeint32([samples.length*4]);for(var i=0;i<samples.length;i+=4096)f.writefloat32(samples.slice(i,i+4096));}finally{f.close();}
-}
-function sidecarPath(presetPath,id,label) {
-    var base=String(presetPath).replace(/\.[^\/.\\:]+$/,''),safe=String(label||'sound').replace(/[^A-Za-z0-9_-]/g,'_');
-    return base+'-'+safe+'-'+id.replace(/[^A-Za-z0-9_-]/g,'_')+'.wav';
+    try{f.eof=0;f.byteorder='little';f.writechars(['R','I','F','F']);f.writeint32([48+samples.length*4]);f.writechars(['W','A','V','E','f','m','t',' ']);f.writeint32([16]);f.writeint16([3,1]);f.writeint32([Math.round(sr),Math.round(sr)*4]);f.writeint16([4,32]);f.writechars(['f','a','c','t']);f.writeint32([4,samples.length]);f.writechars(['d','a','t','a']);f.writeint32([samples.length*4]);for(var i=0;i<samples.length;i+=4096){var before=f.position,chunk=samples.slice(i,i+4096);f.writefloat32(chunk);if(f.position-before!==chunk.length*4)throw new Error('Source audio could not be written completely.');}if(f.position!==56+samples.length*4||f.eof!==f.position)throw new Error('Source audio write is incomplete.');}finally{f.close();}
 }
 function basename(path) {var i=Math.max(path.lastIndexOf('/'),path.lastIndexOf('\\'),path.lastIndexOf(':'));return path.substring(i+1);}
 function dirname(path) {var i=Math.max(path.lastIndexOf('/'),path.lastIndexOf('\\'),path.lastIndexOf(':'));return i>=0?path.substring(0,i+1):'';}
@@ -744,15 +791,33 @@ function resolve_state(text,presetPath) {
     for(var s=0;s<2;s++){var src=value.sides[s].source;if(src.path&&src.path.indexOf('/')<0&&src.path.indexOf('\\')<0&&src.path.indexOf(':')<0)src.path=dir+src.path;}
     return JSON.stringify(value);
 }
-function prepare_save(presetPath,stateJson,label) {
-    assertIdle();var value=stateJson?parseState(String(stateJson),true):JSON.parse(snapshot());
-    for(var s=0;s<2;s++) {
-        var src=value.sides[s].source;if(!src.frames)continue;
-        var cached=audioCache[src.id];
-        if(cached){var path=sidecarPath(presetPath,src.id,label);writeWave(path,cached.samples,cached.sample_rate);src.path=basename(path);}
-        else if(!fileExists(src.path))throw new Error('Missing audio source: '+src.path);
+function prepare_bundle_save(presetPath,statesJson,token) {
+    assertIdle();token=String(token);if(!/^[A-Za-z0-9_-]{1,160}$/.test(token))throw new Error('Invalid save transaction.');
+    var input=JSON.parse(String(statesJson)),fields=['materials','scene_materials_a','scene_materials_b'],states={},list=[],bindings=[],identities={};
+    // Validate every scene before staging any bytes. Unrecalled scene audio is
+    // collected too; it is never allowed to retain an old absolute dependency.
+    for(var k=0;k<fields.length;k++){var key=fields[k];states[key]=input[key]===null||input[key]===undefined?null:parseState(JSON.stringify(input[key]),true);}
+    for(var j=0;j<fields.length;j++){
+        var field=fields[j],value=states[field];if(!value)continue;
+        for(var s=0;s<2;s++){
+            var src=value.sides[s].source;if(!src.frames)continue;
+            var identity=src.id+'|'+src.frames+'|'+src.sample_rate+'|'+(own(audioCache,src.id)?'cached':src.path),index;
+            if(own(identities,identity))index=identities[identity];
+            else{
+                index=list.length;identities[identity]=index;
+                var cached=audioCache[src.id],path=src.path,staged=false;
+                if(cached&&cached.durable_path&&fileExists(cached.durable_path))path=cached.durable_path;
+                else if(cached){path=dirname(String(presetPath))+'.dualosc-save-'+token+'-source-'+index+'.wav';writeWave(path,cached.samples,cached.sample_rate);staged=true;}
+                list.push({id:src.id,path:path,frames:src.frames,sample_rate:src.sample_rate,staged:staged});
+            }
+            bindings.push({field:field,side:s,asset:index});
+        }
     }
-    return JSON.stringify(value);
+    return JSON.stringify({states:states,assets:list,bindings:bindings});
+}
+function bundle_committed(pathsJson) {
+    var paths=JSON.parse(String(pathsJson));
+    for(var i=0;i<paths.length;i++){var item=paths[i];if(own(audioCache,item.id)&&typeof item.path==='string')audioCache[item.id].durable_path=item.path;}
 }
 function restore_state(text) {
     assertIdle();var next=parseState(String(text),true),unloaded=[];
@@ -794,16 +859,19 @@ function notifydeleted() {
 
 // Shared functions are installed synchronously as js loads; init is an explicit delayed host message.
 assets.busy=0;
+assets.is_initialized=function(){return initialized;};
 assets.restore_status='idle';
 assets.restore_error='';
 sendParam('x_ready',0);
 assets.snapshot=snapshot;
 assets.validate_state=validate_state;
-assets.prepare_save=prepare_save;
+assets.prepare_bundle_save=prepare_bundle_save;
+assets.bundle_committed=bundle_committed;
 assets.resolve_state=resolve_state;
 assets.restore_state=restore_state;
 assets.max_state_chars=MAX_STATE_CHARS;
 assets.draft_snapshot=draft_snapshot;
 assets.restore_drafts=restore_drafts;
+assets.replace_drafts=replace_drafts;
 assets.undo_count=0;assets.redo_count=0;
 assets.wave_dirty=0;assets.partial_dirty=0;

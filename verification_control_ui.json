@@ -15,7 +15,7 @@
   "common_context_label": "pulse_rate_note",
   "plaits_models": 16,
   "stable_plaits_parameter_names_and_ranges": true,
-  "global_saved_parameter_count": 35,
+  "global_saved_parameter_count": 54,
   "global_motion_accessible_on_all_engines": true,
   "global_routes_default_off": true,
   "shared_control_regions": {
@@ -38,11 +38,16 @@
     5,
     8,
     10,
-    16
+    16,
+    25,
+    26,
+    27,
+    28,
+    29
   ],
-  "drone_factory_count": 14,
+  "drone_factory_count": 21,
   "keys_factory_count": 0,
-  "factory_modes_checked": 18,
+  "factory_modes_checked": 30,
   "dependency_hashes_verified": 15,
   "runtime_verification": "See source/controller_validation.json for mocked context transitions and preservation of parameter values.",
   "remaining_boundary": "Native text rendering, disabled appearance, tooltip presentation, and actual Max execution remain unverified."

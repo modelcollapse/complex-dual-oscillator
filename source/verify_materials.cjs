@@ -120,6 +120,20 @@ function environment() {
     return {context,advance,flush,events,buffers,files,ui,globals,into,get now(){return now;}};
 }
 const e=environment(),c=e.context;
+// Commit simulation here checks material staging/restoration; real publication,
+// rollback and portability run against disk in verify_save_safety.cjs.
+let bundleSerial=0;
+function saveMaterials(preset, text) {
+    const prepared=JSON.parse(c.prepare_bundle_save(preset,JSON.stringify({materials:JSON.parse(text),scene_materials_a:null,scene_materials_b:null}),'material-test-'+(++bundleSerial)));
+    const paths=prepared.assets.map((asset,i)=>{
+        const name='test-collected-'+bundleSerial+'-'+i+'.wav',target=c.dirname(preset)+name;
+        e.files[target]=Buffer.from(new c.File(asset.path,'read').bytes());
+        return {id:asset.id,path:target,name};
+    });
+    for(const b of prepared.bindings)prepared.states[b.field].sides[b.side].source.path=paths[b.asset].name;
+    c.bundle_committed(JSON.stringify(paths));return prepared.states.materials;
+}
+
 
 test('FFT roundtrip and spectral rejection execute the delivered math',()=>{
     const values=Array.from({length:2048},(_,i)=>0.6*Math.sin(2*Math.PI*7*i/2048)+0.2*Math.cos(2*Math.PI*97*i/2048));
@@ -185,7 +199,7 @@ test('Recording uses isolated staging and measured sample count',()=>{
     assert(c.begin_recording(1,48000));c.cancel_recording();assert.equal(e.globals.dualosc_assets_1234.busy,0);
 });
 test('Portable WAV sidecars preserve sample values and relative references',()=>{
-    const saved=JSON.parse(c.prepare_save('/sounds/test.json',c.snapshot(),'sceneA')),src=saved.sides[0].source;
+    const saved=saveMaterials('/sounds/test.json',c.snapshot()),src=saved.sides[0].source;
     assert(!src.path.includes('/'));const file=e.files['/sounds/'+src.path];assert.equal(file.toString('ascii',0,4),'RIFF');assert.equal(file.length,56+src.frames*4);assert.equal(file.readUInt32LE(4),file.length-8);assert.equal(file.readUInt16LE(20),3);near(file.readFloatLE(56),0.2,1e-7);
     const resolved=JSON.parse(c.resolve_state(JSON.stringify(saved),'/sounds/test.json'));assert.equal(resolved.sides[0].source.path,'/sounds/'+src.path);
     // Clear the in-session cache to exercise disk restoration, not a cached-array shortcut.
@@ -193,7 +207,7 @@ test('Portable WAV sidecars preserve sample values and relative references',()=>
 });
 test('An asynchronous source change aborts restoration before playable buffers change',()=>{
     const before=c.snapshot(),audible=e.buffers['1234-sourceA'].channels[0].slice();
-    const saved=JSON.parse(c.prepare_save('/sounds/failure.json',before,'sound'));
+    const saved=saveMaterials('/sounds/failure.json',before);
     const resolved=c.resolve_state(JSON.stringify(saved),'/sounds/failure.json');
     c.audioCache={};c.restore_state(resolved);assert.equal(e.globals.dualosc_assets_1234.restore_status,'pending');
     // Simulate a changed/native-decoder result between preflight and completion.
@@ -204,6 +218,37 @@ test('An asynchronous source change aborts restoration before playable buffers c
 test('Spectral capture destination precedes monotonic capture counter',()=>{
     const start=e.events.length;c.audio_clock(1,48000);c.capture_spectrum(1,7);e.advance(60);c.audio_clock(2,48000);e.flush();const sends=e.events.slice(start).filter(x=>x.type==='send'&&x.name==='1234-expanded-params'&&['x_b_spectral_store','sp_capture_b'].includes(x.values[0]));
     assert.deepEqual(sends.map(x=>x.values[0]),['x_b_spectral_store','sp_capture_b']);assert.equal(sends[0].values[1],7);assert.equal(sends[1].values[1],1);
+});
+
+test('Bundle staging collects unrecalled scene sources and stages each cached identity once',()=>{
+    const q=environment(),d=q.context;d.init();q.flush();
+    const current=JSON.parse(d.snapshot()),scene=JSON.parse(d.snapshot());
+    for(const value of [current,scene])for(const side of value.sides)side.source={id:'',path:'',frames:0,sample_rate:48000};
+    current.sides[0].source={id:'audio-cached',path:'',frames:4,sample_rate:48000};
+    d.audioCache['audio-cached']={samples:[.1,.2,.3,.4],sample_rate:48000,path:''};
+    d.writeWave('/original/unrecalled.wav',[.6,.5,.4,.3],48000);
+    scene.sides[1].source={id:'audio-uncached',path:'/original/unrecalled.wav',frames:4,sample_rate:48000};
+    const before=Buffer.from(q.files['/original/unrecalled.wav']);
+    const r=JSON.parse(d.prepare_bundle_save('/new/sound.json',JSON.stringify({materials:current,scene_materials_a:scene,scene_materials_b:current}),'test-collect'));
+    assert.equal(r.assets.length,2);assert.equal(r.bindings.length,3);
+    assert.equal(r.assets[0].staged,true);assert.equal(r.assets[0].path,'/new/.dualosc-save-test-collect-source-0.wav');
+    assert.equal(r.assets[1].staged,false);assert.equal(r.assets[1].path,'/original/unrecalled.wav');
+    assert.deepEqual(q.files['/original/unrecalled.wav'],before);
+    assert.deepEqual(r.bindings.map(b=>b.field),['materials','scene_materials_a','scene_materials_b']);
+});
+
+test('Committed cached audio is reused without serializing PCM again on each workspace checkpoint',()=>{
+    const q=environment(),d=q.context;d.init();q.flush();const state=JSON.parse(d.snapshot());
+    for(const side of state.sides)side.source={id:'',path:'',frames:0,sample_rate:48000};
+    state.sides[0].source={id:'audio-durable',path:'',frames:4,sample_rate:48000};d.audioCache['audio-durable']={samples:[.1,.2,.3,.4],sample_rate:48000,path:''};
+    const states=JSON.stringify({materials:state,scene_materials_a:null,scene_materials_b:null});
+    const first=JSON.parse(d.prepare_bundle_save('/workspace/autosave-a.json',states,'first-checkpoint'));
+    const durable='/workspace/dualosc-audio-content.wav';q.files[durable]=Buffer.from(q.files[first.assets[0].path]);
+    d.bundle_committed(JSON.stringify([{id:'audio-durable',path:durable,name:'dualosc-audio-content.wav'}]));
+    const before=Object.keys(q.files).length,second=JSON.parse(d.prepare_bundle_save('/workspace/autosave-b.json',states,'second-checkpoint'));
+    assert.equal(second.assets[0].staged,false);assert.equal(second.assets[0].path,durable);assert.equal(Object.keys(q.files).length,before);
+    delete q.files[durable];const third=JSON.parse(d.prepare_bundle_save('/workspace/autosave-b.json',states,'third-checkpoint'));
+    assert.equal(third.assets[0].staged,true,'Deleting a previous workspace folder must fall back to the retained cache');
 });
 
 const report={format:'dual-oscillator/materials-verification-1',source_sha256:crypto.createHash('sha256').update(source).digest('hex'),checks:results,all_passed:true,native_max:false};

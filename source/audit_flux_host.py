@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-from audit_host import SignalGraph, audit_patch, clean_code
+from audit_host import SignalGraph, audit_patch, clean_code, validated_motion_overlays
 
 
 def only(items, label):
@@ -88,7 +88,8 @@ def check_window_geometry(patcher, label):
         x, y, w, h = box['presentation_rect']
         assert 0 <= x and 0 <= y and x+w <= width and y+h <= height, \
             f'{label}: out-of-window object {box.get("varname", box["id"])}'
-    foreground = [b for b in visible if b['maxclass'] != 'panel' and not b.get('hidden', 0)]
+    overlays=validated_motion_overlays(patcher)
+    foreground = [b for b in visible if b['maxclass'] != 'panel' and b['id'] not in overlays and not b.get('hidden', 0)]
     for index, first in enumerate(foreground):
         x, y, w, h = first['presentation_rect']
         for second in foreground[index+1:]:
@@ -325,7 +326,10 @@ def audit(root: Path):
     # Follow both dac~ inputs backward through clipping and master gain. Exactly
     # one common expression factor occurs after the selected engine mix.
     engine_weight = only(mg.chain(mn['engine']['id'], ['== 1','pack 0. 25', 'line~ 0.0']), 'legacy engine blend')
-    expanded_weight = only(mg.chain(mn['engine']['id'], ['== 2','pack 0. 25', 'line~ 0.0']), 'expanded engine blend')
+    expanded_weight = only(mg.chain(mn['engine']['id'], ['== 2','pak 0 0','maximum 0','pack 0. 25', 'line~ 0.0']), 'expanded engine blend')
+    selection=only(mg.chain(mn['engine']['id'], ['== 2','pak 0 0']), 'expanded audition selection')
+    assert mg.direct(mn['frame_audition_runtime']['id'],selection,inlet=1)
+    audition_weight=only(mg.chain(mn['frame_audition_runtime']['id'], ['pack 0. 8','line~ 0.0']), 'isolated frame audition blend')
     expanded_outputs=mg.bridge_outputs(mn['expanded_engine']['id'],6)
     expression_ref = None
     engine_output_refs = []
@@ -339,7 +343,10 @@ def audit(root: Path):
         master_level, play_ramp = product_inputs(mg, gain_and_play)
         play_source, play_outlet = smooth_source(mg, play_ramp, 35)
         assert play_source['id'] == accepted_playback['id'] and play_outlet == 0
-        engine_mix, expression = product_inputs(mg, audible)
+        engine_mix, listening_expression = product_inputs(mg, audible)
+        expression_term,_=sum_inputs(mg,listening_expression)
+        expression=mg.signal_input(expression_term[0])
+        mg.assert_xfade(listening_expression,expression,unity['id'],audition_weight)
         if expression_ref is None:
             expression_ref = expression
         assert expression == expression_ref
@@ -350,7 +357,8 @@ def audit(root: Path):
         mg.assert_xfade(engine_mix,old_mix,expanded_audio,expanded_weight)
         expanded_raw,expanded_amp=product_inputs(mg,expanded_audio)
         assert expanded_raw == expanded_outputs[side]
-        assert expanded_amp == core_outputs[4], 'Expanded engine must receive shared ADSR once'
+        mg.assert_xfade(expanded_amp,core_outputs[4],unity['id'],audition_weight)
+        assert expanded_amp != expression_ref, 'Frame audition bypasses only the envelope; expression and output safety stay downstream'
         first, second = sum_inputs(mg, old_mix)
         legacy = mg.signal_input(second[0])
         mg.assert_xfade(old_mix, core_outputs[side], legacy, engine_weight)
@@ -399,6 +407,7 @@ def audit(root: Path):
         'core_and_legacy_share_selected_trigger': True,
         'core_velocity_unity_under_flux_checked': True,
         'one_common_expression_gain_per_output_checked': True,
+        'frame_audition_bypasses_envelope_and_hardware_expression_only_while_active':True,
         'hardware_settings_excluded_from_sound_parameters': True,
         'manual_note_hold_hit_context_hooks_present': True,
         'source_transition_review': {

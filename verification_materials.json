@@ -1,6 +1,6 @@
 {
   "format": "dual-oscillator/materials-verification-1",
-  "source_sha256": "aae70dd9395b2e3ae6cfad477e80d29ef2b5cc51ed7c780a66dec155bdf62e95",
+  "source_sha256": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
   "checks": [
     {
       "name": "FFT roundtrip and spectral rejection execute the delivered math",
@@ -52,6 +52,14 @@
     },
     {
       "name": "Spectral capture destination precedes monotonic capture counter",
+      "passed": true
+    },
+    {
+      "name": "Bundle staging collects unrecalled scene sources and stages each cached identity once",
+      "passed": true
+    },
+    {
+      "name": "Committed cached audio is reused without serializing PCM again on each workspace checkpoint",
       "passed": true
     }
   ],

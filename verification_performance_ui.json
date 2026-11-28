@@ -18,7 +18,7 @@
       "passed": true
     },
     {
-      "name": "All 81 source pairs expose only their method controls with no foreground overlaps",
+      "name": "All 81 source pairs expose only their method controls with no foreground overlaps beyond separately verified dial overlays",
       "passed": true
     },
     {
@@ -47,8 +47,8 @@
     }
   ],
   "source_sha256": {
-    "Expanded_Performance.maxpat": "a9f16a522a29f48fd7fb7693a305fb1e4f90fe87acff51f4373d63e9ffb871d7",
-    "performance_ui.js": "b388a10f67c4cdd79fbb112e013af2dfbc9b0c634ea2caf343ebe3d31d8548a3",
-    "source/expanded_schema.json": "213d005b2fdb38e4e6143c7d218c2be816ff63795f0670208e93f9ffbb2edd51"
+    "Expanded_Performance.maxpat": "fd74f5c43676edb9c9fc81a666793be1d3712843fbae961860249165f86b550a",
+    "performance_ui.js": "71312580b2faea23b652d3759a53c3e970259f2ce9da0159751ee9b267ec2b1c",
+    "source/expanded_schema.json": "360afb29af8fa9960b81129d8d932d690e08e84bf5cc667bbbff033cce9e8f63"
   }
 }

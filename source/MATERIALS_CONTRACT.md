@@ -1,4 +1,4 @@
-# Editable source materials — v0.6.2
+# Editable source materials — v0.8.0
 
 ## Host integration
 
@@ -30,6 +30,7 @@ Required buffers, scoped with `#1-`:
 | Suffix | Shape | Meaning |
 | --- | --- | --- |
 | wtA, wtB | 720896 samples, mono | 11 mip levels × 32 frame slots × 2048 samples; index `(level*32+frame)*2048+phaseSample`. |
+| auditionWT | 22528 samples, mono | Isolated selected-cycle preview: 11 mip levels ×2048 samples; no bank/frame stride. Owned by `frame_audition.js`, not a committed bank. |
 | partialA, partialB | 32 samples, 4 channels | Channels: frequency ratio, amplitude, phase cycles, pan −1..1. Additive reads all32 rows; ensemble uses first8. |
 | spectralA, spectralB | 512 samples, mono | 16 saved frames ×32 harmonic amplitudes; Gen can write these on capture. |
 | sourceA, sourceB | Actual playable length, mono | Loaded/recorded source, capped at10 seconds. |
@@ -76,6 +77,8 @@ Optional named UI objects: `mat_side`, `mat_frame`, `mat_count`, `mat_points` (1
 
 Wave drafts are keyed by side/frame and partial drafts by side/row. Navigation captures displayed UI values as a fallback to explicit draft messages. `refreshUI` displays dirty drafts rather than overwriting them from committed material. Unrelated commits and host restores retain drafts. A successful Apply clears only the revision it consumed; a newer revision made during that operation remains dirty. Revert is local to the selected draft. Editing-frame selection is independent of the audible Position/grid scan; the UI's context line reports that distinction.
 
+`frame_audition.js` previews the selected wave draft when present, otherwise the committed 2048-sample cycle. It resamples/normalizes a draft, prepares all eleven preview mip levels, then calls the parent's `audition_start(token, side)`. Preview uses a separate buffer and runtime-only `audition_on` / `audition_side` controls. It solos that side through a Wavetable preview path while bypassing scan movement, timbre modulation and the ordinary source/engine choice. It does not commit material, move base controls or write either Undo history. Normal three-second completion restores the captured prior transport state. Stop/PANIC, a new sound/material operation, or explicit Stop Preview invalidates pending work and cannot resume the old sound.
+
 Undo/Redo retains at most 16 successful committed material states, including source metadata and references to cached audio. New successful mutations clear Redo; failed/canceled operations do not enter history or consume Redo. Drafts survive history replay. Audio arrays remain in the existing instance cache so history and scene references can restore them. Numeric sound history belongs to the parent and has a separate 32-entry limit.
 
 The spectral capture check uses an advancing host clock and settling interval, not a dedicated per-capture Gen acknowledgment. It establishes that DSP continued across the request window; native tests must still verify actual stored magnitudes and scheduling behavior. A stopped/changed clock fails the transaction and cancels the pending trigger before buffer recovery.
@@ -93,20 +96,34 @@ Global name: `dualosc_assets_<parent>`. Public shared methods are callable by th
 - `g.busy` is1 during initialization, staging, recording, or commit. Refuse save/capture/restore while busy.
 - `g.snapshot()` returns fresh material JSON. It reads Gen-written spectral buffers first; never rely on a cached `.state` after spectral capture.
 - `g.validate_state(jsonText)` returns empty string or error, with no buffer mutation. It validates all scalar/range/shape fields and checks audio paths or known in-session audio cache IDs.
-- `g.prepare_save(presetPath, optionalStateJson, optionalLabel)` returns JSON suitable for persistence. It writes cached sourceaudio as32-bit-float mono WAV sidecars beside the preset, with unique source IDs in filenames. Pass different labels for current, SceneA and SceneB. The returned references use relative filenames so the preset+sidecars can be moved together. File writes are synchronous and errors throw; the parent must only write the preset after all material preparations succeed.
+- `g.prepare_bundle_save(presetPath, statesJson, token)` validates current and both scene material states before staging audio. `statesJson` contains `materials`, `scene_materials_a`, and `scene_materials_b`. It returns `{states,assets,bindings}` as JSON. Cached audio is staged as bounded32-bit-float mono WAVs beside the destination; uncached scene-only audio is included by file reference and must pass the worker's container/length checks. This preparation does not replace the saved preset or its existing sidecars.
+- The parent writes a `.dualosc-save-<token>.request.json` journal and submits it to `save_bundle_node.js`. `save_bundle_store.cjs` validates the entire bundle, creates immutable content-addressed portable WAV sidecars, then atomically renames the final JSON last. A failure preserves the previous JSON and every sidecar it references. Source arrays may be reused from a completed checkpoint without writing another identical WAV.
+- `g.bundle_committed(pathsJson)` records durable source paths after the worker confirms success. The parent must wait for that callback before reporting completion. These paths are a cache optimization; sound JSON uses relative sidecar names.
 - `g.resolve_state(jsonText, presetPath)` converts relative audio filenames to paths beside the loading preset. Call for current and both scene material objects before validation/restoration.
 - `g.restore_state(jsonText)` validates, stages missing decoded audio, then starts asynchronous commit. It returns after acceptance, not after completion. `.busy` and outletready report completion. No currently playable buffers are modified until all sourcefiles have staged successfully.
 - `g.restore_status` is `idle`, `pending`, `success`, or `error`. `g.restore_error` describes an asynchronous restoration error. The parent should apply the associated numeric sound only after busy becomes0 and restore_status is success. An unrelated rejected edit does not change these scoped status fields.
 - `g.undo_count`, `g.redo_count`, `g.wave_dirty` and `g.partial_dirty` expose current history/selected-draft availability.
-- `g.draft_snapshot()` exports instance drafts; `g.restore_drafts(jsonText)` validates and merges them for an explicit live-instance handoff. These methods do not change the persisted sound format or automatically save drafts across application restarts.
+- `g.draft_snapshot()` exports all instance drafts with revisions. `g.restore_drafts(jsonText)` validates and merges them for a live handoff. `g.replace_drafts(jsonText)` validates both complete maps before replacing them during explicit workspace recovery, removes current-only keys, and gives restored values fresh monotonically increasing live revisions. A stale Apply marker cannot consume a recovered draft. These methods do not put drafts into ordinary sound presets; `workspace_recovery.js` owns their durable checkpoint scheduling.
 - `restore` message reads JSON from `g.pending` and invokes the same restore path.
 
-Material format `dual-oscillator-materials/1` contains two sides, each with1–32 cycles of2048 numbers,32 four-value partial rows,512 spectral magnitudes, and a source record `{id,path,frames,sample_rate}`. Raw audio is kept in-session by ID for scene restoration; save writes its sidecar. An audio ID alone is not portable. Parent must call prepare_save for every persisted material state. Derived mip buffers are rebuilt. Individual material JSON is limited to8million characters; parent may allow64MiB for the complete sound with both scenes.
+Material format `dual-oscillator-materials/1` contains two sides, each with1–32 cycles of2048 numbers,32 four-value partial rows,512 spectral magnitudes, and a source record `{id,path,frames,sample_rate}`. Raw audio is kept in-session by ID for scene restoration; save collects its sidecar. An audio ID alone is not portable. The bundle transaction must include every persisted current or captured scene material state. Derived mip buffers are rebuilt. Individual material JSON is limited to8million characters; parent may allow64MiB for the complete sound with both scenes.
 
-Snapshots, scene capture and SAVE SOUND include committed material only. Drafts and both Undo/Redo histories last within the open instance and are excluded from the sound JSON and sidecars.
+Snapshots, scene capture and SAVE SOUND include committed material only. Unfinished drafts and both Undo/Redo histories are excluded from ordinary sound JSON. Workspace checkpoints add the drafts and selection as a separate top-level `workspace` record; neither Undo/Redo history is persisted.
+
+## Workspace checkpoint ownership
+
+`workspace_recovery.js` runs in the main instance. It captures the full applied sound, numeric/material scenes and all wave/partial draft maps, plus the selected side/frame/row/editor, parent page, master level, view and scene-morph display. It uses the same portable bundle transaction as SAVE SOUND. The footer exposes explicit Save Workspace and Recover Workspace actions and pending/durable status.
+
+Pure startup initialization and navigation do not arm automatic saving. Actual sound, material, draft or master-level edits do; after edits settle, the service alternates completed `autosave-a.json` and `autosave-b.json` slots in its private session directory. Close stages the newest snapshot synchronously as a journal, including newer edits while a prior slot is saving. It does not block shutdown on user input.
+
+`workspace_paths.cjs` discovers earlier complete checkpoints without overwriting them. On a later launch it may finish a valid newer pending autosave journal before offering recovery; incomplete journals leave a previous complete slot available. Capture timestamps determine the latest checkpoint, rather than asynchronous completion order. Tests supply an explicit isolated workspace root; production defaults to the platform's application-support/state directory.
+
+Recovery is explicit and stopped. It validates the candidate, saves the current workspace first, then asks the normal sound loader to restore applied state. Newer edits during that preservation save cancel recovery. Once the sound/material restore succeeds, it replaces both draft maps with the saved keys/values and restores editor/display selection, then issues PANIC. Draft revisions identify live edit incarnations and are regenerated; they are not persisted sound content. A fresh launch never silently replaces its current sound with the recovery candidate. Hardware calibration and input-routing choices remain outside workspace recovery.
 
 ## Verification boundary
 
 `verify_materials.cjs` runs the same ES5 implementation in a VM with mocked Max buffer, Task, Global and File objects. It checks numerical FFT/mip and D4 behavior, validation, ordering, imports, persistence and recording. `verify_material_ux.cjs` adds draft/history/transaction, rollback and audio-clock cases; `verify_transport_ux.cjs` checks the parent authority separately. These suites do not run Cycling '74's native JavaScript engine, decoder or Gen compiler. Actual execution status belongs to the verification reports.
+
+`verify_save_safety.cjs` exercises the real Node filesystem bundle committer with temporary files and failure injection. `verify_workspace_paths.cjs` checks isolated discovery, journal replay and incomplete-checkpoint fallback. `verify_workspace_recovery.cjs` and `verify_frame_audition.cjs` use deterministic Max mocks for debounce, lifecycle cancellation, draft preservation and manual stopped restoration. Native Max compilation, actual preview audio and close/relaunch behavior require matching native evidence separately.
 
 Primary API references: [legacy Buffer](https://docs.cycling74.com/legacy/max8/vignettes/jsbuffer), [buffer~](https://docs.cycling74.com/reference/buffer~/), [legacy File](https://docs.cycling74.com/legacy/max8/vignettes/jsfileobject), [legacy Global](https://docs.cycling74.com/legacy/max8/vignettes/jsglobalobject).
