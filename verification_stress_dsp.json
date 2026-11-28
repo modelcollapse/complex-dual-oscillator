@@ -152,7 +152,7 @@
     "largest_phase": 0.9999999999999999
   },
   "invalid_numeric_buffer_indices": 0,
-  "wall_seconds": 29.85,
+  "wall_seconds": 28.733,
   "performance_note": "Wall time includes compilation, material generation and Python checks. It is not a Max CPU, realtime deadline, latency or audio-underrun benchmark.",
   "native_max_executed": false,
   "memory_scope": "UBSan and finite-index checks cover the translated reference. Outputs/traces are checked at every sample; all History/Data cells are checked after each render call. No claim about native Max/Gen memory behavior.",

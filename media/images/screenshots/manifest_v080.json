@@ -1,0 +1,165 @@
+{
+  "version": "0.8.0",
+  "captured_date": "2026-11-28",
+  "timezone": "America/New_York",
+  "application": "Max 9.2.1 (b6a40ee953d)",
+  "capture_method": "Original native CUA getScreenshot JPEG bytes; no cropping, resizing, redrawing or image editing.",
+  "speaker_routes": "Two test-only zero gain routes; captures establish visible UI states, not perceptual sound quality.",
+  "native_evidence": {
+    "report": "../../../verification_native_ux.json",
+    "sha256": "e318a073ac689b90b2ad1a323e9a1de96db369aef79d2a4c7511963e8df48d07",
+    "automated_checks_passed": 99,
+    "observed_visual_checks_passed": 10,
+    "visual_checks_are_separate_from_automated_count": true
+  },
+  "runtime_sha256": {
+    "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+    "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+    "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+    "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+    "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+    "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+    "Expanded_Performance.maxpat": "fd74f5c43676edb9c9fc81a666793be1d3712843fbae961860249165f86b550a",
+    "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+    "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
+    "frame_audition.js": "da8e3fbbf15eb96d994e50d72d11ccd302a1cfb50c944ea7f4f808449a2c4bcb",
+    "performance_ui.js": "71312580b2faea23b652d3759a53c3e970259f2ce9da0159751ee9b267ec2b1c",
+    "global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",
+    "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
+    "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+    "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+    "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+    "workspace_recovery.js": "6d31c2fdb7ad8fe77436ba35cb66fd97a88fcb2222ba20c6497f97098bafcb79",
+    "global_motion_ui.js": "fcfc000ed5f7058c9c64636c8bd6e06c9a09338d833805fa13f2f8865074418f",
+    "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
+    "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+    "oscillator_presets.js": "be5c6b83c886d23369d1ef9936a1756bb51bcdec5ddc994156336e93c7dd8e3b",
+    "global_motion_badge.js": "dde0533db79df9f755cdce732b14020873d31cda5a6003d2b2c41cf5bf7d6369",
+    "global_motion_indicators.js": "8ccc204a01a36fcdf1cab9414d31852b4d2fbc8910d836c690c029e0243a2965",
+    "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+    "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
+    "expanded_ui.js": "ee15dc1491956c5f90a483274b8936adee657192e207a90a77cf8d4fd62d1f3f",
+    "complex_voice.maxpat": "c3da6cd4e75abe4cdd09bdc174df4af3da4f3afe62126a7f4c3bc2fae6bd4d17",
+    "global_motion_range.js": "803c38ffbac514a3114d8c93608dd20c16ce596babbec09900d5bc2605184733",
+    "Complex_Dual_Oscillator.maxpat": "a155ec2397fe6d5f356b2f480548bf6cecd77625955175d1c67456e58187c9fb",
+    "expanded_core_v061.genexpr": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
+    "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+    "coupled_core.genexpr": "317062ce58d891dd69a1cf1be7e8f537781ba21b6fca10b6351d4ea0850981e8",
+    "Expanded_Oscillators_v061.maxpat": "7ec9a8024c679a863bcc04e59fa44976e9ddbb97c81f515ca0912332e8f6d351",
+    "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+    "coupled_core.gendsp": "708dfd2e89f92b2c77a20af4df761dcd89a99593b1fe4b001e7708ec2e485382",
+    "expanded_core_v061.gendsp": "bd4e7b013a585abe1ee27979f93044b9f71dd18213355f49d685b8886b0a265b",
+    "Global_Motion.maxpat": "1a9f27269f1787452fac777ebb2366309b964c5cee11a6fc792a51c56aeaa7e1"
+  },
+  "fixture_provenance": {
+    "source": "Native_080_r5_Review.maxpat",
+    "source_sha256": "f43cba90338ed10ee93d6a3b4ba09911545caa0f2a7178ef541bf91db9f6004e",
+    "fixture": "Native_080_Final_Screens.maxpat",
+    "fixture_sha256": "659dd91bbce1a54d3469818b89672d87401b21943368916e95544423e99563be",
+    "namespace": "uxshots080r6",
+    "startup_factory": 19,
+    "transformations": [
+      "Remove automatic test runner and its cords",
+      "Use isolated screenshot bus and recovery namespace",
+      "Choose factory19 for UI captures",
+      "Retain the two zero-gain speaker routes"
+    ],
+    "runtime_files": "Unchanged Native_080_r5 aliases validated in verification_native_ux.json",
+    "scope": "UI-only wrapper of the validated R5 runtime aliases. Automatic runner removed; isolated uxshots080r6 bus, factory19 and recovery root; two zero-gain speaker routes retained."
+  },
+  "screenshots": [
+    {
+      "path": "07-expressive-motion.jpg",
+      "sha256": "ab84e275c0c15a31cb4e63b1b90680bbf56be91db2131be199057b752bd54c7d",
+      "bytes": 403385,
+      "format": "JPEG",
+      "width": 2376,
+      "height": 1992,
+      "image_modified": false,
+      "state": {
+        "playing": true,
+        "dsp_on": true,
+        "factory": 19,
+        "engine": "Expanded",
+        "lfo1": {
+          "wave": "Sine",
+          "hz": 0.035,
+          "destination": "A Position",
+          "amount_percent": 45
+        },
+        "lfo2": {
+          "wave": "Triangle",
+          "hz": 0.027,
+          "destination": "B Position",
+          "amount_percent": 35
+        },
+        "envelopes_visible": 2
+      }
+    },
+    {
+      "path": "08-wave-recovery-preview.jpg",
+      "sha256": "3f22bf1baa94c8a727bf86d4f4058e66d1f5d287e6512cd98915d7f71bf1dbf3",
+      "bytes": 483105,
+      "format": "JPEG",
+      "width": 2696,
+      "height": 2080,
+      "image_modified": false,
+      "state": {
+        "playing": false,
+        "dsp_on": true,
+        "oscillator": "A",
+        "selected_frame": 3,
+        "starter_frames": 8,
+        "draft": "Modified, not applied",
+        "base_scan": 3.5,
+        "global_motion_assigned": true,
+        "unfinished_edits_saved": 1
+      }
+    },
+    {
+      "path": "09-main-factory-motion.jpg",
+      "sha256": "5509e632c42ea4ef927ab39f37664267af7295332b85e612f7b4a47b36c32b32",
+      "bytes": 601528,
+      "format": "JPEG",
+      "width": 2696,
+      "height": 1992,
+      "image_modified": false,
+      "state": {
+        "playing": true,
+        "dsp_on": true,
+        "factory": 19,
+        "engine": "Expanded",
+        "mode": "Drone",
+        "master_db": -18,
+        "a_position": 0.5,
+        "b_position": 0.5,
+        "range_rings_visible": true,
+        "tuner": "No estimate",
+        "scope_spectrum_meters_visible": true
+      }
+    },
+    {
+      "path": "10-frame-audition.jpg",
+      "sha256": "d7e37e1f1d48482eceeab854a8733c7bd49ca9000655cc9552036454de8da46c",
+      "bytes": 480460,
+      "format": "JPEG",
+      "width": 2696,
+      "height": 2080,
+      "image_modified": false,
+      "state": {
+        "playing": true,
+        "dsp_on": true,
+        "oscillator": "A",
+        "selected_frame": 3,
+        "preview": "selected draft",
+        "preview_seconds": 3,
+        "button": "STOP PREVIEW",
+        "draft_applied": false,
+        "unfinished_edits_saved": 1
+      }
+    }
+  ]
+}

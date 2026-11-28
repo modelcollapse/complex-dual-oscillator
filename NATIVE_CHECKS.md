@@ -1,6 +1,6 @@
 # Native Max checks — 0.8.0
 
-Version 0.8.0 passed **99 automated native checks in Max 9.2.1 on macOS**: 89 checks in the full R3 host and ten additional Keys/HOLD-off preview checks on that same fixture. [verification_native_ux.json](verification_native_ux.json) records each check's origin, measurements, fixture transformations and matching delivered-runtime hashes. Its separate visual-check list is currently empty. The earlier [0.7.0 report](verification_native_ux_v070.json) retains its original version and evidence.
+Version 0.8.0 passed **99 automated native checks in Max 9.2.1 on macOS**: 89 checks in the full R5 host and ten additional Keys/HOLD-off preview checks on that same fixture. [verification_native_ux.json](verification_native_ux.json) records each check's origin, measurements, fixture transformations and matching delivered-runtime hashes. Ten observed visual checks and four native captures are documented separately below; they are not added to the 99-check automated count. The earlier [0.7.0 report](verification_native_ux_v070.json) retains its original version and evidence.
 
 ## Current verification scope
 
@@ -12,7 +12,18 @@ The fixture uses its own bus namespace, temporary workspace directory and two ze
 
 ## Interface evidence
 
-Current 0.8.0 captures are planned for the Global Motion panel, wave editor with audition/recovery controls, and main playing surface. Their files, dimensions, playback states, source bindings and observed interactions will be recorded in `media/images/screenshots/manifest_v080.json`. Screenshots document visible states separately from automated audio/control assertions. Earlier [0.7.0 captures](media/images/screenshots/manifest_v070.json) and the [oscillator-type gallery](media/images/screenshots/OSCILLATOR_TYPES.md) retain their original versions and hashes.
+Four unmodified native 0.8.0 JPEGs record distinct visible states. [manifest_v080.json](media/images/screenshots/manifest_v080.json) records their hashes, dimensions, playback states, source bindings and observed interactions.
+
+| Capture | Observed state |
+|---|---|
+| [Global Motion](media/images/screenshots/07-expressive-motion.jpg) | Factory 19 playing, two LFOs and both ADSR cards visible, A/B Position routes at 45% and 35%. |
+| [Wave editor and workspace](media/images/screenshots/08-wave-recovery-preview.jpg) | A frame 3 draft marked unapplied, eight starter thumbnails, base scan 3.5 plus global motion, stopped playback and one unfinished edit saved for recovery. |
+| [Main playing surface](media/images/screenshots/09-main-factory-motion.jpg) | Factory 19 in Expanded/Drone, assigned A/B Position range rings, active meters and the tuner showing No estimate. |
+| [Frame audition](media/images/screenshots/10-frame-audition.jpg) | That same unapplied A frame 3 draft playing through preview, with STOP PREVIEW and its three-second status visible. |
+
+Observed UI actions opened Global Motion from the main button, searched for `fold` and showed two matches while retaining the saved A/B Position destinations and 45%/35% amounts, then cleared the search and stopped playback. Selecting frame 3, drawing, navigating to frame 4 and returning retained the unfinished draft. Clicking AUDITION FRAME entered the captured preview state. These observations are separate from automated signal/control assertions and do not establish perceptual listening.
+
+Earlier [0.7.0 captures](media/images/screenshots/manifest_v070.json) and the [oscillator-type gallery](media/images/screenshots/OSCILLATOR_TYPES.md) retain their original versions and hashes.
 
 ## What to check in the new workflows
 
@@ -24,9 +35,9 @@ Current 0.8.0 captures are planned for the Global Motion panel, wave editor with
 
 ## Offline verification
 
-The final local 0.8.0 gate passed **35 of 35 suites**, including the instrumented DSP stress run. [verification_release.json](verification_release.json) records the executed commands, durations and matching source hashes; [verification_stress_dsp.json](verification_stress_dsp.json) records its 1,595 render calls and 10,277,392 samples per output channel. The final local gate used a non-hardened Python environment and took 94.457 seconds. An earlier local attempt encountered the macOS UBSan loader block; it is not the final result and no environment-block exception is needed for this package.
+The final local 0.8.0 gate passed **35 of 35 suites**, including the instrumented DSP stress run. [verification_release.json](verification_release.json) records the executed commands, durations and matching source hashes; [verification_stress_dsp.json](verification_stress_dsp.json) records its 1,595 render calls and 10,277,392 samples per output channel. The local gate used a non-hardened Python environment. An earlier local attempt encountered the macOS UBSan loader block; it is not the final result and no environment-block exception is needed for this package.
 
-The guarded-preview commit also passed [GitHub Actions run 46096155912](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46096155912). CI is offline numerical/mock/graph verification, separate from native Max execution. [TESTING.md](TESTING.md) lists the suite commands and evidence boundaries.
+The instrument runtime source at `d2eb349` passed [GitHub Actions run 46151264197](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). CI is offline numerical/mock/graph verification, separate from native Max execution. [TESTING.md](TESTING.md) lists the suite commands and evidence boundaries.
 
 ## Check your installation
 

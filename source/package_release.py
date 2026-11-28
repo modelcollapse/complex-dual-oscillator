@@ -16,7 +16,9 @@ VERSION = '0.8.0'
 STEM = 'Complex_Dual_Oscillator_v0_8_0'
 NATIVE_SCREENSHOTS = ['media/images/screenshots/07-expressive-motion.jpg',
                       'media/images/screenshots/08-wave-recovery-preview.jpg',
-                      'media/images/screenshots/09-main-factory-motion.jpg']
+                      'media/images/screenshots/09-main-factory-motion.jpg',
+                      'media/images/screenshots/10-frame-audition.jpg']
+NATIVE_SCREENSHOT_MANIFEST = 'media/images/screenshots/manifest_v080.json'
 
 
 def digest(data):
@@ -53,6 +55,79 @@ def native_evidence():
             'native_ui_rendered': bool(report.get('native_ui_rendered', False)),
             'speakers_muted': bool(report.get('speakers_muted', False)),
             'native_output_audio_captured': bool(report.get('native_output_audio_captured', False))}
+
+
+def jpeg_dimensions(data):
+    """Read native JPEG frame dimensions without requiring an image library."""
+    assert data.startswith(b'\xff\xd8') and data.endswith(b'\xff\xd9'), 'Truncated or non-JPEG screenshot'
+    at = 2
+    start_of_frame = {0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7,
+                      0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf}
+    while at < len(data) - 2:
+        assert data[at] == 0xff, 'Invalid JPEG marker before frame header'
+        while at < len(data) and data[at] == 0xff:
+            at += 1
+        assert at < len(data), 'Truncated JPEG marker'
+        marker = data[at]
+        at += 1
+        assert marker not in {0x00, 0xd8, 0xd9, 0xda}, 'JPEG has no valid frame header'
+        if marker == 0x01 or 0xd0 <= marker <= 0xd7:
+            continue
+        assert at + 2 <= len(data), 'Truncated JPEG segment'
+        length = int.from_bytes(data[at:at + 2], 'big')
+        assert length >= 2 and at + length <= len(data) - 2, 'Invalid JPEG segment length'
+        if marker in start_of_frame:
+            assert length >= 8, 'Truncated JPEG frame header'
+            height = int.from_bytes(data[at + 3:at + 5], 'big')
+            width = int.from_bytes(data[at + 5:at + 7], 'big')
+            components = data[at + 7]
+            assert width > 0 and height > 0 and components > 0 and length == 8 + 3 * components, 'Invalid JPEG dimensions/components'
+            return width, height
+        at += length
+    raise AssertionError('JPEG frame header is missing')
+
+
+def native_screenshot_evidence(native):
+    """Bind every current capture to its bytes and the current native report."""
+    assert native, 'Current screenshot evidence requires the native UX report'
+    path = ROOT / NATIVE_SCREENSHOT_MANIFEST
+    assert path.is_file(), 'Missing current native screenshot manifest'
+    manifest = json.loads(path.read_text())
+    assert manifest.get('version') == VERSION, 'Screenshot manifest belongs to an earlier release'
+    evidence = manifest.get('native_evidence', {})
+    assert evidence.get('report') == '../../../verification_native_ux.json', 'Screenshot manifest must bind the packaged native report'
+    report_path = ROOT / 'verification_native_ux.json'
+    report = json.loads(report_path.read_text())
+    assert evidence.get('sha256') == native['sha256'] == digest(report_path.read_bytes()), 'Screenshot/native report binding is stale'
+    assert evidence.get('automated_checks_passed') == native['checks_passed'], 'Screenshot/native automated-check count differs'
+    assert evidence.get('visual_checks_are_separate_from_automated_count') is True, 'Visual and automated checks must remain separate'
+    visual = report.get('visual_checks', [])
+    assert visual and all(check.get('passed') is True for check in visual), 'Observed native visual checks are incomplete'
+    assert evidence.get('observed_visual_checks_passed') == report.get('visual_checks_passed') == len(visual), 'Screenshot/native visual-check count differs'
+    assert report.get('native_ui_rendered') is True, 'Native UI observations are required for current screenshots'
+    hashes = manifest.get('runtime_sha256', {})
+    assert hashes and hashes == report.get('source_sha256'), 'Screenshot runtime map differs from native verification'
+    for relative, expected in hashes.items():
+        source = ROOT / relative
+        assert source.is_file() and digest(source.read_bytes()) == expected, f'Screenshot runtime evidence is stale: {relative}'
+    captures = manifest.get('screenshots', [])
+    required = {Path(relative).name: relative for relative in NATIVE_SCREENSHOTS}
+    assert len(captures) == len(required), 'Expected all four current native screenshots'
+    seen = set()
+    for capture in captures:
+        name = capture.get('path')
+        assert isinstance(name, str) and name in required and name not in seen, 'Unexpected or duplicate screenshot path'
+        seen.add(name)
+        data = (ROOT / required[name]).read_bytes()
+        assert capture.get('format') == 'JPEG' and capture.get('image_modified') is False, f'Screenshot must retain original JPEG bytes: {name}'
+        assert capture.get('bytes') == len(data) and capture.get('sha256') == digest(data), f'Screenshot bytes/hash differ: {name}'
+        dimensions = jpeg_dimensions(data)
+        assert (capture.get('width'), capture.get('height')) == dimensions, f'Screenshot dimensions differ: {name}'
+        assert isinstance(capture.get('state', {}).get('playing'), bool), f'Screenshot playback state is required: {name}'
+    assert seen == set(required), 'A required native screenshot is missing'
+    return {'manifest': NATIVE_SCREENSHOT_MANIFEST, 'sha256': digest(path.read_bytes()),
+            'images_verified': len(seen), 'native_report_sha256': native['sha256'],
+            'runtime_files_verified': len(hashes), 'observed_visual_checks_passed': len(visual)}
 
 
 def offline_evidence(report, allow_environment_blocked, native):
@@ -97,6 +172,7 @@ def main():
     assert source_hashes() == report['source_sha256'], 'Source inputs changed or were added/removed since verification.'
     bundle_check()
     native = native_evidence()
+    screenshots = native_screenshot_evidence(native)
     offline = offline_evidence(report, args.allow_environment_blocked, native)
     paths = []
     excluded = {'.git', 'dist', '__pycache__', '.venv', '.pytest_cache', 'user_sounds', 'user_recordings'}
@@ -123,6 +199,7 @@ def main():
                 'historical_evidence': ['verification_native_fix4.json', 'verification_drone_defaults.json'],
                 'layout_preview': 'UX_Overview.png', 'layout_preview_version': '0.6.2',
                 'native_interface_screenshots': NATIVE_SCREENSHOTS,
+                'native_screenshot_evidence': screenshots,
                 'sound_format': 'dual-oscillator/5',
                 'sound_parameters': 250, 'expanded_sound_parameters': 125, 'global_motion_parameters': 54,
                 'global_lfos': 2, 'global_envelopes': 2, 'global_motion_routes': 8, 'global_motion_destinations': 132, 'factory_sounds': 30,

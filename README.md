@@ -6,21 +6,40 @@ A Max/MSP instrument with three selectable engines: a coupled oscillator core, t
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
-![Main playing surface with shared Global Motion in native Max](media/images/screenshots/06-main-shared-motion.jpg)
+Verified with **99 native Max checks** and **35 offline suites**. [Read the evidence and limits](NATIVE_CHECKS.md).
 
-*The v0.7.0 main surface keeps Global Motion available beside the engine controls.*
+![Version 0.8.0 main playing surface with factory motion and assigned knob ranges](media/images/screenshots/09-main-factory-motion.jpg)
+
+*Version 0.8.0 playing factory 19, Full-bank slow sweep, in Drone. Both Position knobs show assigned ranges and the output meters are active; the tuner displays No estimate in this capture.*
 
 ## Native interface screenshots
 
-![Two shared LFOs and independent destination amounts in native Max](media/images/screenshots/04-global-motion.jpg)
+![Version 0.8.0 Global Motion with two LFOs, two envelopes and separate route amounts](media/images/screenshots/07-expressive-motion.jpg)
 
-*Global Motion provides two shared sources and eight routes. Each route chooses its source, destination and signed amount; contextual status identifies inactive destinations.*
+*Two LFOs, two ADSR cards, destination search and bypass controls share one panel. This factory example routes LFO 1 to A Position at 45% and LFO 2 to B Position at 35%, with DSP playing.*
 
-![Starter waveform thumbnails beside the editing frame in native Max](media/images/screenshots/05-wave-thumbnails.jpg)
+![Version 0.8.0 wave editor with an unfinished frame and saved workspace](media/images/screenshots/08-wave-recovery-preview.jpg)
 
-*Eight starter waveforms are visible beside the editor. Frame 3 is selected for editing while the base audible scan stays at 0.0; nearby Apply, Apply & Listen, Play/Stop and Undo/Redo remain available.*
+*A frame 3 draft is marked Modified · not applied beside eight starter thumbnails. The context distinguishes it from the base scan at 3.5 plus global motion. Playback is stopped; the Workspace footer confirms one unfinished edit saved for recovery.*
+
+[**See Audition Frame playing that draft →**](media/images/screenshots/10-frame-audition.jpg) — STOP PREVIEW and the three-second preview status are visible while the draft remains unapplied.
+
+These four unmodified native captures have separate playback states and source bindings in [manifest_v080.json](media/images/screenshots/manifest_v080.json). Screenshots show interface states; audio verification has its own assertions and limits.
 
 [**Browse all oscillator types →**](media/images/screenshots/OSCILLATOR_TYPES.md) — eleven historical v0.6.3 views of the nine Expanded methods, Coupled and Plaits / Warps. Those captures precede Global Motion and thumbnails. Their original [image manifest](media/images/screenshots/types/manifest.json) retains the tested runtime hashes.
+
+<details>
+<summary>Earlier shared-motion and thumbnail captures — v0.7.0</summary>
+
+![Earlier v0.7.0 main surface](media/images/screenshots/06-main-shared-motion.jpg)
+
+![Earlier v0.7.0 Global Motion](media/images/screenshots/04-global-motion.jpg)
+
+![Earlier v0.7.0 waveform thumbnails](media/images/screenshots/05-wave-thumbnails.jpg)
+
+*These historical views precede the assignable envelopes, range indicators, frame audition and durable workspace recovery. Their original [image manifest](media/images/screenshots/manifest_v070.json) and [native report](verification_native_ux_v070.json) remain available.*
+
+</details>
 
 <details>
 <summary>Earlier editing-workflow captures — v0.6.2</summary>
@@ -31,7 +50,7 @@ Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Deskto
 
 ![Earlier v0.6.2 Expanded main surface](media/images/screenshots/01-main-expanded.jpg)
 
-*These retained factory/demo images identify v0.6.2 in their footer. Current v0.7.0 interface captures appear above. Screenshots show interface states; audio verification has its own scope and reports.*
+*These retained factory/demo images identify v0.6.2 in their footer. Current v0.8.0 interface captures appear above. Screenshots show interface states; audio verification has its own scope and reports.*
 
 </details>
 
@@ -135,7 +154,7 @@ The source editors retain their detailed pages, but opening them no longer requi
 4. The patch opens to **EXPANDED**, with **11 Editable wavetable + sine** selected. Wait for material initialization, then press **PLAY**. It starts muted at −18 dB.
 5. Choose the method on either oscillator card and adjust its controls directly. Tuning and levels are below the playing surface. Click **EDIT WAVES**, **EDIT PARTIALS**, **EDIT VOICES**, **EXCITATION AUDIO**, **AUDIO / CAPTURE** or **LOAD / RECORD** when the selected method needs material editing.
 
-Version 0.7.0 passed **51 automated native Max checks**, with **five separately recorded visual checks**. Local macOS offline verification passed **29 of 30 suites**; the remaining DSP stress suite was blocked before execution by the macOS UBSan loader policy. The [native report](verification_native_ux.json), [offline report](verification_release.json) and linked CI runs record their exact source hashes and scope. The three current screenshots have an [image manifest](media/images/screenshots/manifest_v070.json); earlier v0.6.3/v0.6.2 results and images cover their recorded builds. See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [TESTING.md](TESTING.md) for the evidence boundaries.
+Version 0.8.0 passed **99 automated native Max checks** and **all 35 offline suites**, including instrumented DSP stress. The instrument runtime source passed [GitHub Actions run 46151264197](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). The [current native report](verification_native_ux.json), [offline report](verification_release.json) and [four-image manifest](media/images/screenshots/manifest_v080.json) record matching source hashes and scope. The [0.7.0 native report](verification_native_ux_v070.json) and [image manifest](media/images/screenshots/manifest_v070.json) are historical; earlier v0.6.3/v0.6.2 results and images cover their recorded builds. See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [TESTING.md](TESTING.md) for the evidence boundaries.
 
 ## Check pitch and output level
 
