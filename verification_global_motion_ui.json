@@ -58,7 +58,7 @@
       "passed": true
     },
     {
-      "name": "Shared waveform-editor navigation is accepted without editing sound, routing, transport or view state",
+      "name": "Shared Source Editor navigation and context queries leave sound, routing, transport and view state unchanged",
       "passed": true
     },
     {
@@ -76,7 +76,7 @@
   ],
   "source_sha256": {
     "Global_Motion.maxpat": "831e5cb730613f44863d9e7d2769967a4f90ea0cc2928a50acbb8a5fe20f654a",
-    "global_motion_ui.js": "191a98cc34d84130787b4e3fc127343e8d8a8fecfe7351a831a0a26089e1bd1e",
+    "global_motion_ui.js": "02677bcc65e5ff0e2f98008d9bf255365fc1452702cc1fd9de4af4cc3adafa94",
     "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
     "source/global_motion_spec.json": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42"
   }

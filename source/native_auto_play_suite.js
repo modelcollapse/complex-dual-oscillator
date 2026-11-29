@@ -5,7 +5,7 @@ autowatch=0;inlets=1;outlets=0;
 var host=this,p=this.patcher,folder=String(jsarguments[2])+'/',tasks=[];
 var controller,editor,manager,g,performance,performanceUI,capture,provenance;
 var initialDSP=-1,currentDSP=-1,dspReplySerial=0,cleanupTask=null,sampleRate=0,finished=false,hitEvents=[],playEvents=[];
-var preferenceWrites=0,mouseGate={active:false,completed:false,events:[]};
+var preferenceWrites=0,mouseGate={active:false,completed:false,events:[],raw_events:[],selected_raw_indices:[]};
 var representative=[],variants=[],engineCases=[],cancellations=[],programmatic=[],at=0;
 var report={version:'0.9.1',native:true,status:'starting',checks:[],mouse_click_checks:[],cases:[],
  speaker_routes_muted:2,explicit_play_or_hit_calls:0,scripted_play_or_hit_calls:0,
@@ -35,17 +35,30 @@ function mouseLabel(object,key){try{var text=object.getattr(key);return text ins
 function mouseState(key){var o=p.getnamed(key),raw=o.getvalueof(),n=Number(raw instanceof Array?raw[0]:raw),off=mouseLabel(o,'text'),on=mouseLabel(o,'texton'),starts=0;for(var i=0;i<playEvents.length;i++)if(playEvents[i].value===1)starts++;
  return {at:now(),native_value:raw,native_scalar:n,text:off,texton:on,displayed_label:n>0?on:off,play:value('play'),auto_play:value('auto_play'),hold:value('gate'),transport_epoch:Number(controller.transportEpoch),auto_play_generation:Number(controller.autoPlayGeneration),auto_pending:!!controller.autoPlayPending,accepted_play_starts:starts,hit_outputs:hitEvents.length};
 }
-function observe_mouse_toggle(key,v){if(!mouseGate.active)return;key=String(key);var number=Number(v),event={control:key,value:isFinite(number)?number:null,at:now(),immediate:mouseState(key)};mouseGate.events.push(event);write();later(function(){event.settled=mouseState(key);write();},60);}
-function beginMouseGate(done){hitEvents=[];playEvents=[];var started=now();mouseGate={active:true,completed:false,status:'waiting',started_at:new Date().toISOString(),deadline_ms:120000,preference_writes_before_gate:preferenceWrites,required_sequence:[{control:'auto_play',value:0,label:'AUTO PLAY OFF'},{control:'auto_play',value:1,label:'AUTO PLAY ON'},{control:'play',value:1,label:'STOP'},{control:'play',value:0,label:'PLAY'},{control:'gate',value:1,label:'RELEASE'},{control:'gate',value:0,label:'HOLD'}],events:[]};report.mouse_gate=mouseGate;report.mouse_toggle_proof=mouseGate;report.status='waiting_mouse_toggle';report.current_case='Physical mouse: AUTO OFF / ON, PLAY / STOP, HOLD / RELEASE';write();
- function poll(){if(now()-started>120000){mouseGate.status='timed_out';fatal(Error('Physical mouse gate timed out after 120 seconds'));return;}
-  if(mouseGate.events.length>=mouseGate.required_sequence.length&&mouseGate.events.every(function(e){return !!e.settled;})){
-   var sequence=mouseGate.events.length===6,labels=sequence,states=sequence;
+function observe_mouse_toggle(key,v){if(!mouseGate.active)return;key=String(key);var number=Number(v),event={control:key,value:isFinite(number)?number:null,at:now(),immediate:mouseState(key)};mouseGate.raw_events.push(event);write();later(function(){event.settled=mouseState(key);write();},60);}
+function beginMouseGate(done){hitEvents=[];playEvents=[];var started=now();mouseGate={active:true,completed:false,status:'waiting',started_at:new Date().toISOString(),deadline_ms:600000,preference_writes_before_gate:preferenceWrites,required_sequence:[{control:'auto_play',value:0,label:'AUTO PLAY OFF'},{control:'auto_play',value:1,label:'AUTO PLAY ON'},{control:'play',value:1,label:'STOP'},{control:'play',value:0,label:'PLAY'},{control:'gate',value:1,label:'RELEASE'},{control:'gate',value:0,label:'HOLD'}],events:[],raw_events:[],selected_raw_indices:[],selection_policy:'Last completed AUTO OFF/ON pair before first PLAY; then PLAY off and HOLD on/off. All actual callbacks retained in raw_events.'};report.mouse_gate=mouseGate;report.mouse_toggle_proof=mouseGate;report.status='waiting_mouse_toggle';report.current_case='Physical mouse: AUTO OFF / ON, PLAY / STOP, HOLD / RELEASE';write();
+ function poll(){if(now()-started>600000){mouseGate.status='timed_out';fatal(Error('Physical mouse gate timed out after 600 seconds'));return;}
+  var raw=mouseGate.raw_events,indices=[],playOn=-1,playOff=-1,holdOn=-1,holdOff=-1,autoOn=-1,autoOff=-1,i;
+  for(i=0;i<raw.length;i++)if(raw[i].control==='play'&&raw[i].value===1){playOn=i;break;}
+  if(playOn>=0){
+   for(i=playOn-1;i>=0;i--)if(raw[i].control==='auto_play'&&raw[i].value===1){autoOn=i;break;}
+   for(i=autoOn-1;i>=0;i--)if(raw[i].control==='auto_play'&&raw[i].value===0){autoOff=i;break;}
+   for(i=playOn+1;i<raw.length;i++)if(raw[i].control==='play'&&raw[i].value===0){playOff=i;break;}
+   for(i=playOff+1;playOff>=0&&i<raw.length;i++)if(raw[i].control==='gate'&&raw[i].value===1){holdOn=i;break;}
+   for(i=holdOn+1;holdOn>=0&&i<raw.length;i++)if(raw[i].control==='gate'&&raw[i].value===0){holdOff=i;break;}
+  }
+  if(autoOff>=0&&autoOn>autoOff&&playOff>playOn&&holdOn>playOff&&holdOff>holdOn){
+   indices=[autoOff,autoOn,playOn,playOff,holdOn,holdOff];
+   var complete=true;for(i=0;i<indices.length;i++)complete=complete&&!!raw[indices[i]].settled;
+   if(!complete){later(poll,50);return;}
+   mouseGate.selected_raw_indices=indices;mouseGate.events=[];for(i=0;i<indices.length;i++)mouseGate.events.push(raw[indices[i]]);mouseGate.raw_event_count=raw.length;
+   var sequence=mouseGate.events.length===6,extraAuto=0;for(i=0;i<raw.length;i++)if(indices.indexOf(i)<0){if(i<playOn&&raw[i].control==='auto_play'&&(raw[i].value===0||raw[i].value===1))extraAuto++;else sequence=false;}mouseGate.extra_preplay_auto_events=extraAuto;var labels=sequence,states=sequence;
    for(var i=0;i<mouseGate.required_sequence.length;i++){var wanted=mouseGate.required_sequence[i],event=mouseGate.events[i];if(!event){sequence=false;labels=false;states=false;continue;}sequence=sequence&&event.control===wanted.control&&event.value===wanted.value;labels=labels&&event.settled.displayed_label===wanted.label;states=states&&event.settled.native_scalar===wanted.value;}
    var preferencePhase=mouseGate.events[1]&&mouseGate.events[1].settled,final=mouseState('auto_play');
    var safe=!!preferencePhase&&preferencePhase.play===0&&preferencePhase.accepted_play_starts===0&&preferencePhase.hit_outputs===0&&final.accepted_play_starts===1&&final.hit_outputs===1&&value('play')===0&&value('gate')===0&&value('auto_play')===1&&!controller.manualHeld&&!controller.hitHeld;
    mouseGate.final_state=final;mouseGate.preference_phase_stayed_stopped=!!preferencePhase&&preferencePhase.play===0&&preferencePhase.accepted_play_starts===0&&preferencePhase.hit_outputs===0;mouseGate.observed_manual_play_starts=final.accepted_play_starts;mouseGate.observed_manual_hold_hits=final.hit_outputs;mouseGate.preference_writes_before_gate=preferenceWrites;
    for(var click=0;click<mouseGate.required_sequence.length;click++){var target=mouseGate.required_sequence[click],observed=mouseGate.events[click],s=observed&&observed.settled;
-    var correct=mouseGate.events.length===6&&preferenceWrites===0&&!!observed&&observed.control===target.control&&observed.value===target.value&&s.native_scalar===target.value&&s.displayed_label===target.label;
+    var correct=sequence&&mouseGate.events.length===6&&preferenceWrites===0&&!!observed&&observed.control===target.control&&observed.value===target.value&&s.native_scalar===target.value&&s.displayed_label===target.label;
     if(click<2)correct=correct&&s.play===0&&s.accepted_play_starts===0&&s.hit_outputs===0;
     if(click===2)correct=correct&&s.play===1&&s.accepted_play_starts===1&&s.hit_outputs===0;
     if(click===3)correct=correct&&s.play===0&&s.accepted_play_starts===1&&s.hit_outputs===0;

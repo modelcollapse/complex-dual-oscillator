@@ -168,11 +168,12 @@ check('Local transport uses parent requests and accurately reflects update cance
  c.transport_state(0,1,0);assert(h.named.motion_transport_status.value.includes('stays stopped'));
  c.transport_state(0,0,0);assert.equal(h.named.motion_play.text,'PLAY');assert.equal(h.named.motion_transport_status.value,'Stopped');assert.equal(h.calls.length,n);
 });
-check('Shared waveform-editor navigation is accepted without editing sound, routing, transport or view state',()=>{
+check('Shared Source Editor navigation and context queries leave sound, routing, transport and view state unchanged',()=>{
  const h=harness(),c=h.c;c.reflect('gm_route1_target',idFor('x_a_position'));c.reflect('gm_route1_amount',.37);c.search('position');c.meter(3,.42,.42);
  const before=JSON.stringify({state:c.state,contexts:c.contexts,meters:c.meters,targets:c.visibleTargets,query:c.searchQuery,filter:c.filterMode,focus:c.focusedTarget});
  const sends=h.calls.length,messages=h.boxes.reduce((n,b)=>n+b.messages.length,0);
- for(const [kind,side] of [['waves','a'],['partials','b'],['audio',1]])c.open_editor(kind,side);
+ c.context_query();
+ for(const [kind,side] of [['waves','a'],['partials','b'],['audio',1]]){c.open_editor(kind,side);c.context_query();}
  assert.equal(JSON.stringify({state:c.state,contexts:c.contexts,meters:c.meters,targets:c.visibleTargets,query:c.searchQuery,filter:c.filterMode,focus:c.focusedTarget}),before);
  assert.equal(h.calls.length,sends);assert.equal(h.boxes.reduce((n,b)=>n+b.messages.length,0),messages);
 });
