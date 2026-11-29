@@ -1,9 +1,17 @@
 {
   "status": "passed",
-  "scope": "Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/6 migration, strict frozen /5 and current validation, vocal compatibility, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.",
-  "parameters": 260,
+  "scope": "Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/5 migration, strict frozen /5 and current /7 validation, vocal compatibility, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.",
+  "parameters": 282,
   "global_parameters": 54,
   "legacy_v3_parameters": 196,
+  "formats_tested": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
   "checks": [
     {
       "name": "All existing factories preserve their sound values and add disabled shared routes",
@@ -46,11 +54,11 @@
       "passed": true
     },
     {
-      "name": "Version 6 rejects incomplete or nonnumeric global fields and scenes without partial mutation",
+      "name": "Current format 7 rejects incomplete or nonnumeric global fields and scenes without partial mutation",
       "passed": true
     },
     {
-      "name": "Version 6 strictly requires all new vocal controls in current values and both scenes",
+      "name": "Current format 7 strictly requires all vocal controls in current values and both scenes",
       "passed": true
     },
     {
@@ -83,11 +91,11 @@
     }
   ],
   "source_sha256": {
-    "oscillator_presets.js": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb",
-    "instrument_spec.json": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68",
-    "source/global_motion_spec.json": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42",
-    "source/controller_body.js": "275dfcaad81ede7ae1e5fff426a2f072214c8cfdf9b22511ea91313169047935",
-    "source/validate_controller.cjs": "f9034d4c075fc9fd2d714bd59cd50faea82a262612112afb5821c0a3d5421999",
-    "source/verify_global_motion_controller.cjs": "36bbc80fec0d51d4ca19847ed6e1a5a3d65cb52921c0b8e974a225430dd12f09"
+    "oscillator_presets.js": "632cbf8c668652e795c8e304196614c7b5975f142a71c8d3a08b632fd2fc0932",
+    "instrument_spec.json": "57ae1095fc32a3030d31f80aade7ae12b4ef56c6f5ee8f5de1d5695d27f5a4fe",
+    "source/global_motion_spec.json": "ee4c1c3ce2f4e944a69421ff5ade3f3a49a8815772e83e68f6d2b871103dceea",
+    "source/controller_body.js": "3b1eccd17d28174f8ebbdd2001a132b17b9c0476914c79c3c6a44734cd91327f",
+    "source/validate_controller.cjs": "30ccab61affa5f38fbb6fce862777691e9254ac254b8511f3eca4c3d95526edb",
+    "source/verify_global_motion_controller.cjs": "fafd9bf3dfd7327535a1ff1faf17db32c59cb4b561f388b1047469e620afa76f"
   }
 }

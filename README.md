@@ -6,7 +6,7 @@ Browse Speech's **92 named words**, audition them beside the controls, or build 
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
-The release gate requires **42 offline suites**. The focused native plan covers **214 assertions across 114 cases**, including 96 word captures. Read the matching reports for actual execution and status. [Scope, reports and limits](NATIVE_CHECKS.md) · [Current CI](SOURCE_CI_URL).
+This release passed **42 offline suites** and **214 native assertions across 114 cases**, including 96 word captures. Read the matching reports for actual execution and status. [Scope, reports and limits](NATIVE_CHECKS.md) · [Current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46215775246).
 
 ## What changed in 0.10.0
 

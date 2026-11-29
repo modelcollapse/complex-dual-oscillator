@@ -7,9 +7,9 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 2816,
-      "connections": 3868,
-      "named_objects": 498
+      "boxes": 3304,
+      "connections": 4653,
+      "named_objects": 551
     },
     {
       "file": "FLUX_ES8.maxpat",
@@ -166,12 +166,12 @@
     "nonoverlapping_foreground_objects": 107
   },
   "input_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "30bd58d8fd095d7f1b7c957a5e53efe225a2989c3af0e879c35a853766beac01",
+    "Complex_Dual_Oscillator.maxpat": "afa5706d385780bf5c534a6ce4aa4cd45f4cf9add6e7f1535ceec97667ea06f0",
     "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
-    "oscillator_presets.js": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb",
-    "global_motion_spec.json": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42"
+    "oscillator_presets.js": "632cbf8c668652e795c8e304196614c7b5975f142a71c8d3a08b632fd2fc0932",
+    "global_motion_spec.json": "ee4c1c3ce2f4e944a69421ff5ade3f3a49a8815772e83e68f6d2b871103dceea"
   },
   "requires_native_verification": [
     "Gen compilation and external initialization",

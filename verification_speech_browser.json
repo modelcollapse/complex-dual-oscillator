@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "version": "0.10.0",
+  "scope": "Deterministic Max API mocks, exact migration/Undo/cancellation checks, and an in-memory generated Max graph; native audio is verified separately.",
+  "checks": [
+    {
+      "name": "Format 7 appends 22 settings and preserves the complete frozen 260-field and target-ID contracts",
+      "passed": true
+    },
+    {
+      "name": "Formats 1–6 restore old values/scenes and acquire silent colour and phrase defaults",
+      "passed": true
+    },
+    {
+      "name": "Old-format invalid route values retain their old ceiling and cannot activate new destinations",
+      "passed": true
+    },
+    {
+      "name": "Format 6/7 omissions reject every scene atomically; format 7 saves new values and complete phrase slots",
+      "passed": true
+    },
+    {
+      "name": "Startup reflects derived bank/word menus silently and never captures them in sound state",
+      "passed": true
+    },
+    {
+      "name": "Every named word maps correctly on A/B in triggered words, Legacy Pulse and frame-scan articulations",
+      "passed": true
+    },
+    {
+      "name": "Bank+word changes create atomic Undo entries and Prev/Next wrap within the selected bank",
+      "passed": true
+    },
+    {
+      "name": "Browser edits preserve unrelated settings, routing, pitch, manual HOLD and an offline engine",
+      "passed": true
+    },
+    {
+      "name": "Leaving the sampled Word-controls bridge never presents its cached Morph word as a current live CV target",
+      "passed": true
+    },
+    {
+      "name": "Rapid selections coalesce and a selected word waits for accepted playback and native pot settling",
+      "passed": true
+    },
+    {
+      "name": "Main and nearby Stop, Panic, Auto off, load and editing cancel queued Speech auditions",
+      "passed": true
+    },
+    {
+      "name": "Explicit word HIT works with Auto Play off and holds the amplitude gate for the full estimated utterance",
+      "passed": true
+    },
+    {
+      "name": "MIDI and HOLD retain ownership after a Speech HIT and cancellation removes only the owned synthetic gate",
+      "passed": true
+    },
+    {
+      "name": "Phrase word steps report actual trigger identity without per-word Undo or losing prior user history",
+      "passed": true
+    },
+    {
+      "name": "Per-side LPG colour availability follows actual native envelope ownership and new effective values never overwrite bases",
+      "passed": true
+    },
+    {
+      "name": "Deletion and expired material waits free Speech tasks without reviving future audio",
+      "passed": true
+    },
+    {
+      "name": "Generated graph wires real menus/buttons and conditionally samples all six new modulation destinations",
+      "passed": true
+    }
+  ],
+  "groups": 17,
+  "source_sha256": {
+    "source/controller_body.js": "3b1eccd17d28174f8ebbdd2001a132b17b9c0476914c79c3c6a44734cd91327f",
+    "source/build_controller.py": "205f808cfd47a9cc2fe4245ccac84f3d949281fd0afbd87517328b4490d907d0",
+    "source/build_instrument.py": "aac8945d960f37af5683154ac0b3cab03373c8fef4f85dad7553decee835be30",
+    "source/format6_contract.json": "6b66c5ec4929d0379f8c5f2771e9e5bd618d7ba4817cfda59ace4ca1c06a97d3",
+    "source/global_motion_spec.json": "ee4c1c3ce2f4e944a69421ff5ade3f3a49a8815772e83e68f6d2b871103dceea",
+    "speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
+    "oscillator_presets.js": "632cbf8c668652e795c8e304196614c7b5975f142a71c8d3a08b632fd2fc0932"
+  }
+}

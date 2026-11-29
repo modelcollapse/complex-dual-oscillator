@@ -1,0 +1,27 @@
+{
+  "version": "0.10.0",
+  "status": "passed",
+  "word_count": 92,
+  "banks": 5,
+  "compiled_architectures_verified": [
+    "macos-x86_64",
+    "macos-arm64",
+    "windows-x86_64"
+  ],
+  "all_payloads_and_order_match": true,
+  "decoded_frame_boundaries_verified": 92,
+  "math_and_modes": {
+    "passed": true,
+    "all_words": 92,
+    "mode_and_routing_mappings": 552,
+    "center_round_trips": 184,
+    "trigger_interval_edges": 184,
+    "safe_bank_transitions": 30,
+    "duration_formula_cases": 1380,
+    "endpoints_verified": true,
+    "invalid_inputs_verified": true
+  },
+  "native_audio_executed": false,
+  "catalog_sha256": "ccf0f0cdf7c68d84fe5d60d4a5648a4f5a76d07ed8dbbb61eff10e7a149a58f9",
+  "generated_js_sha256": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9"
+}

@@ -4,9 +4,9 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 2816,
-      "connections": 3868,
-      "named_objects": 498
+      "boxes": 3304,
+      "connections": 4653,
+      "named_objects": 551
     },
     {
       "file": "Expanded_Oscillators_v061.maxpat",
@@ -79,18 +79,18 @@
   "material_runtime_values_excluded_from_presets": 11,
   "thumbnail_dependency_and_navigation_checked": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "30bd58d8fd095d7f1b7c957a5e53efe225a2989c3af0e879c35a853766beac01",
+    "Complex_Dual_Oscillator.maxpat": "afa5706d385780bf5c534a6ce4aa4cd45f4cf9add6e7f1535ceec97667ea06f0",
     "Expanded_Oscillators_v061.maxpat": "8b17a1acd665a2e33da3cdd97fe610744e3a3ee13b52dca204a47fa020a6c4cb",
-    "expanded_core_v061.gendsp": "bd4e7b013a585abe1ee27979f93044b9f71dd18213355f49d685b8886b0a265b",
+    "expanded_core_v061.gendsp": "04b897f9c101ed3046c71362ac5dc1c921cd999b4f03b45217887ebc6cea6b4d",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
     "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
     "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
     "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
-    "expanded_ui.js": "ae737c349974631c48e08827a4df7bd3beefd2fc1f8f04582d9ec936ca127ad8",
+    "expanded_ui.js": "b363c226fe95d4a82ffe108cc231afb851cca27cf9bb046ac12bcf06c8edfff5",
     "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
-    "oscillator_presets.js": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb",
-    "performance_ui.js": "40b3416b87363e669061a4c6d73486e670f9f9bc016484930b5a24543944c279",
+    "oscillator_presets.js": "632cbf8c668652e795c8e304196614c7b5975f142a71c8d3a08b632fd2fc0932",
+    "performance_ui.js": "a35e593914ae60527aec8c0c088f57cd4e281ee335dbf865635a279fb3eb1d94",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c"
   }

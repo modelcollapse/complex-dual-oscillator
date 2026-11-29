@@ -1,6 +1,6 @@
 # Native Max checks — 0.10.0
 
-The current focused native plan requires **214 assertions across 114 cases**, including 96 Speech word captures: all 92 built-in identities distributed across A/B, plus four endpoint repeats. A run qualifies only after every planned case completes with matching runtime, catalog, suite and fixture hashes. The [canonical report](verification_native_speech_browser.json) records actual execution and status; [verification_native_ux.json](verification_native_ux.json) is its byte-identical compatibility alias. [Current CI](SOURCE_CI_URL) and the required **42-suite** [offline report](verification_release.json) are separate evidence.
+The current focused native plan requires **214 assertions across 114 cases**, including 96 Speech word captures: all 92 built-in identities distributed across A/B, plus four endpoint repeats. A run qualifies only after every planned case completes with matching runtime, catalog, suite and fixture hashes. The [canonical report](verification_native_speech_browser.json) records actual execution and status; [verification_native_ux.json](verification_native_ux.json) is its byte-identical compatibility alias. [Current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46215775246) and the required **42-suite** [offline report](verification_release.json) are separate evidence.
 
 ## Current focused scope
 

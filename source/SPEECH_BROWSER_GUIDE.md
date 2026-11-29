@@ -59,7 +59,7 @@ Global Motion has eight independent rows and **138 destinations**. The six Speec
 
 Text is case-insensitive. Basic punctuation is ignored; digits 0–10, X-ray and Juliett are accepted aliases for the stored names. Other text is flagged as outside the built-in vocabulary. No partial phrase is applied on that error: the existing applied phrase stays intact and the typed draft remains available. Apply any unfinished text before starting playback.
 
-Stop, Panic, newer sound/material work, loads, scenes, Undo, incoming MIDI/HOLD actions or another HIT cancel queued phrase words and pending auditions. Cancellation releases only the audition gate it owns; it preserves user MIDI/HOLD ownership. Playback uses one composite A+B/Warps voice and does not create independent per-word polyphony.
+Stop, Panic, newer sound/material work, loads, scenes, Undo, incoming MIDI/HOLD actions or another HIT cancel queued phrase words and pending auditions. Ordinary phrase cancellation and STOP release only the audition gate they own and preserve MIDI/HOLD ownership. PANIC also clears held MIDI notes and HOLD. Playback uses one composite A+B/Warps voice and does not create independent per-word polyphony.
 
 ## Save and recover
 

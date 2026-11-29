@@ -1,0 +1,73 @@
+{
+  "version": "0.10.0",
+  "status": "passed",
+  "native": false,
+  "scope": "Deterministic phrase parsing, history, transport lifecycle, bounded state, UI tasks and host-window inlet/pcontrol graph; no audio or native window execution.",
+  "checks": [
+    {
+      "name": "Phrase window has one real host inlet and a valid parent pcontrol opening route",
+      "passed": true
+    },
+    {
+      "name": "All92 words have unique addressable IDs and parser aliases are explicit",
+      "passed": true
+    },
+    {
+      "name": "Unsupported text and excess-length drafts preserve every saved sound parameter",
+      "passed": true
+    },
+    {
+      "name": "Applying a phrase is one Undo edit and its parameters survive sound serialization",
+      "passed": true
+    },
+    {
+      "name": "A pending phrase apply rejects newer numeric edits and preserves its Undo boundary",
+      "passed": true
+    },
+    {
+      "name": "Factory and load transitions reject phrase edits without throwing or discarding drafts",
+      "passed": true
+    },
+    {
+      "name": "Explicit prepare sets a sustaining word mode and clears only target word-choice motion",
+      "passed": true
+    },
+    {
+      "name": "Phrase playback rejects wrong mode, offline engine, FLUX and word-changing modulation",
+      "passed": true
+    },
+    {
+      "name": "A two-bank phrase actually triggers both ordered words then finishes",
+      "passed": true
+    },
+    {
+      "name": "Performed phrase words preserve the phrase-edit Undo entry and previous sound edits",
+      "passed": true
+    },
+    {
+      "name": "Stop before settling and after first word prevents every future word",
+      "passed": true
+    },
+    {
+      "name": "Stopping the phrase releases only its own gate and preserves held MIDI and HOLD",
+      "passed": true
+    },
+    {
+      "name": "Loop history is bounded and cancellation frees every phrase Task",
+      "passed": true
+    },
+    {
+      "name": "Helper failure cancels the reader instead of leaving a stuck running status",
+      "passed": true
+    },
+    {
+      "name": "Unfinished text has a bounded workspace roundtrip without starting playback",
+      "passed": true
+    },
+    {
+      "name": "Phrase-editor text echo keeps cursor state and its deferred key Task is bounded",
+      "passed": true
+    }
+  ],
+  "checks_passed": 16
+}

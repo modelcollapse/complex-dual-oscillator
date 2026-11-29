@@ -91,10 +91,10 @@
       "max_retained_task_references": 0
     }
   ],
-  "elapsed_seconds": 11.846,
+  "elapsed_seconds": 11.953,
   "source_sha256": {
     "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
-    "expanded_ui.js": "ae737c349974631c48e08827a4df7bd3beefd2fc1f8f04582d9ec936ca127ad8",
+    "expanded_ui.js": "b363c226fe95d4a82ffe108cc231afb851cca27cf9bb046ac12bcf06c8edfff5",
     "source/materials_body.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
     "source/expanded_ui_body.js": "31eead124b1fe7f25304e48589e3708d08052ac8a7fc1a77fc87e9c7b9e54414",
     "source/verify_materials.cjs": "493da05dde62c0d191598fce32ab009d5be51358500499c33830a2d45752ac3d",

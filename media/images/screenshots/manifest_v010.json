@@ -1,0 +1,98 @@
+{
+  "version": "0.10.0",
+  "native_evidence": {
+    "report": "../../../verification_native_speech_browser.json",
+    "sha256": "9388ff60b14931279707ff4e40dc0d652b4e21e92e3b9fcf055eadf7ad70076d",
+    "automated_checks_passed": 214,
+    "mouse_checks_passed": 0,
+    "native_checks_total": 214,
+    "visual_checks_are_separate_from_automated_count": true,
+    "observed_visual_checks_passed": 3
+  },
+  "runtime_sha256": {
+    "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+    "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+    "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+    "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+    "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+    "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+    "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
+    "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+    "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
+    "frame_audition.js": "da8e3fbbf15eb96d994e50d72d11ccd302a1cfb50c944ea7f4f808449a2c4bcb",
+    "performance_ui.js": "a35e593914ae60527aec8c0c088f57cd4e281ee335dbf865635a279fb3eb1d94",
+    "Speech_Phrases.maxpat": "359b7d716382de77dd87aec864ff826aa84c1b04cbe39437bc3e8e12243d3bc7",
+    "global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",
+    "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
+    "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+    "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+    "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+    "workspace_recovery.js": "d4d31b5207a840fbcda5e8f0ffdfb34f5c85e7de70b4826ec0ac1a99962b9bd2",
+    "global_motion_ui.js": "6273a2fc2edd1dcdb2916f19fddcf8eaeff4f98ae89ed28881788ccf69c2aa51",
+    "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
+    "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+    "oscillator_presets.js": "632cbf8c668652e795c8e304196614c7b5975f142a71c8d3a08b632fd2fc0932",
+    "global_motion_badge.js": "dde0533db79df9f755cdce732b14020873d31cda5a6003d2b2c41cf5bf7d6369",
+    "global_motion_indicators.js": "ae3808ea6dfc534e3d08cf4c86ef2046d87c6d2cf876e564441b5024ba783854",
+    "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+    "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
+    "expanded_ui.js": "b363c226fe95d4a82ffe108cc231afb851cca27cf9bb046ac12bcf06c8edfff5",
+    "complex_voice.maxpat": "c3da6cd4e75abe4cdd09bdc174df4af3da4f3afe62126a7f4c3bc2fae6bd4d17",
+    "global_motion_range.js": "803c38ffbac514a3114d8c93608dd20c16ce596babbec09900d5bc2605184733",
+    "speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
+    "Complex_Dual_Oscillator.maxpat": "afa5706d385780bf5c534a6ce4aa4cd45f4cf9add6e7f1535ceec97667ea06f0",
+    "expanded_core_v061.genexpr": "700b9b16a123b88b63567f6a5afcb2c34cf37362d9d6c8d12837fdc2553c2284",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
+    "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+    "coupled_core.genexpr": "dec3bbc4a95245944a1e815bccd870cea394a373e86e3d5482d996e939418f1e",
+    "Expanded_Oscillators_v061.maxpat": "8b17a1acd665a2e33da3cdd97fe610744e3a3ee13b52dca204a47fa020a6c4cb",
+    "speech_phrase_ui.js": "f8e5d89ee1c0edbe02fbb4abe4ae0ba52fef6d060d75134ffd1181892519299e",
+    "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+    "coupled_core.gendsp": "b0eb463a570c1ec55cb2a610840a47108fa9bfd78bd478a33962576d123f6a9e",
+    "expanded_core_v061.gendsp": "04b897f9c101ed3046c71362ac5dc1c921cd999b4f03b45217887ebc6cea6b4d",
+    "Global_Motion.maxpat": "22c169702359fb5844610da9a07b8078ad7bf1e176b152185905feedec60f710"
+  },
+  "screenshots": [
+    {
+      "path": "17-speech-word-browser.jpg",
+      "format": "JPEG",
+      "image_modified": false,
+      "bytes": 643207,
+      "sha256": "2e701c248cb85277a6cb17ef185dcf320ecdd2812785e9703ce23cfb35663888",
+      "width": 2696,
+      "height": 1992,
+      "state": {
+        "playing": false,
+        "description": "Factory09 manually edited to Keys, SpeechA/B Synthesis Analog/Filter, Word articulation, local motion depths0; AutoPlayOff in isolated muted preview."
+      }
+    },
+    {
+      "path": "18-speech-phrases.jpg",
+      "format": "JPEG",
+      "image_modified": false,
+      "bytes": 219440,
+      "sha256": "79f9fe5eb878336a65c4daa0db25fe0e87846cde565ac87aaddbb27e5f41f771",
+      "width": 1704,
+      "height": 1516,
+      "state": {
+        "playing": false,
+        "description": "Real fixed-vocabulary phrase editor, clean AnalogFilter applied, A, Gap150ms, LoopOff; no phrase running."
+      }
+    },
+    {
+      "path": "19-speech-global-motion.jpg",
+      "format": "JPEG",
+      "image_modified": false,
+      "bytes": 433305,
+      "sha256": "991c4d777bcbfa05759019922f6101dda6a97e31fd90c0401e4a1867ebfd96e5",
+      "width": 2376,
+      "height": 1992,
+      "state": {
+        "playing": false,
+        "description": "Two LFOS/two envelopes; six appended Speech destinations at0amount; LPG routes inactive in Word articulation, with reason shown; routes7/8Off."
+      }
+    }
+  ]
+}

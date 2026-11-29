@@ -1,76 +1,75 @@
 {
-  "package": "Complex_Dual_Oscillator_v0_9_1",
-  "version": "0.9.1",
+  "package": "Complex_Dual_Oscillator_v0_10_0",
+  "version": "0.10.0",
   "repository": "https://github.com/modelcollapse/complex-dual-oscillator",
   "main_patch": "Complex_Dual_Oscillator.maxpat",
   "status": "Offline release verification passed; native UX fixture checks passed within the recorded scope.",
   "native_max_executed": true,
   "native_ui_rendered": true,
   "native_evidence": {
-    "report": "verification_native_autoplay.json",
-    "sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2",
-    "checks_passed": 210,
-    "mouse_checks_passed": 6,
-    "native_checks_total": 216,
-    "scope": "Native UI selection callbacks, accepted transport and controller HIT events, with actual pre-mute DSP capture. Deterministic fixture audio; no private audio, listening or hardware-input assessment.",
+    "report": "verification_native_speech_browser.json",
+    "sha256": "9388ff60b14931279707ff4e40dc0d652b4e21e92e3b9fcf055eadf7ad70076d",
+    "checks_passed": 214,
+    "mouse_checks_passed": 0,
+    "native_checks_total": 214,
+    "cases_passed": 114,
+    "word_identity_captures": 96,
+    "scope": "Actual menu callbacks and raw bundled-external signal features compared with expected and adjacent-word direct references. No human intelligibility, microphone, Windows runtime or realtime CPU claim.",
     "max_version": "9.2.1 (b6a40ee953d)",
     "native_ui_rendered": true,
     "speakers_muted": true,
-    "native_output_audio_captured": true,
-    "mouse_evidence_import": {
-      "method": "separate_native_capture_state_validation",
-      "report_file": "verification_native_mouse_capture_v091.json",
-      "report_sha256": "22bd506c2246c4797f0190ff188177e18adde0e0c1237fbbc339f1681ee7522f",
-      "provenance_file": "verification_native_mouse_capture_provenance_v091.json",
-      "provenance_sha256": "e8325fc6ffec5d482f397144884b75d18f246811402149a8a77cf7d7d93896f9",
-      "derived_file": "verification_native_mouse_state_checks_v091.json",
-      "derived_sha256": "ab7dabc86e2fa204f4a959c21563ae7bd5e9527dc0762471f35c1fffa66c7047",
-      "verified": true,
-      "original_status": "failed",
-      "original_error": "Physical mouse controls failed their pre-run gate",
-      "original_strict_protocol_passed": false,
-      "all_raw_events_verified": 17,
-      "fresh_automated_startup_separate": true
-    }
+    "native_output_audio_captured": true
   },
   "hardware_connected": false,
   "offline_verification_report": "verification_release.json",
-  "offline_verification_sha256": "8c482fd9c5e3fa4a340d9b2a37afb8b154cfb9f6b0086e32a09eb33dec6fa7a7",
+  "offline_verification_sha256": "26785a6c11c8ea96db31622f3d7189430d811bc54901696d3cee74e7848347d2",
   "offline_evidence": {
     "status": "passed",
-    "passed": 38,
-    "total": 38,
+    "passed": 42,
+    "total": 42,
     "environment_blocked": []
   },
   "historical_evidence": [
     "verification_native_fix4.json",
     "verification_drone_defaults.json",
-    "verification_native_voices_v090.json"
+    "verification_native_voices_v090.json",
+    "verification_native_autoplay.json",
+    "verification_native_autoplay_v091.json",
+    "verification_native_ux_v091.json",
+    "verification_native_mouse_capture_v091.json",
+    "verification_native_mouse_capture_provenance_v091.json",
+    "verification_native_mouse_state_checks_v091.json"
   ],
   "historical_screenshot_manifests": [
-    "media/images/screenshots/manifest_v090.json"
+    "media/images/screenshots/manifest_v090.json",
+    "media/images/screenshots/manifest_v091.json"
   ],
   "layout_preview": "UX_Overview.png",
   "layout_preview_version": "0.6.2",
   "native_interface_screenshots": [
-    "media/images/screenshots/16-auto-play-selection.jpg"
+    "media/images/screenshots/17-speech-word-browser.jpg",
+    "media/images/screenshots/18-speech-phrases.jpg",
+    "media/images/screenshots/19-speech-global-motion.jpg"
   ],
   "native_screenshot_evidence": {
-    "manifest": "media/images/screenshots/manifest_v091.json",
-    "sha256": "9745c2e1f4e5449085e0b9e2875a572a1fe101d624571a657b222213d2655aa1",
-    "images_verified": 1,
-    "native_report_sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2",
-    "runtime_files_verified": 40,
-    "observed_visual_checks_passed": 2
+    "manifest": "media/images/screenshots/manifest_v010.json",
+    "sha256": "fca1f647e6424327161daca1dda6c12cb1cabb0a0ddee771116f0482020dc04a",
+    "images_verified": 3,
+    "native_report_sha256": "9388ff60b14931279707ff4e40dc0d652b4e21e92e3b9fcf055eadf7ad70076d",
+    "runtime_files_verified": 43,
+    "observed_visual_checks_passed": 3
   },
-  "sound_format": "dual-oscillator/6",
-  "sound_parameters": 260,
+  "sound_format": "dual-oscillator/7",
+  "sound_parameters": 282,
+  "phrase_parameters": 20,
+  "speech_words": 92,
+  "speech_word_banks": 5,
   "expanded_sound_parameters": 125,
   "global_motion_parameters": 54,
   "global_lfos": 2,
   "global_envelopes": 2,
   "global_motion_routes": 8,
-  "global_motion_destinations": 132,
+  "global_motion_destinations": 138,
   "factory_sounds": 30,
   "startup_factory": 11,
   "startup_engine": "Expanded",
@@ -91,18 +90,18 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 18352,
-      "sha256": "94cda8e2d44f2e384a99b80d2786f84994b0a8ca93cb93c5d7c792153bb103ff"
+      "bytes": 20751,
+      "sha256": "094fa4b953f914c2de0810234f949930edeea441ee6b6dccb23fa2867c6cda87"
     },
     {
       "path": "CURRENT_VERSION.md",
-      "bytes": 3193,
-      "sha256": "efdc43bd1c58c13bf6a6cac46fd51422319ffeaacb29080b66e2d8d7fe46fa76"
+      "bytes": 2982,
+      "sha256": "50a4e445f78917b573ae95732c72f6eed1f9f279318124ac6938364a5189b4b8"
     },
     {
       "path": "Complex_Dual_Oscillator.maxpat",
-      "bytes": 1962883,
-      "sha256": "30bd58d8fd095d7f1b7c957a5e53efe225a2989c3af0e879c35a853766beac01"
+      "bytes": 2313141,
+      "sha256": "afa5706d385780bf5c534a6ce4aa4cd45f4cf9add6e7f1535ceec97667ea06f0"
     },
     {
       "path": "Expanded_Oscillators_v061.maxpat",
@@ -131,8 +130,8 @@
     },
     {
       "path": "Global_Motion.maxpat",
-      "bytes": 223540,
-      "sha256": "831e5cb730613f44863d9e7d2769967a4f90ea0cc2928a50acbb8a5fe20f654a"
+      "bytes": 226853,
+      "sha256": "22c169702359fb5844610da9a07b8078ad7bf1e176b152185905feedec60f710"
     },
     {
       "path": "LICENSE",
@@ -156,8 +155,8 @@
     },
     {
       "path": "NATIVE_CHECKS.md",
-      "bytes": 23133,
-      "sha256": "a8d7ad709ea7e55033f13c876a02cbc2862d4207c04240c435c4eb3a5dcb6f59"
+      "bytes": 24242,
+      "sha256": "65782de692e00b188332ac6c57af3868a65c9dc60f46cba3cc8e7fcab3ca23de"
     },
     {
       "path": "Offline_Reference_Demo.wav",
@@ -166,13 +165,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 48257,
-      "sha256": "99febeb40a266a6636ae366b4e93e982ecf831f36877548dddf04fb4aa26e0f4"
+      "bytes": 50587,
+      "sha256": "a8c6a49ea370e6e8420e67c7bafa1017208b2f817b502bef6f2044a9d5cfbb1b"
+    },
+    {
+      "path": "Speech_Phrases.maxpat",
+      "bytes": 35045,
+      "sha256": "359b7d716382de77dd87aec864ff826aa84c1b04cbe39437bc3e8e12243d3bc7"
     },
     {
       "path": "TESTING.md",
-      "bytes": 21287,
-      "sha256": "33c15c9776833605a383680745b593944108723a74c3ce0893c5b8b317bd913a"
+      "bytes": 23238,
+      "sha256": "9681c95789e8d15449aebbbfb7b2d1860226dbf3d786b530672cf397ff94fbf4"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -191,8 +195,8 @@
     },
     {
       "path": "VOICE_CONTROLS.md",
-      "bytes": 13177,
-      "sha256": "804ca86e7fa06bbbe29ba4fed30f4ee32f4225d01df3a3f2ebdd4cf808db1ebb"
+      "bytes": 15637,
+      "sha256": "4e3ff50dd5043b3e62a7967baa396b03dd519ecfd2e4dd53ca802d8b6a802bab"
     },
     {
       "path": "VOICE_CONTROL_RANGES.csv",
@@ -207,12 +211,12 @@
     {
       "path": "coupled_core.gendsp",
       "bytes": 61417,
-      "sha256": "708dfd2e89f92b2c77a20af4df761dcd89a99593b1fe4b001e7708ec2e485382"
+      "sha256": "b0eb463a570c1ec55cb2a610840a47108fa9bfd78bd478a33962576d123f6a9e"
     },
     {
       "path": "coupled_core.genexpr",
       "bytes": 45550,
-      "sha256": "317062ce58d891dd69a1cf1be7e8f537781ba21b6fca10b6351d4ea0850981e8"
+      "sha256": "dec3bbc4a95245944a1e815bccd870cea394a373e86e3d5482d996e939418f1e"
     },
     {
       "path": "dependency_manifest.json",
@@ -222,17 +226,17 @@
     {
       "path": "expanded_core_v061.gendsp",
       "bytes": 112719,
-      "sha256": "bd4e7b013a585abe1ee27979f93044b9f71dd18213355f49d685b8886b0a265b"
+      "sha256": "04b897f9c101ed3046c71362ac5dc1c921cd999b4f03b45217887ebc6cea6b4d"
     },
     {
       "path": "expanded_core_v061.genexpr",
       "bytes": 101861,
-      "sha256": "130153431a7ddcb030c481af1b5238a87c791c3d184b6df8b8c2075ad68836e6"
+      "sha256": "700b9b16a123b88b63567f6a5afcb2c34cf37362d9d6c8d12837fdc2553c2284"
     },
     {
       "path": "expanded_ui.js",
       "bytes": 59426,
-      "sha256": "ae737c349974631c48e08827a4df7bd3beefd2fc1f8f04582d9ec936ca127ad8"
+      "sha256": "b363c226fe95d4a82ffe108cc231afb851cca27cf9bb046ac12bcf06c8edfff5"
     },
     {
       "path": "fix4_changes.json",
@@ -276,8 +280,8 @@
     },
     {
       "path": "global_motion_indicators.js",
-      "bytes": 30922,
-      "sha256": "bcbf7470653056331941292bd90a45bfb73457baa2f627a10bca88dcedbddda5"
+      "bytes": 33262,
+      "sha256": "ae3808ea6dfc534e3d08cf4c86ef2046d87c6d2cf876e564441b5024ba783854"
     },
     {
       "path": "global_motion_meter.js",
@@ -291,13 +295,13 @@
     },
     {
       "path": "global_motion_ui.js",
-      "bytes": 36433,
-      "sha256": "02677bcc65e5ff0e2f98008d9bf255365fc1452702cc1fd9de4af4cc3adafa94"
+      "bytes": 38773,
+      "sha256": "6273a2fc2edd1dcdb2916f19fddcf8eaeff4f98ae89ed28881788ccf69c2aa51"
     },
     {
       "path": "instrument_spec.json",
-      "bytes": 56772,
-      "sha256": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68"
+      "bytes": 65274,
+      "sha256": "57ae1095fc32a3030d31f80aade7ae12b4ef56c6f5ee8f5de1d5695d27f5a4fe"
     },
     {
       "path": "legacy_trigger.gendsp",
@@ -480,6 +484,21 @@
       "sha256": "b5d1558ea0f41407e670681f6b67846ad6aa2a13ff5e8f0d72e6ef409998bd2d"
     },
     {
+      "path": "media/images/screenshots/17-speech-word-browser.jpg",
+      "bytes": 643207,
+      "sha256": "2e701c248cb85277a6cb17ef185dcf320ecdd2812785e9703ce23cfb35663888"
+    },
+    {
+      "path": "media/images/screenshots/18-speech-phrases.jpg",
+      "bytes": 219440,
+      "sha256": "79f9fe5eb878336a65c4daa0db25fe0e87846cde565ac87aaddbb27e5f41f771"
+    },
+    {
+      "path": "media/images/screenshots/19-speech-global-motion.jpg",
+      "bytes": 433305,
+      "sha256": "991c4d777bcbfa05759019922f6101dda6a97e31fd90c0401e4a1867ebfd96e5"
+    },
+    {
       "path": "media/images/screenshots/OSCILLATOR_TYPES.md",
       "bytes": 3002,
       "sha256": "949472af5b41f8a1cf83cdaca2ef2b2992b224a9919cead7971c2dde11e120fe"
@@ -488,6 +507,11 @@
       "path": "media/images/screenshots/manifest.json",
       "bytes": 2507,
       "sha256": "1d5e4d7dda9dfab841be934ba2a21e3bb05744c95024f42481bab1de7d38dd53"
+    },
+    {
+      "path": "media/images/screenshots/manifest_v010.json",
+      "bytes": 6006,
+      "sha256": "fca1f647e6424327161daca1dda6c12cb1cabb0a0ddee771116f0482020dc04a"
     },
     {
       "path": "media/images/screenshots/manifest_v070.json",
@@ -596,18 +620,18 @@
     },
     {
       "path": "oscillator_presets.js",
-      "bytes": 134869,
-      "sha256": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb"
+      "bytes": 191633,
+      "sha256": "632cbf8c668652e795c8e304196614c7b5975f142a71c8d3a08b632fd2fc0932"
     },
     {
       "path": "parameter_schema.json",
-      "bytes": 11384,
-      "sha256": "42c719a8146c52828dcda71fef5599b85a9f574312c143786297ba460c744cd9"
+      "bytes": 12532,
+      "sha256": "ce87e22ebf37047c0eef025cc0eb4b7c3bd329e0c971c294eb998bbfc3fd6cc4"
     },
     {
       "path": "performance_ui.js",
       "bytes": 38967,
-      "sha256": "40b3416b87363e669061a4c6d73486e670f9f9bc016484930b5a24543944c279"
+      "sha256": "a35e593914ae60527aec8c0c088f57cd4e281ee335dbf865635a279fb3eb1d94"
     },
     {
       "path": "recording_counter.gendsp",
@@ -636,8 +660,8 @@
     },
     {
       "path": "source/BUILD_CONTRACT.md",
-      "bytes": 19298,
-      "sha256": "149d04a3a09cf9eea941a5670fffd6793c2b89597627c605f9a6260b90353e4c"
+      "bytes": 21540,
+      "sha256": "8a3ba9b6af7ce3a37059eaf14b261dffa1649e28f6ec0b96ed2e79a90edd8707"
     },
     {
       "path": "source/CONTROLLER_NOTES.md",
@@ -695,9 +719,14 @@
       "sha256": "eed97a788ba8602cdc64792d6202d52b112ddbe85ce5daf854245ab7a82035fc"
     },
     {
+      "path": "source/SPEECH_BROWSER_GUIDE.md",
+      "bytes": 8182,
+      "sha256": "888d7147cce305b360c212cd9e4719ade8f67a5fdf29c916e412c367e9973a81"
+    },
+    {
       "path": "source/audit_control_ui.py",
-      "bytes": 10835,
-      "sha256": "1c19040793558b2373e82061637d543ceb0747d2ad6ed082573e87ec0be539a2"
+      "bytes": 11062,
+      "sha256": "715685ceb5dd3ae44e7d9b7a8a55d11d200674f1275740b58c90d2c4cf49117d"
     },
     {
       "path": "source/audit_expanded_host.py",
@@ -706,8 +735,8 @@
     },
     {
       "path": "source/audit_flux_host.py",
-      "bytes": 33922,
-      "sha256": "53ad19888575b4e67c21f13de35c9c884b66e9f87ee6906bd6aa2f7cb73d3a75"
+      "bytes": 34283,
+      "sha256": "a15bb394cc500780d5158d2399196bc40348f4fd10ca10c8b8e5f65e5e1fc1c2"
     },
     {
       "path": "source/audit_host.py",
@@ -716,8 +745,8 @@
     },
     {
       "path": "source/build_controller.py",
-      "bytes": 13329,
-      "sha256": "232b26ee41cf766c2be70172a69c7ea3440f7ded18028c742848775435d4fb9f"
+      "bytes": 15338,
+      "sha256": "205f808cfd47a9cc2fe4245ccac84f3d949281fd0afbd87517328b4490d907d0"
     },
     {
       "path": "source/build_core.py",
@@ -756,13 +785,13 @@
     },
     {
       "path": "source/build_global_motion.py",
-      "bytes": 8750,
-      "sha256": "3da46836e5d21a7497381957596226d8d0da33c627484ae5e0d2dcfe22448241"
+      "bytes": 8751,
+      "sha256": "682443019de26f2df9d3df37167d1485f477e3b3f24fc55ba91ca0afcc936ef4"
     },
     {
       "path": "source/build_instrument.py",
-      "bytes": 45876,
-      "sha256": "4b915bf542868c6d650cc0a3621bc52e9826a7f7c16838fc6d07b275dc5eb32a"
+      "bytes": 53336,
+      "sha256": "aac8945d960f37af5683154ac0b3cab03373c8fef4f85dad7553decee835be30"
     },
     {
       "path": "source/build_materials.py",
@@ -775,19 +804,29 @@
       "sha256": "f2f5d6e179befa53bfff3e20f2e88368045a2c0a3901a85f3a748dd2613600b4"
     },
     {
+      "path": "source/build_speech_catalog.py",
+      "bytes": 3422,
+      "sha256": "7046cdae7d6ff60ae5f7363fa0553955c4ca899a7b39089ff984e7312ed9a394"
+    },
+    {
+      "path": "source/build_speech_phrases.py",
+      "bytes": 4494,
+      "sha256": "c35ab17b7644eab8120d737120aba7031202d580bdad9f858fc4e65243e3a34c"
+    },
+    {
       "path": "source/controller_body.js",
-      "bytes": 77267,
-      "sha256": "275dfcaad81ede7ae1e5fff426a2f072214c8cfdf9b22511ea91313169047935"
+      "bytes": 95792,
+      "sha256": "3b1eccd17d28174f8ebbdd2001a132b17b9c0476914c79c3c6a44734cd91327f"
     },
     {
       "path": "source/controller_validation.json",
       "bytes": 4545,
-      "sha256": "86475f0bb787be06433ecef16d2a8f717f788812f195e02cae11ac4bcb2b8dbd"
+      "sha256": "532a814d5288fa33e08af1761a6646207c6b4a76893706ac86047a0dc8a91922"
     },
     {
       "path": "source/core_parameter_contract.json",
       "bytes": 9622,
-      "sha256": "f1cc3d8465583b85fa56c82e952647c9e9e3683ccd2be44968b5b40b4f94c715"
+      "sha256": "80caa99ef315f73accd51467a38cbf2ef37f0ce756b8f64500f23ff55258773d"
     },
     {
       "path": "source/dsp_reference.py",
@@ -807,7 +846,7 @@
     {
       "path": "source/expanded_schema.json",
       "bytes": 26100,
-      "sha256": "360afb29af8fa9960b81129d8d932d690e08e84bf5cc667bbbff033cce9e8f63"
+      "sha256": "06a78d69a4924bfc15d6ccd5983ed6cc5228d0394b2d48bd2ee3ea41e79a4a11"
     },
     {
       "path": "source/expanded_ui_body.js",
@@ -840,14 +879,19 @@
       "sha256": "b4dad5a118c4c2ce8231a590f61a0c26062ef361dfe66eacce65ef0b51aa85ea"
     },
     {
+      "path": "source/format6_contract.json",
+      "bytes": 56446,
+      "sha256": "6b66c5ec4929d0379f8c5f2771e9e5bd618d7ba4817cfda59ace4ca1c06a97d3"
+    },
+    {
       "path": "source/global_motion_codegen.py",
       "bytes": 3254,
       "sha256": "13534c956e22aed313933349b9609271e3380cb60e10c60a4f5c6329aac783bd"
     },
     {
       "path": "source/global_motion_context.js",
-      "bytes": 3838,
-      "sha256": "f99fa6b344c666ed614870acd72ab84d4e7d88e453784840d7872568662f4c8d"
+      "bytes": 5141,
+      "sha256": "c834fe0f6fd3c245330117fa56334f2423c5f22792cc83e5e43e2e2ec5e32e1d"
     },
     {
       "path": "source/global_motion_host.py",
@@ -866,8 +910,8 @@
     },
     {
       "path": "source/global_motion_spec.json",
-      "bytes": 36574,
-      "sha256": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42"
+      "bytes": 38131,
+      "sha256": "ee4c1c3ce2f4e944a69421ff5ade3f3a49a8815772e83e68f6d2b871103dceea"
     },
     {
       "path": "source/global_motion_ui_body.js",
@@ -905,6 +949,16 @@
       "sha256": "7d222f03f2c1856e5d6f42080d40e66ce5f3b6f7880108d24569995e31f4916e"
     },
     {
+      "path": "source/native_speech_browser_fixture.py",
+      "bytes": 6285,
+      "sha256": "9afb1947c7bd8c7b68b15a80f5c5d36ddf84ab88da8e0fcc48919fa4e8a78e72"
+    },
+    {
+      "path": "source/native_speech_browser_suite.js",
+      "bytes": 28204,
+      "sha256": "272805a64166cc787c71c7b66485153010b036a530162915ef0d27e72f0c0026"
+    },
+    {
       "path": "source/native_vocal_cases.js",
       "bytes": 9689,
       "sha256": "a44c56c7bb7f887356a2e579a97ad2ca137c502b1655c2f3b07ef2d2c188bb07"
@@ -921,8 +975,8 @@
     },
     {
       "path": "source/package_release.py",
-      "bytes": 24567,
-      "sha256": "0f6a5afbce0d019e075a815b915f8f447c1ac1492bfa6d99a3a8426d1b420237"
+      "bytes": 27409,
+      "sha256": "b6ce82667a6d58ff0a02a94aff5d240038554c47811c5bd834a9d6a1f5d0bdb4"
     },
     {
       "path": "source/patch_build.py",
@@ -950,9 +1004,24 @@
       "sha256": "5298c05e9562b3b9a53baa1849c0917afa6dcd2da0411283b1b30aa3c0a12556"
     },
     {
+      "path": "source/speech_catalog.json",
+      "bytes": 25927,
+      "sha256": "ccf0f0cdf7c68d84fe5d60d4a5648a4f5a76d07ed8dbbb61eff10e7a149a58f9"
+    },
+    {
+      "path": "source/speech_phrase_body.js",
+      "bytes": 12830,
+      "sha256": "4efadfb4d82f2d93442d9cb3afc6d8af87f3c02eb85f796ba786de4cff6cecc1"
+    },
+    {
+      "path": "source/speech_phrase_ui_body.js",
+      "bytes": 2958,
+      "sha256": "bfb177ebbe247ac05b04848efa14d68967669b5e12cdc781c0957a9f58323788"
+    },
+    {
       "path": "source/stress_controller.cjs",
-      "bytes": 17036,
-      "sha256": "b8df2cdbb4a49e771ff64ed80dd2cdeb693f0fd489b84390b8c26f419c8d01db"
+      "bytes": 19775,
+      "sha256": "49b13ad6e175c10048e1eca129fcd0ccc80bc8ef4364d92fac7a4766a79f0735"
     },
     {
       "path": "source/stress_dsp.py",
@@ -966,8 +1035,8 @@
     },
     {
       "path": "source/validate_controller.cjs",
-      "bytes": 61541,
-      "sha256": "f9034d4c075fc9fd2d714bd59cd50faea82a262612112afb5821c0a3d5421999"
+      "bytes": 61842,
+      "sha256": "30ccab61affa5f38fbb6fce862777691e9254ac254b8511f3eca4c3d95526edb"
     },
     {
       "path": "source/validate_flux_controller.cjs",
@@ -981,8 +1050,8 @@
     },
     {
       "path": "source/verify_all.py",
-      "bytes": 9134,
-      "sha256": "b046490270db09e60d42dd4aa2ab2d49f7dd888c7bea503adc3ded8430fff83a"
+      "bytes": 9497,
+      "sha256": "306588d8f63d900a39ebfdb7049253609a650ea78f678fc18057d2affffb0614"
     },
     {
       "path": "source/verify_auto_play.cjs",
@@ -1036,13 +1105,13 @@
     },
     {
       "path": "source/verify_global_motion_controller.cjs",
-      "bytes": 21412,
-      "sha256": "36bbc80fec0d51d4ca19847ed6e1a5a3d65cb52921c0b8e974a225430dd12f09"
+      "bytes": 22305,
+      "sha256": "fafd9bf3dfd7327535a1ff1faf17db32c59cb4b561f388b1047469e620afa76f"
     },
     {
       "path": "source/verify_global_motion_host.py",
-      "bytes": 14470,
-      "sha256": "1bf75c05a52a4a4b2fe368718c369ca3c43fc4ca481a5073a1790b923f2e62c3"
+      "bytes": 14471,
+      "sha256": "7aaf32ecf20709f32d68c02c6f18cb87a778b986b44a98de53f2dd98adc73672"
     },
     {
       "path": "source/verify_global_motion_indicators.cjs",
@@ -1051,8 +1120,8 @@
     },
     {
       "path": "source/verify_global_motion_ui.cjs",
-      "bytes": 19285,
-      "sha256": "1099ab3cdf112922e7ec26baaedf698354d2d4e450d5da3359249549e5f4be40"
+      "bytes": 26748,
+      "sha256": "06d83f9e960079037035b754e26fa4c76ecc56ec474eb2e410543b4b83bfdb82"
     },
     {
       "path": "source/verify_material_ux.cjs",
@@ -1080,6 +1149,11 @@
       "sha256": "316a17db4f65de6553855ab3ad43ff5e9358e44a6fbf80c625da37a5d9176927"
     },
     {
+      "path": "source/verify_native_speech_browser.cjs",
+      "bytes": 4693,
+      "sha256": "858c9a7e5a2ce9a63a56425fa43cec2978fc745fc761981dec112c45e469d94c"
+    },
+    {
       "path": "source/verify_performance_ui.cjs",
       "bytes": 10338,
       "sha256": "210bca194519f9f394b2f1f10cead6e588583180ba3f0b9f68f4fcc2f4e1d2ee"
@@ -1105,6 +1179,26 @@
       "sha256": "19117fd710601666ed86d24b449c3f6a772434b4cb1fa41c26ef1ea763df786f"
     },
     {
+      "path": "source/verify_speech_browser.cjs",
+      "bytes": 17262,
+      "sha256": "c523f09668a284d018425b24c7cdf5608be91ef4db00f107098754b78e2cecf9"
+    },
+    {
+      "path": "source/verify_speech_catalog.cjs",
+      "bytes": 3676,
+      "sha256": "7fe12b8a82a49f2a7996e413db009206b9fa79268aebdf42e36881e035b4b0dd"
+    },
+    {
+      "path": "source/verify_speech_catalog.py",
+      "bytes": 5509,
+      "sha256": "225584da5379397cba289deb8c8c43e40d14502450e7636da9b01d2ad1658d1b"
+    },
+    {
+      "path": "source/verify_speech_phrases.cjs",
+      "bytes": 13891,
+      "sha256": "3546b2e919d5b850b85621f6f793e8b0bbff6543198582cb7b9c3a09854f9c1a"
+    },
+    {
       "path": "source/verify_transport_ux.cjs",
       "bytes": 14705,
       "sha256": "c1cfa42b7223b844486b9987b0c5de58a72bae7a41d4faa6bca963e636be742e"
@@ -1116,8 +1210,8 @@
     },
     {
       "path": "source/verify_vocal_controls.cjs",
-      "bytes": 11266,
-      "sha256": "ba18d2600a71c27d1e1a37a619c460cf8fd57887888e8a32897c4e330f9990af"
+      "bytes": 11796,
+      "sha256": "a027a7116b2ce22ec74a36c21c14e2905a3529f80f6c9b7a40a5db1d7ee11e38"
     },
     {
       "path": "source/verify_workspace_paths.cjs",
@@ -1126,8 +1220,18 @@
     },
     {
       "path": "source/verify_workspace_recovery.cjs",
-      "bytes": 9326,
-      "sha256": "bcd5b6e47c23c69920392adf1a7c54d9a9572ecd94b92e9ca34f38cadc264a6c"
+      "bytes": 10645,
+      "sha256": "cef09b8aacc664fd2fab0824c2005b1e34cf219adf3020502c1ab452fc483472"
+    },
+    {
+      "path": "speech_catalog.js",
+      "bytes": 18842,
+      "sha256": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9"
+    },
+    {
+      "path": "speech_phrase_ui.js",
+      "bytes": 3952,
+      "sha256": "f8e5d89ee1c0edbe02fbb4abe4ae0ba52fef6d060d75134ffd1181892519299e"
     },
     {
       "path": "upstream_help/vb.mi.plts~.maxhelp",
@@ -1197,7 +1301,7 @@
     {
       "path": "verification_core_cv.json",
       "bytes": 1669,
-      "sha256": "13afe71da25d7d92cbf86b65ff7f0571f37e005571f781e008582a99666087c3"
+      "sha256": "ada7c223d71adf11987fa4a61c7212367e3005d7a7b12c92c761e37616e11563"
     },
     {
       "path": "verification_drone_defaults.json",
@@ -1206,23 +1310,23 @@
     },
     {
       "path": "verification_dsp.json",
-      "bytes": 5946,
-      "sha256": "e335e6900a81847e3c3716af5189b736ba8c6a4ef40402bfdb6d9fe459205385"
+      "bytes": 5947,
+      "sha256": "50aa85f45240e3562cf2cccd741bdf57ca583a03d0cb31e92ccb0e79ff3fbbfd"
     },
     {
       "path": "verification_expanded_dsp.json",
       "bytes": 5108,
-      "sha256": "7b69cc6afcc7b401aa825fcd3fe1d3aa8ddb72e0bf33b8008615aa0db34ebf20"
+      "sha256": "6eccd0003e77992e3d9fe92937e895cda50269e0ed9e1a287d503d654ee491f7"
     },
     {
       "path": "verification_expanded_host.json",
       "bytes": 3620,
-      "sha256": "1644e62165532f4957ef8560e7c8734b39a988e368ff5ee1a1a10f7f25ed71a5"
+      "sha256": "e53ddb128e4872bfc5d0c7ed9561d2eee90a274d9e4c2da030682a4db36707ee"
     },
     {
       "path": "verification_expanded_ui.json",
       "bytes": 4004,
-      "sha256": "bd3f5b7b09aa85527e3047c76e96d427f6c13a276597102227a7b14f47bc0972"
+      "sha256": "08389aa535bc4557e9e93d1b27b0a1cb9ea07825eac75c691a4f6901f42f5ef5"
     },
     {
       "path": "verification_flux_dsp.json",
@@ -1232,7 +1336,7 @@
     {
       "path": "verification_flux_host.json",
       "bytes": 5329,
-      "sha256": "3271f4d7614069b9ba48997e4375e40ff32b4f14efd1b574ff1abda2dc312c42"
+      "sha256": "0bbe7a68ab563ba19dffe3fe574e2afac88ca38d11035b3ff26fcbc8d41221a0"
     },
     {
       "path": "verification_frame_audition.json",
@@ -1242,22 +1346,22 @@
     {
       "path": "verification_gen_lexing.json",
       "bytes": 1602,
-      "sha256": "2901d014d7b7ae4545539f171a6b05d00791643d8f5f2e93f28a8d2bb82adb23"
+      "sha256": "b9c50ee4c10ec86b5e592ed9b139c448eecb593920becf86e0ac3675ecd19adc"
     },
     {
       "path": "verification_global_motion.json",
       "bytes": 3476,
-      "sha256": "b907c5375069fd63e5801d6541cfb4d817a2c8045cbac7eadbc66a108d84f2bb"
+      "sha256": "3b1aeed8e79c9664a3cbeeb1cabb385aae5a44176abb0f27acc894e59cb0901a"
     },
     {
       "path": "verification_global_motion_controller.json",
-      "bytes": 3785,
-      "sha256": "029792fabb6bdac7ce5c76fa9b1a1fdf2a6e8940ba81cac378dfbff250602050"
+      "bytes": 3866,
+      "sha256": "c8713f4c26ed6503936e4f5b94e5bf8aed7856963fd133026eb8ea4b0ef26bed"
     },
     {
       "path": "verification_global_motion_host.json",
       "bytes": 1939,
-      "sha256": "fee9dc913aa3a5f47e0a82230bef18e9cd0ab9dfa689aa6db9e72e654bee29f0"
+      "sha256": "dfea0dfcac39a3cfbb36aab98b951b35391eb7ab4ccc8b3599e40ca03ef94a1c"
     },
     {
       "path": "verification_global_motion_indicators.json",
@@ -1266,13 +1370,13 @@
     },
     {
       "path": "verification_global_motion_ui.json",
-      "bytes": 2994,
-      "sha256": "c195478f08a2acb3ccf4e8c26aad74b57a5d6ca4bdb47c55e8c7406f29bf3fd2"
+      "bytes": 3697,
+      "sha256": "859e9d0e08a4b71241c8d2cd69c45bcb79d3311626ec6309df61a3728cfc968b"
     },
     {
       "path": "verification_host.json",
       "bytes": 2339,
-      "sha256": "c89df048d1cc2d58b7607f468a90c96d175a70c2794d778103b05e79ad0c4a3c"
+      "sha256": "2e055de5712e560a1071014f3f0054aa7174a57c7d7b101055f20b05cff8653b"
     },
     {
       "path": "verification_material_ux.json",
@@ -1305,6 +1409,11 @@
       "sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2"
     },
     {
+      "path": "verification_native_autoplay_v091.json",
+      "bytes": 669355,
+      "sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2"
+    },
+    {
       "path": "verification_native_fix4.json",
       "bytes": 5228,
       "sha256": "531c8f6f8a4ddf298965d32bfcc1d6f75acb936847a443fec56669e754206556"
@@ -1325,9 +1434,14 @@
       "sha256": "ab7dabc86e2fa204f4a959c21563ae7bd5e9527dc0762471f35c1fffa66c7047"
     },
     {
+      "path": "verification_native_speech_browser.json",
+      "bytes": 427810,
+      "sha256": "9388ff60b14931279707ff4e40dc0d652b4e21e92e3b9fcf055eadf7ad70076d"
+    },
+    {
       "path": "verification_native_ux.json",
-      "bytes": 669355,
-      "sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2"
+      "bytes": 427810,
+      "sha256": "9388ff60b14931279707ff4e40dc0d652b4e21e92e3b9fcf055eadf7ad70076d"
     },
     {
       "path": "verification_native_ux_v070.json",
@@ -1345,6 +1459,11 @@
       "sha256": "8222631d627d13f6fe51cb148bd75eb34492824b0d974f92c2f4ee784b021e53"
     },
     {
+      "path": "verification_native_ux_v091.json",
+      "bytes": 669355,
+      "sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2"
+    },
+    {
       "path": "verification_native_voices.json",
       "bytes": 328156,
       "sha256": "8222631d627d13f6fe51cb148bd75eb34492824b0d974f92c2f4ee784b021e53"
@@ -1357,7 +1476,7 @@
     {
       "path": "verification_performance_ui.json",
       "bytes": 1879,
-      "sha256": "ec15ddde8ef10d010eed95cacba917002e0a2a95478ef8b4be7ff0c622e3202d"
+      "sha256": "10bb56953f8bc15fa3c5a4bba3bc6c895292bb9af47d62f07046d2761fc268c8"
     },
     {
       "path": "verification_recording_counter.json",
@@ -1366,8 +1485,8 @@
     },
     {
       "path": "verification_release.json",
-      "bytes": 21839,
-      "sha256": "8c482fd9c5e3fa4a340d9b2a37afb8b154cfb9f6b0086e32a09eb33dec6fa7a7"
+      "bytes": 24391,
+      "sha256": "26785a6c11c8ea96db31622f3d7189430d811bc54901696d3cee74e7848347d2"
     },
     {
       "path": "verification_sample_spectral.json",
@@ -1382,27 +1501,42 @@
     {
       "path": "verification_sound_history.json",
       "bytes": 1333,
-      "sha256": "6637747a7e0213ae60e4d33f55bc724e95e46e741e12e6b20a565c955f2c19d0"
+      "sha256": "d4905eb421e178fee1dd044ec389bd72a92d27baae5637333e3246180d97ffde"
+    },
+    {
+      "path": "verification_speech_browser.json",
+      "bytes": 3501,
+      "sha256": "58e1d1d7c8cdfd6c597dffc17d99c886a62d663d1d07322e5047d34d592a5aa4"
+    },
+    {
+      "path": "verification_speech_catalog.json",
+      "bytes": 793,
+      "sha256": "c9c6a40849de79f1b22d5f77bd1a351004df8a264d716c5dd088992b2e3dc2eb"
+    },
+    {
+      "path": "verification_speech_phrases.json",
+      "bytes": 2352,
+      "sha256": "548567ff0bc986f07dfacde2ad09e23a73b77ba18499914cf793121cfca8b326"
     },
     {
       "path": "verification_stress_controller.json",
       "bytes": 3593,
-      "sha256": "e7d4612a91e0d64fad8bb445110370b832da17d769e41a243acdc88aae733bb2"
+      "sha256": "410441518209f1fb2b82fff959c19fd73258d425e656e73943e1343c2b4f7edc"
     },
     {
       "path": "verification_stress_dsp.json",
       "bytes": 4886,
-      "sha256": "ad9087535889fa39a57f2524a3e4a9eb1dbbc1ac697e688cd92930e70d5acc56"
+      "sha256": "7a82a5218c4d8a10089671db914d8e9e20139a5c925faa9603db2ed6485f5fe1"
     },
     {
       "path": "verification_stress_materials.json",
       "bytes": 3798,
-      "sha256": "52b4bc3332bf767288dfdf3cdf201bca3b2a2fd7c388d4342ddf425a713502b7"
+      "sha256": "e363244e5cc8b400afa14961fb675cb30b16e1ca5c5aabf056e9bb15e3f9a7b5"
     },
     {
       "path": "verification_transport_ux.json",
       "bytes": 1974,
-      "sha256": "865c6814ec47245386b6bebf6faca5c18b44a8c58fd0c2b7fb17193884021934"
+      "sha256": "28b15c0b708ce043c1f6e851b74f6fc44f164bfcf1e21423c24e56acb93f3170"
     },
     {
       "path": "verification_trigger.json",
@@ -1416,8 +1550,8 @@
     },
     {
       "path": "verification_workspace_recovery.json",
-      "bytes": 1353,
-      "sha256": "2f98098a9593c44178ff0d278e7864be425e2497f9c8f0211e54ea2ddc6aab22"
+      "bytes": 1610,
+      "sha256": "1f898b1257db91ee94595d78c895fdcd118b14aa60f31a7947b350211d0d876f"
     },
     {
       "path": "wave_bank_thumbnails.js",
@@ -1431,8 +1565,8 @@
     },
     {
       "path": "workspace_recovery.js",
-      "bytes": 14898,
-      "sha256": "6d31c2fdb7ad8fe77436ba35cb66fd97a88fcb2222ba20c6497f97098bafcb79"
+      "bytes": 15567,
+      "sha256": "d4d31b5207a840fbcda5e8f0ffdfb34f5c85e7de70b4826ec0ac1a99962b9bd2"
     }
   ]
 }

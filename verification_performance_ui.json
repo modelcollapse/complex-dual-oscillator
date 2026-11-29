@@ -48,7 +48,7 @@
   ],
   "source_sha256": {
     "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
-    "performance_ui.js": "40b3416b87363e669061a4c6d73486e670f9f9bc016484930b5a24543944c279",
-    "source/expanded_schema.json": "360afb29af8fa9960b81129d8d932d690e08e84bf5cc667bbbff033cce9e8f63"
+    "performance_ui.js": "a35e593914ae60527aec8c0c088f57cd4e281ee335dbf865635a279fb3eb1d94",
+    "source/expanded_schema.json": "06a78d69a4924bfc15d6ccd5983ed6cc5228d0394b2d48bd2ee3ea41e79a4a11"
   }
 }

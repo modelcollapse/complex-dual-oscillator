@@ -33,7 +33,15 @@
     {
       "name": "Master volume is a sound edit and arms recovery even before other edits",
       "passed": true
+    },
+    {
+      "name": "Unfinished phrase text participates in autosave and complete workspace recovery",
+      "passed": true
+    },
+    {
+      "name": "Malformed phrase drafts are rejected before preservation or sound loading",
+      "passed": true
     }
   ],
-  "checks_passed": 8
+  "checks_passed": 10
 }
