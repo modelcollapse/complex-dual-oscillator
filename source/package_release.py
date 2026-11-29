@@ -103,11 +103,30 @@ def native_cases(report):
     callbacks = report.get('widget_callback_counts', {})
     assert all(type(callbacks.get(side + '_' + suffix)) is int and callbacks[side + '_' + suffix] > 0
                for side in ('a', 'b') for suffix in ('speech_bank', 'speech_word', 'lpg_colour')), 'Actual native menu/LPG callbacks were not observed.'
+    opened = by_id['phrase/two-banks'].get('details', {}).get('window_open', {})
+    assert opened.get('requested_via') == 'controller.speech_phrase_open(a) -> receive/open/pcontrol'
+    assert opened.get('before_visible') is False and opened.get('after_visible') is True, 'Native Phrase window did not visibly open through the actual host path.'
+    assert opened.get('timed_out') is False and opened.get('error') is None
+    assert finite(opened.get('open_elapsed_ms')) and opened['open_elapsed_ms'] >= 0
+    assert isinstance(opened.get('title'), str) and opened['title'].strip(), 'Actual native Phrase window title is required.'
+    phrase_check = next(check for check in checks if check['case_id'] == 'phrase/two-banks')
+    assert phrase_check.get('details', {}).get('window_open') == opened, 'Native opening evidence differs between case and assertion.'
+    closed = report.get('phrase_window_cleanup', {})
+    assert closed.get('requested_via') == 'speech_phrase_pcontrol.close'
+    assert closed.get('before_visible') is True and closed.get('after_visible') is False and closed.get('closed') is True, 'Native Phrase window was not closed after verification.'
+    assert closed.get('timed_out') is False and closed.get('error') is None
+    assert finite(closed.get('close_elapsed_ms')) and closed['close_elapsed_ms'] >= 0
+    cleanup_details = by_id['cleanup'].get('details', {})
+    assert cleanup_details.get('window_close') == closed, 'Native cleanup visibility differs between report and case.'
+    window_checks = [check for check in checks if check['case_id'] == 'cleanup' and 'window_close' in (check.get('details') or {})]
+    assert len(window_checks) == 1 and window_checks[0]['details']['window_close'] == closed
+    assert window_checks[0]['details'].get('widget_callback_counts') == callbacks, 'Native cleanup assertion must retain actual widget callback evidence.'
     assert report.get('cleanup_pending') is False
     restore = report.get('dsp_restore', {})
     assert type(report.get('initial_dsp')) is int and report['initial_dsp'] in (0, 1)
     assert restore.get('requested') == restore.get('observed') == report['initial_dsp'] and restore.get('fresh_reply') is True
     assert type(restore.get('reply_count')) is int and restore['reply_count'] > 0 and finite(restore.get('elapsed_ms')) and restore['elapsed_ms'] >= 0, 'Fresh native DSP restoration is incomplete.'
+    assert cleanup_details.get('dsp_restore') == restore, 'Native cleanup case must bind the actual fresh DSP restoration.'
     return len(identities)
 
 

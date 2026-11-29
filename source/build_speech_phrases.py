@@ -51,6 +51,7 @@ p.label('Prepare sets Keys / Word controls, a sustaining amp, and disables targe
 p.label('Ready. Build a phrase from the 92 built-in words.',24,510,732,54,12,ACCENT,varname='phrase_status')
 p.label('Your own spoken words can use recorded/imported audio in the Source Editor.',24,578,732,30,11,MUTED)
 receive=p.obj('r #1-speech-phrase-state',ins=0);p.wire(receive,ui)
+host_commands=p.box('inlet',ins=0,outs=1,varname='host_commands');p.wire(host_commands,ui)
 query=p.obj('loadbang',ins=0,types=['bang']);q=p.msg('query');p.wire(query,q);p.wire(q,ui)
 patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architecture='x64',modernui=1),
     classnamespace='box',rect=[110,80,784,662],openinpresentation=1,default_fontsize=12,

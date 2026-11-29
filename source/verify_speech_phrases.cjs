@@ -12,6 +12,24 @@ function setup(){
  h.c.writeValues(h.c.validate(values));h.flush();h.c.transport_stop();h.clear();return h;
 }
 function words(h){return plain(h.c.speechPhraseEvents).filter(e=>e.event==='word');}
+check('Phrase window has one real host inlet and a valid parent pcontrol opening route',()=>{
+ const companion=JSON.parse(fs.readFileSync(path.join(root,'Speech_Phrases.maxpat'),'utf8')).patcher;
+ const main=JSON.parse(fs.readFileSync(path.join(root,'Complex_Dual_Oscillator.maxpat'),'utf8')).patcher;
+ const boxes=companion.boxes.map(e=>e.box),lines=companion.lines.map(e=>e.patchline);
+ const inlets=boxes.filter(b=>b.maxclass==='inlet'),ui=boxes.find(b=>b.varname==='speech_phrase_ui');
+ assert.equal(inlets.length,1,'pcontrol requires a real inlet on the companion object');
+ assert.equal(inlets[0].varname,'host_commands');assert.equal(inlets[0].numinlets,0);assert.equal(inlets[0].numoutlets,1);
+ assert.equal(boxes.filter(b=>b.maxclass==='outlet').length,0);assert.equal(ui.text,'js speech_phrase_ui.js #1');
+ assert(lines.some(l=>l.source[0]===inlets[0].id&&l.source[1]===0&&l.destination[0]===ui.id&&l.destination[1]===0));
+ const parentBoxes=main.boxes.map(e=>e.box),parentLines=main.lines.map(e=>e.patchline),named=n=>parentBoxes.find(b=>b.varname===n);
+ const window=named('speech_phrases'),control=named('speech_phrase_pcontrol'),receive=named('speech_phrase_open_receive');
+ assert.equal(window.text,'Speech_Phrases #0');assert.equal(window.numinlets,inlets.length);assert.equal(window.numoutlets,0);
+ assert.equal(control.text,'pcontrol');assert.equal(receive.text,'r #0-speech-phrase-open');
+ assert(parentLines.some(l=>l.source[0]===control.id&&l.source[1]===0&&l.destination[0]===window.id&&l.destination[1]===0));
+ const open=parentBoxes.filter(b=>b.maxclass==='message'&&b.text==='open').find(b=>parentLines.some(l=>l.source[0]===b.id&&l.destination[0]===control.id&&l.destination[1]===0));
+ assert(open,'Existing native open message must reach pcontrol');
+ assert(parentLines.some(l=>l.source[0]===receive.id&&l.source[1]===0&&l.destination[0]===open.id&&l.destination[1]===0));
+});
 check('All92 words have unique addressable IDs and parser aliases are explicit',()=>{
  const h=setup();for(let id=0;id<92;id++){const w=h.c.speechPhraseFlatWord(id);assert(w);assert.equal(w.id,id);assert.deepEqual(plain(h.c.speechPhraseParse(w.word.name)),[id]);}
  assert.deepEqual(plain(h.c.speechPhraseParse('Analog, Filter! X-ray 0 JULIETT -')),[70,76,67,7,53,-1]);
@@ -120,5 +138,5 @@ check('Phrase-editor text echo keeps cursor state and its deferred key Task is b
  c.phrase_state(JSON.stringify(state));messages=[];c.phrase_state(JSON.stringify(state));assert(!messages.some(a=>a[0]==='phrase_text'));
  c.draft_key();c.draft_key();assert.equal(frees,1);tasks.at(-1).fn();assert.equal(frees,2);assert.equal(c.keyTask,null);assert(messages.some(a=>a[0]==='phrase_text'&&a[1]==='bang'));
 });
-fs.writeFileSync(path.join(root,'verification_speech_phrases.json'),JSON.stringify({version:'0.10.0',status:'passed',native:false,scope:'Deterministic phrase parsing, history, transport lifecycle, bounded state and UI task tests; no audio execution.',checks,checks_passed:checks.length},null,2)+'\n');
+fs.writeFileSync(path.join(root,'verification_speech_phrases.json'),JSON.stringify({version:'0.10.0',status:'passed',native:false,scope:'Deterministic phrase parsing, history, transport lifecycle, bounded state, UI tasks and host-window inlet/pcontrol graph; no audio or native window execution.',checks,checks_passed:checks.length},null,2)+'\n');
 console.log(JSON.stringify({speech_phrase_groups:checks.length,passed:true}));
