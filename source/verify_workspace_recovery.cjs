@@ -7,7 +7,7 @@ function harness(){
  const manager={initialized:true,selectedSide:0,selectedFrame:0,selectedPartial:0,assets:{busy:0,ux_serial:1,state:'initial',snapshot:()=>JSON.stringify(material)},draft_snapshot:()=>JSON.stringify(drafts),restore_drafts:t=>{const next=JSON.parse(t);Object.assign(drafts.waves,next.waves);Object.assign(drafts.partials,next.partials);},replace_drafts:t=>drafts=JSON.parse(t),select_side:n=>manager.selectedSide=n,select_frame:n=>manager.selectedFrame=n,select_partial:n=>manager.selectedPartial=n};
  function object(name){return objects[name]||(objects[name]={value:{master:-18,view:0,scene_morph:0}[name]||0,message(command,value){if(['set','int','float'].includes(command))this.value=value;},getvalueof(){return this.value;}});}
  const editorUI={currentPage:0,editorKind:'waves'},editor={getnamed:name=>name==='materials'?{js:manager}:name==='expanded_ui'?{js:editorUI,message(command,kind,side){if(command==='open_editor'){editorUI.editorKind=kind;manager.selectedSide=side;editorUI.currentPage=kind==='audio'?3:2;}if(command==='page')editorUI.currentPage=kind;}}:object(name)};
- const controller={transitionPhase:'idle',currentPage:0,sceneA:null,sceneB:null,capture:()=>({...params}),workspace_prepare(id,bus,override){controller.prepared=[id,bus,override];c.workspace_ready('/isolated/session-current','','');},workspace_save_to(file,extra,bus,token){const document={format:'dual-oscillator/5',parameters:{...params},materials:JSON.parse(JSON.stringify(material)),workspace:JSON.parse(extra)};saves.push({file,document,bus,token});return 'controller-'+token;},readPresetText:f=>f.text,decodePreset:(data,file)=>({values:data.parameters,materials:data.materials,scenes:data.scenes||null}),panic(){object('play').value=0;controller.panics=(controller.panics||0)+1;},load_from(file){loads.push(file);if(failLoad)return;const doc=JSON.parse(files[file]);params={...doc.parameters};material=doc.materials;manager.assets.state=JSON.stringify(material);manager.assets.ux_serial++;controller.sceneA=doc.scenes?doc.scenes.a:null;controller.sceneB=doc.scenes?doc.scenes.b:null;},updatePage:n=>controller.currentPage=n};
+ const controller={schema:{engine:[0,2,1],timbre:[0,1,0],drive_a:[0,1,0],b_depth:[0,1,0],long_release:[1,30000,0]},transitionPhase:'idle',currentPage:0,sceneA:null,sceneB:null,capture:()=>({...params}),workspace_prepare(id,bus,override){controller.prepared=[id,bus,override];c.workspace_ready('/isolated/session-current','','');},workspace_save_to(file,extra,bus,token){const document={format:'dual-oscillator/5',parameters:{...params},materials:JSON.parse(JSON.stringify(material)),workspace:JSON.parse(extra)};saves.push({file,document,bus,token});return 'controller-'+token;},readPresetText:f=>f.text,decodePreset:(data,file)=>({values:data.parameters,materials:data.materials,scenes:data.scenes||null}),panic(){object('play').value=0;controller.panics=(controller.panics||0)+1;},load_from(file){loads.push(file);if(failLoad)return;const doc=JSON.parse(files[file]);params={...doc.parameters};material=doc.materials;manager.assets.state=JSON.stringify(material);manager.assets.ux_serial++;controller.sceneA=doc.scenes?doc.scenes.a:null;controller.sceneB=doc.scenes?doc.scenes.b:null;},updatePage:n=>controller.currentPage=n};
  function MockDate(){const d=arguments.length?new Date(...arguments):new Date(time);this.getTime=()=>d.getTime();this.toISOString=()=>d.toISOString();}MockDate.parse=Date.parse;
  const c={jsarguments:['workspace_recovery.js',123,'/private/tmp/isolated-test-workspace'],Math,Number,String,isFinite,Date:MockDate,arrayfromargs:a=>Array.from(a),messnamed(...a){named.push(a);},Task:function(fn){this.valid=true;this.cancelled=false;this.schedule=ms=>{this.at=time+ms;queue.push(this);};this.cancel=()=>this.cancelled=true;this.freepeer=()=>this.valid=false;this.run=fn;},File:function(file){this.isopen=Object.hasOwn(files,file);this.text=files[file];this.close=()=>{};}};
  c.patcher={getnamed:name=>name==='controller'?{js:controller}:name==='expanded_engine'?{subpatcher:()=>editor}:object(name)};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'workspace_recovery.js'),'utf8'),c);
@@ -15,7 +15,7 @@ function harness(){
  function complete(index=saves.length-1){const save=saves[index];files[save.file]=JSON.stringify(save.document);c.saved(save.token);return save;}
  function prior(extra={}){const file='/isolated/session-previous/autosave-a.json',document={format:'dual-oscillator/5',parameters:{engine:2,timbre:.27},materials:JSON.parse(JSON.stringify(material)),workspace:{format:'dual-oscillator-workspace/1',savedAt:'2026-11-26T12:00:00Z',drafts:{waves:{'1:0':{values:Array(128).fill(.3),revision:2}},partials:{'0:5':{values:[2,.3,.1,-.1],revision:1}}},selection:{side:1,frame:0,partial:5,editorPage:2,editorKind:'waves',parentPage:3,master:-24,view:1,sceneMorph:.4}},...extra};files[file]=JSON.stringify(document);c.workspace_ready('/isolated/session-current',file,document.workspace.savedAt);return document;}
  c.loadbang();advance(400);
- return{c,manager,controller,saves,loads,files,named,objects,editorUI,advance,complete,prior,setParam:(k,v)=>params[k]=v,setDrafts:d=>drafts=d,getDrafts:()=>drafts,setFailLoad:v=>failLoad=v};
+ return{c,manager,controller,saves,loads,files,named,objects,editorUI,advance,complete,prior,setParam:(k,v)=>params[k]=v,removeParam:k=>delete params[k],setDrafts:d=>drafts=d,getDrafts:()=>drafts,setFailLoad:v=>failLoad=v};
 }
 function check(name,fn){fn();checks.push({name,passed:true});}
 check('Fresh startup and navigation never arm autosave or overwrite prior recovery',()=>{
@@ -27,6 +27,58 @@ check('Sound changes and all draft maps auto-save after debounce; completion alo
 });
 check('Manual recovery preserves the current workspace first, restores applied sound/drafts/selection, and remains stopped',()=>{
  const h=harness(),prior=h.prior();h.setDrafts({waves:{'0:3':{values:Array(128).fill(-.2),revision:90}},partials:{'1:7':{values:[4,.2,.1,.3],revision:91}}});h.objects.play={value:1,getvalueof(){return this.value;}};h.c.recover();assert.equal(h.loads.length,0);assert.equal(h.saves.length,1);assert.equal(h.saves[0].document.parameters.timbre,.5);assert(h.saves[0].document.workspace.drafts.waves['0:3']);h.complete();assert.equal(h.loads.length,1);h.advance(60);assert.equal(h.c.recovering,null);assert.equal(h.controller.capture().timbre,.27);assert.deepEqual(h.getDrafts(),prior.workspace.drafts);assert.equal(h.manager.selectedSide,1);assert.equal(h.manager.selectedPartial,5);assert.equal(h.editorUI.currentPage,2);assert.equal(h.controller.currentPage,3);assert.equal(h.objects.master.value,-24);assert.equal(h.objects.play.value,0);assert(h.c.lastStatus.includes('playback stopped'));
+});
+check('Native continuous-widget rounding completes the full stopped recovery including drafts and selection',()=>{
+ const h=harness(),prior=h.prior({parameters:{engine:2,timbre:.27,drive_a:.03307086614173224,b_depth:.4861417322834643}});
+ const load=h.controller.load_from;h.controller.load_from=file=>{load(file);h.setParam('drive_a',.03307086614173227);h.setParam('b_depth',.48614173228346436);};
+ h.c.recover();h.complete();h.advance(60);
+ assert(h.c.lastStatus.startsWith('Workspace recovered'),h.c.lastStatus);assert.equal(h.c.recovering,null);
+ assert.equal(h.controller.capture().drive_a,.03307086614173227);assert.equal(h.controller.capture().b_depth,.48614173228346436);
+ assert.deepEqual(h.getDrafts(),prior.workspace.drafts);assert.equal(h.manager.selectedSide,1);assert.equal(h.manager.selectedPartial,5);
+ assert.equal(h.editorUI.currentPage,2);assert.equal(h.controller.currentPage,3);assert.equal(h.objects.master.value,-24);
+ assert.equal(h.objects.view.value,1);assert.equal(h.objects.scene_morph.value,.4);assert.equal(h.objects.play.value,0);
+ assert.equal(h.saves.length,1,'Current workspace is preserved before recovery, without setter retries.');
+});
+check('Recovery rejects meaningful drift, integer drift, missing/nonfinite/nonnumeric and unknown values',()=>{
+ const cases=[
+  ['meaningful continuous change',{},h=>h.setParam('timbre',.27000001)],
+  ['integer one-step drift',{},h=>h.setParam('engine',1)],
+  ['integer tiny drift',{},h=>h.setParam('engine',1.9999999999999998)],
+  ['missing current field',{},h=>h.removeParam('timbre')],
+  ['NaN',{},h=>h.setParam('timbre',NaN)],['Infinity',{},h=>h.setParam('timbre',Infinity)],
+  ['numeric string',{},h=>h.setParam('timbre','0.27')],
+  ['both numeric strings',{parameters:{engine:2,timbre:'0.27'}},()=>{}],
+  ['unknown exact key',{parameters:{engine:2,timbre:.27,unknown_control:.5}},()=>{}],
+  ['below bound by the smallest double',{parameters:{engine:2,timbre:0}},h=>h.setParam('timbre',-Number.MIN_VALUE)],
+  ['above bound by one double',{parameters:{engine:2,timbre:1}},h=>h.setParam('timbre',1.0000000000000002)],
+ ];
+ for(const [name,extra,change] of cases){
+  const h=harness();h.prior(extra);const load=h.controller.load_from;h.controller.load_from=file=>{load(file);change(h);};
+  h.c.recover();h.complete();h.advance(60);
+  assert(h.c.lastStatus.startsWith('Workspace recovery incomplete'),name+': '+h.c.lastStatus);
+  assert.equal(h.manager.selectedSide,0,name);assert.equal(h.manager.selectedPartial,0,name);assert.equal(h.objects.master.value,-18,name);
+  assert.equal(h.objects.play.value,0,name);assert.equal(h.saves.length,1,name+' preserves pre-recovery state');
+ }
+});
+check('Continuous comparison scales to large controls but keeps integer and schema contracts strict',()=>{
+ const h=harness(),same=(key,a,b)=>h.c.parameterRestored(h.controller,key,a,b);
+ assert(same('long_release',20000,20000.000000000004));assert(!same('long_release',20000,20000.00000001));
+ assert(same('timbre',0,0));assert(same('timbre',1,1));assert(!same('timbre',0,NaN));assert(!same('timbre',Infinity,Infinity));
+ assert(!same('engine',1.0000000000000002,1));assert(!same('engine',1.5,1.5));assert(!same('unknown_control',.5,.5));
+ assert(!same('timbre',.5,undefined));assert(!same('timbre',null,null));assert(!same('timbre',new Number(.5),.5));
+});
+check('Tiny scene or material changes still fail exact integrity checks before restoring workspace extras',()=>{
+ for(const kind of ['scene','material']){
+  const h=harness(),prior=h.prior({scenes:{a:{engine:0,timbre:.5},b:{engine:2,timbre:.27}}});
+  const load=h.controller.load_from;h.controller.load_from=file=>{
+   load(file);
+   if(kind==='scene')h.controller.sceneA.timbre=.5000000000000001;
+   else h.manager.assets.snapshot=()=>{const changed=JSON.parse(JSON.stringify(prior.materials));changed.sides[0].frames[0][0]=.10000000000000002;return JSON.stringify(changed);};
+  };
+  h.c.recover();h.complete();h.advance(60);
+  assert(h.c.lastStatus.includes(kind==='scene'?'saved scenes':'saved material'),kind+': '+h.c.lastStatus);
+  assert(h.c.lastStatus.startsWith('Workspace recovery incomplete'));assert.equal(h.manager.selectedSide,0);assert.equal(h.objects.master.value,-18);assert.equal(h.objects.play.value,0);
+ }
 });
 check('New edits or failed preservation cancel recovery before any saved sound is loaded',()=>{
  const h=harness();h.prior();h.c.recover();h.setParam('timbre',.9);h.complete();assert.equal(h.loads.length,0);assert(h.c.lastStatus.includes('newer edits'));

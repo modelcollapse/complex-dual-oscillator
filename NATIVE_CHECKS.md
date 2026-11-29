@@ -1,8 +1,8 @@
 # Native Max checks — 0.11.0
 
-Version 0.11.0 passed **56 native assertions across 43 cases**, with **44 signal captures**, for the four-LFO/16-route expansion. The [canonical report](verification_native_lfo_expansion.json) records the completed cases and runtime/suite/fixture hashes; [verification_native_ux.json](verification_native_ux.json) must match it byte for byte. The complete **43-suite** [offline report](verification_release.json) passed with no blocked suites. [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
+Version 0.11.0 passed a fresh **56-assertion native run across 43 cases and 44 signal captures**, plus the complete **43-suite offline gate with no blocked suites**. The [canonical report](verification_native_lfo_expansion.json) and byte-identical [UX alias](verification_native_ux.json) bind all 43 current runtime files and the current 150-source offline snapshot, including the recovery fix. Two refreshed native screenshot observations are recorded separately. [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
 
-The native run retains its original 150-source map and the pinned, passing [native-time offline report](verification_release_before_packaging_policy_fix.json). After native execution, only the packaging validator was corrected to check inactive route 16's declared source default of 6 (LFO 4), rather than a guessed 1; runtime and native harness bytes stayed unchanged. The full 43-suite gate passed again against the current map, whose only difference is `source/package_release.py`. The report's `packaging_policy_lineage` binds both reports and the raw native result without relabeling the original provenance.
+The workspace recovery fix accepts only narrowly bounded binary64 round-off in continuous current-parameter readback; discrete controls, scenes and material stay exact. This prevents a valid knob readback from stopping restoration before editor extras. The focused LFO fixture and deterministic recovery suite have different scopes; actual user-workspace restoration also requires its own saved-state comparison.
 
 ## Current focused scope
 
@@ -24,14 +24,14 @@ The isolated fixture captures the production global generator and engine signal 
 | Cleanup and DSP-state restoration | 1 | 2 |
 | **Complete executed plan** | **43** | **56** |
 
-Two original native JPEGs were visually reviewed separately from the 56 automated assertions. Both show playback stopped with DSP on. [manifest_v011.json](media/images/screenshots/manifest_v011.json) binds the image bytes, observed state, runtime hashes and native report.
+Two original native JPEGs were refreshed and visually reviewed separately from the 56 automated assertions. Both show playback stopped with DSP off and static source bars. [manifest_v011.json](media/images/screenshots/manifest_v011.json) binds image bytes, observed states, all current runtime hashes and the new native report.
 
 | Capture | Observed state |
 |---|---|
 | [20 LFO 1–2 / routes 1–8](media/images/screenshots/20-global-lfos-1-2.jpg) | Sine 0.11 Hz / Triangle 0.07 Hz; route 1 A Position 20%, route 5 B Pan 10%. |
 | [21 LFO 3–4 / routes 9–16](media/images/screenshots/21-global-lfos-3-4.jpg) | Ramp up 0.043 Hz / Smooth random 0.019 Hz; route 9 A Level 10%, route 16 B Position 15%. |
 
-Both captures show two active assignments in each bank/page summary and visible envelope cards. Free clocks leave Division controls inactive, and Drone leaves envelope Release inactive. Two physical CUA tab clicks selected the second LFO bank and route page; that observed switching is separate from the unattended assertions and does not establish a whole-app physical mouse test.
+Both captures show two configured active assignments in each bank/page summary and visible envelope cards. Free clocks leave Division controls inactive, and Drone leaves envelope Release inactive. Observed physical bank/page switches retained hidden assignments. Those observations are separate from unattended assertions; they do not establish a whole-app physical mouse test or audible output from the stopped captures.
 
 ## Manual acceptance checks — 0.11.0
 

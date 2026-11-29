@@ -139,6 +139,16 @@ function recover(){
 }
 function cleanMaterial(value){if(!value)return value;value=clone(value);for(var i=0;i<value.sides.length;i++)value.sides[i].source.path='';return value;}
 function equal(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function parameterRestored(c,key,actual,expected){
+ var bounds=c.schema&&own(c.schema,key)?c.schema[key]:null;
+ if(!bounds||typeof actual!=='number'||typeof expected!=='number'||!isFinite(actual)||!isFinite(expected))return false;
+ if(actual<bounds[0]||actual>bounds[1]||expected<bounds[0]||expected>bounds[1])return false;
+ if(bounds[2])return actual===expected&&actual===Math.round(actual)&&expected===Math.round(expected);
+ // Native continuous widgets can round a restored binary64 value by a few
+ // final bits. Only this UI readback comparison permits that round trip;
+ // exact scene/material comparisons and draft/asset validation are unchanged.
+ return actual===expected||Math.abs(actual-expected)<=8*2.220446049250313e-16*Math.max(1,Math.abs(actual),Math.abs(expected));
+}
 function beginRecovery(candidate){
  recovering={candidate:candidate,started:new Date().getTime()};setStatus('Restoring previous workspace · playback remains stopped…');
  var c=controller();c.panic();c.load_from(candidate.path);later(finishRecovery,60);
@@ -152,7 +162,7 @@ function finishRecovery(){
  }
  try{
   var expected=work.candidate.expected,actual=c.capture();
-  for(var key in expected.values)if(own(expected.values,key)&&actual[key]!==expected.values[key])throw new Error('The saved sound could not be restored completely.');
+  for(var key in expected.values)if(own(expected.values,key)&&!parameterRestored(c,key,actual[key],expected.values[key]))throw new Error('The saved sound could not be restored completely.');
   if(expected.scenes&&(!equal(c.sceneA,expected.scenes.a)||!equal(c.sceneB,expected.scenes.b)))throw new Error('The saved scenes could not be restored completely.');
   if(expected.materials&&!equal(cleanMaterial(JSON.parse(m.assets.snapshot())),cleanMaterial(expected.materials)))throw new Error('The saved material could not be restored completely.');
   var extra=work.candidate.extra,s=extra.selection,e=editor(),ui=obj(e,'expanded_ui');

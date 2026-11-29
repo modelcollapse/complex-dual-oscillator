@@ -6,7 +6,7 @@ Shape sounds with **four shared LFOs and 16 independent routes**. Browse Speech'
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
-Version 0.11.0 passed **43 offline suites** and **56 native assertions across 43 cases**, with **44 signal captures** for the LFO expansion. Two native screenshot observations are recorded separately. The reports retain their runtime hashes and the disclosed packaging-only validation lineage. [Scope, reports and limits](NATIVE_CHECKS.md) · [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
+Version 0.11.0 passed **43 offline suites with no blocked suites** and a fresh **56-assertion native run across 43 cases and 44 signal captures**, including the revised recovery runtime. Two original native screenshot observations are recorded separately. Native, offline and screenshot evidence bind the current runtime hashes directly. [Scope, reports and limits](NATIVE_CHECKS.md) · [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
 
 ## What changed in 0.11.0
 
@@ -14,10 +14,11 @@ Version 0.11.0 passed **43 offline suites** and **56 native assertions across 43
 - Added **LFO 1–2 / LFO 3–4** banks and **ROUTES 1–8 / ROUTES 9–16** pages within the same window. Hidden pages keep their assignments; summaries show active and assigned route counts. A knob's assignment badge reveals its matching route page and LFO bank.
 - Kept a separate signed amount and bypass on every route across the existing **138 destinations**. One LFO can move several destinations, and several sources can affect one destination.
 - Added sound format **`dual-oscillator/8` with 326 parameters**. All 282 format-7 values remain part of the contract; 44 added settings cover the two LFOs and eight extra routes. Formats 1–7 preserve current sound and scene values, old source IDs, and inactive defaults for new routes.
+- Fixed workspace recovery stopping on tiny binary64 round-off in continuous knob readback. Discrete controls, scenes and material still require exact agreement; meaningful parameter differences remain errors. A successful recovery restores editor drafts and view/volume state and leaves playback stopped.
 
 ## Global Motion interface — 0.11.0
 
-Two original native JPEGs show the paged Global Motion workspace with playback stopped and DSP on. The [0.11 manifest](media/images/screenshots/manifest_v011.json) binds image bytes, observed states and runtime hashes. These two visual observations are separate from the 56 automated assertions.
+Two original native JPEGs show the paged Global Motion workspace with playback stopped and DSP off. The bars are static; these images locate controls and assignments. The [0.11 manifest](media/images/screenshots/manifest_v011.json) binds original image bytes, observed states and current runtime hashes. These two visual observations are separate from the 56 automated assertions.
 
 ![Global Motion LFO 1–2 and routes 1–8](media/images/screenshots/20-global-lfos-1-2.jpg)
 
@@ -25,7 +26,7 @@ Two original native JPEGs show the paged Global Motion workspace with playback s
 
 ![Global Motion LFO 3–4 and routes 9–16](media/images/screenshots/21-global-lfos-3-4.jpg)
 
-*LFO 3 Ramp up at 0.043 Hz and LFO 4 Smooth random at 0.019 Hz; route 9 moves A Level at 10%, and route 16 moves B Position at 15%. Two native tab clicks selected this bank and route page. This verifies those view switches, not a whole-app mouse test.*
+*LFO 3 Ramp up at 0.043 Hz and LFO 4 Smooth random at 0.019 Hz; route 9 moves A Level at 10%, and route 16 moves B Position at 15%. Observed native tab clicks selected this bank and route page while retaining the first-page assignments. Playback and DSP are off.*
 
 ## Earlier changes — 0.10.0
 

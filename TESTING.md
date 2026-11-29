@@ -11,9 +11,9 @@ python3 -m pip install -r requirements-test.txt
 python3 source/verify_all.py
 ```
 
-The v0.11.0 runner passed **43/43 suites with no blocked suites** in 110.535 seconds. It validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual executed count, status, commands, durations and hashes. Coverage descriptions do not substitute for execution reports; detailed `verification_*.json` files retain assertions and measurements.
+The revised v0.11.0 recovery runtime passed **43/43 suites with no blocked suites** in 108.993 seconds. The runner validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual executed count, status, commands, durations and hashes. Coverage descriptions do not substitute for execution reports; detailed `verification_*.json` files retain assertions and measurements.
 
-The current native LFO run passed **56 assertions across 43 cases**, with **44 signal captures**. Its canonical report is [verification_native_lfo_expansion.json](verification_native_lfo_expansion.json), with a byte-identical `verification_native_ux.json` alias. Two original native screenshot observations are recorded separately in `manifest_v011.json`. The [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml), [offline report](verification_release.json) and [native scope](NATIVE_CHECKS.md) identify actual execution and source bindings.
+The fresh current native LFO run passed **56 assertions across 43 cases**, with **44 signal captures**. Its canonical report is [verification_native_lfo_expansion.json](verification_native_lfo_expansion.json), with a byte-identical `verification_native_ux.json` alias. Two original native screenshot observations are recorded separately in `manifest_v011.json`; both captures have playback stopped and DSP off. The [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml), [offline report](verification_release.json) and [native scope](NATIVE_CHECKS.md) identify actual execution and source bindings.
 
 The focused native run covers four independent sources, seven shapes, tempo sync, restart/slew, retained envelopes, all 16 routes, bypass/stacking, three engine paths, persistence, actual paging/source-menu callbacks and fresh DSP restoration. It observes production signal taps in an isolated muted fixture. Native callbacks do not establish a full-app physical mouse-click pass, human listening or real-time CPU deadlines.
 
@@ -23,11 +23,17 @@ The 0.9.1 run of 210 unattended assertions across 73 cases, with six separate de
 
 The historical 0.8.0 release passed 35 offline suites and 99 native checks. Version 0.7.0 passed 51 native checks and five separate visual observations; its local gate passed 29/30 with a macOS UBSan loader block. Retained reports and screenshot manifests identify their original versions and source hashes.
 
-## Native-time and packaging-validation lineage
+## Current runtime evidence
 
-The native run's original 150-source snapshot remains bound to [verification_release_before_packaging_policy_fix.json](verification_release_before_packaging_policy_fix.json), which passed the same complete 43-suite gate. The only later checked-source change was `source/package_release.py`: its assertion now uses inactive route 16's declared source default of 6 (LFO 4) instead of a guessed 1. Runtime files and the native harness did not change.
+The native run binds the current 150-source offline snapshot and all 43 delivered runtime files, including the revised workspace recovery code. The screenshot manifest binds its original image bytes to that same runtime and native report. Rebuilding or changing checked source requires refreshed verification before publication.
 
-The complete gate then passed again against the current 150-source map. The canonical native report's `packaging_policy_lineage` pins both full offline reports, the one packaging-file difference and the unchanged raw native report. Packaging rejects any wider difference; the original native provenance is preserved rather than rewritten to claim it executed the corrected validator.
+The native fixture restored its initial DSP state from 0 back to 0 with a fresh reply after 111 ms, and observed the owned Global Motion window closed after 111 ms. Screenshot observations are separate from those automated checks. A partial run or a report from changed runtime hashes is rejected.
+
+## Workspace recovery and binary64 round-off
+
+Recovery compares current parameter readback with the decoded checkpoint before restoring editor extras. A continuous Max control can return a saved value such as `0.03307086614173224` as `0.03307086614173227`; strict equality previously stopped recovery before drafts, selection and view/volume state could finish restoring.
+
+Only finite, in-range, schema-known continuous current parameters may differ by at most `8 × 2.220446049250313e−16 × max(1, abs(actual), abs(saved))`. Integer/discrete controls remain exact. Scenes and material still use their exact comparisons. Test the small readback difference, missing/unknown/out-of-range/nonfinite values, a meaningful continuous change, a changed discrete selection, and changed scene/material content. Only the tiny valid current-parameter difference should complete recovery, with extras restored and playback stopped. Deterministic recovery tests cover the completion gate; native saved-state comparison must also verify the real recovered workspace.
 
 ## What the stress tests cover
 
@@ -56,7 +62,7 @@ The complete gate then passed again against the current 150-source map. The cano
 | Native fixture contracts | Current 43-case/56-assertion LFO plan plus retained Speech fixture-generation checks; isolated buses/workspace, muted speaker routes, production signal taps, native callback routes, source bindings and fresh DSP restoration. Fixture-generation checks do not execute Max. |
 | Wave thumbnails | Actual bank/draft rendering data, starter/custom detection, A/B and frame selection, larger-bank paging, retained drafts and material history reflection. |
 | Portable save safety | Current and uncached scene-only audio, immutable sidecars, atomic JSON commit, corrupted source rejection, failure injection and preservation of prior saved bundles. |
-| Workspace recovery | Isolated session directories, previous-checkpoint discovery, interrupted close journals, debounce, all draft maps including unfinished phrase text, save callbacks, manual stopped recovery and preservation of newer edits. |
+| Workspace recovery | Isolated session directories, previous-checkpoint discovery, interrupted close journals, debounce, all draft maps including unfinished phrase text, save callbacks, manual stopped recovery and preservation of newer edits; narrow binary64 continuous-current readback acceptance with exact discrete, scene and material rejection. |
 | Selected-frame audition | Exact selected side/frame or unfinished drawing, eleven completed mips before playback, three-second completion, unchanged sound/material/history and cancellation of stale preparation or resumes. |
 | Modulation indicators | Accepted-state range rings and assignment badges for four bipolar LFOs and two unipolar envelopes, contextual inactivity, six-source aggregation, read-only behavior, matching route/source-page opening and all paged geometry combinations. |
 

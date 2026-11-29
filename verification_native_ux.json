@@ -23,14 +23,14 @@
         "lfo": 1,
         "source_id": 1,
         "expected_rate": 2,
-        "measured_rate": 2.000000023271728,
+        "measured_rate": 1.9999999915415654,
         "value_output": 0,
         "phase_output": 2,
         "capture_index": 0,
         "shape": {
           "passed": true,
           "wave": 0,
-          "max_phase_wave_error": 1.8763715287084537e-07,
+          "max_phase_wave_error": 1.9166670045533962e-07,
           "low": -1,
           "high": 1,
           "max_step": 0.0002617993886815384,
@@ -46,14 +46,14 @@
         "lfo": 1,
         "source_id": 1,
         "expected_rate": 2,
-        "measured_rate": 2.000000023271728,
+        "measured_rate": 1.9999999915415654,
         "value_output": 0,
         "phase_output": 2,
         "capture_index": 0,
         "shape": {
           "passed": true,
           "wave": 0,
-          "max_phase_wave_error": 1.8763715287084537e-07,
+          "max_phase_wave_error": 1.9166670045533962e-07,
           "low": -1,
           "high": 1,
           "max_step": 0.0002617993886815384,
@@ -69,7 +69,7 @@
         "lfo": 2,
         "source_id": 2,
         "expected_rate": 3,
-        "measured_rate": 2.9999999525783654,
+        "measured_rate": 2.999999997956351,
         "value_output": 1,
         "phase_output": 3,
         "capture_index": 0,
@@ -77,8 +77,8 @@
           "passed": true,
           "wave": 1,
           "max_phase_wave_error": 1.1920928955078125e-07,
-          "low": -0.9999553561210632,
-          "high": 0.9999553561210632,
+          "low": -0.9999086856842041,
+          "high": 0.9999086856842041,
           "max_step": 0.00025004148483276367,
           "procedural_random": null
         }
@@ -92,7 +92,7 @@
         "lfo": 2,
         "source_id": 2,
         "expected_rate": 3,
-        "measured_rate": 2.9999999525783654,
+        "measured_rate": 2.999999997956351,
         "value_output": 1,
         "phase_output": 3,
         "capture_index": 0,
@@ -100,8 +100,8 @@
           "passed": true,
           "wave": 1,
           "max_phase_wave_error": 1.1920928955078125e-07,
-          "low": -0.9999553561210632,
-          "high": 0.9999553561210632,
+          "low": -0.9999086856842041,
+          "high": 0.9999086856842041,
           "max_step": 0.00025004148483276367,
           "procedural_random": null
         }
@@ -115,7 +115,7 @@
         "lfo": 3,
         "source_id": 5,
         "expected_rate": 5,
-        "measured_rate": 4.9999999835684585,
+        "measured_rate": 4.999999989497916,
         "value_output": 6,
         "phase_output": 7,
         "capture_index": 0,
@@ -123,9 +123,9 @@
           "passed": true,
           "wave": 2,
           "max_phase_wave_error": 5.960464477539063e-08,
-          "low": -0.999988853931427,
-          "high": 0.999802827835083,
-          "max_step": 1.99979168176651,
+          "low": -0.9999141097068787,
+          "high": 0.9998775124549866,
+          "max_step": 1.9997916221618652,
           "procedural_random": null
         }
       }
@@ -138,7 +138,7 @@
         "lfo": 3,
         "source_id": 5,
         "expected_rate": 5,
-        "measured_rate": 4.9999999835684585,
+        "measured_rate": 4.999999989497916,
         "value_output": 6,
         "phase_output": 7,
         "capture_index": 0,
@@ -146,9 +146,9 @@
           "passed": true,
           "wave": 2,
           "max_phase_wave_error": 5.960464477539063e-08,
-          "low": -0.999988853931427,
-          "high": 0.999802827835083,
-          "max_step": 1.99979168176651,
+          "low": -0.9999141097068787,
+          "high": 0.9998775124549866,
+          "max_step": 1.9997916221618652,
           "procedural_random": null
         }
       }
@@ -161,7 +161,7 @@
         "lfo": 4,
         "source_id": 6,
         "expected_rate": 7,
-        "measured_rate": 7.000000019704128,
+        "measured_rate": 6.999999938463469,
         "value_output": 8,
         "phase_output": 9,
         "capture_index": 0,
@@ -169,8 +169,8 @@
           "passed": true,
           "wave": 3,
           "max_phase_wave_error": 5.960464477539063e-08,
-          "low": -0.9999809861183167,
-          "high": 0.9999773502349854,
+          "low": -0.9999893307685852,
+          "high": 0.9999690055847168,
           "max_step": 1.999708354473114,
           "procedural_random": null
         }
@@ -184,7 +184,7 @@
         "lfo": 4,
         "source_id": 6,
         "expected_rate": 7,
-        "measured_rate": 7.000000019704128,
+        "measured_rate": 6.999999938463469,
         "value_output": 8,
         "phase_output": 9,
         "capture_index": 0,
@@ -192,8 +192,8 @@
           "passed": true,
           "wave": 3,
           "max_phase_wave_error": 5.960464477539063e-08,
-          "low": -0.9999809861183167,
-          "high": 0.9999773502349854,
+          "low": -0.9999893307685852,
+          "high": 0.9999690055847168,
           "max_step": 1.999708354473114,
           "procedural_random": null
         }
@@ -208,7 +208,7 @@
         "source_id": 1,
         "division": 4,
         "expected_rate": 2,
-        "measured_rate": 1.9999999780738609,
+        "measured_rate": 1.9999999875782044,
         "ignored_free_rate": 16,
         "capture_index": 1
       }
@@ -222,7 +222,7 @@
         "source_id": 2,
         "division": 5,
         "expected_rate": 4,
-        "measured_rate": 4.000000019558793,
+        "measured_rate": 3.999999975156409,
         "ignored_free_rate": 19,
         "capture_index": 1
       }
@@ -236,7 +236,7 @@
         "source_id": 5,
         "division": 6,
         "expected_rate": 8,
-        "measured_rate": 7.999999996843538,
+        "measured_rate": 7.999999995537801,
         "ignored_free_rate": 22,
         "capture_index": 1
       }
@@ -250,7 +250,7 @@
         "source_id": 6,
         "division": 7,
         "expected_rate": 6,
-        "measured_rate": 6.0000000399067,
+        "measured_rate": 5.999999962734613,
         "ignored_free_rate": 25,
         "capture_index": 1
       }
@@ -265,10 +265,10 @@
           {
             "passed": true,
             "wave": 0,
-            "max_phase_wave_error": 1.8664257959294384e-07,
+            "max_phase_wave_error": 1.8659014802691054e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.947824239730835,
+            "max_step": 0.20224663615226746,
             "procedural_random": null,
             "lfo": 1,
             "source_id": 1
@@ -276,10 +276,10 @@
           {
             "passed": true,
             "wave": 0,
-            "max_phase_wave_error": 1.9044447691074495e-07,
+            "max_phase_wave_error": 1.8659014802691054e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.9945213794708252,
+            "max_step": 0.9997877478599548,
             "procedural_random": null,
             "lfo": 2,
             "source_id": 2
@@ -287,10 +287,10 @@
           {
             "passed": true,
             "wave": 0,
-            "max_phase_wave_error": 1.8664257959294384e-07,
+            "max_phase_wave_error": 1.9470937573373703e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.4606529474258423,
+            "max_step": 0.6229475140571594,
             "procedural_random": null,
             "lfo": 3,
             "source_id": 5
@@ -298,10 +298,10 @@
           {
             "passed": true,
             "wave": 0,
-            "max_phase_wave_error": 1.8664257959294384e-07,
+            "max_phase_wave_error": 1.8659014802691054e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.9867912530899048,
+            "max_step": 0.9267463088035583,
             "procedural_random": null,
             "lfo": 4,
             "source_id": 6
@@ -323,7 +323,7 @@
             "max_phase_wave_error": 1.1920928955078125e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.43666666746139526,
+            "max_step": 1.2686666548252106,
             "procedural_random": null,
             "lfo": 1,
             "source_id": 1
@@ -334,7 +334,7 @@
             "max_phase_wave_error": 1.1920928955078125e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.43666666746139526,
+            "max_step": 1.2686666548252106,
             "procedural_random": null,
             "lfo": 2,
             "source_id": 2
@@ -345,7 +345,7 @@
             "max_phase_wave_error": 1.1920928955078125e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.43666666746139526,
+            "max_step": 1.2686666548252106,
             "procedural_random": null,
             "lfo": 3,
             "source_id": 5
@@ -356,7 +356,7 @@
             "max_phase_wave_error": 1.1920928955078125e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.43666666746139526,
+            "max_step": 1.2686666548252106,
             "procedural_random": null,
             "lfo": 4,
             "source_id": 6
@@ -546,9 +546,9 @@
             "max_step": 1.1143369674682617,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 6720,
+              "trigger_edge_frame": 5888,
               "max_error": 1.7676939023658633e-08,
-              "frames_checked": 17664,
+              "frames_checked": 16576,
               "cycles_observed": 2,
               "seed": 1
             },
@@ -564,9 +564,9 @@
             "max_step": 0.5806563794612885,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 6720,
+              "trigger_edge_frame": 5888,
               "max_error": 1.3074895832687616e-08,
-              "frames_checked": 17664,
+              "frames_checked": 16576,
               "cycles_observed": 2,
               "seed": 2
             },
@@ -582,9 +582,9 @@
             "max_step": 0.3009297102689743,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 6720,
+              "trigger_edge_frame": 5888,
               "max_error": 9.735231287777424e-09,
-              "frames_checked": 17664,
+              "frames_checked": 16576,
               "cycles_observed": 2,
               "seed": 3
             },
@@ -600,9 +600,9 @@
             "max_step": 1.2279785871505737,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 6720,
+              "trigger_edge_frame": 5888,
               "max_error": 1.913576852530241e-08,
-              "frames_checked": 17664,
+              "frames_checked": 16576,
               "cycles_observed": 2,
               "seed": 4
             },
@@ -629,9 +629,9 @@
             "max_step": 0.00027858465909957886,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 9280,
+              "trigger_edge_frame": 5696,
               "max_error": 5.287852822277728e-08,
-              "frames_checked": 15680,
+              "frames_checked": 16864,
               "cycles_observed": 2,
               "seed": 1
             },
@@ -647,9 +647,9 @@
             "max_step": 0.00014519691467285156,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 9280,
+              "trigger_edge_frame": 5696,
               "max_error": 5.2185813226302e-08,
-              "frames_checked": 15680,
+              "frames_checked": 16864,
               "cycles_observed": 2,
               "seed": 2
             },
@@ -661,13 +661,13 @@
             "wave": 6,
             "max_phase_wave_error": null,
             "low": -0.46112966537475586,
-            "high": 0.4022619128227234,
+            "high": 0.6923560500144958,
             "max_step": 0.000303417444229126,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 9280,
-              "max_error": 6.792054108029077e-08,
-              "frames_checked": 15680,
+              "trigger_edge_frame": 5696,
+              "max_error": 7.452465911050865e-08,
+              "frames_checked": 16864,
               "cycles_observed": 2,
               "seed": 3
             },
@@ -678,14 +678,14 @@
             "passed": true,
             "wave": 6,
             "max_phase_wave_error": null,
-            "low": -0.5952979326248169,
+            "low": -0.8363990187644958,
             "high": 0.6508171558380127,
             "max_step": 0.0003069974482059479,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 9280,
-              "max_error": 6.926666262785375e-08,
-              "frames_checked": 15680,
+              "trigger_edge_frame": 5696,
+              "max_error": 6.930766904833519e-08,
+              "frames_checked": 16864,
               "cycles_observed": 2,
               "seed": 4
             },
@@ -704,12 +704,12 @@
         "on": {
           "passed": true,
           "retrigger": true,
-          "trigger_edge_frame": 8064,
+          "trigger_edge_frame": 6720,
           "lfos": [
             {
               "lfo": 1,
               "phase": 0,
-              "previous_phase": 0.4192292094230652,
+              "previous_phase": 0.4645625352859497,
               "expected_phase": 0,
               "phase_error": 0,
               "passed": true
@@ -717,7 +717,7 @@
             {
               "lfo": 2,
               "phase": 0,
-              "previous_phase": 0.13288545608520508,
+              "previous_phase": 0.03955211862921715,
               "expected_phase": 0,
               "phase_error": 0,
               "passed": true
@@ -725,7 +725,7 @@
             {
               "lfo": 3,
               "phase": 0,
-              "previous_phase": 0.2641979455947876,
+              "previous_phase": 0.597531259059906,
               "expected_phase": 0,
               "phase_error": 0,
               "passed": true
@@ -733,7 +733,7 @@
             {
               "lfo": 4,
               "phase": 0,
-              "previous_phase": 0.8888437747955322,
+              "previous_phase": 0.9875104427337646,
               "expected_phase": 0,
               "phase_error": 0,
               "passed": true
@@ -744,38 +744,38 @@
         "off": {
           "passed": true,
           "retrigger": false,
-          "trigger_edge_frame": 7744,
+          "trigger_edge_frame": 6720,
           "lfos": [
             {
               "lfo": 1,
-              "phase": 0.6186666488647461,
-              "previous_phase": 0.6186249852180481,
-              "expected_phase": 0.6186666518847148,
+              "phase": 0.7013333439826965,
+              "previous_phase": 0.7012916803359985,
+              "expected_phase": 0.7013333470026653,
               "phase_error": 3.019968719542021e-09,
               "passed": true
             },
             {
               "lfo": 2,
-              "phase": 0.9279999732971191,
-              "previous_phase": 0.9279375076293945,
-              "expected_phase": 0.9280000076293945,
+              "phase": 0.5519999861717224,
+              "previous_phase": 0.5519375205039978,
+              "expected_phase": 0.5520000205039978,
               "phase_error": 3.433227535598604e-08,
               "passed": true
             },
             {
               "lfo": 3,
-              "phase": 0.54666668176651,
-              "previous_phase": 0.5465624928474426,
-              "expected_phase": 0.5466666595141093,
-              "phase_error": 2.2252400699862562e-08,
+              "phase": 0.25333333015441895,
+              "previous_phase": 0.25322917103767395,
+              "expected_phase": 0.25333333770434063,
+              "phase_error": 7.54992168783275e-09,
               "passed": true
             },
             {
               "lfo": 4,
-              "phase": 0.1653333306312561,
-              "previous_phase": 0.16518749296665192,
-              "expected_phase": 0.16533332629998526,
-              "phase_error": 4.331270841984036e-09,
+              "phase": 0.9546666741371155,
+              "previous_phase": 0.9545208215713501,
+              "expected_phase": 0.9546666549046834,
+              "phase_error": 1.9232432091342844e-08,
               "passed": true
             }
           ],
@@ -793,14 +793,14 @@
             "lfo": 1,
             "direct_max_step": 2,
             "slewed_max_step": 0.0002713799476623535,
-            "slewed_span": 0.6054509878158569,
+            "slewed_span": 0.6054507195949554,
             "passed": true
           },
           {
             "lfo": 2,
             "direct_max_step": 2,
             "slewed_max_step": 0.0002713799476623535,
-            "slewed_span": 0.6054509878158569,
+            "slewed_span": 0.6054507195949554,
             "passed": true
           },
           {
@@ -814,7 +814,7 @@
             "lfo": 4,
             "direct_max_step": 2,
             "slewed_max_step": 0.0002716481685638428,
-            "slewed_span": 0.6067606806755066,
+            "slewed_span": 0.6067485809326172,
             "passed": true
           }
         ],
@@ -834,7 +834,7 @@
           "low": 0.3499999940395355,
           "high": 0.3499999940395355,
           "peak": 0.3499999940395355,
-          "rms": 0.34999999403949705,
+          "rms": 0.34999999403949955,
           "max_step": 0,
           "finite": true
         },
@@ -857,7 +857,7 @@
             "low": 233.7560272216797,
             "high": 233.7560272216797,
             "peak": 233.7560272216797,
-            "rms": 233.7560272216953,
+            "rms": 233.75602722169108,
             "max_step": 0,
             "finite": true
           },
@@ -865,7 +865,7 @@
             "low": 0.3499999940395355,
             "high": 0.3499999940395355,
             "peak": 0.3499999940395355,
-            "rms": 0.34999999403949705,
+            "rms": 0.34999999403949955,
             "max_step": 0,
             "finite": true
           },
@@ -887,7 +887,7 @@
           "low": 0.6499999761581421,
           "high": 0.6499999761581421,
           "peak": 0.6499999761581421,
-          "rms": 0.6499999761582472,
+          "rms": 0.6499999761582297,
           "max_step": 0,
           "finite": true
         },
@@ -910,7 +910,7 @@
             "low": 246.22947692871094,
             "high": 246.22947692871094,
             "peak": 246.22947692871094,
-            "rms": 246.2294769287069,
+            "rms": 246.2294769286978,
             "max_step": 0,
             "finite": true
           },
@@ -918,7 +918,7 @@
             "low": 0.6499999761581421,
             "high": 0.6499999761581421,
             "peak": 0.6499999761581421,
-            "rms": 0.6499999761582472,
+            "rms": 0.6499999761582297,
             "max_step": 0,
             "finite": true
           },
@@ -938,12 +938,12 @@
         "source_kind": "lfo",
         "source_output": 0,
         "amount": 0.25,
-        "max_relative_error": 6.162340221868379e-08,
+        "max_relative_error": 6.446461591963351e-08,
         "pitch_range": {
           "low": 184.99720764160156,
           "high": 261.6255798339844,
           "peak": 261.6255798339844,
-          "rms": 227.04124375260733,
+          "rms": 228.4568752904302,
           "max_step": 0.0101318359375,
           "finite": true
         },
@@ -951,8 +951,8 @@
           "low": -1,
           "high": 1,
           "peak": 1,
-          "rms": 0.7229151731645298,
-          "max_step": 0.0002617993965211701,
+          "rms": 0.7537568775769314,
+          "max_step": 0.00026179940323345363,
           "finite": true
         },
         "capture_index": 17,
@@ -972,12 +972,12 @@
         "source_kind": "lfo",
         "source_output": 1,
         "amount": -0.2,
-        "max_relative_error": 4.290319268130314e-08,
+        "max_relative_error": 4.214135782124819e-08,
         "pitch_range": {
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 222.58204850769738,
+          "rms": 221.92715264930223,
           "max_step": 0.0121002197265625,
           "finite": true
         },
@@ -985,7 +985,7 @@
           "low": -1,
           "high": 1,
           "peak": 1,
-          "rms": 0.6631231449841299,
+          "rms": 0.6740196583435256,
           "max_step": 0.00039269907574635,
           "finite": true
         },
@@ -1011,7 +1011,7 @@
           "low": 233.7560272216797,
           "high": 233.7560272216797,
           "peak": 233.7560272216797,
-          "rms": 233.75602722168776,
+          "rms": 233.75602722169629,
           "max_step": 0,
           "finite": true
         },
@@ -1019,7 +1019,7 @@
           "low": 0.3499999940395355,
           "high": 0.3499999940395355,
           "peak": 0.3499999940395355,
-          "rms": 0.3499999940394965,
+          "rms": 0.3499999940394981,
           "max_step": 0,
           "finite": true
         },
@@ -1045,7 +1045,7 @@
           "low": 201.0429229736328,
           "high": 201.0429229736328,
           "peak": 201.0429229736328,
-          "rms": 201.0429229736279,
+          "rms": 201.04292297362792,
           "max_step": 0,
           "finite": true
         },
@@ -1053,7 +1053,7 @@
           "low": 0.6499999761581421,
           "high": 0.6499999761581421,
           "peak": 0.6499999761581421,
-          "rms": 0.6499999761582494,
+          "rms": 0.6499999761582453,
           "max_step": 0,
           "finite": true
         },
@@ -1074,12 +1074,12 @@
         "source_kind": "lfo",
         "source_output": 6,
         "amount": 0.25,
-        "max_relative_error": 6.169809442312488e-08,
+        "max_relative_error": 6.166480315215145e-08,
         "pitch_range": {
           "low": 184.99720764160156,
           "high": 261.62554931640625,
           "peak": 261.62554931640625,
-          "rms": 223.3562021781301,
+          "rms": 225.23453258387275,
           "max_step": 0.02532958984375,
           "finite": true
         },
@@ -1087,7 +1087,7 @@
           "low": -0.9999999403953552,
           "high": 0.9999999403953552,
           "peak": 0.9999999403953552,
-          "rms": 0.7068366262615494,
+          "rms": 0.7096419633968641,
           "max_step": 0.0006544984644278884,
           "finite": true
         },
@@ -1108,21 +1108,21 @@
         "source_kind": "lfo",
         "source_output": 8,
         "amount": -0.2,
-        "max_relative_error": 4.369490527683325e-08,
+        "max_relative_error": 4.276081657668083e-08,
         "pitch_range": {
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 222.82554432526297,
+          "rms": 224.4328956601176,
           "max_step": 0.0282135009765625,
           "finite": true
         },
         "source_range": {
-          "low": -0.9999999403953552,
-          "high": 1,
+          "low": -1,
+          "high": 0.9999999403953552,
           "peak": 1,
-          "rms": 0.7229771629574607,
-          "max_step": 0.0009162978094536811,
+          "rms": 0.6878826067145588,
+          "max_step": 0.0009162978385575116,
           "finite": true
         },
         "capture_index": 22,
@@ -1142,21 +1142,21 @@
         "source_kind": "lfo",
         "source_output": 0,
         "amount": 0.25,
-        "max_relative_error": 6.162340221868379e-08,
+        "max_relative_error": 6.286595004149738e-08,
         "pitch_range": {
-          "low": 184.99720764160156,
-          "high": 260.3426208496094,
-          "peak": 260.3426208496094,
-          "rms": 215.49299165894882,
+          "low": 191.06497192382812,
+          "high": 261.6255798339844,
+          "peak": 261.6255798339844,
+          "rms": 232.29059013352523,
           "max_step": 0.0101318359375,
           "finite": true
         },
         "source_range": {
-          "low": -1,
-          "high": 0.9716317057609558,
+          "low": -0.8137606382369995,
+          "high": 1,
           "peak": 1,
-          "rms": 0.6558817761916953,
-          "max_step": 0.00026179940323345363,
+          "rms": 0.6333439820815323,
+          "max_step": 0.0002617993981740563,
           "finite": true
         },
         "capture_index": 23,
@@ -1176,12 +1176,12 @@
         "source_kind": "lfo",
         "source_output": 1,
         "amount": -0.2,
-        "max_relative_error": 4.2966476506732645e-08,
+        "max_relative_error": 4.290319268130314e-08,
         "pitch_range": {
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 217.60064946152153,
+          "rms": 220.75884541492684,
           "max_step": 0.0121002197265625,
           "finite": true
         },
@@ -1189,7 +1189,7 @@
           "low": -1,
           "high": 1,
           "peak": 1,
-          "rms": 0.7416276545996746,
+          "rms": 0.6856577238761997,
           "max_step": 0.0003926990902982652,
           "finite": true
         },
@@ -1215,7 +1215,7 @@
           "low": 233.7560272216797,
           "high": 233.7560272216797,
           "peak": 233.7560272216797,
-          "rms": 233.7560272216989,
+          "rms": 233.75602722169717,
           "max_step": 0,
           "finite": true
         },
@@ -1223,7 +1223,7 @@
           "low": 0.3499999940395355,
           "high": 0.3499999940395355,
           "peak": 0.3499999940395355,
-          "rms": 0.34999999403949733,
+          "rms": 0.34999999403949783,
           "max_step": 0,
           "finite": true
         },
@@ -1257,7 +1257,7 @@
           "low": 0.6499999761581421,
           "high": 0.6499999761581421,
           "peak": 0.6499999761581421,
-          "rms": 0.6499999761582393,
+          "rms": 0.6499999761582469,
           "max_step": 0,
           "finite": true
         },
@@ -1278,12 +1278,12 @@
         "source_kind": "lfo",
         "source_output": 6,
         "amount": 0.25,
-        "max_relative_error": 6.183103028096102e-08,
+        "max_relative_error": 6.166480315215145e-08,
         "pitch_range": {
           "low": 184.99720764160156,
           "high": 261.62554931640625,
           "peak": 261.62554931640625,
-          "rms": 224.86629809686679,
+          "rms": 224.19613056551034,
           "max_step": 0.02532958984375,
           "finite": true
         },
@@ -1291,8 +1291,8 @@
           "low": -0.9999999403953552,
           "high": 0.9999999403953552,
           "peak": 0.9999999403953552,
-          "rms": 0.6981662915575981,
-          "max_step": 0.0006544984644278884,
+          "rms": 0.6981560617582834,
+          "max_step": 0.0006544984353240579,
           "finite": true
         },
         "capture_index": 27,
@@ -1312,20 +1312,20 @@
         "source_kind": "lfo",
         "source_output": 8,
         "amount": -0.2,
-        "max_relative_error": 4.207702249240902e-08,
+        "max_relative_error": 4.175569673695635e-08,
         "pitch_range": {
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 222.13312132503927,
+          "rms": 222.7858995958629,
           "max_step": 0.0282135009765625,
           "finite": true
         },
         "source_range": {
           "low": -1,
-          "high": 1,
+          "high": 0.9999999403953552,
           "peak": 1,
-          "rms": 0.7020583666190894,
+          "rms": 0.7180039536598856,
           "max_step": 0.0009162978385575116,
           "finite": true
         },
@@ -1346,21 +1346,21 @@
         "source_kind": "lfo",
         "source_output": 0,
         "amount": 0.25,
-        "max_relative_error": 6.148209023381101e-08,
+        "max_relative_error": 6.446461591963351e-08,
         "pitch_range": {
-          "low": 184.99720764160156,
+          "low": 189.69692993164062,
           "high": 261.6255798339844,
           "peak": 261.6255798339844,
-          "rms": 217.32487734813137,
+          "rms": 231.36116126343933,
           "max_step": 0.0101318359375,
           "finite": true
         },
         "source_range": {
-          "low": -1,
+          "low": -0.8552286028862,
           "high": 1,
           "peak": 1,
-          "rms": 0.6915097978437522,
-          "max_step": 0.00026179940323345363,
+          "rms": 0.6380814437450743,
+          "max_step": 0.0002617993903665794,
           "finite": true
         },
         "capture_index": 29,
@@ -1385,7 +1385,7 @@
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 217.52612670925382,
+          "rms": 223.85562064931892,
           "max_step": 0.0121002197265625,
           "finite": true
         },
@@ -1393,7 +1393,7 @@
           "low": -1,
           "high": 1,
           "peak": 1,
-          "rms": 0.746442759745281,
+          "rms": 0.6987472093514756,
           "max_step": 0.0003926990902982652,
           "finite": true
         },
@@ -1419,7 +1419,7 @@
           "low": 233.7560272216797,
           "high": 233.7560272216797,
           "peak": 233.7560272216797,
-          "rms": 233.7560272216873,
+          "rms": 233.75602722169705,
           "max_step": 0,
           "finite": true
         },
@@ -1427,7 +1427,7 @@
           "low": 0.3499999940395355,
           "high": 0.3499999940395355,
           "peak": 0.3499999940395355,
-          "rms": 0.3499999940394965,
+          "rms": 0.34999999403949783,
           "max_step": 0,
           "finite": true
         },
@@ -1453,7 +1453,7 @@
           "low": 201.0429229736328,
           "high": 201.0429229736328,
           "peak": 201.0429229736328,
-          "rms": 201.0429229736279,
+          "rms": 201.04292297362792,
           "max_step": 0,
           "finite": true
         },
@@ -1461,7 +1461,7 @@
           "low": 0.6499999761581421,
           "high": 0.6499999761581421,
           "peak": 0.6499999761581421,
-          "rms": 0.6499999761582106,
+          "rms": 0.6499999761582457,
           "max_step": 0,
           "finite": true
         },
@@ -1484,7 +1484,7 @@
             "low": 270.8517761230469,
             "high": 270.8517761230469,
             "peak": 270.8517761230469,
-            "rms": 270.8517761230081,
+            "rms": 270.8517761230149,
             "max_step": 0,
             "finite": true
           },
@@ -1566,19 +1566,19 @@
           "low": -0.06248897686600685,
           "high": 0.06248897686600685,
           "peak": 0.06248897686600685,
-          "rms": 0.044190286045883036,
-          "max_step": 0.0017994900699704885,
+          "rms": 0.04417686255176543,
+          "max_step": 0.0017994898953475058,
           "finite": true
         },
         "modulated_audio": {
           "low": -0.16247133910655975,
           "high": 0.16247133910655975,
           "peak": 0.16247133910655975,
-          "rms": 0.11489414492382888,
-          "max_step": 0.004678674275055528,
+          "rms": 0.11488458608269801,
+          "max_step": 0.00467867380939424,
           "finite": true
         },
-        "audio_rms_ratio": 2.5999864496132385,
+        "audio_rms_ratio": 2.6005600997146163,
         "expected_level_ratio": 2.6,
         "actual_timbre_delta": null,
         "base_capture": 38,
@@ -1598,19 +1598,19 @@
           "low": -0.06248897686600685,
           "high": 0.06248897686600685,
           "peak": 0.06248897686600685,
-          "rms": 0.044190286045883036,
-          "max_step": 0.0017994900699704885,
+          "rms": 0.04417686255176543,
+          "max_step": 0.0017994898953475058,
           "finite": true
         },
         "modulated_audio": {
           "low": -0.16247133910655975,
           "high": 0.16247133910655975,
           "peak": 0.16247133910655975,
-          "rms": 0.11489414492382888,
-          "max_step": 0.004678674275055528,
+          "rms": 0.11488458608269801,
+          "max_step": 0.00467867380939424,
           "finite": true
         },
-        "audio_rms_ratio": 2.5999864496132385,
+        "audio_rms_ratio": 2.6005600997146163,
         "expected_level_ratio": 2.6,
         "actual_timbre_delta": null,
         "base_capture": 38,
@@ -1627,28 +1627,28 @@
         "route": 16,
         "source_id": 5,
         "base_audio": {
-          "low": -0.5702694058418274,
-          "high": 0.5035812258720398,
-          "peak": 0.5702694058418274,
-          "rms": 0.2609023104498486,
-          "max_step": 0.5973450466990471,
+          "low": -0.09008894115686417,
+          "high": 0.7066075801849365,
+          "peak": 0.7066075801849365,
+          "rms": 0.2687881362203391,
+          "max_step": 0.5982084774877876,
           "finite": true
         },
         "modulated_audio": {
-          "low": -0.5702694058418274,
-          "high": 0.4336848855018616,
-          "peak": 0.5702694058418274,
-          "rms": 0.3380660624641085,
-          "max_step": 0.5973450466990471,
+          "low": -0.5700889229774475,
+          "high": 0.3460221588611603,
+          "peak": 0.5700889229774475,
+          "rms": 0.27705068077704653,
+          "max_step": 0.5982084721326828,
           "finite": true
         },
-        "audio_rms_ratio": 1.2957572582673336,
+        "audio_rms_ratio": 1.030739989766268,
         "expected_level_ratio": null,
         "actual_timbre_delta": {
           "low": 0.4000000059604645,
           "high": 0.4000000059604645,
           "peak": 0.4000000059604645,
-          "rms": 0.40000000596042656,
+          "rms": 0.4000000059604274,
           "max_step": 0,
           "finite": true
         },
@@ -1666,28 +1666,28 @@
         "route": 16,
         "source_id": 5,
         "base_audio": {
-          "low": -0.5702694058418274,
-          "high": 0.5035812258720398,
-          "peak": 0.5702694058418274,
-          "rms": 0.2609023104498486,
-          "max_step": 0.5973450466990471,
+          "low": -0.09008894115686417,
+          "high": 0.7066075801849365,
+          "peak": 0.7066075801849365,
+          "rms": 0.2687881362203391,
+          "max_step": 0.5982084774877876,
           "finite": true
         },
         "modulated_audio": {
-          "low": -0.5702694058418274,
-          "high": 0.4336848855018616,
-          "peak": 0.5702694058418274,
-          "rms": 0.3380660624641085,
-          "max_step": 0.5973450466990471,
+          "low": -0.5700889229774475,
+          "high": 0.3460221588611603,
+          "peak": 0.5700889229774475,
+          "rms": 0.27705068077704653,
+          "max_step": 0.5982084721326828,
           "finite": true
         },
-        "audio_rms_ratio": 1.2957572582673336,
+        "audio_rms_ratio": 1.030739989766268,
         "expected_level_ratio": null,
         "actual_timbre_delta": {
           "low": 0.4000000059604645,
           "high": 0.4000000059604645,
           "peak": 0.4000000059604645,
-          "rms": 0.40000000596042656,
+          "rms": 0.4000000059604274,
           "max_step": 0,
           "finite": true
         },
@@ -1708,19 +1708,19 @@
           "low": -0.09882799535989761,
           "high": 0.09882799535989761,
           "peak": 0.09882799535989761,
-          "rms": 0.06986280264877678,
-          "max_step": 0.0028459419263526797,
+          "rms": 0.06992900600196626,
+          "max_step": 0.0028459414606913924,
           "finite": true
         },
         "modulated_audio": {
           "low": -0.25695279240608215,
           "high": 0.25695279240608215,
           "peak": 0.25695279240608215,
-          "rms": 0.18179802072215048,
-          "max_step": 0.007399449124932289,
+          "rms": 0.1818209386120605,
+          "max_step": 0.007399447727948427,
           "finite": true
         },
-        "audio_rms_ratio": 2.602214824333755,
+        "audio_rms_ratio": 2.600078980200978,
         "expected_level_ratio": 2.6,
         "actual_timbre_delta": null,
         "base_capture": 42,
@@ -1740,19 +1740,19 @@
           "low": -0.09882799535989761,
           "high": 0.09882799535989761,
           "peak": 0.09882799535989761,
-          "rms": 0.06986280264877678,
-          "max_step": 0.0028459419263526797,
+          "rms": 0.06992900600196626,
+          "max_step": 0.0028459414606913924,
           "finite": true
         },
         "modulated_audio": {
           "low": -0.25695279240608215,
           "high": 0.25695279240608215,
           "peak": 0.25695279240608215,
-          "rms": 0.18179802072215048,
-          "max_step": 0.007399449124932289,
+          "rms": 0.1818209386120605,
+          "max_step": 0.007399447727948427,
           "finite": true
         },
-        "audio_rms_ratio": 2.602214824333755,
+        "audio_rms_ratio": 2.600078980200978,
         "expected_level_ratio": 2.6,
         "actual_timbre_delta": null,
         "base_capture": 42,
@@ -1811,9 +1811,9 @@
         "requested_via": "global-motion-open -> focus/open/pcontrol",
         "before_visible": false,
         "after_visible": true,
-        "title": "[LFO_Check_011_r3_Motion] (presentation)",
+        "title": "[LFO_Check_011_r4_Motion] (presentation)",
         "error": null,
-        "elapsed_ms": 134
+        "elapsed_ms": 129
       }
     },
     {
@@ -1860,7 +1860,7 @@
         "after_visible": false,
         "closed": true,
         "error": null,
-        "elapsed_ms": 72
+        "elapsed_ms": 111
       }
     },
     {
@@ -1868,11 +1868,11 @@
       "passed": true,
       "case_id": "cleanup",
       "details": {
-        "requested": 1,
-        "observed": 1,
+        "requested": 0,
+        "observed": 0,
         "fresh_reply": true,
         "reply_count": 1,
-        "elapsed_ms": 72
+        "elapsed_ms": 111
       }
     }
   ],
@@ -1891,14 +1891,14 @@
         "lfo": 1,
         "source_id": 1,
         "expected_rate": 2,
-        "measured_rate": 2.000000023271728,
+        "measured_rate": 1.9999999915415654,
         "value_output": 0,
         "phase_output": 2,
         "capture_index": 0,
         "shape": {
           "passed": true,
           "wave": 0,
-          "max_phase_wave_error": 1.8763715287084537e-07,
+          "max_phase_wave_error": 1.9166670045533962e-07,
           "low": -1,
           "high": 1,
           "max_step": 0.0002617993886815384,
@@ -1914,7 +1914,7 @@
         "lfo": 2,
         "source_id": 2,
         "expected_rate": 3,
-        "measured_rate": 2.9999999525783654,
+        "measured_rate": 2.999999997956351,
         "value_output": 1,
         "phase_output": 3,
         "capture_index": 0,
@@ -1922,8 +1922,8 @@
           "passed": true,
           "wave": 1,
           "max_phase_wave_error": 1.1920928955078125e-07,
-          "low": -0.9999553561210632,
-          "high": 0.9999553561210632,
+          "low": -0.9999086856842041,
+          "high": 0.9999086856842041,
           "max_step": 0.00025004148483276367,
           "procedural_random": null
         }
@@ -1937,7 +1937,7 @@
         "lfo": 3,
         "source_id": 5,
         "expected_rate": 5,
-        "measured_rate": 4.9999999835684585,
+        "measured_rate": 4.999999989497916,
         "value_output": 6,
         "phase_output": 7,
         "capture_index": 0,
@@ -1945,9 +1945,9 @@
           "passed": true,
           "wave": 2,
           "max_phase_wave_error": 5.960464477539063e-08,
-          "low": -0.999988853931427,
-          "high": 0.999802827835083,
-          "max_step": 1.99979168176651,
+          "low": -0.9999141097068787,
+          "high": 0.9998775124549866,
+          "max_step": 1.9997916221618652,
           "procedural_random": null
         }
       }
@@ -1960,7 +1960,7 @@
         "lfo": 4,
         "source_id": 6,
         "expected_rate": 7,
-        "measured_rate": 7.000000019704128,
+        "measured_rate": 6.999999938463469,
         "value_output": 8,
         "phase_output": 9,
         "capture_index": 0,
@@ -1968,8 +1968,8 @@
           "passed": true,
           "wave": 3,
           "max_phase_wave_error": 5.960464477539063e-08,
-          "low": -0.9999809861183167,
-          "high": 0.9999773502349854,
+          "low": -0.9999893307685852,
+          "high": 0.9999690055847168,
           "max_step": 1.999708354473114,
           "procedural_random": null
         }
@@ -1984,7 +1984,7 @@
         "source_id": 1,
         "division": 4,
         "expected_rate": 2,
-        "measured_rate": 1.9999999780738609,
+        "measured_rate": 1.9999999875782044,
         "ignored_free_rate": 16,
         "capture_index": 1
       }
@@ -1998,7 +1998,7 @@
         "source_id": 2,
         "division": 5,
         "expected_rate": 4,
-        "measured_rate": 4.000000019558793,
+        "measured_rate": 3.999999975156409,
         "ignored_free_rate": 19,
         "capture_index": 1
       }
@@ -2012,7 +2012,7 @@
         "source_id": 5,
         "division": 6,
         "expected_rate": 8,
-        "measured_rate": 7.999999996843538,
+        "measured_rate": 7.999999995537801,
         "ignored_free_rate": 22,
         "capture_index": 1
       }
@@ -2026,7 +2026,7 @@
         "source_id": 6,
         "division": 7,
         "expected_rate": 6,
-        "measured_rate": 6.0000000399067,
+        "measured_rate": 5.999999962734613,
         "ignored_free_rate": 25,
         "capture_index": 1
       }
@@ -2041,10 +2041,10 @@
           {
             "passed": true,
             "wave": 0,
-            "max_phase_wave_error": 1.8664257959294384e-07,
+            "max_phase_wave_error": 1.8659014802691054e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.947824239730835,
+            "max_step": 0.20224663615226746,
             "procedural_random": null,
             "lfo": 1,
             "source_id": 1
@@ -2052,10 +2052,10 @@
           {
             "passed": true,
             "wave": 0,
-            "max_phase_wave_error": 1.9044447691074495e-07,
+            "max_phase_wave_error": 1.8659014802691054e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.9945213794708252,
+            "max_step": 0.9997877478599548,
             "procedural_random": null,
             "lfo": 2,
             "source_id": 2
@@ -2063,10 +2063,10 @@
           {
             "passed": true,
             "wave": 0,
-            "max_phase_wave_error": 1.8664257959294384e-07,
+            "max_phase_wave_error": 1.9470937573373703e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.4606529474258423,
+            "max_step": 0.6229475140571594,
             "procedural_random": null,
             "lfo": 3,
             "source_id": 5
@@ -2074,10 +2074,10 @@
           {
             "passed": true,
             "wave": 0,
-            "max_phase_wave_error": 1.8664257959294384e-07,
+            "max_phase_wave_error": 1.8659014802691054e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.9867912530899048,
+            "max_step": 0.9267463088035583,
             "procedural_random": null,
             "lfo": 4,
             "source_id": 6
@@ -2099,7 +2099,7 @@
             "max_phase_wave_error": 1.1920928955078125e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.43666666746139526,
+            "max_step": 1.2686666548252106,
             "procedural_random": null,
             "lfo": 1,
             "source_id": 1
@@ -2110,7 +2110,7 @@
             "max_phase_wave_error": 1.1920928955078125e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.43666666746139526,
+            "max_step": 1.2686666548252106,
             "procedural_random": null,
             "lfo": 2,
             "source_id": 2
@@ -2121,7 +2121,7 @@
             "max_phase_wave_error": 1.1920928955078125e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.43666666746139526,
+            "max_step": 1.2686666548252106,
             "procedural_random": null,
             "lfo": 3,
             "source_id": 5
@@ -2132,7 +2132,7 @@
             "max_phase_wave_error": 1.1920928955078125e-07,
             "low": -1,
             "high": 1,
-            "max_step": 0.43666666746139526,
+            "max_step": 1.2686666548252106,
             "procedural_random": null,
             "lfo": 4,
             "source_id": 6
@@ -2322,9 +2322,9 @@
             "max_step": 1.1143369674682617,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 6720,
+              "trigger_edge_frame": 5888,
               "max_error": 1.7676939023658633e-08,
-              "frames_checked": 17664,
+              "frames_checked": 16576,
               "cycles_observed": 2,
               "seed": 1
             },
@@ -2340,9 +2340,9 @@
             "max_step": 0.5806563794612885,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 6720,
+              "trigger_edge_frame": 5888,
               "max_error": 1.3074895832687616e-08,
-              "frames_checked": 17664,
+              "frames_checked": 16576,
               "cycles_observed": 2,
               "seed": 2
             },
@@ -2358,9 +2358,9 @@
             "max_step": 0.3009297102689743,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 6720,
+              "trigger_edge_frame": 5888,
               "max_error": 9.735231287777424e-09,
-              "frames_checked": 17664,
+              "frames_checked": 16576,
               "cycles_observed": 2,
               "seed": 3
             },
@@ -2376,9 +2376,9 @@
             "max_step": 1.2279785871505737,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 6720,
+              "trigger_edge_frame": 5888,
               "max_error": 1.913576852530241e-08,
-              "frames_checked": 17664,
+              "frames_checked": 16576,
               "cycles_observed": 2,
               "seed": 4
             },
@@ -2405,9 +2405,9 @@
             "max_step": 0.00027858465909957886,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 9280,
+              "trigger_edge_frame": 5696,
               "max_error": 5.287852822277728e-08,
-              "frames_checked": 15680,
+              "frames_checked": 16864,
               "cycles_observed": 2,
               "seed": 1
             },
@@ -2423,9 +2423,9 @@
             "max_step": 0.00014519691467285156,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 9280,
+              "trigger_edge_frame": 5696,
               "max_error": 5.2185813226302e-08,
-              "frames_checked": 15680,
+              "frames_checked": 16864,
               "cycles_observed": 2,
               "seed": 2
             },
@@ -2437,13 +2437,13 @@
             "wave": 6,
             "max_phase_wave_error": null,
             "low": -0.46112966537475586,
-            "high": 0.4022619128227234,
+            "high": 0.6923560500144958,
             "max_step": 0.000303417444229126,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 9280,
-              "max_error": 6.792054108029077e-08,
-              "frames_checked": 15680,
+              "trigger_edge_frame": 5696,
+              "max_error": 7.452465911050865e-08,
+              "frames_checked": 16864,
               "cycles_observed": 2,
               "seed": 3
             },
@@ -2454,14 +2454,14 @@
             "passed": true,
             "wave": 6,
             "max_phase_wave_error": null,
-            "low": -0.5952979326248169,
+            "low": -0.8363990187644958,
             "high": 0.6508171558380127,
             "max_step": 0.0003069974482059479,
             "procedural_random": {
               "passed": true,
-              "trigger_edge_frame": 9280,
-              "max_error": 6.926666262785375e-08,
-              "frames_checked": 15680,
+              "trigger_edge_frame": 5696,
+              "max_error": 6.930766904833519e-08,
+              "frames_checked": 16864,
               "cycles_observed": 2,
               "seed": 4
             },
@@ -2480,12 +2480,12 @@
         "on": {
           "passed": true,
           "retrigger": true,
-          "trigger_edge_frame": 8064,
+          "trigger_edge_frame": 6720,
           "lfos": [
             {
               "lfo": 1,
               "phase": 0,
-              "previous_phase": 0.4192292094230652,
+              "previous_phase": 0.4645625352859497,
               "expected_phase": 0,
               "phase_error": 0,
               "passed": true
@@ -2493,7 +2493,7 @@
             {
               "lfo": 2,
               "phase": 0,
-              "previous_phase": 0.13288545608520508,
+              "previous_phase": 0.03955211862921715,
               "expected_phase": 0,
               "phase_error": 0,
               "passed": true
@@ -2501,7 +2501,7 @@
             {
               "lfo": 3,
               "phase": 0,
-              "previous_phase": 0.2641979455947876,
+              "previous_phase": 0.597531259059906,
               "expected_phase": 0,
               "phase_error": 0,
               "passed": true
@@ -2509,7 +2509,7 @@
             {
               "lfo": 4,
               "phase": 0,
-              "previous_phase": 0.8888437747955322,
+              "previous_phase": 0.9875104427337646,
               "expected_phase": 0,
               "phase_error": 0,
               "passed": true
@@ -2520,38 +2520,38 @@
         "off": {
           "passed": true,
           "retrigger": false,
-          "trigger_edge_frame": 7744,
+          "trigger_edge_frame": 6720,
           "lfos": [
             {
               "lfo": 1,
-              "phase": 0.6186666488647461,
-              "previous_phase": 0.6186249852180481,
-              "expected_phase": 0.6186666518847148,
+              "phase": 0.7013333439826965,
+              "previous_phase": 0.7012916803359985,
+              "expected_phase": 0.7013333470026653,
               "phase_error": 3.019968719542021e-09,
               "passed": true
             },
             {
               "lfo": 2,
-              "phase": 0.9279999732971191,
-              "previous_phase": 0.9279375076293945,
-              "expected_phase": 0.9280000076293945,
+              "phase": 0.5519999861717224,
+              "previous_phase": 0.5519375205039978,
+              "expected_phase": 0.5520000205039978,
               "phase_error": 3.433227535598604e-08,
               "passed": true
             },
             {
               "lfo": 3,
-              "phase": 0.54666668176651,
-              "previous_phase": 0.5465624928474426,
-              "expected_phase": 0.5466666595141093,
-              "phase_error": 2.2252400699862562e-08,
+              "phase": 0.25333333015441895,
+              "previous_phase": 0.25322917103767395,
+              "expected_phase": 0.25333333770434063,
+              "phase_error": 7.54992168783275e-09,
               "passed": true
             },
             {
               "lfo": 4,
-              "phase": 0.1653333306312561,
-              "previous_phase": 0.16518749296665192,
-              "expected_phase": 0.16533332629998526,
-              "phase_error": 4.331270841984036e-09,
+              "phase": 0.9546666741371155,
+              "previous_phase": 0.9545208215713501,
+              "expected_phase": 0.9546666549046834,
+              "phase_error": 1.9232432091342844e-08,
               "passed": true
             }
           ],
@@ -2569,14 +2569,14 @@
             "lfo": 1,
             "direct_max_step": 2,
             "slewed_max_step": 0.0002713799476623535,
-            "slewed_span": 0.6054509878158569,
+            "slewed_span": 0.6054507195949554,
             "passed": true
           },
           {
             "lfo": 2,
             "direct_max_step": 2,
             "slewed_max_step": 0.0002713799476623535,
-            "slewed_span": 0.6054509878158569,
+            "slewed_span": 0.6054507195949554,
             "passed": true
           },
           {
@@ -2590,7 +2590,7 @@
             "lfo": 4,
             "direct_max_step": 2,
             "slewed_max_step": 0.0002716481685638428,
-            "slewed_span": 0.6067606806755066,
+            "slewed_span": 0.6067485809326172,
             "passed": true
           }
         ]
@@ -2608,7 +2608,7 @@
           "low": 0.3499999940395355,
           "high": 0.3499999940395355,
           "peak": 0.3499999940395355,
-          "rms": 0.34999999403949705,
+          "rms": 0.34999999403949955,
           "max_step": 0,
           "finite": true
         },
@@ -2631,7 +2631,7 @@
             "low": 233.7560272216797,
             "high": 233.7560272216797,
             "peak": 233.7560272216797,
-            "rms": 233.7560272216953,
+            "rms": 233.75602722169108,
             "max_step": 0,
             "finite": true
           },
@@ -2639,7 +2639,7 @@
             "low": 0.3499999940395355,
             "high": 0.3499999940395355,
             "peak": 0.3499999940395355,
-            "rms": 0.34999999403949705,
+            "rms": 0.34999999403949955,
             "max_step": 0,
             "finite": true
           },
@@ -2661,7 +2661,7 @@
           "low": 0.6499999761581421,
           "high": 0.6499999761581421,
           "peak": 0.6499999761581421,
-          "rms": 0.6499999761582472,
+          "rms": 0.6499999761582297,
           "max_step": 0,
           "finite": true
         },
@@ -2684,7 +2684,7 @@
             "low": 246.22947692871094,
             "high": 246.22947692871094,
             "peak": 246.22947692871094,
-            "rms": 246.2294769287069,
+            "rms": 246.2294769286978,
             "max_step": 0,
             "finite": true
           },
@@ -2692,7 +2692,7 @@
             "low": 0.6499999761581421,
             "high": 0.6499999761581421,
             "peak": 0.6499999761581421,
-            "rms": 0.6499999761582472,
+            "rms": 0.6499999761582297,
             "max_step": 0,
             "finite": true
           },
@@ -2712,12 +2712,12 @@
         "source_kind": "lfo",
         "source_output": 0,
         "amount": 0.25,
-        "max_relative_error": 6.162340221868379e-08,
+        "max_relative_error": 6.446461591963351e-08,
         "pitch_range": {
           "low": 184.99720764160156,
           "high": 261.6255798339844,
           "peak": 261.6255798339844,
-          "rms": 227.04124375260733,
+          "rms": 228.4568752904302,
           "max_step": 0.0101318359375,
           "finite": true
         },
@@ -2725,8 +2725,8 @@
           "low": -1,
           "high": 1,
           "peak": 1,
-          "rms": 0.7229151731645298,
-          "max_step": 0.0002617993965211701,
+          "rms": 0.7537568775769314,
+          "max_step": 0.00026179940323345363,
           "finite": true
         },
         "capture_index": 17,
@@ -2746,12 +2746,12 @@
         "source_kind": "lfo",
         "source_output": 1,
         "amount": -0.2,
-        "max_relative_error": 4.290319268130314e-08,
+        "max_relative_error": 4.214135782124819e-08,
         "pitch_range": {
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 222.58204850769738,
+          "rms": 221.92715264930223,
           "max_step": 0.0121002197265625,
           "finite": true
         },
@@ -2759,7 +2759,7 @@
           "low": -1,
           "high": 1,
           "peak": 1,
-          "rms": 0.6631231449841299,
+          "rms": 0.6740196583435256,
           "max_step": 0.00039269907574635,
           "finite": true
         },
@@ -2785,7 +2785,7 @@
           "low": 233.7560272216797,
           "high": 233.7560272216797,
           "peak": 233.7560272216797,
-          "rms": 233.75602722168776,
+          "rms": 233.75602722169629,
           "max_step": 0,
           "finite": true
         },
@@ -2793,7 +2793,7 @@
           "low": 0.3499999940395355,
           "high": 0.3499999940395355,
           "peak": 0.3499999940395355,
-          "rms": 0.3499999940394965,
+          "rms": 0.3499999940394981,
           "max_step": 0,
           "finite": true
         },
@@ -2819,7 +2819,7 @@
           "low": 201.0429229736328,
           "high": 201.0429229736328,
           "peak": 201.0429229736328,
-          "rms": 201.0429229736279,
+          "rms": 201.04292297362792,
           "max_step": 0,
           "finite": true
         },
@@ -2827,7 +2827,7 @@
           "low": 0.6499999761581421,
           "high": 0.6499999761581421,
           "peak": 0.6499999761581421,
-          "rms": 0.6499999761582494,
+          "rms": 0.6499999761582453,
           "max_step": 0,
           "finite": true
         },
@@ -2848,12 +2848,12 @@
         "source_kind": "lfo",
         "source_output": 6,
         "amount": 0.25,
-        "max_relative_error": 6.169809442312488e-08,
+        "max_relative_error": 6.166480315215145e-08,
         "pitch_range": {
           "low": 184.99720764160156,
           "high": 261.62554931640625,
           "peak": 261.62554931640625,
-          "rms": 223.3562021781301,
+          "rms": 225.23453258387275,
           "max_step": 0.02532958984375,
           "finite": true
         },
@@ -2861,7 +2861,7 @@
           "low": -0.9999999403953552,
           "high": 0.9999999403953552,
           "peak": 0.9999999403953552,
-          "rms": 0.7068366262615494,
+          "rms": 0.7096419633968641,
           "max_step": 0.0006544984644278884,
           "finite": true
         },
@@ -2882,21 +2882,21 @@
         "source_kind": "lfo",
         "source_output": 8,
         "amount": -0.2,
-        "max_relative_error": 4.369490527683325e-08,
+        "max_relative_error": 4.276081657668083e-08,
         "pitch_range": {
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 222.82554432526297,
+          "rms": 224.4328956601176,
           "max_step": 0.0282135009765625,
           "finite": true
         },
         "source_range": {
-          "low": -0.9999999403953552,
-          "high": 1,
+          "low": -1,
+          "high": 0.9999999403953552,
           "peak": 1,
-          "rms": 0.7229771629574607,
-          "max_step": 0.0009162978094536811,
+          "rms": 0.6878826067145588,
+          "max_step": 0.0009162978385575116,
           "finite": true
         },
         "capture_index": 22,
@@ -2916,21 +2916,21 @@
         "source_kind": "lfo",
         "source_output": 0,
         "amount": 0.25,
-        "max_relative_error": 6.162340221868379e-08,
+        "max_relative_error": 6.286595004149738e-08,
         "pitch_range": {
-          "low": 184.99720764160156,
-          "high": 260.3426208496094,
-          "peak": 260.3426208496094,
-          "rms": 215.49299165894882,
+          "low": 191.06497192382812,
+          "high": 261.6255798339844,
+          "peak": 261.6255798339844,
+          "rms": 232.29059013352523,
           "max_step": 0.0101318359375,
           "finite": true
         },
         "source_range": {
-          "low": -1,
-          "high": 0.9716317057609558,
+          "low": -0.8137606382369995,
+          "high": 1,
           "peak": 1,
-          "rms": 0.6558817761916953,
-          "max_step": 0.00026179940323345363,
+          "rms": 0.6333439820815323,
+          "max_step": 0.0002617993981740563,
           "finite": true
         },
         "capture_index": 23,
@@ -2950,12 +2950,12 @@
         "source_kind": "lfo",
         "source_output": 1,
         "amount": -0.2,
-        "max_relative_error": 4.2966476506732645e-08,
+        "max_relative_error": 4.290319268130314e-08,
         "pitch_range": {
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 217.60064946152153,
+          "rms": 220.75884541492684,
           "max_step": 0.0121002197265625,
           "finite": true
         },
@@ -2963,7 +2963,7 @@
           "low": -1,
           "high": 1,
           "peak": 1,
-          "rms": 0.7416276545996746,
+          "rms": 0.6856577238761997,
           "max_step": 0.0003926990902982652,
           "finite": true
         },
@@ -2989,7 +2989,7 @@
           "low": 233.7560272216797,
           "high": 233.7560272216797,
           "peak": 233.7560272216797,
-          "rms": 233.7560272216989,
+          "rms": 233.75602722169717,
           "max_step": 0,
           "finite": true
         },
@@ -2997,7 +2997,7 @@
           "low": 0.3499999940395355,
           "high": 0.3499999940395355,
           "peak": 0.3499999940395355,
-          "rms": 0.34999999403949733,
+          "rms": 0.34999999403949783,
           "max_step": 0,
           "finite": true
         },
@@ -3031,7 +3031,7 @@
           "low": 0.6499999761581421,
           "high": 0.6499999761581421,
           "peak": 0.6499999761581421,
-          "rms": 0.6499999761582393,
+          "rms": 0.6499999761582469,
           "max_step": 0,
           "finite": true
         },
@@ -3052,12 +3052,12 @@
         "source_kind": "lfo",
         "source_output": 6,
         "amount": 0.25,
-        "max_relative_error": 6.183103028096102e-08,
+        "max_relative_error": 6.166480315215145e-08,
         "pitch_range": {
           "low": 184.99720764160156,
           "high": 261.62554931640625,
           "peak": 261.62554931640625,
-          "rms": 224.86629809686679,
+          "rms": 224.19613056551034,
           "max_step": 0.02532958984375,
           "finite": true
         },
@@ -3065,8 +3065,8 @@
           "low": -0.9999999403953552,
           "high": 0.9999999403953552,
           "peak": 0.9999999403953552,
-          "rms": 0.6981662915575981,
-          "max_step": 0.0006544984644278884,
+          "rms": 0.6981560617582834,
+          "max_step": 0.0006544984353240579,
           "finite": true
         },
         "capture_index": 27,
@@ -3086,20 +3086,20 @@
         "source_kind": "lfo",
         "source_output": 8,
         "amount": -0.2,
-        "max_relative_error": 4.207702249240902e-08,
+        "max_relative_error": 4.175569673695635e-08,
         "pitch_range": {
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 222.13312132503927,
+          "rms": 222.7858995958629,
           "max_step": 0.0282135009765625,
           "finite": true
         },
         "source_range": {
           "low": -1,
-          "high": 1,
+          "high": 0.9999999403953552,
           "peak": 1,
-          "rms": 0.7020583666190894,
+          "rms": 0.7180039536598856,
           "max_step": 0.0009162978385575116,
           "finite": true
         },
@@ -3120,21 +3120,21 @@
         "source_kind": "lfo",
         "source_output": 0,
         "amount": 0.25,
-        "max_relative_error": 6.148209023381101e-08,
+        "max_relative_error": 6.446461591963351e-08,
         "pitch_range": {
-          "low": 184.99720764160156,
+          "low": 189.69692993164062,
           "high": 261.6255798339844,
           "peak": 261.6255798339844,
-          "rms": 217.32487734813137,
+          "rms": 231.36116126343933,
           "max_step": 0.0101318359375,
           "finite": true
         },
         "source_range": {
-          "low": -1,
+          "low": -0.8552286028862,
           "high": 1,
           "peak": 1,
-          "rms": 0.6915097978437522,
-          "max_step": 0.00026179940323345363,
+          "rms": 0.6380814437450743,
+          "max_step": 0.0002617993903665794,
           "finite": true
         },
         "capture_index": 29,
@@ -3159,7 +3159,7 @@
           "low": 191.5211181640625,
           "high": 252.71363830566406,
           "peak": 252.71363830566406,
-          "rms": 217.52612670925382,
+          "rms": 223.85562064931892,
           "max_step": 0.0121002197265625,
           "finite": true
         },
@@ -3167,7 +3167,7 @@
           "low": -1,
           "high": 1,
           "peak": 1,
-          "rms": 0.746442759745281,
+          "rms": 0.6987472093514756,
           "max_step": 0.0003926990902982652,
           "finite": true
         },
@@ -3193,7 +3193,7 @@
           "low": 233.7560272216797,
           "high": 233.7560272216797,
           "peak": 233.7560272216797,
-          "rms": 233.7560272216873,
+          "rms": 233.75602722169705,
           "max_step": 0,
           "finite": true
         },
@@ -3201,7 +3201,7 @@
           "low": 0.3499999940395355,
           "high": 0.3499999940395355,
           "peak": 0.3499999940395355,
-          "rms": 0.3499999940394965,
+          "rms": 0.34999999403949783,
           "max_step": 0,
           "finite": true
         },
@@ -3227,7 +3227,7 @@
           "low": 201.0429229736328,
           "high": 201.0429229736328,
           "peak": 201.0429229736328,
-          "rms": 201.0429229736279,
+          "rms": 201.04292297362792,
           "max_step": 0,
           "finite": true
         },
@@ -3235,7 +3235,7 @@
           "low": 0.6499999761581421,
           "high": 0.6499999761581421,
           "peak": 0.6499999761581421,
-          "rms": 0.6499999761582106,
+          "rms": 0.6499999761582457,
           "max_step": 0,
           "finite": true
         },
@@ -3292,19 +3292,19 @@
           "low": -0.06248897686600685,
           "high": 0.06248897686600685,
           "peak": 0.06248897686600685,
-          "rms": 0.044190286045883036,
-          "max_step": 0.0017994900699704885,
+          "rms": 0.04417686255176543,
+          "max_step": 0.0017994898953475058,
           "finite": true
         },
         "modulated_audio": {
           "low": -0.16247133910655975,
           "high": 0.16247133910655975,
           "peak": 0.16247133910655975,
-          "rms": 0.11489414492382888,
-          "max_step": 0.004678674275055528,
+          "rms": 0.11488458608269801,
+          "max_step": 0.00467867380939424,
           "finite": true
         },
-        "audio_rms_ratio": 2.5999864496132385,
+        "audio_rms_ratio": 2.6005600997146163,
         "expected_level_ratio": 2.6,
         "actual_timbre_delta": null,
         "base_capture": 38,
@@ -3321,28 +3321,28 @@
         "route": 16,
         "source_id": 5,
         "base_audio": {
-          "low": -0.5702694058418274,
-          "high": 0.5035812258720398,
-          "peak": 0.5702694058418274,
-          "rms": 0.2609023104498486,
-          "max_step": 0.5973450466990471,
+          "low": -0.09008894115686417,
+          "high": 0.7066075801849365,
+          "peak": 0.7066075801849365,
+          "rms": 0.2687881362203391,
+          "max_step": 0.5982084774877876,
           "finite": true
         },
         "modulated_audio": {
-          "low": -0.5702694058418274,
-          "high": 0.4336848855018616,
-          "peak": 0.5702694058418274,
-          "rms": 0.3380660624641085,
-          "max_step": 0.5973450466990471,
+          "low": -0.5700889229774475,
+          "high": 0.3460221588611603,
+          "peak": 0.5700889229774475,
+          "rms": 0.27705068077704653,
+          "max_step": 0.5982084721326828,
           "finite": true
         },
-        "audio_rms_ratio": 1.2957572582673336,
+        "audio_rms_ratio": 1.030739989766268,
         "expected_level_ratio": null,
         "actual_timbre_delta": {
           "low": 0.4000000059604645,
           "high": 0.4000000059604645,
           "peak": 0.4000000059604645,
-          "rms": 0.40000000596042656,
+          "rms": 0.4000000059604274,
           "max_step": 0,
           "finite": true
         },
@@ -3363,19 +3363,19 @@
           "low": -0.09882799535989761,
           "high": 0.09882799535989761,
           "peak": 0.09882799535989761,
-          "rms": 0.06986280264877678,
-          "max_step": 0.0028459419263526797,
+          "rms": 0.06992900600196626,
+          "max_step": 0.0028459414606913924,
           "finite": true
         },
         "modulated_audio": {
           "low": -0.25695279240608215,
           "high": 0.25695279240608215,
           "peak": 0.25695279240608215,
-          "rms": 0.18179802072215048,
-          "max_step": 0.007399449124932289,
+          "rms": 0.1818209386120605,
+          "max_step": 0.007399447727948427,
           "finite": true
         },
-        "audio_rms_ratio": 2.602214824333755,
+        "audio_rms_ratio": 2.600078980200978,
         "expected_level_ratio": 2.6,
         "actual_timbre_delta": null,
         "base_capture": 42,
@@ -3401,9 +3401,9 @@
           "requested_via": "global-motion-open -> focus/open/pcontrol",
           "before_visible": false,
           "after_visible": true,
-          "title": "[LFO_Check_011_r3_Motion] (presentation)",
+          "title": "[LFO_Check_011_r4_Motion] (presentation)",
           "error": null,
-          "elapsed_ms": 134
+          "elapsed_ms": 129
         },
         "page": {
           "lfo_bank": 1,
@@ -3442,14 +3442,14 @@
           "after_visible": false,
           "closed": true,
           "error": null,
-          "elapsed_ms": 72
+          "elapsed_ms": 111
         },
         "dsp_restore": {
-          "requested": 1,
-          "observed": 1,
+          "requested": 0,
+          "observed": 0,
           "fresh_reply": true,
           "reply_count": 1,
-          "elapsed_ms": 72
+          "elapsed_ms": 111
         }
       }
     }
@@ -3631,195 +3631,267 @@
   "captures": [
     {
       "index": 0,
-      "frames": 34752,
+      "frames": 33600,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 774,
+      "capture_elapsed_ms": 750,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 724
+      "capture_measured_ms": 700
     },
     {
       "index": 1,
-      "frames": 33840,
+      "frames": 31632,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 755,
+      "capture_elapsed_ms": 709,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 705
+      "capture_measured_ms": 659
     },
     {
       "index": 2,
-      "frames": 25392,
+      "frames": 23280,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 579,
+      "capture_elapsed_ms": 535,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 529
+      "capture_measured_ms": 485
     },
     {
       "index": 3,
-      "frames": 24288,
+      "frames": 23232,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 556,
+      "capture_elapsed_ms": 534,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 506
+      "capture_measured_ms": 484
     },
     {
       "index": 4,
-      "frames": 23568,
+      "frames": 23376,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 541,
+      "capture_elapsed_ms": 537,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 491
+      "capture_measured_ms": 487
     },
     {
       "index": 5,
-      "frames": 25584,
+      "frames": 23280,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 583,
+      "capture_elapsed_ms": 535,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 533
+      "capture_measured_ms": 485
     },
     {
       "index": 6,
-      "frames": 25104,
+      "frames": 23280,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 573,
+      "capture_elapsed_ms": 535,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 523
+      "capture_measured_ms": 485
     },
     {
       "index": 7,
-      "frames": 24384,
+      "frames": 22464,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 558,
+      "capture_elapsed_ms": 518,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 508
+      "capture_measured_ms": 468
     },
     {
       "index": 8,
-      "frames": 24960,
+      "frames": 22560,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 570,
+      "capture_elapsed_ms": 520,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 520
+      "capture_measured_ms": 470
     },
     {
       "index": 9,
-      "frames": 31872,
+      "frames": 28848,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 714,
+      "capture_elapsed_ms": 651,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 664
+      "capture_measured_ms": 601
     },
     {
       "index": 10,
-      "frames": 31200,
+      "frames": 28848,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 700,
+      "capture_elapsed_ms": 651,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 650
+      "capture_measured_ms": 601
     },
     {
       "index": 11,
-      "frames": 19632,
+      "frames": 17760,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 459,
+      "capture_elapsed_ms": 420,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 409
+      "capture_measured_ms": 370
     },
     {
       "index": 12,
-      "frames": 31008,
+      "frames": 28848,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 696,
+      "capture_elapsed_ms": 651,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 646
+      "capture_measured_ms": 601
     },
     {
       "index": 13,
-      "frames": 20016,
+      "frames": 16848,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 467,
+      "capture_elapsed_ms": 401,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 417
+      "capture_measured_ms": 351
     },
     {
       "index": 14,
-      "frames": 14448,
+      "frames": 12048,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 351,
+      "capture_elapsed_ms": 301,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 301
+      "capture_measured_ms": 251
     },
     {
       "index": 15,
-      "frames": 18816,
+      "frames": 16800,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 442,
+      "capture_elapsed_ms": 400,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 392
+      "capture_measured_ms": 350
     },
     {
       "index": 16,
-      "frames": 14544,
+      "frames": 12048,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 353,
+      "capture_elapsed_ms": 301,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 303
+      "capture_measured_ms": 251
     },
     {
       "index": 17,
-      "frames": 20544,
+      "frames": 18048,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 478,
+      "capture_elapsed_ms": 426,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 428
+      "capture_measured_ms": 376
     },
     {
       "index": 18,
-      "frames": 20304,
+      "frames": 17760,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 473,
+      "capture_elapsed_ms": 420,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 423
+      "capture_measured_ms": 370
     },
     {
       "index": 19,
-      "frames": 20784,
+      "frames": 18576,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 483,
+      "capture_elapsed_ms": 437,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 433
+      "capture_measured_ms": 387
     },
     {
       "index": 20,
-      "frames": 19104,
+      "frames": 18576,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 448,
+      "capture_elapsed_ms": 437,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 398
+      "capture_measured_ms": 387
     },
     {
       "index": 21,
+      "frames": 17808,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 421,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 371
+    },
+    {
+      "index": 22,
+      "frames": 18864,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 443,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 393
+    },
+    {
+      "index": 23,
+      "frames": 18768,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 441,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 391
+    },
+    {
+      "index": 24,
+      "frames": 17760,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 420,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 370
+    },
+    {
+      "index": 25,
+      "frames": 18912,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 444,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 394
+    },
+    {
+      "index": 26,
+      "frames": 18768,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 441,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 391
+    },
+    {
+      "index": 27,
+      "frames": 18720,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 440,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 390
+    },
+    {
+      "index": 28,
+      "frames": 17760,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 420,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 370
+    },
+    {
+      "index": 29,
       "frames": 19248,
       "finite": true,
       "channels": 17,
@@ -3828,209 +3900,137 @@
       "capture_measured_ms": 401
     },
     {
-      "index": 22,
-      "frames": 19152,
-      "finite": true,
-      "channels": 17,
-      "capture_elapsed_ms": 449,
-      "capture_guard_ms": 50,
-      "capture_measured_ms": 399
-    },
-    {
-      "index": 23,
-      "frames": 19872,
-      "finite": true,
-      "channels": 17,
-      "capture_elapsed_ms": 464,
-      "capture_guard_ms": 50,
-      "capture_measured_ms": 414
-    },
-    {
-      "index": 24,
-      "frames": 19392,
-      "finite": true,
-      "channels": 17,
-      "capture_elapsed_ms": 454,
-      "capture_guard_ms": 50,
-      "capture_measured_ms": 404
-    },
-    {
-      "index": 25,
-      "frames": 19584,
-      "finite": true,
-      "channels": 17,
-      "capture_elapsed_ms": 458,
-      "capture_guard_ms": 50,
-      "capture_measured_ms": 408
-    },
-    {
-      "index": 26,
-      "frames": 19824,
-      "finite": true,
-      "channels": 17,
-      "capture_elapsed_ms": 463,
-      "capture_guard_ms": 50,
-      "capture_measured_ms": 413
-    },
-    {
-      "index": 27,
-      "frames": 20928,
-      "finite": true,
-      "channels": 17,
-      "capture_elapsed_ms": 486,
-      "capture_guard_ms": 50,
-      "capture_measured_ms": 436
-    },
-    {
-      "index": 28,
-      "frames": 20880,
-      "finite": true,
-      "channels": 17,
-      "capture_elapsed_ms": 485,
-      "capture_guard_ms": 50,
-      "capture_measured_ms": 435
-    },
-    {
-      "index": 29,
-      "frames": 20016,
-      "finite": true,
-      "channels": 17,
-      "capture_elapsed_ms": 467,
-      "capture_guard_ms": 50,
-      "capture_measured_ms": 417
-    },
-    {
       "index": 30,
-      "frames": 19344,
+      "frames": 17760,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 453,
+      "capture_elapsed_ms": 420,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 403
+      "capture_measured_ms": 370
     },
     {
       "index": 31,
-      "frames": 20832,
+      "frames": 18864,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 484,
+      "capture_elapsed_ms": 443,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 434
+      "capture_measured_ms": 393
     },
     {
       "index": 32,
-      "frames": 20928,
+      "frames": 18624,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 486,
+      "capture_elapsed_ms": 438,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 436
+      "capture_measured_ms": 388
     },
     {
       "index": 33,
-      "frames": 16608,
+      "frames": 14448,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 396,
+      "capture_elapsed_ms": 351,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 346,
-      "settled_after_hit_ms": 138
+      "capture_measured_ms": 301,
+      "settled_after_hit_ms": 101
     },
     {
       "index": 34,
-      "frames": 16416,
+      "frames": 14448,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 392,
+      "capture_elapsed_ms": 351,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 342
+      "capture_measured_ms": 301
     },
     {
       "index": 35,
-      "frames": 17184,
+      "frames": 14352,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 408,
+      "capture_elapsed_ms": 349,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 358
+      "capture_measured_ms": 299
     },
     {
       "index": 36,
-      "frames": 17280,
+      "frames": 14496,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 410,
+      "capture_elapsed_ms": 352,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 360
+      "capture_measured_ms": 302
     },
     {
       "index": 37,
-      "frames": 19152,
+      "frames": 16848,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 449,
+      "capture_elapsed_ms": 401,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 399
+      "capture_measured_ms": 351
     },
     {
       "index": 38,
-      "frames": 23856,
+      "frames": 21696,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 547,
+      "capture_elapsed_ms": 502,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 497,
-      "settled_after_hit_ms": 130
+      "capture_measured_ms": 452,
+      "settled_after_hit_ms": 100
     },
     {
       "index": 39,
-      "frames": 23904,
+      "frames": 21600,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 548,
+      "capture_elapsed_ms": 500,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 498,
-      "settled_after_hit_ms": 140
+      "capture_measured_ms": 450,
+      "settled_after_hit_ms": 103
     },
     {
       "index": 40,
-      "frames": 22992,
+      "frames": 21600,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 529,
+      "capture_elapsed_ms": 500,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 479,
-      "settled_after_hit_ms": 164
+      "capture_measured_ms": 450,
+      "settled_after_hit_ms": 101
     },
     {
       "index": 41,
-      "frames": 23904,
+      "frames": 21552,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 548,
+      "capture_elapsed_ms": 499,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 498,
-      "settled_after_hit_ms": 164
+      "capture_measured_ms": 449,
+      "settled_after_hit_ms": 100
     },
     {
       "index": 42,
-      "frames": 22320,
+      "frames": 21744,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 515,
+      "capture_elapsed_ms": 503,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 465,
-      "settled_after_hit_ms": 141
+      "capture_measured_ms": 453,
+      "settled_after_hit_ms": 101
     },
     {
       "index": 43,
-      "frames": 24720,
+      "frames": 23280,
       "finite": true,
       "channels": 17,
-      "capture_elapsed_ms": 565,
+      "capture_elapsed_ms": 535,
       "capture_guard_ms": 50,
-      "capture_measured_ms": 515,
-      "settled_after_hit_ms": 155
+      "capture_measured_ms": 485,
+      "settled_after_hit_ms": 106
     }
   ],
   "speaker_routes_muted": 2,
@@ -4056,7 +4056,7 @@
       "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
       "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
       "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
-      "workspace_recovery.js": "485a6359f92849f16c7185d62c5d4fefd6d5259aacf9c7deaab6630cfcbe3e1c",
+      "workspace_recovery.js": "b2a41596044006b2f663dfd0b1004033c79cc35ed7fd2606360651c710156dc6",
       "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
       "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
       "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
@@ -4085,7 +4085,7 @@
     "runtime_files_hashed": 43,
     "suite_sha256": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
     "suite_source_sha256": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
-    "fixture_sha256": "536dc4912a284cd681cf2abd076a60ec6ebd7705cd18f9895dbdde65bb28d9c1",
+    "fixture_sha256": "7abb9139c7f70b1afc7261c578ba3a16f3192f1a67e803aba6e8ce084fb0f8a1",
     "fixture_generator_sha256": "29b31c4cd83d37d19092cff0ef14b7243b3f646607f87312902913f8dc600c14",
     "base_fixture_generator_sha256": "40710deb559a4e2bc4801a5a6effd46a7c6e0755e900733a192b511074d68497",
     "motion_spec_sha256": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75",
@@ -4185,7 +4185,7 @@
       "source/native_vocal_cases.js": "a44c56c7bb7f887356a2e579a97ad2ca137c502b1655c2f3b07ef2d2c188bb07",
       "source/native_voice_fixture.py": "40710deb559a4e2bc4801a5a6effd46a7c6e0755e900733a192b511074d68497",
       "source/native_voice_suite.js": "796eb923f3a814f9efb49bdfb9337ab6d8d850683e49236c86b5ce652ca86727",
-      "source/package_release.py": "02be6fb0e07eb04154669cda3dd79c4fa60aacf9e9c26b2a5b131dd5d4d1ef0a",
+      "source/package_release.py": "4997b264da279931f9f6966525c2194d49ccd5ceff5f362e930565b1df9c093e",
       "source/patch_build.py": "a33879f390a04ed7dc0d964325ec795cd3ab2743456b0e381ebc24e3e6f2c6d3",
       "source/performance_ui_body.js": "305bd46c5d58add50de8707117fd61397cde8458ec66ce27142804a2cf8f9414",
       "source/plaits_models.json": "2a7abd01cad3704cb6f650d07fbffa402bae28e99d13cd801715b8e8bc3d30a8",
@@ -4234,12 +4234,12 @@
       "source/verify_trigger.py": "d3184fa6530792f48bfc3a5ebd864a7cb33db932a6c8487ea7599a06a5391247",
       "source/verify_vocal_controls.cjs": "f86dad4a7c75dce1c5391d78f635127d406345562887a4109a2776b13d767ad9",
       "source/verify_workspace_paths.cjs": "6087c4dbd291829ff80079f45f4593ee6c5edba6f276316d773c99ed43f8ff75",
-      "source/verify_workspace_recovery.cjs": "cef09b8aacc664fd2fab0824c2005b1e34cf219adf3020502c1ab452fc483472",
+      "source/verify_workspace_recovery.cjs": "35807cedb6f2b79f856842e5e47207eff349734e59648592aef94a496316bfe8",
       "speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
       "speech_phrase_ui.js": "f8e5d89ee1c0edbe02fbb4abe4ae0ba52fef6d060d75134ffd1181892519299e",
       "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
       "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
-      "workspace_recovery.js": "485a6359f92849f16c7185d62c5d4fefd6d5259aacf9c7deaab6630cfcbe3e1c"
+      "workspace_recovery.js": "b2a41596044006b2f663dfd0b1004033c79cc35ed7fd2606360651c710156dc6"
     }
   },
   "source_sha256": {
@@ -4261,7 +4261,7 @@
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
-    "workspace_recovery.js": "485a6359f92849f16c7185d62c5d4fefd6d5259aacf9c7deaab6630cfcbe3e1c",
+    "workspace_recovery.js": "b2a41596044006b2f663dfd0b1004033c79cc35ed7fd2606360651c710156dc6",
     "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
     "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
@@ -4290,18 +4290,18 @@
   "fixture": {
     "generator": "source/native_lfo_expansion_fixture.py",
     "suite": "source/native_lfo_expansion_suite.js",
-    "fixture_sha256": "536dc4912a284cd681cf2abd076a60ec6ebd7705cd18f9895dbdde65bb28d9c1",
+    "fixture_sha256": "7abb9139c7f70b1afc7261c578ba3a16f3192f1a67e803aba6e8ce084fb0f8a1",
     "suite_sha256": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
     "lifecycle_augmentation": {
       "kind": "private_fixture_housekeeping_not_an_acceptance_check",
-      "created_at": "2026-11-29T04:11:02.825353+00:00",
+      "created_at": "2026-11-29T04:40:19.230908+00:00",
       "helper": "/Users/bryanabdul/Documents/Codex/2026-11-27/i-ve-hit-the-limit-of/work/lfo_expansion_011/augment_fixture_lifecycle.py",
       "helper_sha256": "ba10a0a53a41662ac804bd4744cf2f05e908dc7df083d9e8932b2778197c88b6",
       "js": "owned_fixture_lifecycle.js",
       "js_sha256": "500e30eba513b954579ff63aff418874c36f9bcaa05ec7ba7e9b7b1e3405e46c",
       "suite_varname": "voicecheck_suite",
       "suite_sha256_unchanged": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
-      "nonce": "c9183930922b49ffa7c5e65fef5d37fe",
+      "nonce": "a5b141f66092456d9bc616e5f33746dd",
       "poll_interval_ms": 100,
       "timeout_ms_without_disposal": 360000,
       "terminal_condition": "actual suite JS report finished_at present, cleanup_pending false, status passed/failed",
@@ -4311,55 +4311,55 @@
       "request_witness": "fixture_lifecycle_request.json",
       "teardown_started_witness": "fixture_lifecycle_teardown.json",
       "full_unload_requires_external_observation": true,
-      "fixture_sha256_before_augmentation": "33e311c4ebecbe915c2881ee8f4cd5e833f1c143537665e502d940a91496458d",
-      "fixture_sha256": "536dc4912a284cd681cf2abd076a60ec6ebd7705cd18f9895dbdde65bb28d9c1",
+      "fixture_sha256_before_augmentation": "57859a7a32feac28b7bd902e3b96a7de2fd8341ec10d1290ea3d61d8527fee3d",
+      "fixture_sha256": "7abb9139c7f70b1afc7261c578ba3a16f3192f1a67e803aba6e8ce084fb0f8a1",
       "production_runtime_hashes_unchanged": true,
       "all_existing_nonfixture_files_unchanged_sha256": {
-        "LFO_Check_011_r3_expanded_core_v061.gendsp": "8753e5e29a50811fa7041dea11fda95713e202bad17f3742243fb3eb010270f9",
+        "LFO_Check_011_r4_monitor_core.gendsp": "f8ef17f6bc11f59fffd1b01cf0d0a2d9af10e17cd9dde253da4712e4c1e62657",
+        "LFO_Check_011_r4_Monitor.maxpat": "073c47757e07a24ad90764a55c098f481bd1d70348fe0cb8214a9bed67954435",
         "instrument_spec.json": "f363300daa02ed249c7f47c5692169e164346e8cde0d02488e2c8b62e7000ca7",
-        "LFO_Check_011_r3_frame_audition.js": "f836def9b29b7797ee9e172c4b708a0b0543150674451cedebf481c28e374db1",
-        "LFO_Check_011_r3_performance_ui.js": "7a3699fe31b6f12ba96d3945b4de8a9831e9470cfdee4dbef75beb9f361894fe",
-        "LFO_Check_011_r3_Editor.maxpat": "846a93c35b748f930aef89b726486c27fd16ea6d3750d380442a3b99f11420ef",
-        "LFO_Check_011_r3_global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
-        "LFO_Check_011_r3_Monitor.maxpat": "a2d78b66694d9ab9b661bb0cd26ecff65b69ec44d2cb192493c0552e72b8f41d",
-        "LFO_Check_011_r3_voice.maxpat": "5fab4dd4b49f14bece7acd5dd85a65cdf57cf933a9bf1bdf12b8fb662b2cdd06",
-        "LFO_Check_011_r3_global_motion_meter.js": "ea7dde5bbb18594f63b6958d3c7b4754e96802e43fba0f951d2c3f377a3ee25b",
-        "LFO_Check_011_r3_Performance.maxpat": "4e4f0e96dc39861786eac2bcfce3e0de23d1d279d2a64fa99ead31f60b9a1afa",
-        "LFO_Check_011_r3_monitor_core.gendsp": "f8ef17f6bc11f59fffd1b01cf0d0a2d9af10e17cd9dde253da4712e4c1e62657",
-        "LFO_Check_011_r3_monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+        "LFO_Check_011_r4_global_motion_meter.js": "ea7dde5bbb18594f63b6958d3c7b4754e96802e43fba0f951d2c3f377a3ee25b",
+        "LFO_Check_011_r4_voice.maxpat": "1f4a700ee0cd450db6f9f7de01f432085f2616e6ed341177b9d96f164032abff",
+        "LFO_Check_011_r4_flux_settings.js": "bf271a85d035a2491c072de76fc93e0f8411d6f74cb828f313dd8b5ac60b7f19",
+        "LFO_Check_011_r4_Monitor_Strip.maxpat": "f8e7d4a909daf59d851e3c7af4430b9bfa667bce2f9d70de3f15a8f16438d6d5",
+        "LFO_Check_011_r4_save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+        "LFO_Check_011_r4_oscillator_materials_v061.js": "42ac44b8f7dab78f180ad1696fe5ff31a73af8b1f7f757956e45cb689295589a",
+        "LFO_Check_011_r4_monitor_strip.js": "e8f8d874e7ec1eb565952e236ce26c91867b8f11fa15d21eabbc8e55ad5c0367",
+        "LFO_Check_011_r4_Editor.maxpat": "b3060bfc480a8c393d8917963052b9ee69d7e202161c7b3b4e16e4a4b3d02cd5",
         "excitation.wav": "c3f0c1e786658c817d84cf99410c70caebd86787469ddaf035edb7451153695d",
-        "LFO_Check_011_r3_flux_input.gendsp": "c6591e308f44f2293ddbaf071d7c480f1f073638867da37a21e3fffb592e9bcb",
-        "LFO_Check_011_r3_workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
-        "LFO_Check_011_r3_coupled_core.gendsp": "c2779d7844f937e52b59ecee20520a8be6503abf3f074e0dfbbb679fe291169b",
-        "LFO_Check_011_r3_recording_counter.gendsp": "3eb80213545946b89ea535b0a392fd710a73f32b67a3695ffeb64b117935a6b5",
-        "LFO_Check_011_r3_oscillator_presets.js": "dc0a06d77089b933cc5f3c82ca1e7cb45332a37619f2d74a4eafa55e3f6149b1",
-        "LFO_Check_011_r3_global_motion_badge.js": "27ce2b31ea06806ad10494b2bdb16e2516bc0b0459a7233c476939725c24803c",
-        "LFO_Check_011_r3_speech_phrase_ui.js": "f786d02b30f980c08508e89b8b3cc33ed8369cf83e82096a541be32605da59b1",
-        "LFO_Check_011_r3_global_motion_range.js": "4d9abe5376b24061956fa9dae2d610fee60e1cbba95c69e9287b815d5847247d",
-        "LFO_Check_011_r3_Motion.maxpat": "c9b51a3fd9d96425b8903ac490da2b0e8b833254d6dd3da9f252752d9cb9a6aa",
-        "LFO_Check_011_r3_legacy_trigger.gendsp": "0421b44abe6ae3fb28391cbf8188be6c5af4a657a4be02b50c4f95b7a23cc776",
-        "LFO_Check_011_r3_Speech_Phrases.maxpat": "6669774969012c1fdb69124bbe557af100912e6e47efe9425ab3f34bb0feadde",
-        "LFO_Check_011_r3_oscillator_materials_v061.js": "42ac44b8f7dab78f180ad1696fe5ff31a73af8b1f7f757956e45cb689295589a",
-        "LFO_Check_011_r3_legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
-        "LFO_Check_011_r3_expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
-        "LFO_Check_011_r3_Monitor_Strip.maxpat": "d06c3f6f93d7a1bb877bd91e8b6d68fc5a783200ed5cfc2a82da9543778cb19c",
-        "LFO_Check_011_r3_workspace_recovery.js": "e3c943961ee7b2ecc79352373e26efd69cb2daaee7079c1e1a987ace1196198c",
-        "LFO_Check_011_r3_wave_bank_thumbnails.js": "167ef5c23f0072c99ed44e667be0e88e022beed604e53dc88ce8432f2f674739",
-        "LFO_Check_011_r3_save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
-        "LFO_Check_011_r3_global_motion_ui.js": "03fae50cfc8cf879d75681e2e5cea30240be291cf2cd16fd053a68f108675a03",
-        "LFO_Check_011_r3_monitor.js": "dacc005eadb88d32f73910624cfef82b2948480943279733e090993dc28fca41",
-        "LFO_Check_011_r3_suite.js": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
-        "LFO_Check_011_r3_flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
-        "LFO_Check_011_r3_global_motion_indicators.js": "f2259b28163583cc8f31e866117375429977402ec93657531d666dd8430f2659",
-        "LFO_Check_011_r3_monitor_strip.js": "2cf22cbaaaa8ba313572c659cadc359fe90b8e6d82088243821474187192679a",
-        "LFO_Check_011_r3_save_bundle_node.js": "5233dad12cfbdd34ef255706186c2a7ac387ec7ad95181f2e7b18b781ae52033",
-        "LFO_Check_011_r3_FLUX_ES8.maxpat": "2bf37e933145c304cbd5a8d37b902c83d705fe80f35c1c17a772839230996374",
-        "LFO_Check_011_r3_coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
-        "LFO_Check_011_r3_expanded_ui.js": "b29884d1864e69fdfc03b8981cb53ae8320a200e3d434ad4143375cb75a85a84",
-        "LFO_Check_011_r3_recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
-        "LFO_Check_011_r3_speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
-        "LFO_Check_011_r3_flux_settings.js": "bf271a85d035a2491c072de76fc93e0f8411d6f74cb828f313dd8b5ac60b7f19",
-        "LFO_Check_011_r3_global_lfo.gendsp": "5e7d788f5918c4ac10d7468fd821e3dd0eaf9f1c9b1714a071457f5f1963d009"
+        "LFO_Check_011_r4_expanded_core_v061.gendsp": "8753e5e29a50811fa7041dea11fda95713e202bad17f3742243fb3eb010270f9",
+        "LFO_Check_011_r4_Motion.maxpat": "5b8caba7f5dbf36ebfee5e23df5c4c5067f3076312811af91ea83535d774d84a",
+        "LFO_Check_011_r4_global_motion_badge.js": "27ce2b31ea06806ad10494b2bdb16e2516bc0b0459a7233c476939725c24803c",
+        "LFO_Check_011_r4_coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
+        "LFO_Check_011_r4_Speech_Phrases.maxpat": "e1416f5b586097bf85914ad9258aa240bf61bff2cf810208403da4acd62e7fd9",
+        "LFO_Check_011_r4_flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+        "LFO_Check_011_r4_workspace_recovery.js": "f74496b618c97aefff2225e19b52aaf4ad8e55bc4b09ae6eee4f270a39ab1414",
+        "LFO_Check_011_r4_frame_audition.js": "f836def9b29b7797ee9e172c4b708a0b0543150674451cedebf481c28e374db1",
+        "LFO_Check_011_r4_performance_ui.js": "7a3699fe31b6f12ba96d3945b4de8a9831e9470cfdee4dbef75beb9f361894fe",
+        "LFO_Check_011_r4_global_motion_range.js": "4d9abe5376b24061956fa9dae2d610fee60e1cbba95c69e9287b815d5847247d",
+        "LFO_Check_011_r4_legacy_trigger.gendsp": "0421b44abe6ae3fb28391cbf8188be6c5af4a657a4be02b50c4f95b7a23cc776",
+        "LFO_Check_011_r4_flux_input.gendsp": "c6591e308f44f2293ddbaf071d7c480f1f073638867da37a21e3fffb592e9bcb",
+        "LFO_Check_011_r4_speech_phrase_ui.js": "f786d02b30f980c08508e89b8b3cc33ed8369cf83e82096a541be32605da59b1",
+        "LFO_Check_011_r4_global_motion_indicators.js": "f2259b28163583cc8f31e866117375429977402ec93657531d666dd8430f2659",
+        "LFO_Check_011_r4_workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+        "LFO_Check_011_r4_coupled_core.gendsp": "c2779d7844f937e52b59ecee20520a8be6503abf3f074e0dfbbb679fe291169b",
+        "LFO_Check_011_r4_global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
+        "LFO_Check_011_r4_expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
+        "LFO_Check_011_r4_monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+        "LFO_Check_011_r4_wave_bank_thumbnails.js": "167ef5c23f0072c99ed44e667be0e88e022beed604e53dc88ce8432f2f674739",
+        "LFO_Check_011_r4_legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+        "LFO_Check_011_r4_oscillator_presets.js": "dc0a06d77089b933cc5f3c82ca1e7cb45332a37619f2d74a4eafa55e3f6149b1",
+        "LFO_Check_011_r4_suite.js": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
+        "LFO_Check_011_r4_global_lfo.gendsp": "5e7d788f5918c4ac10d7468fd821e3dd0eaf9f1c9b1714a071457f5f1963d009",
+        "LFO_Check_011_r4_monitor.js": "dacc005eadb88d32f73910624cfef82b2948480943279733e090993dc28fca41",
+        "LFO_Check_011_r4_speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
+        "LFO_Check_011_r4_Performance.maxpat": "f4d49fd880e128f12a72f146306f17ca5bef6cb8fae82c47d73be07881016819",
+        "LFO_Check_011_r4_recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+        "LFO_Check_011_r4_FLUX_ES8.maxpat": "edce714f2365dd6e50bb9adef6b8171714e5ad05c97e852445c2227a59a579c5",
+        "LFO_Check_011_r4_save_bundle_node.js": "59adbf97abe6a2bfeb22fe39e35facc530d03ce0e52f1cc773ee24e409356721",
+        "LFO_Check_011_r4_expanded_ui.js": "b29884d1864e69fdfc03b8981cb53ae8320a200e3d434ad4143375cb75a85a84",
+        "LFO_Check_011_r4_global_motion_ui.js": "03fae50cfc8cf879d75681e2e5cea30240be291cf2cd16fd053a68f108675a03",
+        "LFO_Check_011_r4_recording_counter.gendsp": "3eb80213545946b89ea535b0a392fd710a73f32b67a3695ffeb64b117935a6b5"
       },
       "graph": {
         "added_parent_objects": [
@@ -4438,18 +4438,17 @@
       }
     },
     "lifecycle_external_observation": {
-      "recorded_at": "2026-11-29T04:16:29.774173+00:00",
-      "probe_request": "/private/tmp/dualosc011-lifecycle-probe-r1/fixture_lifecycle_request.json",
-      "probe_teardown": "/private/tmp/dualosc011-lifecycle-probe-r1/fixture_lifecycle_teardown.json",
-      "native_r3_request": "/private/tmp/dualosc011-lfo-r3/fixture_lifecycle_request.json",
-      "native_r3_teardown": "/private/tmp/dualosc011-lfo-r3/fixture_lifecycle_teardown.json",
-      "external_cua_observed_original_010_returned": true,
-      "external_window_menu_no_probe_or_r3_parent": true,
+      "recorded_at": "2026-11-29T04:45:34.042465+00:00",
+      "native_r4_request": "/private/tmp/dualosc011-lfo-r4/fixture_lifecycle_request.json",
+      "native_r4_teardown": "/private/tmp/dualosc011-lfo-r4/fixture_lifecycle_teardown.json",
+      "external_cua_observed_preview_r2_after_native_r4_disposal": true,
+      "external_window_menu_no_native_r4_parent": true,
       "window_menu_documents": [
-        "Complex_Dual_Oscillator_0_10_0",
-        "[Global_Motion]"
+        "Demo011_r2_Review (presentation)",
+        "[Demo011_r2_Motion] (presentation)"
       ],
-      "scope": "Observed native lifecycle housekeeping, separate from the56acceptance assertions. Original user document unaffected and current checkpoint matches verified fresh backup."
+      "preview_and_Max_closed_observed": true,
+      "scope": "CUA Window menu showed only the private screenshot preview and its Motion child after R4 completed native teardown. No normal user session was open during R4. This housekeeping observation is separate from the56native assertions."
     }
   },
   "planned_case_count": 43,
@@ -4518,17 +4517,17 @@
     "plaits_audio": 16,
     "plaits_timbre_delta": 17
   },
-  "started_at": "2026-11-29T04:12:33.991Z",
-  "initial_dsp": 1,
+  "started_at": "2026-11-29T04:41:26.985Z",
+  "initial_dsp": 0,
   "native_sample_rate": 48000,
   "current_case": "cleanup",
   "motion_window_open": {
     "requested_via": "global-motion-open -> focus/open/pcontrol",
     "before_visible": false,
     "after_visible": true,
-    "title": "[LFO_Check_011_r3_Motion] (presentation)",
+    "title": "[LFO_Check_011_r4_Motion] (presentation)",
     "error": null,
-    "elapsed_ms": 134
+    "elapsed_ms": 129
   },
   "cleanup_pending": false,
   "motion_window_cleanup": {
@@ -4537,45 +4536,19 @@
     "after_visible": false,
     "closed": true,
     "error": null,
-    "elapsed_ms": 72
+    "elapsed_ms": 111
   },
   "dsp_restore": {
-    "requested": 1,
-    "observed": 1,
+    "requested": 0,
+    "observed": 0,
     "fresh_reply": true,
     "reply_count": 1,
-    "elapsed_ms": 72
+    "elapsed_ms": 111
   },
-  "finished_at": "2026-11-29T04:15:39.468Z",
+  "finished_at": "2026-11-29T04:44:14.950Z",
   "checks_passed": 56,
   "native_checks_total": 56,
   "native_output_audio_captured": true,
-  "packaging_policy_lineage": {
-    "version": 1,
-    "recorded_after_native_run": true,
-    "reason": "Packaging validator corrected to use the versioned route 16 source default; runtime and native acceptance are unchanged.",
-    "native_raw_report_sha256": "142b0c4382b68063c8cfb8d5fe24e95d6cd7fd5cf0e42b394e63d0fd97833bf0",
-    "native_run_offline_report": {
-      "report": "verification_release_before_packaging_policy_fix.json",
-      "sha256": "2bd11c2a62f00da987c67ef081d33893bcc3f52b21a45a866d42740b27ba950a",
-      "passed_suites": 43,
-      "source_files": 150
-    },
-    "current_offline_report": {
-      "report": "verification_release.json",
-      "sha256": "5b1d7155dba557760995cf855964567e4370bcc50a4f8a2f4560f335f2bf2054",
-      "passed_suites": 43,
-      "source_files": 150
-    },
-    "changed_sources": {
-      "source/package_release.py": {
-        "before_sha256": "02be6fb0e07eb04154669cda3dd79c4fa60aacf9e9c26b2a5b131dd5d4d1ef0a",
-        "after_sha256": "4997b264da279931f9f6966525c2194d49ccd5ceff5f362e930565b1df9c093e"
-      }
-    },
-    "runtime_or_native_harness_changed": false,
-    "native_provenance_unchanged": true
-  },
   "automated_checks_passed": 56,
   "mouse_checks_passed": 0,
   "synthetic_fixture": false,
@@ -4583,16 +4556,16 @@
     {
       "name": "LFO1\u20132 and routes1\u20138 render with both envelopes and hidden-page activity summaries",
       "passed": true,
-      "observed_at": "2026-11-29T04:24:16.105Z",
+      "observed_at": "2026-11-29T04:45:00.302Z",
       "evidence": "media/images/screenshots/20-global-lfos-1-2.jpg",
-      "observation": "Stopped; Sine0.11Hz and Triangle0.07Hz in FreeHz, disabled divisions/tempo and Drone release; rows1/5 assigned to A Position20% and B Pan10%; both route pages and LFO banks report2active. All controls/readable labels visible."
+      "observation": "DSP off; Stopped; Sine0.11Hz and Triangle0.07Hz in FreeHz, disabled divisions/tempo and Drone release; rows1/5 assigned to A Position20% and B Pan10%; both route pages and LFO banks report2active. All controls/readable labels visible."
     },
     {
       "name": "Physical page clicks expose LFO3\u20134 and routes9\u201316 without losing the first-page assignments",
       "passed": true,
-      "observed_at": "2026-11-29T04:25:13.163Z",
+      "observed_at": "2026-11-29T04:45:19.071Z",
       "evidence": "media/images/screenshots/21-global-lfos-3-4.jpg",
-      "observation": "Stopped; Rampup0.043Hz and Smoothrandom0.019Hz; rows9/16 use LFO3 A Level10% and LFO4 B Position15%; green selected bank/page tabs and summaries show both hidden first-page routes retained; both ADSR cards remain visible; no foreground overlap or clipped controls."
+      "observation": "DSP off; Stopped; Rampup0.043Hz and Smoothrandom0.019Hz; rows9/16 use LFO3 A Level10% and LFO4 B Position15%; green selected bank/page tabs and summaries show both hidden first-page routes retained; both ADSR cards remain visible; no foreground overlap or clipped controls."
     }
   ],
   "visual_checks_passed": 2,
@@ -4601,13 +4574,14 @@
   "max_version": "9.2.1 (b6a40ee953d)",
   "visual_capture_context": {
     "method": "Original unmodified native Max CUA screenshots, getScreenshot bytes written directly as JPEG with Node filesystem I/O; no image processing.",
-    "fixture": "/private/tmp/dualosc011-public-preview-r1",
-    "provenance_sha256": "63aceaee9c81e8145aa6dadb49fe351a8a647a1cc642d999411f0f1e5711ee4c",
+    "fixture": "/private/tmp/dualosc011-public-preview-r2",
+    "provenance_sha256": "c93bb7f1387e663f8e4561b7312664b1f3141602f008a6f5d68e69c61f7486d6",
     "speaker_routes_muted": 2,
     "initialization": "Bounded private setup, factory11/Expanded A+B Wavetable, local depths0; four assigned routes and all four shared LFOs. Previewready records all326params and no pending initializer tasks.",
     "physical_ui_actions_claimed": "Only two CUA coordinate clicks on existing LFO3\u20134 and ROUTES9\u201316 page buttons were visually observed; no full-app mouse interaction claim.",
     "playing": false,
-    "dsp_on": true,
-    "source_bars_are_not_evidence_of_sounding_output": true
+    "dsp_on": false,
+    "source_bars_are_not_evidence_of_sounding_output": true,
+    "dsp_state_basis": "Native R4 observed fresh DSP restoration0; private preview does not change DSP, no subsequent DSP input was sent, and screenshot power icon is off. Meter bars are static UI displays."
   }
 }

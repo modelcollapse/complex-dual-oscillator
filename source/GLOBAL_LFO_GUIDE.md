@@ -57,10 +57,10 @@ Sound format **`dual-oscillator/8`** contains **326 numeric parameters**. It add
 
 Saved source IDs remain **1/2 for LFO 1/2** and **3/4 for Envelope 1/2**. Added IDs **5/6 select LFO 3/4**. The natural menu order maps to those saved IDs explicitly. All 138 destination IDs are unchanged. LFO rates interpolate logarithmically during scene morphing; discrete source/shape settings use the existing midpoint policy.
 
-Use **SAVE WORKSPACE** for the complete applied sound, scenes, audio, unfinished editor drafts and view/volume state. Recovery stays stopped. Preserve a verified workspace/audio backup before upgrading or replacing an active instrument.
+Use **SAVE WORKSPACE** for the complete applied sound, scenes, audio, unfinished editor drafts and view/volume state. Recovery stays stopped. Tiny binary64 round-off in a continuous current control no longer aborts completion; discrete settings, scene snapshots and material still require exact agreement. Preserve a verified workspace/audio backup before upgrading or replacing an active instrument.
 
 ## Memory and verification
 
 The shared LFOs use bounded numerical state rather than an added sample library. Added routes increase modulation work; RAM and CPU should be measured on the actual Max build, sample rate and vector size. Whole-process Max RAM includes other documents and retained caches, and a stopped snapshot does not measure active DSP deadlines or prove leak behavior.
 
-Version 0.11.0 passed 43 offline suites and the complete 43-case/56-assertion native LFO run, including 44 signal captures, with two separate native screenshot observations. Check [the execution reports and limits](../NATIVE_CHECKS.md) for actual status and source bindings. The historical 0.10.0 Speech identity and earlier every-voice runs remain evidence for their own recorded versions.
+Version 0.11.0 passed all 43 offline suites and a fresh complete 43-case/56-assertion native LFO run with 44 signal captures. Two separate original native screenshot observations show playback stopped with DSP off. Check [the execution reports and limits](../NATIVE_CHECKS.md) for actual status and current source bindings. The historical 0.10.0 Speech identity and earlier every-voice runs remain evidence for their own recorded versions.
