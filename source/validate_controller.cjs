@@ -52,7 +52,7 @@ function instrument() {
                     event({kind:'metadata', name, type, attribute:value, values:rest});
                     return;
                 }
-                if (['active', 'textcolor', 'text', 'texton', 'activebgcolor', 'activebgoncolor', 'activetextcolor', 'activetextoncolor'].includes(type)) {
+                if (['active', 'textcolor', 'text', 'texton', 'bgcolor', 'bgoncolor', 'textoncolor', 'activebgcolor', 'activebgoncolor', 'activetextcolor', 'activetextoncolor'].includes(type)) {
                     this.attributes[type] = rest.length ? [value, ...rest] : value;
                     event({kind:'metadata', name, type, values:[value, ...rest]});
                     return;

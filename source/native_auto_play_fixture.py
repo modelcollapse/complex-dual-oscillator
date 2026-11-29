@@ -57,6 +57,10 @@ accepted = add('autoplay_transport_receiver', 'r '+namespace+'-transport-output'
 play = add('autoplay_observe_play', 'prepend observe_play')
 wire(accepted, play)
 wire(play, suite['id'])
+for control_name in ('auto_play', 'play', 'gate'):
+    observer = add('autoplay_mouse_'+control_name, 'prepend observe_mouse_toggle '+control_name)
+    wire(named[control_name]['id'], observer)
+    wire(observer, suite['id'])
 suite_name = suite['text'].split()[1]
 suite['text'] = 'js '+suite_name+' '+namespace+' '+str(destination)+' auto_play'
 fixture.write_text(json.dumps(document, indent=2)+'\n')
@@ -90,7 +94,8 @@ manifest.update({'version': spec['version'], 'mode': 'auto_play',
                  'auto_play_fixture_generator_sha256': digest(Path(__file__)),
                  'base_fixture_generator_sha256': digest(ROOT / 'source/native_voice_fixture.py'),
                  'runtime_files_hashed': len(manifest['source_sha256']),
-                 'speaker_routes_muted': 2, 'read_only_event_observers': 2,
+                 'speaker_routes_muted': 2, 'read_only_event_observers': 5,
+                 'manual_mouse_preflight': ['auto_play:0', 'auto_play:1', 'play:1', 'play:0', 'gate:1', 'gate:0'],
                  'capture_buffer_ms': 40000})
 manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
 print(json.dumps({key: manifest[key] for key in ('fixture', 'namespace', 'report',

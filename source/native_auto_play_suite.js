@@ -5,9 +5,11 @@ autowatch=0;inlets=1;outlets=0;
 var host=this,p=this.patcher,folder=String(jsarguments[2])+'/',tasks=[];
 var controller,editor,manager,g,performance,performanceUI,capture,provenance;
 var initialDSP=-1,currentDSP=-1,dspReplySerial=0,cleanupTask=null,sampleRate=0,finished=false,hitEvents=[],playEvents=[];
+var preferenceWrites=0,mouseGate={active:false,completed:false,events:[]};
 var representative=[],variants=[],engineCases=[],cancellations=[],programmatic=[],at=0;
-var report={version:'0.9.1',native:true,status:'starting',checks:[],cases:[],
- speaker_routes_muted:2,explicit_play_or_hit_calls:0,
+var report={version:'0.9.1',native:true,status:'starting',checks:[],mouse_click_checks:[],cases:[],
+ speaker_routes_muted:2,explicit_play_or_hit_calls:0,scripted_play_or_hit_calls:0,
+ explicit_calls_scope:'Automated cases after the manual mouse gate. The gate permits human PLAY on/off and HOLD/release; no scripted PLAY/HIT is sent.',
  capture_buffer_ms:40000,capture_guard_ms:50,capture_strategy:'One continuous capture begins before selection and ends after native settlement plus the requested observation window; no capture restart. Only a fixed 50 ms end guard is excluded.',
  progress_write_policy:'Before and after each case, plus final completion',
  scope:'Native UI selection callbacks, accepted transport and controller HIT events, with actual pre-mute DSP capture. Deterministic fixture audio; no private audio, listening or hardware-input assessment.'};
@@ -22,20 +24,51 @@ function check(name,ok,details){report.checks.push({name:name,passed:!!ok,detail
 function send(object){var a=arrayfromargs(arguments);a.shift();object.message.apply(object,a);}
 function value(name){var x=p.getnamed(name).getvalueof();return Number(x instanceof Array?x[0]:x);}
 function stop(){send(p.getnamed('controller'),'expanded_command','stop');}
-function preference(on){send(p.getnamed('auto_play'),'int',on?1:0);}
+function preference(on){if(!mouseGate.completed)throw Error('Synthetic preference writes are forbidden before the physical mouse gate');preferenceWrites++;send(p.getnamed('auto_play'),'int',on?1:0);}
 function wait(test,fn,label,start){start=start||now();if(test()){fn();return;}if(now()-start>30000)throw Error(label+' timed out');later(function(){wait(test,fn,label,start);},15);}
 function idle(fn){wait(function(){return !g.busy&&controller.transitionPhase==='idle';},fn,'Host/material idle');}
 function status_dsp(v){v=Number(v);if(v!==0&&v!==1)return;currentDSP=v;dspReplySerial++;if(initialDSP<0)initialDSP=v;}
 function status_sr(v){if(Number(v)>=8000)sampleRate=Number(v);}
 function observe_hit(){hitEvents.push(now());}
 function observe_play(){var a=arrayfromargs(arguments),v=Number(a[a.length-1]);if(v===0||v===1)playEvents.push({at:now(),value:v});}
+function mouseLabel(object,key){try{var text=object.getattr(key);return text instanceof Array?text.join(' '):String(text);}catch(ignored){return '';}}
+function mouseState(key){var o=p.getnamed(key),raw=o.getvalueof(),n=Number(raw instanceof Array?raw[0]:raw),off=mouseLabel(o,'text'),on=mouseLabel(o,'texton'),starts=0;for(var i=0;i<playEvents.length;i++)if(playEvents[i].value===1)starts++;
+ return {at:now(),native_value:raw,native_scalar:n,text:off,texton:on,displayed_label:n>0?on:off,play:value('play'),auto_play:value('auto_play'),hold:value('gate'),transport_epoch:Number(controller.transportEpoch),auto_play_generation:Number(controller.autoPlayGeneration),auto_pending:!!controller.autoPlayPending,accepted_play_starts:starts,hit_outputs:hitEvents.length};
+}
+function observe_mouse_toggle(key,v){if(!mouseGate.active)return;key=String(key);var number=Number(v),event={control:key,value:isFinite(number)?number:null,at:now(),immediate:mouseState(key)};mouseGate.events.push(event);write();later(function(){event.settled=mouseState(key);write();},60);}
+function beginMouseGate(done){hitEvents=[];playEvents=[];var started=now();mouseGate={active:true,completed:false,status:'waiting',started_at:new Date().toISOString(),deadline_ms:120000,preference_writes_before_gate:preferenceWrites,required_sequence:[{control:'auto_play',value:0,label:'AUTO PLAY OFF'},{control:'auto_play',value:1,label:'AUTO PLAY ON'},{control:'play',value:1,label:'STOP'},{control:'play',value:0,label:'PLAY'},{control:'gate',value:1,label:'RELEASE'},{control:'gate',value:0,label:'HOLD'}],events:[]};report.mouse_gate=mouseGate;report.mouse_toggle_proof=mouseGate;report.status='waiting_mouse_toggle';report.current_case='Physical mouse: AUTO OFF / ON, PLAY / STOP, HOLD / RELEASE';write();
+ function poll(){if(now()-started>120000){mouseGate.status='timed_out';fatal(Error('Physical mouse gate timed out after 120 seconds'));return;}
+  if(mouseGate.events.length>=mouseGate.required_sequence.length&&mouseGate.events.every(function(e){return !!e.settled;})){
+   var sequence=mouseGate.events.length===6,labels=sequence,states=sequence;
+   for(var i=0;i<mouseGate.required_sequence.length;i++){var wanted=mouseGate.required_sequence[i],event=mouseGate.events[i];if(!event){sequence=false;labels=false;states=false;continue;}sequence=sequence&&event.control===wanted.control&&event.value===wanted.value;labels=labels&&event.settled.displayed_label===wanted.label;states=states&&event.settled.native_scalar===wanted.value;}
+   var preferencePhase=mouseGate.events[1]&&mouseGate.events[1].settled,final=mouseState('auto_play');
+   var safe=!!preferencePhase&&preferencePhase.play===0&&preferencePhase.accepted_play_starts===0&&preferencePhase.hit_outputs===0&&final.accepted_play_starts===1&&final.hit_outputs===1&&value('play')===0&&value('gate')===0&&value('auto_play')===1&&!controller.manualHeld&&!controller.hitHeld;
+   mouseGate.final_state=final;mouseGate.preference_phase_stayed_stopped=!!preferencePhase&&preferencePhase.play===0&&preferencePhase.accepted_play_starts===0&&preferencePhase.hit_outputs===0;mouseGate.observed_manual_play_starts=final.accepted_play_starts;mouseGate.observed_manual_hold_hits=final.hit_outputs;mouseGate.preference_writes_before_gate=preferenceWrites;
+   for(var click=0;click<mouseGate.required_sequence.length;click++){var target=mouseGate.required_sequence[click],observed=mouseGate.events[click],s=observed&&observed.settled;
+    var correct=mouseGate.events.length===6&&preferenceWrites===0&&!!observed&&observed.control===target.control&&observed.value===target.value&&s.native_scalar===target.value&&s.displayed_label===target.label;
+    if(click<2)correct=correct&&s.play===0&&s.accepted_play_starts===0&&s.hit_outputs===0;
+    if(click===2)correct=correct&&s.play===1&&s.accepted_play_starts===1&&s.hit_outputs===0;
+    if(click===3)correct=correct&&s.play===0&&s.accepted_play_starts===1&&s.hit_outputs===0;
+    if(click===4)correct=correct&&s.play===0&&s.hold===1&&s.hit_outputs===1;
+    if(click===5)correct=correct&&safe;
+    report.mouse_click_checks.push({name:'Physical mouse '+target.control+' '+target.value,passed:!!correct,details:{expected:target,observed:observed,synthetic_preference_writes:preferenceWrites}});
+   }
+   mouseGate.active=false;mouseGate.completed=sequence&&labels&&states&&safe&&preferenceWrites===0;mouseGate.status=mouseGate.completed?'passed':'failed';mouseGate.completed_at=new Date().toISOString();write();
+   if(!mouseGate.completed){fatal(Error('Physical mouse controls failed their pre-run gate'));return;}
+   hitEvents=[];playEvents=[];report.automated_counter_reset={at:now(),hit_outputs:0,accepted_play_events:0,after_mouse_gate:true};report.status='running';write();done();return;
+  }
+  later(poll,50);
+ }
+ later(poll,50);
+}
 function bang(){}
 function fatal(error){if(finished)return;report.error=String(error&&error.message||error);finish();}
 function finish(){if(finished)return;finished=true;for(var i=0;i<tasks.length;i++){try{tasks[i].cancel();if(tasks[i].freepeer)tasks[i].freepeer();}catch(ignored){}}tasks=[];try{stop();controller.manual_gate(0);send(p.getnamed('voicecheck_record'),0);}catch(ignored2){}
  var started=now(),replyBefore=dspReplySerial,finalized=false;
  function complete(){if(finalized)return;finalized=true;var fresh=dspReplySerial>replyBefore;report.dsp_restore={requested:initialDSP,observed:currentDSP,fresh_reply:fresh,reply_count:dspReplySerial-replyBefore,elapsed_ms:now()-started,timeout_ms:3000};
   report.checks.push({name:'Fixture restores original global DSP state',passed:initialDSP>=0&&fresh&&currentDSP===initialDSP,details:{initial:initialDSP,final:currentDSP,fresh_reply:fresh,elapsed_ms:now()-started}});
-  report.cleanup_pending=false;report.status=report.error||report.checks.some(function(c){return !c.passed;})?'failed':'passed';report.finished_at=new Date().toISOString();report.native_sample_rate=sampleRate;report.recorded_cases=report.cases.length;write();
+  report.automated_checks_passed=report.checks.filter(function(c){return c.passed;}).length;report.mouse_checks_passed=report.mouse_click_checks.filter(function(c){return c.passed;}).length;report.native_checks_total=report.checks.length+report.mouse_click_checks.length;
+  report.cleanup_pending=false;report.status=report.error||report.checks.some(function(c){return !c.passed;})||report.mouse_click_checks.length!==6||report.mouse_click_checks.some(function(c){return !c.passed;})?'failed':'passed';report.finished_at=new Date().toISOString();report.native_sample_rate=sampleRate;report.recorded_cases=report.cases.length;write();
  }
  function schedulePoll(){var task=new Task(function(){cleanupTask=null;try{send(p.getnamed('voicecheck_dsp'),'bang');if(dspReplySerial>replyBefore&&currentDSP===initialDSP||now()-started>=3000)complete();else schedulePoll();}catch(error){report.error=String(error&&error.message||error);complete();}finally{if(task.valid!==false&&task.freepeer)task.freepeer();}},host);cleanupTask=task;task.schedule(25);}
  report.status='restoring_dsp';report.cleanup_pending=true;write();
@@ -94,7 +127,7 @@ function start(){wait(function(){try{controller=p.getnamed('controller').js;edit
  capture=new Buffer(String(jsarguments[1])+'-voicecheck');capture.send('sizeinsamps',Math.ceil(sampleRate*40),2);provenance=JSON.parse(readText(folder+'provenance.json'));report.provenance={runtime_source_sha256:provenance.source_sha256,runtime_files_hashed:provenance.runtime_files_hashed,suite_sha256:provenance.suite_sha256,fixture_sha256:provenance.fixture_sha256,read_only_event_observers:provenance.read_only_event_observers};report.started_at=new Date().toISOString();report.initial_dsp=initialDSP;report.status='running';
  check('Auto Play defaults on and startup remains stopped',value('auto_play')===1&&value('play')===0,{auto_play:value('auto_play'),play:value('play')});
  check('Auto Play remains session state outside saved sound parameters',!own(controller.schema,'auto_play')&&!own(controller.capture(),'auto_play'));
- sample(300,function(stats){check('Startup is silent with Auto Play on',silent(stats),stats);stop();controller.manual_gate(0);send(p.getnamed('master'),'float',-18);
- manager.select_side(0);manager.source_file(folder+'excitation.wav');idle(function(){manager.select_side(1);manager.source_file(folder+'excitation.wav');idle(function(){addCases();write();runSelections(representative,0,function(){runSelections(variants,0,function(){runSelections(engineCases,0,function(){runFactories(0);});});});});});});
+ sample(300,function(stats){check('Startup is silent with Auto Play on',silent(stats),stats);beginMouseGate(function(){stop();controller.manual_gate(0);send(p.getnamed('master'),'float',-18);
+ manager.select_side(0);manager.source_file(folder+'excitation.wav');idle(function(){manager.select_side(1);manager.source_file(folder+'excitation.wav');idle(function(){addCases();write();runSelections(representative,0,function(){runSelections(variants,0,function(){runSelections(engineCases,0,function(){runFactories(0);});});});});});});});
  },'Auto Play fixture initialization');}
 function loadbang(){later(function(){send(p.getnamed('voicecheck_dsp'),'bang');send(p.getnamed('voicecheck_sr'),'bang');wait(function(){return initialDSP>=0&&sampleRate>=8000;},function(){send(p.getnamed('voicecheck_dsp'),1);start();},'Actual Max audio status');},700);}

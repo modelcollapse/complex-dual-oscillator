@@ -18,9 +18,9 @@
     "Preview token identity protects a newer preview from obsolete start and finish callbacks"
   ],
   "source_sha256": {
-    "oscillator_presets.js": "f105a242f29a65ba09fb3a3a5e7919a193b01100d5970b8700fee44192867bc6",
+    "oscillator_presets.js": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb",
     "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
-    "source/controller_body.js": "e0b776ea2f4e2ba7ad0144544ea79988fc53a665ce9e7513d0070abdba390225",
+    "source/controller_body.js": "275dfcaad81ede7ae1e5fff426a2f072214c8cfdf9b22511ea91313169047935",
     "source/verify_transport_ux.cjs": "c1cfa42b7223b844486b9987b0c5de58a72bae7a41d4faa6bca963e636be742e"
   }
 }

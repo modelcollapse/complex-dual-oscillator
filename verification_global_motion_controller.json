@@ -83,11 +83,11 @@
     }
   ],
   "source_sha256": {
-    "oscillator_presets.js": "f105a242f29a65ba09fb3a3a5e7919a193b01100d5970b8700fee44192867bc6",
+    "oscillator_presets.js": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb",
     "instrument_spec.json": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68",
     "source/global_motion_spec.json": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42",
-    "source/controller_body.js": "e0b776ea2f4e2ba7ad0144544ea79988fc53a665ce9e7513d0070abdba390225",
-    "source/validate_controller.cjs": "7c69b4c4af0658050c822ff5a486b9b7139f3ec4369aae8092392eb8f356d7b3",
+    "source/controller_body.js": "275dfcaad81ede7ae1e5fff426a2f072214c8cfdf9b22511ea91313169047935",
+    "source/validate_controller.cjs": "f9034d4c075fc9fd2d714bd59cd50faea82a262612112afb5821c0a3d5421999",
     "source/verify_global_motion_controller.cjs": "36bbc80fec0d51d4ca19847ed6e1a5a3d65cb52921c0b8e974a225430dd12f09"
   }
 }

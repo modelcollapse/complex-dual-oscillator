@@ -79,7 +79,7 @@
   "material_runtime_values_excluded_from_presets": 11,
   "thumbnail_dependency_and_navigation_checked": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "2fbe41ca74e50430950c43cddd1bd5b796c675309565c761562d6c1ebeaf0c0d",
+    "Complex_Dual_Oscillator.maxpat": "30bd58d8fd095d7f1b7c957a5e53efe225a2989c3af0e879c35a853766beac01",
     "Expanded_Oscillators_v061.maxpat": "8b17a1acd665a2e33da3cdd97fe610744e3a3ee13b52dca204a47fa020a6c4cb",
     "expanded_core_v061.gendsp": "bd4e7b013a585abe1ee27979f93044b9f71dd18213355f49d685b8886b0a265b",
     "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
@@ -89,7 +89,7 @@
     "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
     "expanded_ui.js": "ae737c349974631c48e08827a4df7bd3beefd2fc1f8f04582d9ec936ca127ad8",
     "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
-    "oscillator_presets.js": "f105a242f29a65ba09fb3a3a5e7919a193b01100d5970b8700fee44192867bc6",
+    "oscillator_presets.js": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb",
     "performance_ui.js": "40b3416b87363e669061a4c6d73486e670f9f9bc016484930b5a24543944c279",
     "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
     "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c"

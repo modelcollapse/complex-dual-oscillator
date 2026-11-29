@@ -80,10 +80,10 @@ function autoPlayReflect() {
     uiMessage('auto_play', 'texton', [label], false);
     var background = on ? [0.73, 0.90, 0.43, 1.0] : [0.22, 0.26, 0.29, 1.0];
     var foreground = on ? [0.055, 0.065, 0.080, 1.0] : [0.93, 0.95, 0.95, 1.0];
-    uiMessage('auto_play', 'activebgcolor', background, false);
-    uiMessage('auto_play', 'activebgoncolor', background, false);
-    uiMessage('auto_play', 'activetextcolor', foreground, false);
-    uiMessage('auto_play', 'activetextoncolor', foreground, false);
+    uiMessage('auto_play', 'bgcolor', background, false);
+    uiMessage('auto_play', 'bgoncolor', background, false);
+    uiMessage('auto_play', 'textcolor', foreground, false);
+    uiMessage('auto_play', 'textoncolor', foreground, false);
 }
 function auto_play_changed(value) {
     if (Number(value) <= 0) { cancelAutoPlaySelection(); transportReflect(); }

@@ -35,6 +35,10 @@ def native_evidence():
     assert report.get('status') == 'passed' and report.get('native'), 'Native UX report did not pass.'
     checks = report.get('checks', [])
     assert checks and all(check.get('passed') for check in checks), 'Native UX checks are incomplete.'
+    mouse_checks = report.get('mouse_click_checks', [])
+    assert len(mouse_checks) == 6 and all(check.get('passed') is True for check in mouse_checks), 'Verify both mouse directions of Auto Play, Play/Stop and Hold/Release.'
+    assert report.get('automated_checks_passed') == len(checks) and report.get('mouse_checks_passed') == len(mouse_checks), 'Native automated and physical mouse counts must remain separate.'
+    assert report.get('native_checks_total') == len(checks) + len(mouse_checks), 'Incomplete combined native check count.'
     hashes = report.get('source_sha256', {})
     assert hashes, 'Native UX report must bind the tested runtime files by SHA-256.'
     required = {'Complex_Dual_Oscillator.maxpat', 'oscillator_presets.js',
@@ -51,6 +55,7 @@ def native_evidence():
         source = ROOT / relative
         assert source.is_file() and digest(source.read_bytes()) == expected, f'Native UX evidence is stale: {relative}'
     return {'report': name, 'sha256': digest(path.read_bytes()), 'checks_passed': len(checks),
+            'mouse_checks_passed': len(mouse_checks), 'native_checks_total': len(checks) + len(mouse_checks),
             'scope': report.get('scope', ''), 'max_version': report.get('max_version'),
             'native_ui_rendered': bool(report.get('native_ui_rendered', False)),
             'speakers_muted': bool(report.get('speakers_muted', False)),
@@ -100,6 +105,8 @@ def native_screenshot_evidence(native):
     report = json.loads(report_path.read_text())
     assert evidence.get('sha256') == native['sha256'] == digest(report_path.read_bytes()), 'Screenshot/native report binding is stale'
     assert evidence.get('automated_checks_passed') == native['checks_passed'], 'Screenshot/native automated-check count differs'
+    assert evidence.get('mouse_checks_passed') == native['mouse_checks_passed'], 'Screenshot/native mouse-check count differs'
+    assert evidence.get('native_checks_total') == native['native_checks_total'], 'Screenshot/native combined count differs'
     assert evidence.get('visual_checks_are_separate_from_automated_count') is True, 'Visual and automated checks must remain separate'
     visual = report.get('visual_checks', [])
     assert visual and all(check.get('passed') is True for check in visual), 'Observed native visual checks are incomplete'
@@ -231,7 +238,9 @@ def main():
     print(json.dumps({'artifact': str(output), 'files': len(paths), 'bytes': output.stat().st_size,
                       'sha256': checksum, 'archive_integrity_verified': True,
                       'offline_gate_status': offline['status'], 'offline_suites_passed': offline['passed'],
-                      'native_ux_checks_passed': native['checks_passed'] if native else 0}))
+                      'native_ux_checks_passed': native['checks_passed'] if native else 0,
+                      'native_mouse_checks_passed': native['mouse_checks_passed'] if native else 0,
+                      'native_checks_total': native['native_checks_total'] if native else 0}))
 
 
 if __name__ == '__main__':

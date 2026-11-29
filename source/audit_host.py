@@ -338,7 +338,7 @@ def audit(root: Path) -> dict:
     # Check only controls that accept user input; background panels and labels
     # intentionally share their bounds with foreground widgets. Different pages
     # occupy the same rectangle but are never displayed simultaneously.
-    interactive_classes = {'live.dial', 'live.text', 'umenu', 'number', 'flonum'}
+    interactive_classes = {'live.dial', 'live.text', 'textbutton', 'umenu', 'number', 'flonum'}
     registered_set = set(registered)
     def visible_on_page(box,page,members):
         # Core Motion is a contextual common control: its real controller

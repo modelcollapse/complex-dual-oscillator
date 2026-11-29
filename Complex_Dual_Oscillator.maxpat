@@ -171,9 +171,9 @@
       {
         "box": {
           "id": "obj-4",
-          "maxclass": "live.text",
+          "maxclass": "textbutton",
           "numinlets": 1,
-          "numoutlets": 2,
+          "numoutlets": 3,
           "patching_rect": [
             812.0,
             22.0,
@@ -183,7 +183,8 @@
           "text": "PLAY",
           "outlettype": [
             "",
-            ""
+            "",
+            "int"
           ],
           "presentation": 1,
           "presentation_rect": [
@@ -192,42 +193,39 @@
             110.0,
             32.0
           ],
+          "varname": "play",
           "mode": 1,
+          "outputmode": 1,
           "texton": "STOP",
           "rounded": 6,
           "fontsize": 12,
-          "activebgcolor": [
+          "parameter_enable": 0,
+          "usegradient": 0,
+          "usebgoncolor": 1,
+          "bgcolor": [
             0.22,
             0.26,
             0.29,
             1.0
           ],
-          "activebgoncolor": [
+          "bgoncolor": [
             0.73,
             0.9,
             0.43,
             1.0
           ],
-          "activetextcolor": [
+          "textcolor": [
             0.93,
             0.95,
             0.95,
             1.0
           ],
-          "activetextoncolor": [
+          "textoncolor": [
             0.055,
             0.065,
             0.08,
             1.0
-          ],
-          "bordercolor": [
-            0.22,
-            0.26,
-            0.29,
-            1.0
-          ],
-          "parameter_enable": 0,
-          "varname": "play"
+          ]
         }
       },
       {
@@ -920,9 +918,9 @@
       {
         "box": {
           "id": "obj-18",
-          "maxclass": "live.text",
+          "maxclass": "textbutton",
           "numinlets": 1,
-          "numoutlets": 2,
+          "numoutlets": 3,
           "patching_rect": [
             876.0,
             92.0,
@@ -932,7 +930,8 @@
           "text": "HOLD",
           "outlettype": [
             "",
-            ""
+            "",
+            "int"
           ],
           "presentation": 1,
           "presentation_rect": [
@@ -941,42 +940,39 @@
             88.0,
             32.0
           ],
+          "varname": "gate",
           "mode": 1,
+          "outputmode": 1,
           "texton": "RELEASE",
           "rounded": 6,
           "fontsize": 12,
-          "activebgcolor": [
+          "parameter_enable": 0,
+          "usegradient": 0,
+          "usebgoncolor": 1,
+          "bgcolor": [
             0.22,
             0.26,
             0.29,
             1.0
           ],
-          "activebgoncolor": [
+          "bgoncolor": [
             0.73,
             0.9,
             0.43,
             1.0
           ],
-          "activetextcolor": [
+          "textcolor": [
             0.93,
             0.95,
             0.95,
             1.0
           ],
-          "activetextoncolor": [
+          "textoncolor": [
             0.055,
             0.065,
             0.08,
             1.0
-          ],
-          "bordercolor": [
-            0.22,
-            0.26,
-            0.29,
-            1.0
-          ],
-          "parameter_enable": 0,
-          "varname": "gate"
+          ]
         }
       },
       {
@@ -1210,19 +1206,20 @@
       {
         "box": {
           "id": "obj-24",
-          "maxclass": "live.text",
+          "maxclass": "textbutton",
           "numinlets": 1,
-          "numoutlets": 2,
+          "numoutlets": 3,
           "patching_rect": [
             512.0,
             126.0,
             112.0,
             24.0
           ],
-          "text": "AUTO PLAY",
+          "text": "AUTO PLAY OFF",
           "outlettype": [
             "",
-            ""
+            "",
+            "int"
           ],
           "presentation": 1,
           "presentation_rect": [
@@ -1231,42 +1228,39 @@
             112.0,
             24.0
           ],
+          "varname": "auto_play",
           "mode": 1,
+          "outputmode": 1,
           "texton": "AUTO PLAY ON",
           "rounded": 6,
           "fontsize": 10,
-          "activebgcolor": [
+          "parameter_enable": 0,
+          "usegradient": 0,
+          "usebgoncolor": 1,
+          "bgcolor": [
             0.22,
             0.26,
             0.29,
             1.0
           ],
-          "activebgoncolor": [
+          "bgoncolor": [
             0.73,
             0.9,
             0.43,
             1.0
           ],
-          "activetextcolor": [
+          "textcolor": [
             0.93,
             0.95,
             0.95,
             1.0
           ],
-          "activetextoncolor": [
+          "textoncolor": [
             0.055,
             0.065,
             0.08,
             1.0
           ],
-          "bordercolor": [
-            0.22,
-            0.26,
-            0.29,
-            1.0
-          ],
-          "parameter_enable": 0,
-          "varname": "auto_play",
           "hint": "Automatically plays a selected factory preset, engine or oscillator type. Keys triggers one HIT after playback starts. Off affects future selections; use STOP to stop playback. Startup and workspace recovery stay stopped.",
           "annotation": "Automatically plays a selected factory preset, engine or oscillator type. Keys triggers one HIT after playback starts. Off affects future selections; use STOP to stop playback. Startup and workspace recovery stay stopped."
         }

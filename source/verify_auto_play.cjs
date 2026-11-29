@@ -44,8 +44,13 @@ check('The native menus route through the controller and Auto Play remains outsi
         assert.equal(outgoing(menu)[0].source[1],0);assert.equal(routes[0].text,'prepend '+command);
         assert.deepEqual(destinations(routes[0]).map(b=>b.id),[controller.id]);
     }
-    const preference=named('auto_play');assert.equal(preference.maxclass,'live.text');assert.equal(preference.mode,1);
-    assert.equal(preference.presentation,1);assert.equal(preference.parameter_enable,0);
+    for(const name of ['auto_play','play','gate']){
+        const toggle=named(name);assert.equal(toggle.maxclass,'textbutton',name);assert.equal(toggle.mode,1);
+        assert.equal(toggle.outputmode,1);assert.equal(toggle.numinlets,1);assert.equal(toggle.numoutlets,3);
+        assert.deepEqual(toggle.outlettype,['','','int']);assert.equal(toggle.usegradient,0);assert.equal(toggle.usebgoncolor,1);
+        assert.equal(toggle.presentation,1);assert.equal(toggle.parameter_enable,0);
+    }
+    for(const name of ['hit_button','panic_button']){assert.equal(named(name).maxclass,'live.text');assert.equal(named(name).mode,0);}
     assert(!Object.hasOwn(spec.schema,'auto_play'));assert(!Object.hasOwn(spec.defaults,'auto_play'));
     assert(spec.excluded_from_presets.includes('auto_play'));
     const startup=boxes.filter(b=>b.text==='init '+spec.startup_factory);assert.equal(startup.length,1);
@@ -61,6 +66,8 @@ check('Startup enables the Auto Play preference but never starts output or audit
     const h=raw();assert.equal(h.c.autoPlayReady,false);h.c.init(10);h.advance(49);assert.equal(h.values.play,0);
     h.flush();assert.equal(h.values.auto_play,1);assert.equal(h.values.play,0);assert.equal(h.c.autoPlayReady,true);
     assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY ON');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY ON');
+    assert.deepEqual(h.named.auto_play.attributes.bgcolor,[.73,.90,.43,1]);assert.deepEqual(h.named.auto_play.attributes.bgoncolor,[.73,.90,.43,1]);
+    assert.deepEqual(h.named.auto_play.attributes.textcolor,[.055,.065,.080,1]);assert.deepEqual(h.named.auto_play.attributes.textoncolor,[.055,.065,.080,1]);
     assert.equal(accepted(h).length,0);assert.deepEqual(h.outputs(3),[]);assert(!Object.hasOwn(h.state(),'auto_play'));
     h.named.auto_play.message('int',0);h.c.init(10);h.flush();assert.equal(h.values.auto_play,1);assert.equal(h.values.play,0);
     assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY ON');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY ON');
@@ -164,6 +171,8 @@ check('The main pending STOP button cancels both possible toggle values without 
 check('Auto Play off preserves current output, persists across factories and requires a new selection after enabling',()=>{
     const h=setup();h.c.expanded_command('play');h.named.auto_play.message('int',0);assert.equal(h.values.play,1);
     assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY OFF');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY OFF');
+    assert.deepEqual(h.named.auto_play.attributes.bgcolor,[.22,.26,.29,1]);assert.deepEqual(h.named.auto_play.attributes.bgoncolor,[.22,.26,.29,1]);
+    assert.deepEqual(h.named.auto_play.attributes.textcolor,[.93,.95,.95,1]);assert.deepEqual(h.named.auto_play.attributes.textoncolor,[.93,.95,.95,1]);
     h.c.transport_stop();h.clear();h.bus.length=0;h.c.factory_select(0);h.flush();quiet(h);assert.equal(h.values.auto_play,0);
     assert.equal(h.named.auto_play.attributes.text,'AUTO PLAY OFF');assert.equal(h.named.auto_play.attributes.texton,'AUTO PLAY OFF');
     h.named.auto_play.message('int',1);h.flush();quiet(h,'enabling Auto Play started audio without a selection');

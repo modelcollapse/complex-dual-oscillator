@@ -65,7 +65,11 @@ def xfade(a, b, weight):
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
 p.label('A + B · sound shaping, articulation and measurement · v0.9.1', 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
-play = p.button('PLAY', 812, 22, 110, 'play', toggle=True, on='STOP')
+play = p.box('textbutton',[812,22,110,32],text='PLAY',ins=1,outs=3,
+             types=['','','int'],ui=True,varname='play',mode=1,outputmode=1,
+             texton='STOP',rounded=6,fontsize=12,parameter_enable=0,
+             usegradient=0,usebgoncolor=1,bgcolor=EDGE,bgoncolor=ACCENT,
+             textcolor=FG,textoncolor=BG)
 hit = p.button('HIT', 934, 22, 80, 'hit_button')
 settings = p.button('AUDIO SETTINGS', 1026, 22, 132, 'audio_settings')
 panic = p.button('PANIC',1170,22,90,'panic_button')
@@ -87,16 +91,21 @@ controls['engine']=p.box('number',ins=1,outs=2,types=['int','bang'],varname='eng
 hint(menu('mode',['Drone','Keys / MIDI','Pulse'],632,94,144),
      'Drone sustains continuously. Pulse repeats automatically at PULSE HZ. Keys / MIDI uses MIDI notes, HOLD or HIT.')
 number('note',792,94,72)
-gate_button = p.button('HOLD',876,92,88,'gate',toggle=True,on='RELEASE')
+gate_button = p.box('textbutton',[876,92,88,32],text='HOLD',ins=1,outs=3,
+                    types=['','','int'],ui=True,varname='gate',mode=1,outputmode=1,
+                    texton='RELEASE',rounded=6,fontsize=12,parameter_enable=0,
+                    usegradient=0,usebgoncolor=1,bgcolor=EDGE,bgoncolor=ACCENT,
+                    textcolor=FG,textoncolor=BG)
 number('pulse_rate',988,94,80)
 p.label('Pulse mode only',1116,132,144,14,9,MUTED,varname='pulse_rate_note')
 p.label('Input: Manual / MIDI · last held note takes priority',1084,78,176,52,10,MUTED,varname='performance_source')
 sound_undo=p.button('UNDO SOUND',24,126,114,'sound_undo')
 sound_redo=p.button('REDO',148,126,78,'sound_redo')
-auto_play=p.button('AUTO PLAY',512,126,112,'auto_play',toggle=True,on='AUTO PLAY ON')
-auto_box=next(e['box'] for e in p.boxes if e['box']['id']==auto_play)
-for field in ['patching_rect','presentation_rect']:auto_box[field][3]=24.
-auto_box['fontsize']=10
+auto_play=p.box('textbutton',[512,126,112,24],text='AUTO PLAY OFF',ins=1,outs=3,
+                types=['','','int'],ui=True,varname='auto_play',mode=1,outputmode=1,
+                texton='AUTO PLAY ON',rounded=6,fontsize=10,parameter_enable=0,
+                usegradient=0,usebgoncolor=1,bgcolor=EDGE,bgoncolor=ACCENT,
+                textcolor=FG,textoncolor=BG)
 hint(auto_play,'Automatically plays a selected factory preset, engine or oscillator type. Keys triggers one HIT after playback starts. Off affects future selections; use STOP to stop playback. Startup and workspace recovery stay stopped.')
 for item in [sound_undo,sound_redo]:
     b=next(e['box'] for e in p.boxes if e['box']['id']==item)
