@@ -16,7 +16,7 @@
         "measured_b_hz": 110.00000000002207,
         "method": "Interpolated positive zero crossings after 200 ms settling"
       },
-      "elapsed_seconds": 0.10092191601870582
+      "elapsed_seconds": 0.09410483401734382
     },
     {
       "name": "check_tuning",
@@ -57,7 +57,7 @@
           }
         ]
       },
-      "elapsed_seconds": 0.26606491702841595
+      "elapsed_seconds": 0.2472971660317853
     },
     {
       "name": "check_signed_fm",
@@ -68,7 +68,7 @@
         "fraction_negative_steps": 0.41957577572624644,
         "phase_step_max_error_cycles": 2.3830763751231387e-16
       },
-      "elapsed_seconds": 0.04383929097093642
+      "elapsed_seconds": 0.039352250052616
     },
     {
       "name": "check_envelopes",
@@ -81,7 +81,7 @@
         "amplitude_first_release_sample": 0.2799878472222451,
         "end_release_maximum": 0.0
       },
-      "elapsed_seconds": 0.06238083401694894
+      "elapsed_seconds": 0.05523245799122378
     },
     {
       "name": "check_retrigger",
@@ -92,7 +92,7 @@
         "drone_amplitude_deviation": 0.0,
         "drone_modulation_retrigger_peak": 1.0
       },
-      "elapsed_seconds": 0.06992970797000453
+      "elapsed_seconds": 0.06197783298557624
     },
     {
       "name": "check_pulse_gate",
@@ -107,7 +107,7 @@
         "input_gate": 0,
         "input_velocity": 0.2
       },
-      "elapsed_seconds": 0.180017874983605
+      "elapsed_seconds": 0.14737937500467524
     },
     {
       "name": "check_event_behaviors",
@@ -153,7 +153,7 @@
           "zero_by_ms": 5.1
         }
       },
-      "elapsed_seconds": 0.1525699999765493
+      "elapsed_seconds": 0.13654137501725927
     },
     {
       "name": "check_stereo",
@@ -165,7 +165,7 @@
         "remaining_channel_difference_after_600ms_return_to_zero": 8.038972265644873e-12,
         "qualification": "Returning from stereo to mono settles through control smoothing and DC filter memory"
       },
-      "elapsed_seconds": 0.07912083400879055
+      "elapsed_seconds": 0.07887533400207758
     },
     {
       "name": "check_stress",
@@ -186,20 +186,20 @@
         "deterministic_seed": 20261127,
         "coverage": "Legal endpoint combinations, not an exhaustive parameter-space proof"
       },
-      "elapsed_seconds": 0.24494654196314514
+      "elapsed_seconds": 0.2184736659983173
     },
     {
       "name": "check_performance",
       "status": "passed",
       "metrics": {
         "rendered_seconds": 2,
-        "elapsed_seconds": 0.13410737499361858,
-        "faster_than_realtime_factor": 14.913422920217243,
+        "elapsed_seconds": 0.12711691699223593,
+        "faster_than_realtime_factor": 15.733547094460734,
         "sample_rate": 192000,
         "includes_trace_capture": false,
         "qualification": "Offline generated C++ throughput on this machine; not Max CPU or latency"
       },
-      "elapsed_seconds": 0.1371505829738453
+      "elapsed_seconds": 0.12966912501724437
     }
   ]
 }
