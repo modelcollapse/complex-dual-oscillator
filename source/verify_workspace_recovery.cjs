@@ -45,4 +45,15 @@ check('Material completion that leaves applied state unchanged does not arm reco
 check('Master volume is a sound edit and arms recovery even before other edits',()=>{
  const h=harness();h.objects.master.value=-30;h.advance(3000);assert.equal(h.saves.length,1);assert.equal(h.saves[0].document.workspace.selection.master,-30);
 });
+check('Unfinished phrase text participates in autosave and complete workspace recovery',()=>{
+ const h=harness();let phrase={version:1,text:'unfinished custom phrase',dirty:true};
+ h.controller.speech_phrase_workspace_state=()=>({...phrase});h.controller.speech_phrase_restore_workspace=value=>{phrase=value?{...value}:{version:1,text:'Analog Filter',dirty:false};};
+ h.advance(3000);assert.equal(h.saves.length,1);assert.equal(h.saves[0].document.workspace.speechPhrase.text,'unfinished custom phrase');assert.equal(h.c.draftCount,1);h.complete();
+ const prior=h.prior();prior.workspace.speechPhrase={version:1,text:'Red unfinished',dirty:true};h.files['/isolated/session-previous/autosave-a.json']=JSON.stringify(prior);
+ h.c.recover();h.complete();h.advance(60);assert.equal(phrase.text,'Red unfinished');assert.equal(phrase.dirty,true);assert.equal(h.c.draftCount,3);assert.equal(h.objects.play.value,0);
+});
+check('Malformed phrase drafts are rejected before preservation or sound loading',()=>{
+ const h=harness(),prior=h.prior();prior.workspace.speechPhrase={version:1,text:'x'.repeat(513),dirty:true};h.files['/isolated/session-previous/autosave-a.json']=JSON.stringify(prior);
+ h.c.recover();assert.equal(h.saves.length,0);assert.equal(h.loads.length,0);assert(h.c.lastStatus.includes('could not start'));
+});
 fs.writeFileSync(path.join(root,'verification_workspace_recovery.json'),JSON.stringify({status:'passed',scope:'Deterministic Max service callbacks, debounce, preservation and manual recovery; filesystem transaction and native integration verified separately.',checks,checks_passed:checks.length},null,2)+'\n');console.log(JSON.stringify({workspace_recovery_groups:checks.length,passed:true}));

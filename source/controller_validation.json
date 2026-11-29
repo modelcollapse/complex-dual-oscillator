@@ -1,13 +1,13 @@
 {
   "status": "passed",
   "scope": "Deterministic Node VM mocks of Max js, Task, named UI objects and File; no native Max or audio execution",
-  "parameters": 260,
+  "parameters": 282,
   "factories": 30,
   "test_groups": 43,
   "source_sha256": {
-    "oscillator_presets.js": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb",
-    "instrument_spec.json": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68",
-    "source/validate_controller.cjs": "f9034d4c075fc9fd2d714bd59cd50faea82a262612112afb5821c0a3d5421999"
+    "oscillator_presets.js": "632cbf8c668652e795c8e304196614c7b5975f142a71c8d3a08b632fd2fc0932",
+    "instrument_spec.json": "57ae1095fc32a3030d31f80aade7ae12b4ef56c6f5ee8f5de1d5695d27f5a4fe",
+    "source/validate_controller.cjs": "30ccab61affa5f38fbb6fce862777691e9254ac254b8511f3eca4c3d95526edb"
   },
   "tests": [
     "Main launch opens Expanded muted while retained factories and sound defaults stay compatible",

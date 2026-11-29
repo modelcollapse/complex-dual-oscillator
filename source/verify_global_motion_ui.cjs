@@ -124,6 +124,82 @@ check('OUT-only routes explain full AUX without becoming falsely inactive when A
   c.context(indexKey,.5);assert(!c.routeContext(1).text.includes('Needs FM/PM index'));
  }
 });
+check('Six appended Speech and LPG destinations retain stable IDs, ranges and independent route amounts',()=>{
+ const expected=[['a_speech_speed',133,-1,1,'speech_words_only'],['a_speech_prosody',134,-1,1,'speech_words_only'],['b_speech_speed',135,-1,1,'speech_words_only'],['b_speech_prosody',136,-1,1,'speech_words_only'],['a_lpg_colour',137,0,1,'lpg_only'],['b_lpg_colour',138,0,1,'lpg_only']];
+ const h=harness(),c=h.c;c.filter_engine(0);assert.equal(spec.targets.length-1,138);
+ for(const [i,[key,id,lo,hi,flag]] of expected.entries()){
+  const target=spec.targets[id];assert.equal(target.key,key);assert.equal(target.engine,1);assert.equal(target.side,key[0]);assert.equal(target.low,lo);assert.equal(target.high,hi);assert.equal(target[flag],true);
+  const row=i+1,p='gm_route'+row+'_',amount=(i+1)/10;c.reflect(p+'target',id);c.reflect(p+'amount',amount);
+  assert.equal(c.visibleTargets[row][h.named['ui_'+p+'target'].value],id);assert.equal(c.state[p+'amount'],amount);
+ }
+ const before=JSON.stringify(c.state),calls=h.calls.length;c.context('engine',0);c.context('engine',1);c.search('speech');c.clear_search();
+ assert.equal(JSON.stringify(c.state),before);assert.equal(h.calls.length,calls);
+});
+check('Speech Speed and Prosody follow each side effective word bank, articulation and trigger mode',()=>{
+ const h=harness(),c=h.c;c.context('engine',1);c.reflect('gm_route1_amount',.4);
+ for(const side of ['a','b'])for(const role of ['speech_speed','speech_prosody']){
+  c.reflect('gm_route1_target',idFor(side+'_'+role));c.context(side+'_model',7);c.context(side+'_speech_words',1);c.context(side+'_harmonics',0);
+  for(const mode of [1,2])for(let bank=0;bank<5;bank++){
+   c.context('mode',mode);c.context(side+'_speech_word_bank',bank);assert(c.routeContext(1).active,side+' '+role+' bank '+bank+' mode '+mode);
+  }
+  const saved=JSON.stringify(c.state),calls=h.calls.length;
+  c.context(side+'_speech_word_bank',-1);c.context(side+'_harmonics',1);assert(!c.routeContext(1).active);assert(c.routeContext(1).text.includes('LPC word bank'));
+  c.context(side+'_speech_word_bank',0);c.context(side+'_harmonics',0);assert(c.routeContext(1).active,'effective bank overrides base Voice');
+  c.context(side+'_speech_words',0);assert(!c.routeContext(1).active);assert(c.routeContext(1).text.includes('Word controls'));
+  c.context(side+'_speech_words',1);c.context('mode',0);assert(!c.routeContext(1).active);assert(c.routeContext(1).text.includes('Keys or Pulse'));
+  c.context('mode',1);c.context(side+'_model',6);assert(!c.routeContext(1).active);assert(c.routeContext(1).text.includes('Speech '+side.toUpperCase()));
+  c.context(side+'_model',7);c.context('engine',2);assert(!c.routeContext(1).active);c.context('engine',1);assert(c.routeContext(1).active);
+  const other=side==='a'?'b':'a';c.context(other+'_speech_word_bank',-1);assert(c.routeContext(1).active,'other side bank does not disable this route');
+  assert.equal(JSON.stringify(c.state),saved);assert.equal(h.calls.length,calls);
+ }
+});
+check('Speech routes keep conservative base-value feedback until effective bank context arrives',()=>{
+ for(const side of ['a','b'])for(const role of ['speech_speed','speech_prosody']){
+  const h=harness(),c=h.c;c.context('engine',1);c.context('mode',1);c.context(side+'_model',7);c.context(side+'_speech_words',1);c.reflect('gm_route1_target',idFor(side+'_'+role));c.reflect('gm_route1_amount',.3);
+  for(const harmonics of [0,1/3]){c.context(side+'_harmonics',harmonics);assert(c.routeContext(1).active);assert(c.routeContext(1).text.includes('Needs an LPC word bank'));}
+  c.context(side+'_harmonics',.6);assert(c.routeContext(1).active);assert(!c.routeContext(1).text.includes('Needs an LPC word bank'));
+  c.context(side+'_speech_word_bank',-1);assert(!c.routeContext(1).active,'effective no-bank state replaces permissive legacy fallback');
+  c.context(side+'_speech_word_bank',4);assert(c.routeContext(1).active);
+ }
+});
+check('LPG Colour uses independent authoritative voice feedback with a conservative legacy fallback',()=>{
+ for(const side of ['a','b']){
+  const h=harness(),c=h.c;c.context('engine',1);c.reflect('gm_route1_target',idFor(side+'_lpg_colour'));c.reflect('gm_route1_amount',-.4);
+  const scenarios=[
+   [0,0,1,0,false],[0,1,1,0,false],[0,2,1,0,true],
+   [7,1,1,0,true],[7,1,0,0,false],[7,1,1,1,false],
+   [7,2,0,0,true],[7,2,1,1,false],[11,2,1,0,false],[15,2,1,0,false]
+  ];
+  for(const [model,mode,words,harmonics,active] of scenarios){
+   c.context(side+'_model',model);c.context('mode',mode);c.context(side+'_speech_words',words);c.context(side+'_harmonics',harmonics);
+   assert.equal(c.routeContext(1).active,active,side+' LPG fallback '+[model,mode,words,harmonics]);
+  }
+  c.context(side+'_model',0);c.context('mode',2);c.context(side+'_lpg_active',0);assert(!c.routeContext(1).active);assert(c.routeContext(1).text.includes('bypasses its LPG'));
+  c.context(side+'_lpg_active',1);assert(c.routeContext(1).active);
+  const other=side==='a'?'b':'a';c.context(other+'_lpg_active',0);assert(c.routeContext(1).active,'other side LPG feedback is independent');
+  const saved=JSON.stringify(c.state),calls=h.calls.length;c.context('engine',0);assert(!c.routeContext(1).active);c.context('engine',1);assert(c.routeContext(1).active);
+  c.context(side+'_lpg_active',0);c.context(side+'_lpg_active',1);assert.equal(JSON.stringify(c.state),saved);assert.equal(h.calls.length,calls);
+ }
+});
+check('Naive Speech full AUX dims OUT-only macros unless Voice or OUT/AUX can move',()=>{
+ for(const side of ['a','b'])for(const role of ['timbre','morph']){
+  const h=harness(),c=h.c,other=side==='a'?'b':'a';c.context('engine',1);c.context('mode',1);c.context('external_input',0);
+  c.context(side+'_model',7);c.context(side+'_harmonics',0);c.context(side+'_aux',1);c.context(side+'_depth',0);c.context(side+'_target',0);
+  c.reflect('gm_route1_target',idFor(side+'_'+role));c.reflect('gm_route1_amount',.25);
+  assert(!c.routeContext(1).active);assert(c.routeContext(1).text.includes('OUT only'));
+  c.reflect('gm_route2_target',idFor(other+'_harmonics'));c.reflect('gm_route2_amount',.2);assert(!c.routeContext(1).active,'other side Voice cannot move this side');
+  c.reflect('gm_route2_target',idFor(side+'_harmonics'));assert(c.routeContext(1).active,'Voice route can leave Naive Speech');
+  c.reflect('gm_route2_enabled',0);assert(!c.routeContext(1).active);c.reflect('gm_route2_enabled',1);c.reflect('gm_route2_amount',0);assert(!c.routeContext(1).active);
+  c.reflect('gm_route2_target',idFor(side+'_aux'));c.reflect('gm_route2_amount',-.2);assert(c.routeContext(1).active);assert(c.routeContext(1).text.includes('OUT/AUX is modulated'));
+  c.reflect('gm_route2_amount',0);const saved=JSON.stringify(c.state),calls=h.calls.length;
+  c.context(side+'_depth',.2);assert(c.routeContext(1).active,'local Voice modulation can leave Naive Speech');
+  c.context(side+'_target',1);assert(!c.routeContext(1).active,'local Timbre motion cannot change Voice');
+  c.context(side+'_depth',0);c.context(side+'_harmonics',.2);assert(c.routeContext(1).active);c.context(side+'_harmonics',0);
+  c.context('external_input',1);assert(c.routeContext(1).active,'external excitation uses a different Speech path');c.context('external_input',0);
+  c.context(side+'_aux',.5);assert(c.routeContext(1).active);c.context(side+'_aux',1);assert(!c.routeContext(1).active);
+  assert.equal(JSON.stringify(c.state),saved);assert.equal(h.calls.length,calls);
+ }
+});
 check('Search and engine filters map visible choices back to stable IDs and preserve saved targets',()=>{
  const h=harness(),c=h.c;assert.equal(spec.targets.length,Number(spec.schema.gm_route1_target[1])+1);
  const saved=idFor('x_a_position');c.reflect('gm_route1_target',saved);c.reflect('gm_route1_amount',.37);

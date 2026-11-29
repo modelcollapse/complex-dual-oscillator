@@ -1,10 +1,10 @@
-# Voice controls — 0.9.1
+# Voice controls — 0.10.0
 
 Across the three engines there are **29 source choices per oscillator**: four Coupled waveforms, 16 Plaits models and nine Expanded methods. Choose an engine first; A and B independently choose its waveforms/models. Their controls share the scope described here unless stated otherwise. They form one played composite voice; partials, ensemble voices and grains are not separate MIDI voices.
 
 Choose **Drone** for a held gate, **Keys / MIDI** for notes/HOLD/HIT, or **Pulse** for automatic retriggering at **0.1–8 Hz**. The shared amplitude envelope offers Attack **1–2000 ms**, Decay **5–5000 ms**, Sustain **0–1** and Release **5–8000 ms**. Release is inactive in settled Drone. A disabled setting keeps its saved value; changing methods does not erase it.
 
-**AUTO PLAY** starts enabled for the session. Factory selections and changed engines/waveforms/models start after acceptance; Keys gets a short HIT while pitch/MIDI/HOLD are retained. Turn it off for silent selections. Startup and workspace recovery stay stopped. Loading a saved sound never starts stopped playback; offline Expanded edits stay offline. The preference is excluded from saved sounds.
+**AUTO PLAY** starts enabled for the session. Factory selections and changed engines/waveforms/models start after acceptance; Keys gets a HIT while pitch/MIDI/HOLD are retained; triggered Speech words use a duration-aware audition gate. Turn it off for silent selections. Startup and workspace recovery stay stopped. Loading a saved sound never starts stopped playback; offline Expanded edits stay offline. The preference is excluded from saved sounds.
 
 ## Coupled: four waveforms
 
@@ -46,15 +46,30 @@ All three macros and OUT/AUX blends use **0–1**. The table gives the actual ca
 
 In Drone, the last three Morph captions become **Sustained level**; triggered modes use decay. FM ratio/feedback needs nonzero FM depth; feedback is off at 0.5. Plaits Wavetable uses built-in banks, separate from Expanded’s editable waves.
 
-At full AUX, **Chord type** affects OUT only. Particle noise and Inharmonic string AUX bypass Harmonics/Morph processing. Modal AUX bypasses Material; its Morph affects OUT decay in Drone and can affect the strike when triggered. Those OUT-only controls dim while AUX is fully selected, unless an active global assignment can move the blend. Values remain saved. Waveshaping AUX at zero Fold is a sine; raise Fold to hear shaping.
+At full AUX, the naive Speech family at Voice zero has OUT-only Character/Phoneme controls; these dim when neither Voice nor the OUT/AUX blend can move. Other vocal families keep their relevant controls. **Chord type** affects OUT only. Particle noise and Inharmonic string AUX bypass Harmonics/Morph processing. Modal AUX bypasses Material; its Morph affects OUT decay in Drone and can affect the strike when triggered. Those OUT-only controls dim while AUX is fully selected, unless an active global assignment can move the blend. Values remain saved. Waveshaping AUX at zero Fold is a sine; raise Fold to hear shaping.
 
-B adds **−24–24 semitones** and **−50–50 cents** to played pitch. Each Plaits motion LFO has Rate **0.01–10 Hz**, Depth **0–0.8**, and Harmonics/Timbre/Morph destination. Shared **LPG decay 0–1** is available only for models/articulations using the internal LPG; physical/drum and triggered word envelopes have their own behavior. The status identifies A, B or both.
+B adds **−24–24 semitones** and **−50–50 cents** to played pitch. Each Plaits motion LFO has Rate **0.01–10 Hz**, Depth **0–0.8**, and Harmonics/Timbre/Morph destination. Shared **LPG decay 0–1** and independent **A/B LPG colour 0–1** (default 0.5) affect only sources using the native internal LPG. Continuous models use it in Pulse; Speech vowels/phonemes also use it in Keys with Word controls. Physical/drum models and word banks bypass it. Colour appears only for an eligible source; decay status identifies A, B or both. These controls are separate from the common amplitude ADSR.
 
-### Speech articulation
+### Speech words and phrases
 
-New 0.9 defaults select **Word controls (1)**. Imported formats 1–5 select **Legacy / scan (0)** to preserve earlier mode-dependent triggering and Morph routing, including existing Pulse word triggers. Word controls adds Keys utterances. In Keys/Pulse with Word controls, move Voice into an LPC word bank: Morph selects the word, **Speed −1–1** changes playback and **Prosody −1–1** changes intonation. Zero retains the earlier setting. Speed/Prosody are inactive for vowel/phoneme families and Drone scanning.
+**Bank / Word** menus expose 92 fixed words in five banks. **Prev / Next** wraps within the selected bank; nearby **HIT** auditions through the current A+B/Warps mix after the selection settles. **PLAY MIX / STOP MIX** uses the shared transport. Ordinary selections retain mode, pitch, HOLD, mix and modulation. With AUTO PLAY off, menu edits stay silent until an explicit audition.
 
-Triggered Word controls preserve Morph modulation through a sampled control-rate bridge and the external’s smoothing. Fast changes can differ from Legacy’s direct signal CV. Drone uses direct CV in either setting. The bank/status text follows the family in use. There is no text input or custom dictionary editor.
+| Articulation / mode | Word selection and available controls |
+|---|---|
+| Word controls + Keys / MIDI | Whole-word HIT/note triggers; named word selected by Morph. Speed and Prosody active in word banks. |
+| Word controls + Pulse | Repeated whole-word triggers; Speed and Prosody active in word banks. |
+| Either articulation + Drone | Continuous frame scan; menu reads **SCAN TARGET** and chooses the centre of the named word's frame region. Speed/Prosody inactive. |
+| Legacy / scan + Keys | Earlier continuous/direct Morph routing; named menu chooses a scan target. |
+| Legacy / scan + Pulse | Earlier whole-word triggering and direct CV routing; separate Speed/Prosody inactive. |
+| Vowel / phoneme families | Voice, Character and Phoneme remain synthesis controls; named menus are base word targets, and Speed/Prosody are inactive. |
+
+**Speed −1–1** is slower below zero, normal at zero and faster above zero. Character can also change duration. **Prosody −1–1** is **0 flat pitch, +1 natural recorded contour, −1 inverted contour**, subject to the native pitch bounds. It does not choose the word. OUT is the shaped voice; AUX is its excitation/unfiltered source and can sound like a robotic buzz.
+
+The menus are base settings. Voice/Word modulation can move the live target; the status distinguishes those cases from a stable named selection. Triggered Word controls use a sampled bridge with native smoothing; fast modulation can differ from Legacy's direct signal CV. Old formats 1–5 import with Legacy / scan, while format 6 retains its saved articulation.
+
+**PHRASE** opens sequences of up to 16 built-in words. **PREPARE CLEAR WORDS** explicitly selects Keys/Word controls, sustains the common amplitude envelope and disables that source's Voice/Word motion in one undoable edit. It preserves the mix. Apply text before **PLAY PHRASE**; unsupported words remain a draft. **EXTRA GAP** adds spacing after each word, while word duration and control settling also affect timing. Arbitrary text-to-speech and custom dictionary words are outside this release; existing recorded/imported audio supports your own speech.
+
+Global Motion adds A/B **Speech Speed**, **Speech Prosody** and **LPG colour**, bringing the total to **138 destinations**. Each route retains its independent amount and saved settings when its target is inactive. See the [Speech browser guide](source/SPEECH_BROWSER_GUIDE.md) for setup, vocabulary and saving.
 
 ## Expanded: common controls
 
@@ -104,4 +119,4 @@ Modulator choices are B, Audio source A/B, or Live input 1/2. **LOAD AUDIO** ope
 
 For editing, routing and portable-saving details, see [README](README.md). This guide describes controls; executed verification is documented separately in [NATIVE_CHECKS](NATIVE_CHECKS.md).
 
-Exact numeric bounds, enum values and all 564 serialized-control checks are listed in [VOICE_CONTROL_RANGES.csv](VOICE_CONTROL_RANGES.csv).
+Exact numeric bounds, enum values and serialized-control checks are listed in [VOICE_CONTROL_RANGES.csv](VOICE_CONTROL_RANGES.csv).

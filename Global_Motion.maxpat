@@ -85,7 +85,7 @@
             650.0,
             20.0
           ],
-          "text": "Two LFOs + two envelopes \u00b7 eight independent routes \u00b7 v0.9.1",
+          "text": "Two LFOs + two envelopes \u00b7 eight independent routes \u00b7 v0.10.0",
           "presentation": 1,
           "presentation_rect": [
             24.0,
@@ -4030,7 +4030,19 @@
             ",",
             "Expanded \u00b7 B Pitch scatter st",
             ",",
-            "Expanded \u00b7 B Grain stereo"
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
           ],
           "fontsize": 11,
           "textcolor": [
@@ -4635,7 +4647,19 @@
             ",",
             "Expanded \u00b7 B Pitch scatter st",
             ",",
-            "Expanded \u00b7 B Grain stereo"
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
           ],
           "fontsize": 11,
           "textcolor": [
@@ -5240,7 +5264,19 @@
             ",",
             "Expanded \u00b7 B Pitch scatter st",
             ",",
-            "Expanded \u00b7 B Grain stereo"
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
           ],
           "fontsize": 11,
           "textcolor": [
@@ -5845,7 +5881,19 @@
             ",",
             "Expanded \u00b7 B Pitch scatter st",
             ",",
-            "Expanded \u00b7 B Grain stereo"
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
           ],
           "fontsize": 11,
           "textcolor": [
@@ -6450,7 +6498,19 @@
             ",",
             "Expanded \u00b7 B Pitch scatter st",
             ",",
-            "Expanded \u00b7 B Grain stereo"
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
           ],
           "fontsize": 11,
           "textcolor": [
@@ -7055,7 +7115,19 @@
             ",",
             "Expanded \u00b7 B Pitch scatter st",
             ",",
-            "Expanded \u00b7 B Grain stereo"
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
           ],
           "fontsize": 11,
           "textcolor": [
@@ -7660,7 +7732,19 @@
             ",",
             "Expanded \u00b7 B Pitch scatter st",
             ",",
-            "Expanded \u00b7 B Grain stereo"
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
           ],
           "fontsize": 11,
           "textcolor": [
@@ -8265,7 +8349,19 @@
             ",",
             "Expanded \u00b7 B Pitch scatter st",
             ",",
-            "Expanded \u00b7 B Grain stereo"
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
           ],
           "fontsize": 11,
           "textcolor": [

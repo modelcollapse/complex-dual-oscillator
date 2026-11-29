@@ -27,8 +27,9 @@ function harness(){
  return{c,objects,events,named,get lookups(){return lookups;},set(key,value){objects[key].value=value;},last(key,kind){const a=objects[key].messages.filter(x=>x[0]===kind);return a.length?a[a.length-1][1]:undefined;}};
 }
 function check(name,fn){fn();checks.push({name,passed:true});}
-check('260 fields: additive vocal controls retain the original 250 IDs and bounds',()=>{
- assert.equal(Object.keys(spec.schema).length,260);assert.equal(spec.v5_parameters.length,250);
+check('282 fields retain frozen 250/260 contracts and append colour and phrase settings',()=>{
+ assert.equal(Object.keys(spec.schema).length,282);assert.equal(spec.v5_parameters.length,250);assert.equal(spec.v6_parameters.length,260);
+ assert.equal(spec.format,'dual-oscillator/7');assert.equal(spec.speech_parameters.length,2);assert.equal(spec.phrase_parameters.length,20);
  assert.equal(spec.defaults.a_speech_words,1);assert.equal(spec.vocal_legacy_defaults.a_speech_words,0);
  assert.deepEqual(spec.schema.warps_pre_gain,[1,10,1]);assert.equal(spec.defaults.warps_pre_gain,4);
 });
@@ -51,7 +52,7 @@ check('Format5 sounds/scenes migrate with original Speech routing; incomplete fo
  const h=harness(),old={};for(const key of spec.v5_parameters)old[key]=spec.defaults[key];old.a_model=7;old.mode=1;
  const data=JSON.parse(JSON.stringify({format:'dual-oscillator/5',parameters:old,scene_a:old,scene_b:old}));
  const value=h.c.decodePreset(data);assert.equal(value.values.a_speech_words,0);assert.equal(value.scenes.a.b_speech_words,0);assert.equal(value.values.warps_pre_gain,4);
- assert.throws(()=>h.c.decodePreset({format:'dual-oscillator/6',parameters:old}),/Missing parameter/);
+ assert.throws(()=>h.c.decodePreset({format:'dual-oscillator/6',parameters:old}),/Missing version 6 parameter/);
  const current=JSON.parse(JSON.stringify(spec.defaults));current.a_speech_speed=.45;assert.equal(h.c.decodePreset({format:'dual-oscillator/6',parameters:current}).values.a_speech_speed,.45);
 });
 check('Speech words in Keys enable speed/prosody; vowels and Drone cannot accidentally gain internal pitch/Morph envelopes',()=>{
@@ -101,13 +102,18 @@ check('Editor activation changes only engine/page, retains drafts and does not s
 check('Generated graph initializes gain, patches Words in Keys and preserves Morph modulation through the opt-in bridge',()=>{
  const text=boxes.map(x=>x.text||'');assert(text.includes('loadmess pre_gain 4'));
  assert(text.includes('expr ($i1 == 2) || (($i1 == 1) && (($i2 >= 11) || (($i2 == 7) && $i3)))'));
- assert.equal(text.filter(x=>x==='snapshot~ 2').length,0);assert.equal(text.filter(x=>x==='qmetro 2').length,4);assert(text.includes('prepend plaits_morph a'));assert(text.includes('prepend plaits_harmonics b'));
+ assert.equal(text.filter(x=>x==='snapshot~ 2').length,0);assert.equal(text.filter(x=>x==='qmetro 2').length,6);assert(text.includes('prepend plaits_morph a'));assert(text.includes('prepend plaits_harmonics b'));
  const named=Object.fromEntries(boxes.filter(x=>x.varname).map(x=>[x.varname,x]));
  assert.equal(named.warps_mod_selector.text,'selector~ 5 1');assert.equal(named.warps_audio_a.text,'groove~ #0-sourceA 1 @loop 1');
  assert.equal(named.warps_live_input.text,'adc~ 1 2');assert(lines.some(x=>x.source[0]===named.warps_mod_selector.id&&x.destination[0]===named.warps.id&&x.destination[1]===1));
  for(const side of ['a','b'])for(const kind of ['h','morph']){
   const clock=named['speech_'+kind+'_clock_'+side];assert(clock);assert(lines.some(x=>x.destination[0]===clock.id));
   assert(!lines.some(x=>x.destination[0]===clock.id&&boxes.find(b=>b.id===x.source[0]).text==='loadmess 1'));
+ }
+ for(const side of ['a','b']){
+  const clock=named['speech_mod_clock_'+side];assert(clock);
+  assert(!lines.some(x=>x.destination[0]===clock.id&&boxes.find(b=>b.id===x.source[0]).text==='loadmess 1'));
+  for(const suffix of ['speech_speed','speech_prosody','lpg_colour'])assert(named['speech_mod_snapshot_'+side+'_'+suffix]);
  }
  for(const key of Object.keys(spec.schema))assert(named[key],key+' missing');
 });

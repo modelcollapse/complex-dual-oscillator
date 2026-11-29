@@ -308,7 +308,7 @@
     },
     "gm_route1_target": {
       "min": 0,
-      "max": 132,
+      "max": 138,
       "default": 0,
       "integer": true
     },
@@ -326,7 +326,7 @@
     },
     "gm_route2_target": {
       "min": 0,
-      "max": 132,
+      "max": 138,
       "default": 0,
       "integer": true
     },
@@ -344,7 +344,7 @@
     },
     "gm_route3_target": {
       "min": 0,
-      "max": 132,
+      "max": 138,
       "default": 0,
       "integer": true
     },
@@ -362,7 +362,7 @@
     },
     "gm_route4_target": {
       "min": 0,
-      "max": 132,
+      "max": 138,
       "default": 0,
       "integer": true
     },
@@ -380,7 +380,7 @@
     },
     "gm_route5_target": {
       "min": 0,
-      "max": 132,
+      "max": 138,
       "default": 0,
       "integer": true
     },
@@ -398,7 +398,7 @@
     },
     "gm_route6_target": {
       "min": 0,
-      "max": 132,
+      "max": 138,
       "default": 0,
       "integer": true
     },
@@ -416,7 +416,7 @@
     },
     "gm_route7_target": {
       "min": 0,
-      "max": 132,
+      "max": 138,
       "default": 0,
       "integer": true
     },
@@ -434,7 +434,7 @@
     },
     "gm_route8_target": {
       "min": 0,
-      "max": 132,
+      "max": 138,
       "default": 0,
       "integer": true
     },

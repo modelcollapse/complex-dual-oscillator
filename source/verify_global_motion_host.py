@@ -25,10 +25,10 @@ def read(name):
 def run():
     spec=json.loads((ROOT/'source/global_motion_spec.json').read_text())
     sound=json.loads((ROOT/'instrument_spec.json').read_text())
-    assert spec['instrument_version']=='0.9.1' and spec['sound_format']=='dual-oscillator/6'
+    assert spec['instrument_version']=='0.10.0' and spec['sound_format']=='dual-oscillator/7'
     assert spec['route_count']==8 and len(spec['schema'])==54
-    assert len(spec['targets'])==133
-    assert [target['id'] for target in spec['targets']]==list(range(133))
+    assert len(spec['targets'])==139
+    assert [target['id'] for target in spec['targets']]==list(range(139))
     assert len({target['key'] for target in spec['targets']})==len(spec['targets'])
     route_keys={f'gm_route{i}_{field}' for i in range(1,9) for field in ['source','target','amount','enabled']}
     assert {key for key in spec['schema'] if key.startswith('gm_route')}==route_keys
@@ -36,7 +36,7 @@ def run():
     lfo_keys=set(spec['schema'])-routing_keys
     for index in range(1,9):
         assert spec['schema'][f'gm_route{index}_source']==[1,4,1]
-        assert spec['schema'][f'gm_route{index}_target']==[0,132,1]
+        assert spec['schema'][f'gm_route{index}_target']==[0,138,1]
         assert spec['schema'][f'gm_route{index}_amount']==[-1,1,0]
         assert sound['defaults'][f'gm_route{index}_target']==0
         assert sound['defaults'][f'gm_route{index}_amount']==0

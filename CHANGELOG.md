@@ -1,4 +1,15 @@
-# Changes in v0.9.1
+# Changes in v0.10.0
+
+- Exposed the existing 92 Speech words in five named Bank/Word menus on A/B, with nearby Prev/Next, duration-aware HIT and shared PLAY/STOP MIX. Keys/Word controls selects whole words; Drone chooses a named frame-scan target. Base/live labels explain modulation without moving the saved menu selection.
+- Added PHRASE for up to 16 fixed-vocabulary words/pauses, extra Gap and Loop. PREPARE CLEAR WORDS explicitly selects Keys/Word controls, a sustaining shared amp and target Voice/Word motion off in one undoable edit. Unsupported text remains an unfinished draft without partly applying it. Existing recorded/imported audio remains available for custom speech; arbitrary text-to-speech is outside this release.
+- Added independent A/B LPG colour, default 0.5, with activity following native LPG use. Added six Global Motion destinations for A/B Speech Speed, Prosody and LPG colour, preserving the original 132 IDs and bringing the total to 138.
+- Corrected Prosody guidance to 0 flat, +1 natural recorded contour and −1 inverted contour. Clarified OUT/AUX dependencies, triggered-word controls and shared-mix audition.
+- Settled accepted bank/word selections before triggering and retained longer-word gate estimates. Stop, Panic and superseding sound/material/MIDI/HOLD/HIT operations cancel pending auditions and phrase steps while respecting user-held gates and sound history.
+- Phrase Apply, preparation and target/settings changes now wait during an active sound update. Rejected edits preserve exact unfinished text, dirty state, pending factory/load values and Undo history.
+- Added sound format `dual-oscillator/7` with 282 parameters: the frozen previous 260, two LPG colour values and 20 phrase settings. Formats 1–6 migrate with original meanings and safe defaults. Workspace checkpoints also retain unfinished phrase text.
+- Added compiled-catalog, browser, phrase and native-fixture contract regression coverage. The release requires 42 offline suites; the focused native plan requires 214 assertions across 114 cases with 96 word captures. Reports and [current CI](SOURCE_CI_URL) record actual execution and source bindings. Earlier 0.9.1 selection/mouse and 0.9.0 every-voice evidence remains historical.
+
+# Changes in v0.9.1 — historical
 
 - Added **AUTO PLAY**, enabled at the beginning of a session, for explicit factory selections and changed engine/waveform/model choices. Expanded selections start only when Expanded is the selected engine; offline editing stays offline.
 - Corrected mouse toggling for AUTO PLAY, PLAY/STOP and HOLD/RELEASE. Native mouse-state verification uses actual callbacks separately from unattended selection cases; scripted values alone do not verify the click interaction.

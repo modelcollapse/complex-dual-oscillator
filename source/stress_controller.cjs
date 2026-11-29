@@ -25,6 +25,22 @@ function setup(start=10,id='stress'){
  return Object.assign(h,{bus,measure});
 }
 function live(h){return h.tasks.filter(t=>t.valid);}
+function phraseStateFeedback(event,id){
+ if(event.length!==3||event[0]!==id+'-speech-phrase-state'||event[1]!=='phrase_state'||typeof event[2]!=='string')return false;
+ let state;try{state=JSON.parse(event[2]);}catch{return false;}
+ const keys=['side','gap','loop','length','draft','dirty','applied','running','position','ready','status','playing'];
+ return state&&Object.keys(state).length===keys.length&&keys.every(key=>Object.hasOwn(state,key))&&
+  ['a','b'].includes(state.side)&&Number.isFinite(state.gap)&&state.gap>=0&&state.gap<=2000&&
+  [0,1].includes(state.loop)&&Number.isInteger(state.length)&&state.length>=1&&state.length<=16&&
+  typeof state.draft==='string'&&state.draft.length<=512&&typeof state.applied==='string'&&
+  ['dirty','running','ready','playing'].every(key=>typeof state[key]==='boolean')&&
+  Number.isInteger(state.position)&&state.position>=0&&state.position<=16&&typeof state.status==='string';
+}
+function speechContextFeedback(event,id){
+ if(event.length!==4||event[0]!==id+'-global-motion-state'||event[1]!=='context'||!Number.isInteger(event[3]))return false;
+ if(['a_speech_word_bank','b_speech_word_bank'].includes(event[2]))return event[3]>=-1&&event[3]<=4;
+ return ['a_lpg_active','b_lpg_active','external_input'].includes(event[2])&&[0,1].includes(event[3]);
+}
 function bounded(h){
  for(const [key,[lo,hi,int]]of Object.entries(spec.schema)){
   const v=h.values[key];assert(Number.isFinite(v)&&v>=lo&&v<=hi,key+' invalid '+v);if(int)assert(Number.isInteger(v),key);
@@ -113,7 +129,18 @@ check('Ten thousand MIDI, HIT, HOLD, input-switch and PANIC events never leave a
   if(i%100===0)h.clear();
  }
  call(()=>h.c.expanded_command('panic'));h.advance(500);settled(h);assert.equal(h.c.lastGate,0);
- assert(h.bus.every(e=>e[0]==='stress-expanded-cancel-recording'||e[0]==='stress-expanded-editor-command'||e[0]==='stress-transport-output'||(e[0]==='stress-workspace-command'&&e[1]==='changed')));counts.midi_events=10000;
+ assert(h.bus.every(e=>e[0]==='stress-expanded-cancel-recording'||e[0]==='stress-expanded-editor-command'||e[0]==='stress-transport-output'||(e[0]==='stress-workspace-command'&&e[1]==='changed')||phraseStateFeedback(e,'stress')||speechContextFeedback(e,'stress')));
+ const feedback=h.bus.find(e=>phraseStateFeedback(e,'stress'));assert(feedback,'Phrase companion feedback was not exercised');
+ assert(!phraseStateFeedback(feedback,'another-instance'),'Cross-instance phrase feedback accepted');
+ assert(!phraseStateFeedback([feedback[0],'phrase_command',feedback[2]],'stress'),'Phrase command accepted as feedback');
+ assert(!phraseStateFeedback([feedback[0],feedback[1],'{invalid'],'stress'),'Malformed phrase feedback accepted');
+ assert(!phraseStateFeedback([feedback[0],feedback[1],JSON.stringify({...JSON.parse(feedback[2]),unexpected:true})],'stress'),'Unknown phrase feedback shape accepted');
+ assert(h.bus.some(e=>speechContextFeedback(e,'stress')),'Speech context feedback was not exercised');
+ assert(!speechContextFeedback(['stress-global-motion-state','context','a_speech_word_bank',5],'stress'),'Invalid speech bank accepted');
+ assert(!speechContextFeedback(['stress-global-motion-state','context','a_lpg_active',-1],'stress'),'Invalid LPG state accepted');
+ assert(!speechContextFeedback(['stress-global-motion-state','context','engine',1],'stress'),'Unrelated context key accepted');
+ assert(!speechContextFeedback(['another-instance-global-motion-state','context','external_input',1],'stress'),'Cross-instance context accepted');
+ counts.midi_events=10000;
  return {events:10000,reference_model:'Independent channel/pitch note stack, manual gate and 120 ms HIT deadline'};
 });
 
@@ -204,7 +231,7 @@ check('Four instrument instances stay isolated and stale callbacks cannot surviv
   settled(h);call(()=>h.c.factory(17));call(()=>h.c.hit());const retiring=[h.c.applyTask,h.c.hitTask].filter(Boolean);
   call(()=>h.c.notifydeleted());const after=JSON.stringify(h.values);
   for(const t of retiring)call(()=>t.fn.call(t.scope));assert.equal(JSON.stringify(h.values),after);assert.equal(live(h).length,0);
-  assert(h.bus.every(e=>e[0]===h.c.jsarguments[1]+'-expanded-cancel-recording'||e[0]===h.c.jsarguments[1]+'-expanded-editor-command'||e[0]===h.c.jsarguments[1]+'-transport-output'));
+  assert(h.bus.every(e=>e[0]===h.c.jsarguments[1]+'-expanded-cancel-recording'||e[0]===h.c.jsarguments[1]+'-expanded-editor-command'||e[0]===h.c.jsarguments[1]+'-transport-output'||phraseStateFeedback(e,h.c.jsarguments[1])||speechContextFeedback(e,h.c.jsarguments[1])));
  }
  counts.isolated_instruments=4;counts.interleaved_instance_rounds=600;return {instruments:4,rounds:600};
 });

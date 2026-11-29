@@ -58,7 +58,7 @@ def meter(index, x, y, width):
 
 
 p.label('GLOBAL MOTION', 24, 16, 390, 32, 23, ACCENT)
-p.label('Two LFOs + two envelopes · eight independent routes · v0.9.1', 24, 52, 650, 20, 11, MUTED)
+p.label('Two LFOs + two envelopes · eight independent routes · v0.10.0', 24, 52, 650, 20, 11, MUTED)
 button('PLAY', 'toggle_play', 710, 20, 120, 'motion_play')
 button('HIT', 'hit', 842, 20, 88, 'motion_hit')
 button('PANIC', 'panic', 942, 20, 150, 'motion_panic')

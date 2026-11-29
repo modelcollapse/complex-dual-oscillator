@@ -8,6 +8,7 @@ from global_motion_indicators import add_motion_indicator, build_indicator_scrip
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'instrument_spec.json').read_text())
 MODELS = json.loads((ROOT / 'source/plaits_models.json').read_text())['models']
+SPEECH = json.loads((ROOT / 'source/speech_catalog.json').read_text())
 p = Patch()
 controls = {}
 pages = {0: [], 1: [], 2: [], 3: []}
@@ -52,6 +53,15 @@ def hint(obj, text):
     box.update(hint=text, annotation=text)
     return obj
 
+def speech_button(title, x, y, width, name, toggle=False):
+    """Native textbutton emits one mouse-up action; toggles reflect host state."""
+    return p.box('textbutton', [x, y, width, 24], text=title, ins=1, outs=3,
+                 types=['', '', 'int'], ui=True, varname=name,
+                 mode=1 if toggle else 0, outputmode=1,
+                 texton='STOP MIX' if toggle else title, rounded=5,
+                 fontsize=10, parameter_enable=0, usegradient=0, usebgoncolor=1,
+                 bgcolor=EDGE, bgoncolor=ACCENT, textcolor=FG, textoncolor=BG if toggle else FG)
+
 def signal_out(source, outlet):
     obj = p.obj('*~ 1.', ins=2, types=['signal'])
     p.wire(source, obj, so=outlet)
@@ -63,7 +73,7 @@ def xfade(a, b, weight):
 
 # Common header and performance controls.
 p.label('COMPLEX DUAL OSCILLATOR', 22, 14, 620, 36, 25)
-p.label('A + B · sound shaping, articulation and measurement · v0.9.1', 24, 51, 610, 20, 12, MUTED)
+p.label('A + B · sound shaping, articulation and measurement · v'+SPEC['version'], 24, 51, 610, 20, 12, MUTED)
 flux_button = p.button('FLUX / ES-8', 668, 22, 132, 'flux_settings_button')
 play = p.box('textbutton',[812,22,110,32],text='PLAY',ins=1,outs=3,
              types=['','','int'],ui=True,varname='play',mode=1,outputmode=1,
@@ -205,8 +215,13 @@ models=['Virtual analog','Waveshaping','Two-operator FM','Granular formant','Har
 for x in [20,400,780]: p.panel(x,218,360,230)
 for x in [20,400]: p.panel(x,450,360,98)
 p.panel(780,450,360,98,varname='plaits_shared_panel')
+speech_actions = []
+speech_menus = []
 for name,x,title in [('a',20,'PLAITS A'),('b',400,'PLAITS B')]:
-    p.label(title,x+20,230,136,22,15,ACCENT)
+    p.label(title,x+20,230,82,22,15,ACCENT)
+    phrase_button = speech_button('PHRASE',x+106,230,54,name+'_speech_phrase')
+    hint(phrase_button,'Open the shared fixed-vocabulary phrase editor for source '+name.upper()+'. Opening it does not start playback.')
+    speech_actions.append((phrase_button,'speech_phrase_open '+name))
     if name == 'a':
         p.label('Pitch follows selected input',x+166,236,178,16,10,MUTED)
     else:
@@ -233,11 +248,14 @@ dial('drive_a','Carrier',806,390,h=54)
 dial('drive_b','Modulator',916,390,h=54)
 p.label('6–8: release → freeze',1024,403,110,35,10,MUTED,varname='warps_algorithm_note')
 for name,x in [('a',20),('b',400)]:
-    p.label('PLAITS '+name.upper()+' MOTION',x+20,459,320,18,11,ACCENT)
+    p.label('PLAITS '+name.upper()+' MOTION',x+20,459,202,18,11,ACCENT)
     dial(name+'_rate','Rate Hz',x+26,482,h=58)
     dial(name+'_depth','Depth',x+136,482,h=58)
-    p.label('DESTINATION',x+232,481,110,14,9,MUTED)
-    menu(name+'_target',['Harmonics','Timbre','Morph'],x+232,505,110)
+    p.label('LPG COLOUR',x+232,459,110,12,9,MUTED,varname=name+'_lpg_colour_label')
+    hint(number(name+'_lpg_colour',x+232,474,110),
+         'Plaits internal low-pass-gate colour, 0–1. Available only when this source uses its LPG; the value is retained while hidden.')
+    p.label('DESTINATION',x+232,505,110,10,9,MUTED)
+    menu(name+'_target',['Harmonics','Timbre','Morph'],x+232,518,110)
 p.label('SHARED MIX',800,457,108,20,11,ACCENT)
 p.label('LPG: follows voice articulation',910,455,210,30,10,MUTED,varname='plaits_decay_note')
 dial('balance','Dry A / B',806,490,h=54)
@@ -247,15 +265,42 @@ hint(dial('decay','LPG decay',1026,490,h=54),
 # Dedicated vocal controls stay beside the oscillators and processor. Old
 # sounds acquire the original routing; new Speech sounds opt into word controls.
 for side,x in [('a',20),('b',400)]:
-    p.panel(x,552,360,92)
-    p.label('SPEECH '+side.upper(),x+16,556,320,16,10,ACCENT,varname=side+'_speech_heading')
-    for label,at,width in [('ARTICULATION',16,114),('SPEED',138,88),('PROSODY',238,88)]:
-        p.label(label,x+at,576,width,12,9,MUTED)
-    hint(menu(side+'_speech_words',['Legacy / scan','Word controls'],x+16,591,114),
+    p.panel(x,552,360,96)
+    p.label('BASE BANK',x+12,556,128,12,9,MUTED,varname=side+'_speech_bank_label')
+    p.label('BASE WORD',x+148,556,120,12,9,MUTED,varname=side+'_speech_word_label')
+    bank=p.menu(side+'_speech_bank',[bank['label'] for bank in SPEECH['banks']],x+12,570,128)
+    word=p.menu(side+'_speech_word',[word['label'] for word in SPEECH['banks'][0]['words']],x+148,570,120)
+    for obj in (bank,word):
+        next(entry['box'] for entry in p.boxes if entry['box']['id']==obj)['fontsize']=11
+    hint(bank,'Choose the saved base LPC bank. The continuous Voice knob and modulation remain available; live motion does not move this menu.')
+    hint(word,'Choose a saved base word in Keys/Pulse, or a frame-scan target in Drone. This does not solo the source or change the play mode.')
+    speech_menus.extend([(bank,'speech_bank_select '+side),(word,'speech_word_select '+side)])
+    previous=speech_button('‹',x+276,570,32,side+'_speech_prev')
+    following=speech_button('›',x+316,570,32,side+'_speech_next')
+    hint(previous,'Previous word or scan target in this bank; affects source '+side.upper()+'.')
+    hint(following,'Next word or scan target in this bank; affects source '+side.upper()+'.')
+    speech_actions.extend([(previous,'speech_word_step '+side+' -1'),(following,'speech_word_step '+side+' 1')])
+    for label,at,width in [('ARTICULATION',12,92),('SPEED',112,52),('PROSODY',172,52)]:
+        p.label(label,x+at,601,width,10,9,MUTED)
+    articulation=menu(side+'_speech_words',['Legacy scan','Words'],x+12,611,92)
+    next(entry['box'] for entry in p.boxes if entry['box']['id']==articulation)['fontsize']=11
+    hint(articulation,
          'Word controls enables Keys/HIT utterances, speed and prosody. Morph modulation is sampled and smoothed; Legacy keeps direct CV.')
-    hint(number(side+'_speech_speed',x+138,591,88),'Signed LPC word playback speed; 0 is the original speed. Available for triggered word banks.')
-    hint(number(side+'_speech_prosody',x+238,591,88),'Signed LPC word intonation/prosody amount. Available for triggered word banks.')
-    p.label('Select Speech for vocal controls',x+16,623,330,16,9,MUTED,varname=side+'_speech_note')
+    for key,at,help_text in [
+        ('speech_speed',112,'Signed LPC word playback speed; 0 is the original speed. Available for triggered word banks.'),
+        ('speech_prosody',172,'Word prosody: 0 is flat, +1 follows the original natural intonation and −1 inverts it. Available for triggered word banks.')]:
+        obj=number(side+'_'+key,x+at,611,52)
+        next(entry['box'] for entry in p.boxes if entry['box']['id']==obj).update(fontsize=12,patching_rect=[float(x+at),611.,52.,24.],presentation_rect=[float(x+at),611.,52.,24.])
+        hint(obj,help_text)
+    # The shorter enum and number fields share one aligned row with audition.
+    next(entry['box'] for entry in p.boxes if entry['box']['id']==articulation).update(patching_rect=[float(x+12),611.,92.,24.],presentation_rect=[float(x+12),611.,92.,24.])
+    speech_hit=speech_button('HIT',x+232,611,44,side+'_speech_hit')
+    speech_play=speech_button('PLAY MIX',x+284,611,64,side+'_speech_play',toggle=True)
+    hint(speech_hit,'Audition this selection through the current A+B / Warps mix after its values settle. Uses the current Speech articulation; Drone keeps scanning. This does not solo the source.')
+    hint(speech_play,'Play or stop the shared A+B / Warps mix. This is the same transport as the main PLAY/STOP control.')
+    speech_actions.extend([(speech_hit,'speech_audition '+side),(speech_play,'expanded_command toggle_play')])
+    p.label('Select Speech for word browsing',x+12,636,180,13,9,MUTED,varname=side+'_speech_browser_note')
+    p.label('',x+196,636,152,13,9,MUTED,varname=side+'_speech_live_note')
 p.panel(780,552,360,92)
 hint(menu('warps_carrier',['Carrier A','Sine / Saw','Triangle / Pulse','Saw / Noise'],796,558,152),
      'Internal carrier 1–3: sine/triangle/saw in cross-modulation; saw/pulse/noise in the vocoder. Carrier A uses the external oscillator.')
@@ -277,7 +322,7 @@ finish_page(start,3)
 
 # Hidden host values are the authoritative preset state. The companion UI
 # reflects these values without feeding its set messages back into the host.
-for key in SPEC['expanded_parameters']+SPEC['global_parameters']:
+for key in SPEC['expanded_parameters']+SPEC['global_parameters']+SPEC.get('phrase_parameters',[]):
     lo,hi,integer=SPEC['schema'][key]
     controls[key]=p.box('number' if integer else 'flonum',ins=1,outs=2,
         types=['int' if integer else 'float','bang'],varname=key,
@@ -302,7 +347,7 @@ spectrum=p.box('spectroscope~',[820,778,440,66],ins=2,outs=0,ui=True,varname='sp
                bgcolor=PANEL,fgcolor=ACCENT,border=1,bordercolor=EDGE,logfreq=1)
 status=p.label('Ready. Choose A/B sources, then press PLAY.',24,854,770,23,12,FG,varname='status')
 p.label('Plaits / Warps: Émilie Gillet · ports: Volker Böhm',820,854,440,20,10,MUTED)
-p.label('v0.9.1 · 30 factory sounds · vocal controls · workspace recovery',24,880,1236,16,10,MUTED)
+p.label('v'+SPEC['version']+' · 30 factory sounds · Speech browser and phrases · workspace recovery',24,880,1236,16,10,MUTED)
 
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 
@@ -319,6 +364,10 @@ gm=GlobalMotion(p,controls)
 global_window=p.obj('Global_Motion #0',ins=1,outs=0,varname='global_motion_window')
 global_open=p.msg('open');global_pcontrol=p.obj('pcontrol')
 p.wire(global_button,global_open);p.wire(global_open,global_pcontrol);p.wire(global_pcontrol,global_window)
+phrase_window=p.obj('Speech_Phrases #0',ins=1,outs=0,varname='speech_phrases')
+phrase_open=p.msg('open');phrase_pcontrol=p.obj('pcontrol',varname='speech_phrase_pcontrol')
+phrase_open_receive=p.obj('r #0-speech-phrase-open',ins=0,varname='speech_phrase_open_receive')
+p.wire(phrase_open_receive,phrase_open);p.wire(phrase_open,phrase_pcontrol);p.wire(phrase_pcontrol,phrase_window)
 global_state=p.obj('s #0-global-motion-state',outs=0,varname='global_motion_state_send')
 global_focus=p.obj('r #0-global-motion-open',ins=0,varname='global_motion_open_receive')
 focus_order=p.obj('t b l',outs=2,types=['bang','list'])
@@ -338,6 +387,9 @@ for source,command in [(sound_undo,'undo_sound'),(sound_redo,'redo_sound')]:
     q=p.msg(command);p.wire(source,q);p.wire(q,ctrl)
 for key in SPEC['v2_parameters']:
     send_to(controls[key],'live_edit '+key,ctrl)
+for key in SPEC.get('phrase_parameters',[])+['a_lpg_colour','b_lpg_colour']:
+    if key not in SPEC['v2_parameters']:
+        send_to(controls[key],'live_edit '+key,ctrl)
 flux=p.obj('FLUX_ES8 #0',ins=1,outs=7,types=['signal']*7,varname='flux_bridge')
 flux_out=[signal_out(flux,i) for i in range(7)]
 flux_active=flux_out[6]
@@ -410,8 +462,15 @@ send_to(controls['mode'],'mode_changed',ctrl)
 send_to(controls['algorithm'],'algorithm_changed',ctrl)
 for key in ['a_model','b_model','a_aux','b_aux','a_timbre','b_timbre','a_harmonics','b_harmonics',
             'a_speech_words','b_speech_words','a_speech_speed','b_speech_speed','a_speech_prosody','b_speech_prosody',
+            'a_lpg_colour','b_lpg_colour',
             'warps_carrier','warps_mod_source','wet','c_wave_a','c_wave_b','c_lfo1_target','c_lfo2_target']:
     send_to(controls[key],'ui_changed '+key,ctrl)
+for key in SPEC.get('phrase_parameters',[]):
+    send_to(controls[key],'ui_changed '+key,ctrl)
+for source,command in speech_menus:
+    send_to(source,command,ctrl)
+for source,command in speech_actions:
+    action=p.msg(command);p.wire(source,action);p.wire(action,ctrl)
 for key in SPEC['global_parameters']:
     if key=='gm_bypass' or (key.startswith('gm_route') and key.endswith(('_target','_amount','_enabled'))):
         send_to(controls[key],'ui_changed',ctrl)
@@ -471,6 +530,40 @@ for name in ['a','b']:
     p.wire(unpack,enabled,so=1,di=1)
     p.wire(unpack,enabled,so=2,di=2)
     p.wire(enabled,e,di=6)
+
+    # Native word speed/prosody and LPG colour are message parameters. Sample
+    # their bounded global modulation only while this Plaits side has an
+    # assigned live route; ordinary base edits are sent by the controller.
+    target_ids={target['key']:target['id'] for target in gm.targets.values()}
+    vocal_ids=[target_ids[name+'_'+suffix] for suffix in ['speech_speed','speech_prosody','lpg_colour']]
+    route_flags=[]
+    for route in range(1,9):
+        route_state=p.obj('pak 0 0. 0 0',ins=4)
+        for inlet,key in enumerate([f'gm_route{route}_target',f'gm_route{route}_amount',f'gm_route{route}_enabled','gm_bypass']):
+            p.wire(controls[key],route_state,di=inlet)
+        route_values=p.obj('unpack i f i i',outs=4,types=['int','float','int','int']);p.wire(route_state,route_values)
+        vocal_route_expression='expr ('+' || '.join('$i1 == '+str(ident) for ident in vocal_ids)+') && ($f2 != 0.) && ($i3 != 0) && ($i4 == 0)'
+        flag=p.obj(vocal_route_expression,ins=4)
+        for inlet in range(4):p.wire(route_values,flag,so=inlet,di=inlet)
+        route_flags.append(flag)
+    flags=p.obj('pak '+' '.join(['0']*8),ins=8)
+    for inlet,flag in enumerate(route_flags):p.wire(flag,flags,di=inlet)
+    flag_values=p.obj('unpack '+' '.join(['i']*8),outs=8,types=['int']*8);p.wire(flags,flag_values)
+    any_route=p.obj('expr '+' || '.join('$i'+str(index) for index in range(1,9)),ins=8)
+    for inlet in range(8):p.wire(flag_values,any_route,so=inlet,di=inlet)
+    active_state=p.obj('pak 0 0',ins=2);p.wire(controls['engine'],active_state);p.wire(any_route,active_state,di=1)
+    active_values=p.obj('unpack i i',outs=2,types=['int','int']);p.wire(active_state,active_values)
+    mod_active=p.obj('expr ($i1 == 1) && $i2',ins=2)
+    p.wire(active_values,mod_active);p.wire(active_values,mod_active,so=1,di=1)
+    send_to(mod_active,'plaits_speech_mod_active '+name,ctrl)
+    mod_clock=p.obj('qmetro 2',types=['bang'],varname='speech_mod_clock_'+name);p.wire(mod_active,mod_clock)
+    tick=p.obj('t b b b',outs=3,types=['bang']*3);p.wire(mod_clock,tick)
+    values=p.obj('pack 0. 0. 0.',ins=3)
+    for inlet,(suffix,initial) in enumerate([('speech_speed',0.),('speech_prosody',0.),('lpg_colour',.5)]):
+        effective=gm.control(name+'_'+suffix,initial)
+        sample=p.obj('snapshot~',ins=2,types=['float'],varname='speech_mod_snapshot_'+name+'_'+suffix)
+        p.wire(effective,sample);p.wire(tick,sample,so=inlet);p.wire(sample,values,di=inlet)
+    send_to(values,'plaits_speech_mod '+name,ctrl)
 
 # vb.mi.plts~ pitch SIGNAL is a semitone offset, not a voltage. With note 0
 # the absolute MIDI-note signal is the played pitch. B's musical offsets stay.
@@ -727,6 +820,10 @@ p.panel(20,72,368,54,varname='factory_browser_panel')
 factory_panel=p.boxes[-1]['box']
 factory_panel.update(bordercolor=ACCENT,bgcolor=[0.13,0.18,0.10,1.0])
 
+for entry in p.boxes:
+    if entry['box']['maxclass']=='textbutton':
+        entry['box']['usetextovercolor']=0
+
 patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architecture='x64',modernui=1),
              classnamespace='box',rect=[40.,40.,1280.,900.],openinpresentation=1,
              default_fontsize=12.,default_fontface=0,default_fontname='Arial',
@@ -747,7 +844,8 @@ patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architectu
 patcher['dependency_cache'] += [{'name':name,'bootpath':'.','type':'TEXT' if name.endswith(('.js','.cjs')) else 'JSON','implicit':1}
     for name in ['save_bundle_node.js','save_bundle_store.cjs','workspace_paths.cjs',
                  'workspace_recovery.js','frame_audition.js','global_motion_indicators.js',
-                 'global_motion_range.js','global_motion_badge.js','Global_Motion.maxpat']]
+                 'global_motion_range.js','global_motion_badge.js','Global_Motion.maxpat',
+                 'speech_catalog.js','Speech_Phrases.maxpat','speech_phrase_ui.js']]
 build_indicator_script()
 (ROOT/'Complex_Dual_Oscillator.maxpat').write_text(json.dumps({'patcher':patcher},indent=2)+'\n')
 (ROOT/'parameter_schema.json').write_text(json.dumps(dict(schema=SPEC['format'],model_count=16,

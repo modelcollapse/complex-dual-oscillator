@@ -459,7 +459,12 @@ def audit(root: Path):
     assert len(vocal_parameters) == 10 and len(set(vocal_parameters)) == 10
     assert set(vocal_parameters) <= set(sound['schema'])
     assert not set(vocal_parameters) & (set(sound['expanded_parameters']) | set(motion_spec['schema']))
-    assert len(sound['schema']) == 71 + len(sound['expanded_parameters']) + len(motion_spec['schema']) + len(vocal_parameters)
+    speech_parameters=sound['speech_parameters']
+    phrase_parameters=sound['phrase_parameters']
+    assert len(speech_parameters)==2 and len(phrase_parameters)==20
+    assert len(set(speech_parameters+phrase_parameters))==22
+    assert not set(speech_parameters+phrase_parameters) & set(contract['settings'])
+    assert len(sound['schema']) == 71 + len(sound['expanded_parameters']) + len(motion_spec['schema']) + len(vocal_parameters) + len(speech_parameters) + len(phrase_parameters)
     assert set(motion_spec['schema']) <= set(sound['schema'])
     assert contract['format'] == 'dual-oscillator-flux/1'
     assert not {'cv_target1', 'cv_target2'} & set(sound['core_parameters'])

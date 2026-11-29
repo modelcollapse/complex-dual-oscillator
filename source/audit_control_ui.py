@@ -42,12 +42,16 @@ def audit(root: Path):
     pages = json.loads((root/'parameter_schema.json').read_text())['pages']
     controller = named['controller']
     motion=json.loads((root/'source/global_motion_spec.json').read_text())
-    assert spec['version']=='0.9.1' and spec['format']=='dual-oscillator/6'
-    assert len(spec['schema'])==260 and len(motion['schema'])==54
+    assert spec['version']=='0.10.0' and spec['format']=='dual-oscillator/7'
+    assert len(spec['schema'])==282 and len(motion['schema'])==54
     original=set(spec['v2_parameters'])|set(spec['expanded_parameters'])
     vocal = set(spec['vocal_parameters'])
     assert len(vocal) == 10 and original.isdisjoint(vocal) and vocal.isdisjoint(motion['schema'])
-    assert set(spec['schema'])==original|set(motion['schema'])|vocal
+    speech=set(spec['speech_parameters'])
+    phrase=set(spec['phrase_parameters'])
+    assert len(speech)==2 and len(phrase)==20
+    assert original.isdisjoint(speech|phrase) and vocal.isdisjoint(speech|phrase)
+    assert set(spec['schema'])==original|set(motion['schema'])|vocal|speech|phrase
     assert original.isdisjoint(motion['schema'])
     for key,bounds in motion['schema'].items():
         assert spec['schema'][key]==bounds and spec['defaults'][key]==motion['defaults'][key]

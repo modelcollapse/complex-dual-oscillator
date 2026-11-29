@@ -20,7 +20,7 @@ function setStatus(text){lastStatus=String(text);reflect();}
 function reflect(){if(typeof messnamed==='function')messnamed(parentId+'-workspace-state','workspace_state',previousPath?1:0,inFlight||recovering?1:0,draftCount,lastStatus);}
 function query(){reflect();}
 function stamp(){var d=new Date();return d.toISOString?d.toISOString():d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)+'T'+('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)+':'+('0'+d.getUTCSeconds()).slice(-2)+'.000Z';}
-function countDrafts(d){var n=0;for(var key in d.waves)if(own(d.waves,key))n++;for(var p in d.partials)if(own(d.partials,p))n++;return n;}
+function countDrafts(d,phrase){var n=0;for(var key in d.waves)if(own(d.waves,key))n++;for(var p in d.partials)if(own(d.partials,p))n++;if(phrase&&phrase.dirty)n++;return n;}
 function current(){
  var c=controller(),m=manager(),e=editor();
  if(!c||!m||!m.initialized||m.assets.busy||c.transitionPhase!=='idle')return null;
@@ -33,9 +33,10 @@ function current(){
  // audio changes; explicit changed() also catches a new scene-material capture.
  var serial=Number(m.assets.ux_serial)||0;
  if(serial!==lastMaterialSerial){var materialText=String(m.assets.state||'');if(materialText!==lastMaterialText){materialRevision++;lastMaterialText=materialText;}lastMaterialSerial=serial;}
- var data=JSON.stringify([parameters,drafts,materialRevision,c.sceneA||null,c.sceneB||null,selection.master]);
+ var speechPhrase=typeof c.speech_phrase_workspace_state==='function'?c.speech_phrase_workspace_state():null;
+ var data=JSON.stringify([parameters,drafts,materialRevision,c.sceneA||null,c.sceneB||null,selection.master,speechPhrase]);
  var signature=data+'|'+JSON.stringify(selection);
- return {signature:signature,dataSignature:data,drafts:drafts,selection:selection};
+ return {signature:signature,dataSignature:data,drafts:drafts,selection:selection,speechPhrase:speechPhrase};
 }
 function prepare(){
  var c=controller();if(!c||typeof c.workspace_prepare!=='function')return;
@@ -54,7 +55,7 @@ function poll(){
  if(!recovering){
   var value=current();
   if(value){
-   draftCount=countDrafts(value.drafts);
+   draftCount=countDrafts(value.drafts,value.speechPhrase);
    if(!initialized){initialized=true;baseline=value.signature;lastSignature=value.signature;lastDataSignature=value.dataSignature;durableSignature=value.signature;}
    else if(value.signature!==lastSignature||changedFlag){
     var dataChanged=value.dataSignature!==lastDataSignature;
@@ -73,7 +74,7 @@ function checkpoint(manual,after){
  var value=current();if(!value){if(manual)setStatus('Wait for the current sound or material update before saving a workspace.');return false;}
  if(!ready){if(!preparing)prepare();if(manual)setStatus('Preparing the recovery directory; press Save Workspace again when ready.');return false;}
  var request=++sequence;
- var extra={format:'dual-oscillator-workspace/1',version:'0.8.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection};
+ var extra={format:'dual-oscillator-workspace/1',version:'0.10.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
  var text=JSON.stringify(extra);if(text.length>MAX_EXTRAS_CHARS){setStatus('Workspace drafts exceed the recovery size limit. Current sound remains unchanged.');return false;}
  var c=controller(),path=sessionPath+'/autosave-'+(nextSlot?'b':'a')+'.json';
  inFlight={request:request,path:path,signature:value.signature,dataSignature:value.dataSignature,savedAt:extra.savedAt,after:after};armed=true;
@@ -115,6 +116,10 @@ function validateExtras(value){
   if(typeof s[field]!=='number'||!isFinite(s[field])||s[field]<lower||s[field]>upper)throw new Error('Invalid workspace display state.');
  }
  if(s.view!==Math.floor(s.view))throw new Error('Invalid workspace view.');
+ if(value.speechPhrase!==undefined&&value.speechPhrase!==null){
+  var phrase=value.speechPhrase;
+  if(phrase.version!==1||typeof phrase.text!=='string'||phrase.text.length>512||typeof phrase.dirty!=='boolean')throw new Error('Invalid speech phrase draft.');
+ }
  return clone(value);
 }
 function readCheckpoint(path){
@@ -157,7 +162,8 @@ function finishRecovery(){
   c.updatePage(s.parentPage);
   var master=obj(host.patcher,'master'),view=obj(host.patcher,'view'),morph=obj(host.patcher,'scene_morph');
   if(master)master.message('float',s.master);if(view)view.message('int',Math.round(s.view));if(morph)morph.message('set',s.sceneMorph);
-  c.panic();recovering=null;var value=current();draftCount=countDrafts(extra.drafts);lastSignature=value.signature;lastDataSignature=value.dataSignature;dirty=true;armed=true;dirtyAt=new Date().getTime();
+  if(typeof c.speech_phrase_restore_workspace==='function')c.speech_phrase_restore_workspace(extra.speechPhrase||null);
+  c.panic();recovering=null;var value=current();draftCount=countDrafts(extra.drafts,extra.speechPhrase);lastSignature=value.signature;lastDataSignature=value.dataSignature;dirty=true;armed=true;dirtyAt=new Date().getTime();
   setStatus('Workspace recovered · '+draftCount+' unfinished edit'+(draftCount===1?'':'s')+' restored · playback stopped.');
  }catch(error){recovering=null;try{c.panic();}catch(ignored){}setStatus('Workspace recovery incomplete: '+String(error.message||error)+' The pre-recovery workspace was preserved.');}
 }
@@ -173,7 +179,7 @@ function flush_on_close(){
   if(!inFlight){dirty=true;return checkpoint(false,null);}
   // A final close snapshot must not race an earlier autosave at the same path.
   var other=inFlight.path.indexOf('/autosave-a.json')>=0?'b':'a',request=++sequence;
-  var extra={format:'dual-oscillator-workspace/1',version:'0.8.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection};
+  var extra={format:'dual-oscillator-workspace/1',version:'0.10.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
   controller().workspace_save_to(sessionPath+'/autosave-'+other+'.json',JSON.stringify(extra),replyBus,request);
   return true;
  }catch(e){return false;}

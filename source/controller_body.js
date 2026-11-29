@@ -40,6 +40,9 @@ var frameAudition = null;
 var plaitsEffectiveH = {}, plaitsWordState = {a:0,b:0}, speechConfigured = {};
 var plaitsBankObserved = {}, speechBridgeOn = {a:false,b:false};
 var speechContextTask = null;
+var plaitsEffectiveM = {}, speechEffective = {}, speechBaseBanks = {}, speechMenuCache = {};
+var speechAuditionTask = null, speechAuditionGeneration = 0, speechAuditionHitGeneration = null;
+var speechCommandInternal = 0, speechCancelling = false;
 var warpsBeforeFreeze = 6;
 // A selection is an explicit audition request. Startup, preset decoding,
 // recovery, scene interpolation and reflected controls never create one.
@@ -64,10 +67,11 @@ function autoPlayReflect() {
     uiMessage('auto_play', 'textoncolor', foreground, false);
 }
 function auto_play_changed(value) {
-    if (Number(value) <= 0) { cancelAutoPlaySelection(); transportReflect(); }
+    if (Number(value) <= 0) { speechInterrupt('Auto Play off'); cancelAutoPlaySelection(); transportReflect(); }
     autoPlayReflect();
 }
 function queueAutoPlaySelection() {
+    speechInterrupt('New sound selection');
     cancelAutoPlaySelection();
     if (!autoPlayReady || !transportAlive || uiValue('auto_play') <= 0) return;
     var generation = autoPlayGeneration, epoch = transportEpoch, started = new Date().getTime();
@@ -117,6 +121,190 @@ function motionMayMove(key) {
     return false;
 }
 
+function speechInternal(callback) {
+    speechCommandInternal++;
+    try { return callback(); }
+    finally { speechCommandInternal--; }
+}
+function speechInterrupt(reason) {
+    if (speechCommandInternal || speechCancelling || (typeof speechPhraseInternal !== 'undefined' && speechPhraseInternal > 0)) return;
+    speechCancelling = true;
+    try {
+        cancelSpeechAudition();
+        if (typeof cancelSpeechPhrase === 'function') cancelSpeechPhrase(String(reason || 'Sound changed'));
+    } finally { speechCancelling = false; }
+}
+function cancelSpeechAudition() {
+    var pending=!!speechAuditionTask;
+    speechAuditionGeneration++;
+    cancelTask(speechAuditionTask); speechAuditionTask = null;
+    if (speechAuditionHitGeneration !== null && speechAuditionHitGeneration === hitGeneration) {
+        cancelHit(); emitGate();
+    }
+    speechAuditionHitGeneration = null;
+    if(pending && transportAlive)transportReflect();
+}
+function speechSide(side) { return side === 'a' || side === 'b'; }
+function speechTriggered(side) { return speechCatalogTriggered(Math.round(uiValue('mode')), uiValue(side+'_speech_words')); }
+function speechBaseValue(side, suffix) {
+    var key = side+'_'+suffix;
+    return pendingValues && own(pendingValues,key) ? pendingValues[key] : uiValue(key);
+}
+function speechBaseSelection(side) {
+    var bank=speechCatalogBankIndex(speechBaseValue(side,'harmonics'),own(speechBaseBanks,side) ? speechBaseBanks[side] : -1);
+    speechBaseBanks[side]=bank;
+    return {bank:bank,word:speechCatalogWordIndex(bank,speechBaseValue(side,'morph'),speechTriggered(side))};
+}
+function speechMenu(name, labels, value) {
+    var object=control(name,false);if(!object)return;
+    var signature=JSON.stringify(labels),cached=speechMenuCache[name];
+    if(!cached || cached.object!==object || cached.signature!==signature) {
+        object.message('clear');
+        for(var i=0;i<labels.length;i++)object.message('append',String(labels[i]));
+        speechMenuCache[name]={object:object,signature:signature};
+    }
+    object.message('set',value);
+}
+function speechWordMotion(side) {
+    return motionMayMove(side+'_harmonics') || motionMayMove(side+'_morph') ||
+        (uiValue(side+'_depth')!==0 && (Math.round(uiValue(side+'_target'))===0 || Math.round(uiValue(side+'_target'))===2));
+}
+function refreshSpeechBrowser(side) {
+    var selected=Math.round(uiValue(side+'_model'))===7,baseSelection=speechBaseSelection(side),bank=speechCatalogBank(baseSelection.bank);
+    var banks=[],words=[],i;
+    for(i=0;i<speechCatalog.banks.length;i++)banks.push(speechCatalog.banks[i].label);
+    if(bank)for(i=0;i<bank.words.length;i++)words.push(bank.words[i].label);
+    else words.push('Choose a word bank');
+    speechMenu(side+'_speech_bank',banks,selected ? baseSelection.bank : -1);
+    speechMenu(side+'_speech_word',words,selected && bank ? baseSelection.word : -1);
+    uiBoxActive(side+'_speech_bank',selected);
+    uiBoxActive(side+'_speech_word',selected && !!bank);
+    uiBoxActive(side+'_speech_prev',selected && !!bank);
+    uiBoxActive(side+'_speech_next',selected && !!bank);
+    var triggered=speechTriggered(side),audible=Math.round(uiValue('engine'))===1;
+    uiBoxActive(side+'_speech_hit',selected && !!bank && triggered && audible && !externalInput);
+    uiLabel(side+'_speech_word_label',triggered ? 'BASE WORD' : 'SCAN TARGET');
+    var word=bank && speechCatalogWord(baseSelection.bank,baseSelection.word),motion=speechWordMotion(side);
+    var note=!selected ? 'Select Speech to browse the fixed vocabulary.' : !bank ? 'Voice is in a vowel / blend family. Choose a bank for named words.' :
+        triggered ? bank.label+' · '+(baseSelection.word+1)+'/'+bank.words.length+' · '+word.label :
+        bank.label+' · '+word.label+' frame region; Keys / Pulse plays whole words.';
+    if(selected && bank && !audible)note+=' · Plaits is offline.';
+    uiLabel(side+'_speech_browser_note',note);
+    var liveBank=speechBank(side),liveMorph=own(plaitsEffectiveM,side) ? plaitsEffectiveM[side] : uiValue(side+'_morph');
+    var liveIndex=speechCatalogWordIndex(liveBank,liveMorph,triggered),liveWord=speechCatalogWord(liveBank,liveIndex);
+    var liveNote=!selected ? '' : !audible ? 'Plaits offline · named menus are base targets.' :
+        !speechBridgeOn[side] ? (triggered ? 'Direct word CV · named menu is the base target.' : 'Live frame CV scan · named menu is the base target.') :
+        liveWord ? 'Live target: '+liveWord.label+(motion ? ' · word motion active' : '') : 'Live target: vowel / phoneme family';
+    uiLabel(side+'_speech_live_note',liveNote);
+    uiHint(side+'_speech_hit',triggered ? 'Audition this source’s current word through the shared mix. Motion and the shared amplitude envelope remain active.' : 'Whole-word HIT needs Keys or Pulse; Drone scans word frames.');
+}
+function speechApplyWord(side, bankIndex, wordIndex, history) {
+    var bank=speechCatalogBank(bankIndex),morph=speechCatalogMorph(bankIndex,wordIndex,speechTriggered(side));
+    if(!speechSide(side)||!bank||morph===null)return false;
+    if(Math.round(speechBaseValue(side,'model'))!==7){notify('Select Speech on source '+side.toUpperCase()+' first.');return false;}
+    var before=pendingValues ? clone(pendingValues) : capture();
+    if(before[side+'_harmonics']===bank.harmonics && before[side+'_morph']===morph)return false;
+    speechInterrupt('Speech word selection');
+    if(history)soundHistoryFlush();
+    if(history)mutating++;else soundHistoryMuted++;
+    try { setControl(side+'_harmonics',bank.harmonics);setControl(side+'_morph',morph); }
+    finally { if(history)mutating--;else soundHistoryMuted--; }
+    if(pendingValues) {
+        if(history && (!pendingSoundHistory || pendingSoundHistory.kind!=='edit'))pendingSoundHistory={kind:'edit',before:before,key:'speech_'+side};
+    } else if(history)soundHistoryApplied(capture(),{kind:'edit',before:before,key:'speech_'+side});
+    else if(soundObserved) {
+        // Performed words follow the same baseline policy as MIDI pitch:
+        // update live H/M without erasing Undo/Redo or adding one edit per word.
+        for(var pi=0;pi<2;pi++){
+            var performed=side+'_'+(pi?'morph':'harmonics');
+            soundObserved[performed]=uiValue(performed);
+            if(soundGesture){soundGesture.before[performed]=uiValue(performed);if(soundGesture.after)soundGesture.after[performed]=uiValue(performed);}
+            if(pendingSoundHistory && pendingSoundHistory.kind==='edit')pendingSoundHistory.before[performed]=uiValue(performed);
+        }
+    }
+    refreshControlContext();
+    return true;
+}
+function speechDuration(side,bank,word) {
+    var advanced=uiValue(side+'_speech_words')!==0 && Math.round(uiValue('mode'))!==0;
+    var baseSpeed=uiValue(side+'_speech_speed');
+    var speed=advanced && own(speechEffective,side) && speechEffective[side].baseSpeed===baseSpeed ? speechEffective[side].speed : baseSpeed;
+    var result=speechCatalogDurationMs(bank,word,advanced ? speed : 0,uiValue(side+'_timbre'));
+    return result===null || !isFinite(result) ? 120 : Math.max(120,Math.min(30000,result+80));
+}
+function scheduleSpeechAudition(side,options) {
+    options=options || {};
+    cancelSpeechAudition();
+    var generation=speechAuditionGeneration,started=new Date().getTime();
+    function valid() { return transportAlive && generation===speechAuditionGeneration && (!options.automatic || uiValue('auto_play')>0); }
+    function trigger() {
+        speechAuditionTask=null;
+        if(!valid())return;
+        if(transitionPhase!=='idle'||transportUpdating()){wait();return;}
+        if(Math.round(uiValue('engine'))!==1 || Math.round(uiValue(side+'_model'))!==7 || uiValue('play')<=0 || externalInput)return;
+        var selection=speechBaseSelection(side),duration=speechDuration(side,selection.bank,selection.word),hitId=null;
+        if(options.trigger!==false)hitId=speechInternal(function(){return hit(duration);});
+        speechAuditionHitGeneration=hitId;
+        transportReflect();
+        if(typeof options.done==='function')options.done({side:side,bank:selection.bank,word:selection.word,
+            globalWordId:speechCatalogWordId(selection.bank,selection.word),duration_ms:duration,hit_generation:hitId,triggered_at:new Date().getTime()});
+    }
+    function wait() {
+        speechAuditionTask=null;
+        if(!valid())return;
+        if(new Date().getTime()-started>30000){cancelSpeechAudition();notify('Speech audition cancelled: the sound is still updating.');transportReflect();return;}
+        if(transitionPhase!=='idle'||transportUpdating()){speechAuditionTask=scheduleOnce(wait,25);return;}
+        if(options.startPlayback && uiValue('play')<=0)speechInternal(function(){transportRequest(1);});
+        if(uiValue('play')<=0)return;
+        // The external smooths its pots. Let DSP run after the accepted writes
+        // before the trigger chooses a discrete word boundary.
+        speechAuditionTask=scheduleOnce(trigger,300);
+        transportReflect();
+    }
+    speechAuditionTask=scheduleOnce(wait,25);
+    transportReflect();
+}
+function speechSelected(side) {
+    if(!speechSide(side))return;
+    if(autoPlayReady && Math.round(uiValue('engine'))===1 && uiValue('auto_play')>0)
+        scheduleSpeechAudition(side,{automatic:true,startPlayback:true,trigger:Math.round(uiValue('mode'))===1});
+}
+function speech_bank_select(side,index) {
+    if(mutating || soundHistoryMuted)return;
+    side=String(side);index=Number(index);var bank=speechCatalogBank(index);
+    if(!speechSide(side)||!bank)return;
+    if(speechApplyWord(side,index,0,true))speechSelected(side);
+}
+function speech_word_select(side,index) {
+    if(mutating || soundHistoryMuted)return;
+    side=String(side);index=Number(index);if(!speechSide(side))return;
+    var selection=speechBaseSelection(side);
+    if(!speechCatalogWord(selection.bank,index))return;
+    if(speechApplyWord(side,selection.bank,index,true))speechSelected(side);
+}
+function speech_word_step(side,delta) {
+    side=String(side);delta=Number(delta);if(!speechSide(side)||(delta!==1&&delta!==-1))return;
+    var selection=speechBaseSelection(side),bank=speechCatalogBank(selection.bank);if(!bank)return;
+    speech_word_select(side,(selection.word+delta+bank.words.length)%bank.words.length);
+}
+function speech_audition(side) {
+    side=String(side);if(!speechSide(side))return;
+    speechInterrupt('Manual Speech HIT');
+    var selection=speechBaseSelection(side);
+    if(Math.round(uiValue('engine'))!==1 || Math.round(uiValue(side+'_model'))!==7 || !speechCatalogWord(selection.bank,selection.word) || !speechTriggered(side) || externalInput){
+        notify('Word HIT needs audible Plaits Speech, a word bank, and Keys or Pulse mode.');return;
+    }
+    scheduleSpeechAudition(side,{startPlayback:true});
+}
+function speech_phrase_step_audition(side,globalWordId,done) {
+    side=String(side);var selection=speechCatalogWordById(globalWordId);
+    if(!speechSide(side)||!selection || Math.round(uiValue('engine'))!==1 || Math.round(uiValue(side+'_model'))!==7 ||
+        Math.round(uiValue('mode'))!==1 || uiValue(side+'_speech_words')===0 || externalInput || uiValue('play')<=0)return false;
+    speechInternal(function(){speechApplyWord(side,selection.bank,selection.index,false);});
+    scheduleSpeechAudition(side,{done:done});
+    return true;
+}
+
 function speechBank(side) {
     if (Math.round(uiValue(side+'_model'))!==7) return -1;
     var h=own(plaitsEffectiveH,side) ? plaitsEffectiveH[side] : uiValue(side+'_harmonics');
@@ -132,13 +320,18 @@ function configureSpeech(side) {
     var advanced=model===7 && uiValue(side+'_speech_words')!==0 && mode!==0;
     speechBridgeOn[side]=advanced && Math.round(uiValue('engine'))===1;
     var bank=speechBank(side), word=advanced && bank>=0;
-    var freq=word ? uiValue(side+'_speech_prosody') : 0;
-    var morph=advanced ? (word ? uiValue(side+'_speech_speed') : 0) : 1;
+    var effective=speechEffective[side];
+    var baseSpeed=uiValue(side+'_speech_speed'),baseProsody=uiValue(side+'_speech_prosody');
+    var freq=word ? (effective && effective.baseProsody===baseProsody ? effective.prosody : baseProsody) : 0;
+    var morph=advanced ? (word ? (effective && effective.baseSpeed===baseSpeed ? effective.speed : baseSpeed) : 0) : 1;
     var signature=[advanced,freq,morph].join('|'), object=control('engine_'+side,false);
     if (object && speechConfigured[side]!==signature) {
         object.message('freq_mod',freq);object.message('morph_mod',morph);
         speechConfigured[side]=signature;
     }
+    var baseColour=uiValue(side+'_lpg_colour');
+    var colour=effective && effective.baseColour===baseColour ? effective.colour : baseColour;
+    if(object && speechConfigured[side+':colour']!==colour){object.message('lpg_colour',colour);speechConfigured[side+':colour']=colour;}
     return {advanced:advanced,word:word,bank:bank};
 }
 
@@ -164,8 +357,40 @@ function plaits_harmonics(side,value) {
 function plaits_morph(side,value) {
     side=String(side);
     if ((side!=='a' && side!=='b') || !speechBridgeOn[side]) return;
+    value=Math.max(0,Math.min(1,Number(value)||0));
+    if(plaitsEffectiveM[side]===value)return;
+    plaitsEffectiveM[side]=value;
     var object=control('engine_'+side,false);
-    if (object) object.message('morph',Math.max(0,Math.min(1,Number(value)||0)));
+    if (object) object.message('morph',value);
+    if(!speechContextTask)speechContextTask=scheduleOnce(function(){speechContextTask=null;if(transportAlive){refreshSpeechBrowser('a');refreshSpeechBrowser('b');}},33);
+}
+
+function plaits_speech_mod(side,speed,prosody,colour) {
+    side=String(side);speed=Number(speed);prosody=Number(prosody);colour=Number(colour);
+    if(!speechSide(side)||!isFinite(speed)||!isFinite(prosody)||!isFinite(colour))return;
+    speechEffective[side]={speed:Math.max(-1,Math.min(1,speed)),prosody:Math.max(-1,Math.min(1,prosody)),colour:Math.max(0,Math.min(1,colour)),
+        baseSpeed:uiValue(side+'_speech_speed'),baseProsody:uiValue(side+'_speech_prosody'),baseColour:uiValue(side+'_lpg_colour')};
+    configureSpeech(side);
+}
+function plaits_speech_mod_active(side,value) {
+    side=String(side);if(!speechSide(side))return;
+    if(Number(value)<=0){delete speechEffective[side];configureSpeech(side);}
+}
+function plaitsLpgEligible(side) {
+    if(Math.round(uiValue('engine'))!==1)return false;
+    var model=Math.round(uiValue(side+'_model')),mode=Math.round(uiValue('mode'));
+    var triggered=mode===2 || (mode===1 && model===7 && uiValue(side+'_speech_words')!==0);
+    return model<11 && !(model===7 && speechBank(side)>=0) && triggered;
+}
+function publishSpeechContext(side,force) {
+    if(typeof messnamed!=='function' || typeof jsarguments==='undefined')return;
+    var bank=speechBank(side),lpg=plaitsLpgEligible(side),signature=[bank,lpg,externalInput].join('|'),key='speech-live:'+side;
+    if(force || uiContextCache[key]!==signature){
+        uiContextCache[key]=signature;
+        messnamed(String(jsarguments[1])+'-global-motion-state','context',side+'_speech_word_bank',bank);
+        messnamed(String(jsarguments[1])+'-global-motion-state','context',side+'_lpg_active',lpg?1:0);
+        if(side==='a')messnamed(String(jsarguments[1])+'-global-motion-state','context','external_input',externalInput?1:0);
+    }
 }
 
 function warps_freeze() {
@@ -271,6 +496,7 @@ function sound_edit(name) {
     var value;
     try { value = sanitize(name, uiValue(name)); }
     catch (ignored) { return; }
+    if(!mutating && !soundHistoryMuted && (!soundObserved || soundObserved[name]!==value))speechInterrupt('Sound edited');
     if (!soundObserved) {
         if (!mutating && !soundHistoryMuted && transitionPhase !== 'waiting' && transitionPhase !== 'materials') soundObserved = capture();
         return;
@@ -345,10 +571,15 @@ function transportReflect() {
     var playing = uiValue('play') > 0 ? 1 : 0;
     var updating = transportUpdating() ? 1 : 0;
     var canResume = transportOperation && transportOperation.resume && transportOperation.epoch === transportEpoch ? 1 : 0;
-    uiLabel('transport_status', autoPlayPending ? 'Auto Play · waiting for sound' : updating ? (canResume ? 'Updating · playback resumes when ready' : 'Updating · playback stays stopped') : playing ? 'Playing' : 'Stopped');
-    uiMessage('play', 'text', [updating || autoPlayPending ? 'STOP' : 'PLAY'], false);
+    var speechPending=!!speechAuditionTask;
+    uiLabel('transport_status', speechPending ? 'Speech · preparing audition' : autoPlayPending ? 'Auto Play · waiting for sound' : updating ? (canResume ? 'Updating · playback resumes when ready' : 'Updating · playback stays stopped') : playing ? 'Playing' : 'Stopped');
+    uiMessage('play', 'text', [updating || autoPlayPending || speechPending ? 'STOP' : 'PLAY'], false);
     uiMessage('play', 'texton', ['STOP'], false);
     uiHint('play', autoPlayPending ? 'Stop cancels this selection audition.' : updating ? 'Stop cancels playback after this material update.' : playing ? 'Stop playback.' : 'Start playback.');
+    for(var i=0;i<2;i++){
+        var button=(i?'b':'a')+'_speech_play',text=updating||autoPlayPending||speechPending||playing ? 'STOP MIX' : 'PLAY MIX';
+        uiMessage(button,'text',[text],false);uiMessage(button,'texton',[text],false);
+    }
     if (typeof messnamed === 'function' && typeof jsarguments !== 'undefined') {
         messnamed(String(jsarguments[1]) + '-expanded-editor-command', 'transport_state', playing, updating, canResume);
     }
@@ -371,6 +602,7 @@ function transportOutput() {
 }
 
 function transportCancelResume() {
+    speechInterrupt('Playback or sound changed');
     cancelAutoPlaySelection();
     auditionInvalidate('transport or sound changed', true);
     transportEpoch++;
@@ -394,7 +626,7 @@ function transportRequest(value) {
 function play_changed(value) {
     if (transportInternal || !transportAlive) return;
     if (!isFinite(Number(value))) return;
-    if (autoPlayPending || transportUpdating()) transportRequest(0);
+    if (autoPlayPending || speechAuditionTask || transportUpdating()) transportRequest(0);
     else { transportCancelResume(); transportOutput(); transportReflect(); }
 }
 
@@ -418,6 +650,7 @@ function material_begin(token, policy) {
     token = Number(token); policy = String(policy);
     if (!transportAlive || !isFinite(token) || token !== Math.floor(token) || token <= transportLastToken) return;
     transportLastToken = token;
+    speechInterrupt('Materials changed');
     cancelAutoPlaySelection();
     auditionInvalidate('materials changed', true);
     var resume = policy === 'listen' || (policy === 'keep' && uiValue('play') > 0);
@@ -441,6 +674,7 @@ function material_success(token) {
 
 function material_failure(token) {
     if (!transportAlive || !transportOperation || Number(token) !== transportOperation.token) return;
+    speechInterrupt('Material update failed');
     cancelAutoPlaySelection();
     transportOperation = null;
     transportWrite(0);
@@ -540,6 +774,7 @@ function global_query() {
     for (var key in schema) if (own(schema, key)) {
         messnamed(bus, key.indexOf('gm_') === 0 ? 'reflect' : 'context', key, uiValue(key));
     }
+    publishSpeechContext('a',true);publishSpeechContext('b',true);
     transport_query();
 }
 
@@ -574,7 +809,7 @@ function materials_changed(value) {
 function expanded_command(command) {
     if (command === 'play') transportRequest(1);
     else if (command === 'stop') transportRequest(0);
-    else if (command === 'toggle_play') transportRequest(transportUpdating() ? 0 : uiValue('play') > 0 ? 0 : 1);
+    else if (command === 'toggle_play') transportRequest(autoPlayPending || speechAuditionTask || transportUpdating() ? 0 : uiValue('play') > 0 ? 0 : 1);
     else if (command === 'transport_query') transport_query();
     else if (command === 'hit') hit();
     else if (command === 'panic') panic();
@@ -694,6 +929,9 @@ function refreshControlContext() {
         if (fullAux && modelIndex===12) dependency=mode===0 ? 'AUX is the exciter: Material and Decay affect OUT.' : 'AUX is the exciter: Material affects OUT; Morph changes the strike.';
         if (modelIndex===2 && uiValue(side+'_timbre')<=0) dependency='Raise FM depth to hear ratio and feedback; modulation may also raise it.';
         if (fullAux && modelIndex===1 && uiValue(side+'_timbre')<=0) dependency='AUX is a sine at zero Fold; raise Fold to hear shaping.';
+        var naiveAux=fullAux && modelIndex===7 && uiValue(side+'_harmonics')===0 && !externalInput &&
+            !motionMayMove(side+'_harmonics') && !(uiValue(side+'_depth')!==0 && Math.round(uiValue(side+'_target'))===0);
+        if(naiveAux)dependency='Naive AUX is the excitation buzz. Phoneme and vocal character shape OUT only.';
         for (var j = 0; j < parameters.length; j++) {
             var key = parameters[j];
             var label = model.labels[key];
@@ -702,7 +940,7 @@ function refreshControlContext() {
                 label = 'Sustained level';
                 help = 'Without triggers, MORPH sets the sustained drum level. Keys and Pulse modes use it for triggered decay.';
             }
-            var inactive=fullAux && ((key==='harmonics' && (modelIndex===6 || modelIndex===10 || modelIndex===11 || modelIndex===12)) || (key==='morph' && (modelIndex===10 || modelIndex===11 || (modelIndex===12 && mode===0))));
+            var inactive=(naiveAux && key!=='harmonics') || fullAux && ((key==='harmonics' && (modelIndex===6 || modelIndex===10 || modelIndex===11 || modelIndex===12)) || (key==='morph' && (modelIndex===10 || modelIndex===11 || (modelIndex===12 && mode===0))));
             uiDialActive(side+'_'+key,!inactive);
             if (inactive) help+=' Inactive at full AUX; the saved value is retained for OUT.';
             else if (dependency) help+=' '+dependency;
@@ -720,7 +958,10 @@ function refreshControlContext() {
         uiBoxActive(side+'_speech_words',speechSelected);
         uiBoxActive(side+'_speech_speed',speechSelected && speech.word);
         uiBoxActive(side+'_speech_prosody',speechSelected && speech.word);
+        uiHint(side+'_speech_prosody','LPC word pitch contour: 0 = flat, +1 = recorded contour, -1 = inverted contour. Note still sets the played pitch.');
+        uiHint(side+'_speech_speed','Signed LPC word speed: 0 = normal, positive = faster, negative = slower. Vocal character can also alter duration.');
         uiLabel(side+'_speech_note',!speechSelected ? 'Select Speech for vocal controls' : mode===0 ? 'Drone: scan phonemes / word segments; speed and prosody need triggers.' : !speech.advanced ? 'Legacy routing retained. Choose Word controls for Keys/HIT utterances.' : speech.word ? 'Word bank '+(speech.bank+1)+' · Keys/HIT/Pulse utterances · Morph selects the word.' : 'Vowel / phoneme family · move Voice toward word banks for speed/prosody.');
+        refreshSpeechBrowser(side);
         var pulse = Math.round(uiValue('c_wave_' + side)) === 3;
         uiDialActive('c_pw_' + side, pulse);
         uiLabel('core_' + side + '_pw_note', pulse ? 'Pulse width active.' : 'Pulse width: pulse waveform only.');
@@ -753,6 +994,14 @@ function refreshControlContext() {
     var triggerA=mode===2 || (mode===1 && modelIndices[0]===7 && uiValue('a_speech_words')!==0);
     var triggerB=mode===2 || (mode===1 && modelIndices[1]===7 && uiValue('b_speech_words')!==0);
     var usesA=eligibleA && triggerA,usesB=eligibleB && triggerB;
+    for(var si=0;si<2;si++){
+        var ss=si?'b':'a',colourActive=currentPage===2 && plaitsLpgEligible(ss);
+        var colourControl=control(ss+'_lpg_colour',false),colourLabel=control(ss+'_lpg_colour_label',false);
+        if(colourControl)colourControl.hidden=!colourActive;
+        if(colourLabel)colourLabel.hidden=!colourActive;
+        uiBoxActive(ss+'_lpg_colour',colourActive);
+        publishSpeechContext(ss,false);
+    }
     var decayActive = engine === 1 && (usesA || usesB);
     uiDialActive('decay', decayActive);
     var decayNote, decayHelp;
@@ -801,6 +1050,7 @@ function refreshControlContext() {
     uiLabel('pulse_rate_note', mode === 2 ? 'Pulse clock active' : mode === 1 ? 'MIDI / HOLD / HIT' : 'Sustained tone');
     uiHint('mode', 'Drone sustains continuously. Pulse repeats automatically at Pulse Hz. Keys / MIDI follows played notes or HOLD; HIT auditions one note.');
     uiHint('pulse_rate', mode === 2 ? 'Shared Pulse clock, 0.1–8 Hz, with a 25% high gate.' : 'Inactive outside Pulse mode; the saved clock rate is retained.');
+    if(typeof speech_phrase_reflect==='function')speech_phrase_reflect();
 }
 
 function ui_changed(name) {
@@ -813,6 +1063,7 @@ function ui_changed(name) {
     }
     if (name==='a_harmonics' || name==='b_harmonics') delete plaitsEffectiveH[String(name).charAt(0)];
     refreshControlContext();
+    if(!mutating && typeof speech_phrase_reflect==='function')speech_phrase_reflect();
 }
 
 function sanitize(name, value) {
@@ -985,6 +1236,7 @@ function commitPending(generation) {
         cancelTask(releaseTask);
         releaseTask = scheduleOnce(function () { finishTransition(generation, message); }, 25);
     } catch (err) {
+        speechInterrupt('Sound could not be applied');
         cancelAutoPlaySelection();
         pendingValues = null; pendingMessage = ''; pendingScenes = null; pendingMaterials = null;
         pendingSoundHistory = null;
@@ -997,6 +1249,7 @@ function commitPending(generation) {
 }
 
 function queueValues(values, message, scenes, materials, historyChange) {
+    speechInterrupt('Sound replaced');
     cancelAutoPlaySelection();
     transportReflect();
     auditionInvalidate('sound changed', true);
@@ -1082,6 +1335,7 @@ function page(index) {
     if (!isFinite(value)) return;
     var selected = Math.max(0, Math.min(3, Math.round(value)));
     var previousEngine = Math.round(uiValue('engine'));
+    if(selected!==1 && previousEngine!==(selected===3?2:selected===2?1:0))speechInterrupt('Engine changed');
     // Core Motion is relevant only to the coupled engine. The shared amplitude
     // controls are outside all pages, so other engines never need this view.
     if (selected === 1 && Math.round(uiValue('engine')) !== 0) return;
@@ -1153,6 +1407,7 @@ function discreteDifference(a, b) {
 function morph(value) {
     var number = Number(value);
     if (!isFinite(number)) return;
+    speechInterrupt('Scene changed');
     cancelAutoPlaySelection();
     transportReflect();
     var amount = Math.max(0, Math.min(1, number));
@@ -1219,6 +1474,7 @@ function midi(pitch, velocity, channel) {
     if (!isFinite(p) || !isFinite(v) || !isFinite(ch)) return;
     p = Math.round(p); v = Math.round(v); ch = Math.round(ch);
     if (p < 0 || p > 127 || v < 0 || v > 127 || ch < 1 || ch > 16) return;
+    speechInterrupt('MIDI performance');
     cancelHit();
     var previous = currentNote();
     var previousKey = previous ? previous.channel + ':' + previous.pitch : '';
@@ -1241,6 +1497,7 @@ function midi(pitch, velocity, channel) {
 
 function manual_gate(value) {
     if (mutating || externalInput) return;
+    speechInterrupt('Manual HOLD');
     cancelHit();
     manualHeld = Number(value) > 0;
     optionalSet('gate', manualHeld ? 1 : 0);
@@ -1249,8 +1506,19 @@ function manual_gate(value) {
     if (manualHeld) outlet(3, 'bang');
 }
 
-function hit() {
-    if (externalInput) return;
+function hit(durationMs) {
+    if (externalInput) return null;
+    speechInterrupt('Manual HIT');
+    var duration=Number(durationMs);
+    if(durationMs===undefined){
+        duration=120;
+        if(Math.round(uiValue('engine'))===1 && Math.round(uiValue('mode'))!==0)for(var si=0;si<2;si++){
+            var side=si?'b':'a',bank=speechBank(side),word=speechCatalogWordIndex(bank,own(plaitsEffectiveM,side)?plaitsEffectiveM[side]:uiValue(side+'_morph'),true);
+            if(Math.round(uiValue(side+'_model'))===7 && speechTriggered(side) && word>=0)duration=Math.max(duration,speechDuration(side,bank,word));
+        }
+    }
+    if(!isFinite(duration))duration=120;
+    duration=Math.max(1,Math.min(30000,duration));
     cancelHit();
     hitHeld = true;
     if (!currentNote()) emitVelocity(1.0);
@@ -1262,7 +1530,8 @@ function hit() {
         hitTask = null;
         hitHeld = false;
         emitGate();
-    }, 120);
+    }, duration);
+    return generation;
 }
 
 function panic() {
@@ -1292,11 +1561,21 @@ function external_input(value) {
 
 function mode_changed(value) {
     if (mutating) return;
+    speechInterrupt('Play mode changed');
     var mode = sanitize('mode', Number(value));
     mergePendingParameter('mode', mode);
     cancelHit();
     emitGate();
     refreshControlContext();
+}
+
+function sanitizeLegacy(name, value) {
+    // Formats 1–6 had no destinations beyond 132. Clamp corrupt/out-of-range
+    // old route values using their old range, never into a newly added target.
+    if (/^gm_route[1-8]_target$/.test(name) && typeof value === 'number' && isFinite(value)) {
+        value = Math.min(legacyGlobalTargetMax, value);
+    }
+    return sanitize(name, value);
 }
 
 function importLegacy(values) {
@@ -1306,7 +1585,7 @@ function importLegacy(values) {
     for (var i = 0; i < legacyParameters.length; i++) {
         var key = legacyParameters[i];
         if (!own(values, key)) throw new Error('Missing legacy parameter: ' + key);
-        result[key] = sanitize(key, values[key]);
+        result[key] = sanitizeLegacy(key, values[key]);
     }
     result.engine = 1;
     return validate(result);
@@ -1319,7 +1598,7 @@ function importVersion2(values) {
     for (var i = 0; i < v2Parameters.length; i++) {
         var key = v2Parameters[i];
         if (!own(values, key)) throw new Error('Missing version 2 parameter: ' + key);
-        result[key] = sanitize(key, values[key]);
+        result[key] = sanitizeLegacy(key, values[key]);
     }
     result.engine = Math.min(1, result.engine);
     return validate(result);
@@ -1332,7 +1611,7 @@ function importVersion3(values) {
     for (var i = 0; i < v3Parameters.length; i++) {
         var key = v3Parameters[i];
         if (!own(values, key)) throw new Error('Missing version 3 parameter: ' + key);
-        result[key] = sanitize(key, values[key]);
+        result[key] = sanitizeLegacy(key, values[key]);
     }
     // Old files and scenes acquire disabled routes, preserving their sound.
     return validate(result);
@@ -1345,18 +1624,30 @@ function importVersion4(values) {
     for (var i=0;i<v4Parameters.length;i++) {
         var key=v4Parameters[i];
         if (!own(values,key)) throw new Error('Missing version 4 parameter: '+key);
-        result[key]=sanitize(key,values[key]);
+        result[key]=sanitizeLegacy(key,values[key]);
     }
     return validate(result);
 }
 
 function importVersion5(values) {
     if (!values || typeof values!=='object' || values instanceof Array) throw new Error('Version 5 parameters are required');
-    var result=clone(vocalLegacyDefaults);
+    var result=clone(base);
+    for (var vocal in vocalLegacyDefaults) if (own(vocalLegacyDefaults,vocal)) result[vocal]=vocalLegacyDefaults[vocal];
     for (var i=0;i<v5Parameters.length;i++) {
         var key=v5Parameters[i];
         if (!own(values,key)) throw new Error('Missing version 5 parameter: '+key);
-        result[key]=sanitize(key,values[key]);
+        result[key]=sanitizeLegacy(key,values[key]);
+    }
+    return validate(result);
+}
+
+function importVersion6(values) {
+    if (!values || typeof values!=='object' || values instanceof Array) throw new Error('Version 6 parameters are required');
+    var result=clone(base);
+    for (var i=0;i<v6Parameters.length;i++) {
+        var key=v6Parameters[i];
+        if (!own(values,key)) throw new Error('Missing version 6 parameter: '+key);
+        result[key]=sanitizeLegacy(key,values[key]);
     }
     return validate(result);
 }
@@ -1371,8 +1662,9 @@ function decodePreset(data, filename) {
     var v3 = data.format === 'dual-oscillator/3';
     var v4 = data.format === 'dual-oscillator/4';
     var v5 = data.format === 'dual-oscillator/5';
-    if (!old && !v3 && !v4 && !v5 && data.format !== 'dual-oscillator/6') throw new Error('Unsupported sound format');
-    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : v5 ? importVersion5 : validate;
+    var v6 = data.format === 'dual-oscillator/6';
+    if (!old && !v3 && !v4 && !v5 && !v6 && data.format !== 'dual-oscillator/7') throw new Error('Unsupported sound format');
+    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : v5 ? importVersion5 : v6 ? importVersion6 : validate;
     var values = reader(data.parameters);
     if (!old && filename && (data.materials || data.scene_materials_a || data.scene_materials_b)) {
         var gm = materialsManager(true);
@@ -1489,7 +1781,7 @@ function workspace_prepare(sessionId,replyBus,recoveryRoot) {
 function workspace_document() {
     var g=materialsManager(false);
     if(g&&g.busy)throw new Error('Wait for the material edit or recording to finish');
-    var data={format:'dual-oscillator/6',version:'0.9.1',engine_models:16,parameters:validate(capture()),
+    var data={format:'dual-oscillator/7',version:'0.10.0',engine_models:16,parameters:validate(capture()),
               scene_a:sceneA?validate(sceneA):null,scene_b:sceneB?validate(sceneB):null,
               materials:g?validateMaterials(JSON.parse(g.snapshot())):null,
               scene_materials_a:sceneMaterialsA?validateMaterials(sceneMaterialsA):null,
@@ -1549,6 +1841,8 @@ function load_from() {
 }
 
 function init(startupFactory) {
+    speechInterrupt('Instrument initialized');
+    plaitsEffectiveH={};plaitsEffectiveM={};speechEffective={};speechBaseBanks={};speechMenuCache={};
     autoPlayReady = false;
     autoPlaySelections = {};
     transportAlive = true;
