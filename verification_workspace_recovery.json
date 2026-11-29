@@ -57,7 +57,15 @@
     {
       "name": "Malformed phrase drafts are rejected before preservation or sound loading",
       "passed": true
+    },
+    {
+      "name": "Panel/Perform navigation is independent of all six retained waveform views and restores without playback",
+      "passed": true
+    },
+    {
+      "name": "Invalid optional panel navigation is rejected while old workspaces remain valid",
+      "passed": true
     }
   ],
-  "checks_passed": 14
+  "checks_passed": 16
 }

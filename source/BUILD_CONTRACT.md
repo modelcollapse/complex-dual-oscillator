@@ -1,4 +1,50 @@
-# v0.10.0 named speech browser and phrase reader
+# v0.12.0 sequencer and tactile interface
+
+The current saved sound contract is `dual-oscillator/9`, with 432 numeric fields: the exact 326 format-8 fields frozen in `source/format8_contract.json`, plus 106 sequencer settings in `source/sequencer_spec.json`. Formats 1–8 preserve their original meanings and receive disabled, neutral sequencer defaults in the current sound and both scenes. Existing modulation destination IDs 0–138 and source IDs 1–6 remain unchanged. Arm/enabled is saved; runtime running state, epoch, performed pitch/gate/velocity and playhead are excluded from saved sounds and never auto-start after loading or recovery.
+
+`source/build_sequencer_core.py` generates `sequencer_core.genexpr` and `sequencer_core.gendsp`. This native Gen DSP is the sole musical clock and note/gate/trigger/velocity/lane performer. JavaScript validates edits, owns manual/transport interlocks and polls display telemetry; deferred JavaScript callbacks never schedule musical steps or releases. The twelve Gen outputs are Note, Gate, one-sample Trigger, Velocity, Lane1, Lane2, Active, Step, TickCount, swing parity, latched interval samples and epoch. TickCount starts at 1 and returns 0 when stopped. Fractional-sample duration carry keeps cumulative boundary error below one sample. A changed epoch resets the engine even if stop/start coalesce within an MSP block.
+
+Each of sixteen steps stores pitch, velocity, Gate fraction and Rest/Note/Tie. Note uses its values and retriggers; a following Tie prevents Note release. Tie holds prior pitch/velocity for the full step without retriggering and ignores its saved pitch/velocity/Gate. Leading Tie is silent; Rest releases a gated note. Drone keeps its held tone through rests; Keys/Pulse use sequencer articulation. Runtime pitch is bounded to MIDI 12–108. Stop zeros sequencer gate, trigger, lane, active and playhead outputs; MIDI/HOLD/HIT take over through the existing manual owner. FLUX, existing held inputs, material work and auditions refuse a conflicting start.
+
+`source/sequencer_host.py` embeds one `gen~ sequencer_core` named `sequencer_audio_core`, with no signal inputs and twelve outputs. The parent selects its performed pitch/gate/trigger/velocity directly in DSP while Active. Core keeps fourteen inputs; Expanded keeps twelve host inputs/fourteen inner Gen inputs, with two dedicated lane signals appended to the original global sources. Both lanes sum with Global Motion across 138 stable targets; master Global Motion bypass does not disable the dedicated lanes. Stop/inactive zeros their source signals. Lane smoothing is a 5 ms signal operation. Control/UI telemetry has no return path into the musical signals.
+
+`Sequence_Editor #0`, `Synth_Perform #0` and the detailed source panels are UI-only. Native Gate boxes use decimal floating-point format 6, not binary integer format 3. Velocity sliders use native offset 0/range 128 and accepted canonical values 1–127; requested 0 is clipped and visibly restored to 1. Multislider bulk reflection uses documented `setlist`, with 16 signed floating-point values per lane. Rest/Tie dim and lock unused pitch/velocity/Gate while retaining their values; out-of-length Note steps remain editable. Panel/Perform navigation is session view state, separate from the canonical waveform-monitor `view`, and never edits sound or Undo. Cached progress updates may skip visual frames; audio performance remains in Gen.
+
+The current delivered runtime has 51 files. The complete offline gate has 47 suites. Release native acceptance requires 39 cases / 67 checks with 38 guarded 21-channel captures: the prior 16 performance/audio taps plus actual DSP Step, TickCount, parity, latched interval samples and epoch. Audio sample offsets establish order and timing; JavaScript Date timestamps are command/UI metadata. The native suite uses actual widgets/pcontrol for 16 Gate, 64 velocity, 64 lane and 192 Perform readbacks, exact current source/runtime bindings, two muted speaker routes, and fresh DSP enable/restoration replies. A pilot, partial/failed attempt, stale hash, screenshot or nonzero audio alone cannot qualify a release. Normal unaliased startup, three native screenshots and actual saved user-workspace restoration are separate observations.
+
+## Canonical rebuild order
+
+Run from the repository root before the complete offline gate and fresh native evidence:
+
+```bash
+python3 source/build_global_lfo.py
+python3 source/build_core.py
+python3 source/build_flux_controller.py
+python3 source/build_flux.py
+python3 source/build_expanded_core.py
+python3 source/build_materials.py
+python3 source/build_speech_catalog.py
+python3 source/build_controller.py
+python3 source/build_sequencer_core.py
+python3 source/build_expanded_host.py
+python3 source/build_expanded_performance.py
+python3 source/build_global_motion.py
+python3 source/global_motion_indicators.py
+python3 source/build_monitor.py
+python3 source/build_speech_phrases.py
+python3 source/build_sequence_editor.py
+python3 source/build_synth_perform.py
+python3 source/build_instrument.py
+python3 source/verify_all.py
+```
+
+The sequencer core must be built before the final instrument. `verify_all.py` verifies delivered artifacts; it does not rebuild or launch Max. All code/runtime inputs must stay frozen across the final offline/native/screenshot evidence. Historical sections below describe their recorded versions and are superseded by this current contract.
+
+# v0.11.0 Global Motion — historical
+
+Format8 preserved282 prior fields and appended44 settings for four global LFOs/16 routes, totaling326. The original source IDs1/2 remain LFO1/2 and3/4 remain Envelope1/2; added LFO3/4 use5/6. Formats1–7 received inactive added routes while retaining old values/scenes/materials. The0.11 native LFO report remains historical and does not qualify changes to the0.12 runtime.
+
+# v0.10.0 named speech browser and phrase reader — historical
 
 Current sound format is `dual-oscillator/7`: 282 numeric parameters. The exact 260-field version6 contract and old destination IDs0–132 are frozen in `source/format6_contract.json`. Formats1–6 acquire two LPG-colour defaults of0.5 and20 stopped phrase defaults; formats1–5 additionally retain their legacy vocal defaults. Global Motion appends Speed, Prosody and LPG-colour destinations for A/B at IDs133–138. Existing names and numerical meanings remain unchanged, except the forward target ceiling now permits the six appended IDs.
 
@@ -148,7 +194,7 @@ Morph continuous synthesis controls, use log interpolation for ratio/time/rate p
 
 ## Boundaries
 
-This is an original implementation, not an exact named hardware emulation. Fourfold oversampling and waveform discontinuity correction reduce aliasing, but do not establish alias-free FM/PM/folding/sync. No native Max runtime is available in this Linux environment; label offline reference and structural verification accurately. No new wavetable editor, spectral capture, or fully independent polyphonic bank is promised in v0.2.
+This is an original implementation, not an exact named hardware emulation. Fourfold oversampling and waveform discontinuity correction reduce aliasing, but do not establish alias-free FM/PM/folding/sync. The original Linux verification context did not execute Max; current native execution is reported separately. Label offline references and structural verification accurately. No new wavetable editor, spectral capture, or fully independent polyphonic bank is promised in v0.2.
 
 ## v0.2.1 control presentation
 

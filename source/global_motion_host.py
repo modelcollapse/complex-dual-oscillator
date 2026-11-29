@@ -33,6 +33,21 @@ class GlobalMotion:
             enabled=p.smooth(controls[f'gm_route{n}_enabled'],1.,10)
             value=p.binary('*~',p.binary('*~',p.binary('*~',total,amount),enabled),master)
             self.rows.append((value,controls[f'gm_route{n}_target']))
+        # Dedicated audio-rate lanes: smoothing has no scheduler/JS return.
+        # Both ramp lengths follow the actual DSP sampling rate (five ms).
+        dsp_state=p.obj('dspstate~',ins=1,outs=4,types=['int','float','int','int'],varname='sequencer_lane_dsp_state')
+        ramp_samples=p.obj('* 0.005',ins=2,varname='sequencer_lane_ramp_samples')
+        p.wire(dsp_state,ramp_samples,so=1)
+        rounding=p.obj('+ 0.5',ins=2)
+        samples=p.obj('i',ins=2,varname='sequencer_lane_ramp_integer')
+        p.wire(ramp_samples,rounding);p.wire(rounding,samples)
+        self.sequencer_lanes=[]
+        for lane in (1,2):
+            signal=p.obj('rampsmooth~ 240 240',ins=3,types=['signal'],varname=f'sequencer_lane{lane}_signal')
+            p.wire(samples,signal,di=1);p.wire(samples,signal,di=2)
+            self.sequencer_lanes.append(signal)
+            amount=p.smooth(controls[f'seq_lane{lane}_amount'],0.,10)
+            self.rows.append((p.binary('*~',signal,amount),controls[f'seq_lane{lane}_target']))
     def normalized(self,key):
         if key in self.cache:return self.cache[key]
         p=self.p;target=self.targets[key];parts=[]

@@ -23,6 +23,10 @@
       "passed": true
     },
     {
+      "name": "Sequencer-dependent availability never adds sequencer assignments to global range arithmetic",
+      "passed": true
+    },
+    {
       "name": "Bypass and model changes retain the assignment shortcut but suppress inactive ranges",
       "passed": true
     },

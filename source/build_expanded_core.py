@@ -107,7 +107,7 @@ def schema():
                     'spectralA':[512,1],'spectralB':[512,1]},
          'inputs':['frequency_hz','trigger','gesture1','gesture2','audioA','audioB'] + [
              'global_'+('env' if source['kind']=='envelope' else 'lfo')+str(source['index'])
-             for source in gm.SOURCES],
+             for source in gm.SOURCES] + gm.SEQUENCER_INPUT_NAMES,
          'outputs':['stereo_L','stereo_R','source_A','source_B','carrier_A','carrier_B']}
     out['modulation_map']={
         '0':{'position':'Unused','column':'Unused','shape':'Pulse width (Pulse waveform)'},
@@ -513,7 +513,7 @@ def build(spec):
     src=code(spec)
     (ROOT/'expanded_core_v061.genexpr').write_text(src)
     p=Patch()
-    input_count=6+len(gm.SOURCES)
+    input_count=6+len(gm.SOURCES)+len(gm.SEQUENCER_INPUT_NAMES)
     ins=[p.obj('in '+str(i+1),ins=0,types=[''],rect=[20+i*110,20,70,22]) for i in range(input_count)]
     cb=p.box('codebox',[20,80,960,560],ins=input_count,outs=6,types=['']*6,code=src,fontname='Menlo',fontsize=11)
     outs=[p.obj('out '+str(i+1),outs=0,rect=[20+i*110,680,70,22]) for i in range(6)]

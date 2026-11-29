@@ -2,12 +2,12 @@ import json
 from pathlib import Path
 
 
-BG = [0.055, 0.065, 0.080, 1.0]
-PANEL = [0.095, 0.110, 0.130, 1.0]
-FG = [0.93, 0.95, 0.95, 1.0]
-MUTED = [0.61, 0.67, 0.70, 1.0]
-ACCENT = [0.73, 0.90, 0.43, 1.0]
-EDGE = [0.22, 0.26, 0.29, 1.0]
+BG = [0.055, 0.060, 0.066, 1.0]
+PANEL = [0.100, 0.108, 0.116, 1.0]
+FG = [0.950, 0.930, 0.875, 1.0]
+MUTED = [0.660, 0.690, 0.700, 1.0]
+ACCENT = [1.000, 0.690, 0.300, 1.0]
+EDGE = [0.245, 0.265, 0.280, 1.0]
 
 
 class Patch:
@@ -73,7 +73,7 @@ class Patch:
                         shownumber=1, fontsize=11, textcolor=FG,
                         activedialcolor=EDGE, activefgdialcolor=ACCENT,
                         activeneedlecolor=FG,
-                        dialcolor=[0.15,0.17,0.19,1.0],
+                        dialcolor=[0.16,0.17,0.18,1.0],
                         fgdialcolor=[0.35,0.39,0.41,1.0],
                         needlecolor=[0.49,0.53,0.55,1.0],
                         saved_attribute_attributes={'valueof': {

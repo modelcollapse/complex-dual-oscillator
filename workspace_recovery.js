@@ -28,7 +28,8 @@ function current(){
  var selection={side:Number(m.selectedSide)||0,frame:Number(m.selectedFrame)||0,partial:Number(m.selectedPartial)||0,
   editorPage:e&&obj(e,'expanded_ui')?Number(obj(e,'expanded_ui').js.currentPage)||0:0,
   editorKind:e&&obj(e,'expanded_ui')?String(obj(e,'expanded_ui').js.editorKind||'waves'):'waves',
-  parentPage:Number(c.currentPage)||0,master:scalar(obj(host.patcher,'master'),-18),view:scalar(obj(host.patcher,'view'),0),sceneMorph:scalar(obj(host.patcher,'scene_morph'),0)};
+  parentPage:Number(c.currentPage)||0,master:scalar(obj(host.patcher,'master'),-18),view:scalar(obj(host.patcher,'view'),0),sceneMorph:scalar(obj(host.patcher,'scene_morph'),0),
+  panelView:Number(c.panelView)>0?1:0};
  // Scene numeric states are small. Material revisions cover committed bank and
  // audio changes; explicit changed() also catches a new scene-material capture.
  var serial=Number(m.assets.ux_serial)||0;
@@ -74,7 +75,7 @@ function checkpoint(manual,after){
  var value=current();if(!value){if(manual)setStatus('Wait for the current sound or material update before saving a workspace.');return false;}
  if(!ready){if(!preparing)prepare();if(manual)setStatus('Preparing the recovery directory; press Save Workspace again when ready.');return false;}
  var request=++sequence;
- var extra={format:'dual-oscillator-workspace/1',version:'0.11.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
+ var extra={format:'dual-oscillator-workspace/1',version:'0.12.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
  var text=JSON.stringify(extra);if(text.length>MAX_EXTRAS_CHARS){setStatus('Workspace drafts exceed the recovery size limit. Current sound remains unchanged.');return false;}
  var c=controller(),path=sessionPath+'/autosave-'+(nextSlot?'b':'a')+'.json';
  inFlight={request:request,path:path,signature:value.signature,dataSignature:value.dataSignature,savedAt:extra.savedAt,after:after};armed=true;
@@ -116,6 +117,10 @@ function validateExtras(value){
   if(typeof s[field]!=='number'||!isFinite(s[field])||s[field]<lower||s[field]>upper)throw new Error('Invalid workspace display state.');
  }
  if(s.view!==Math.floor(s.view))throw new Error('Invalid workspace view.');
+ // Panel/Perform is new session navigation. The existing six-way waveform
+ // view retains its own field, meaning and range for every old workspace.
+ if(s.panelView!==undefined&&(typeof s.panelView!=='number'||!isFinite(s.panelView)||
+    (s.panelView!==0&&s.panelView!==1)))throw new Error('Invalid workspace panel view.');
  if(value.speechPhrase!==undefined&&value.speechPhrase!==null){
   var phrase=value.speechPhrase;
   if(phrase.version!==1||typeof phrase.text!=='string'||phrase.text.length>512||typeof phrase.dirty!=='boolean')throw new Error('Invalid speech phrase draft.');
@@ -172,6 +177,7 @@ function finishRecovery(){
   c.updatePage(s.parentPage);
   var master=obj(host.patcher,'master'),view=obj(host.patcher,'view'),morph=obj(host.patcher,'scene_morph');
   if(master)master.message('float',s.master);if(view)view.message('int',Math.round(s.view));if(morph)morph.message('set',s.sceneMorph);
+  if(typeof c.panel_view==='function')c.panel_view(s.panelView===undefined?0:s.panelView);
   if(typeof c.speech_phrase_restore_workspace==='function')c.speech_phrase_restore_workspace(extra.speechPhrase||null);
   c.panic();recovering=null;var value=current();draftCount=countDrafts(extra.drafts,extra.speechPhrase);lastSignature=value.signature;lastDataSignature=value.dataSignature;dirty=true;armed=true;dirtyAt=new Date().getTime();
   setStatus('Workspace recovered · '+draftCount+' unfinished edit'+(draftCount===1?'':'s')+' restored · playback stopped.');
@@ -189,7 +195,7 @@ function flush_on_close(){
   if(!inFlight){dirty=true;return checkpoint(false,null);}
   // A final close snapshot must not race an earlier autosave at the same path.
   var other=inFlight.path.indexOf('/autosave-a.json')>=0?'b':'a',request=++sequence;
-  var extra={format:'dual-oscillator-workspace/1',version:'0.11.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
+  var extra={format:'dual-oscillator-workspace/1',version:'0.12.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
   controller().workspace_save_to(sessionPath+'/autosave-'+other+'.json',JSON.stringify(extra),replyBus,request);
   return true;
  }catch(e){return false;}

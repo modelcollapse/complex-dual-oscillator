@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
 from global_motion_indicators import add_motion_indicator
+from global_motion_codegen import SEQUENCER_INPUT_NAMES
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=json.loads((ROOT/'source/expanded_schema.json').read_text())
@@ -199,8 +200,8 @@ button('RECOVER WORKSPACE',204,908,184,'recover_workspace',name='workspace_recov
 p.label('Preparing workspace recovery…',402,912,842,22,11,MUTED,varname='workspace_status')
 
 # DSP, parameter reflection and instance-scoped buffers.
-gen=p.obj('gen~ expanded_core_v061',ins=6+len(MOTION['sources']),outs=6,types=['signal']*6,varname='expanded_gen')
-for i in range(4+len(MOTION['sources'])):
+gen=p.obj('gen~ expanded_core_v061',ins=6+len(MOTION['sources'])+len(SEQUENCER_INPUT_NAMES),outs=6,types=['signal']*6,varname='expanded_gen')
+for i in range(4+len(MOTION['sources'])+len(SEQUENCER_INPUT_NAMES)):
     inlet=p.box('inlet',[20+i*80,920,30,30],ins=0,outs=1,types=['signal'],index=i+1)
     if i==0: frequency_input=inlet
     p.wire(inlet,gen,di=i if i<4 else i+2)

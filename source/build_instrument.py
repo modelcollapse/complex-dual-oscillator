@@ -4,6 +4,7 @@ from pathlib import Path
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
 from global_motion_host import GlobalMotion, SOURCES as MOTION_SOURCES, SPEC as MOTION_SPEC
 from global_motion_indicators import add_motion_indicator, build_indicator_script
+from sequencer_host import SequencerHost
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'instrument_spec.json').read_text())
@@ -11,7 +12,7 @@ MODELS = json.loads((ROOT / 'source/plaits_models.json').read_text())['models']
 SPEECH = json.loads((ROOT / 'source/speech_catalog.json').read_text())
 p = Patch()
 controls = {}
-pages = {0: [], 1: [], 2: [], 3: []}
+pages = {0: [], 1: [], 2: [], 3: [], 4: []}
 
 def dial(key, title, x, y, w=76, h=64):
     lo, hi, integer = SPEC['schema'][key]
@@ -131,7 +132,10 @@ next(e['box'] for e in p.boxes if e['box']['id']==tabs[1])['hidden']=1
 for field in ['patching_rect','presentation_rect']:
     next(e['box'] for e in p.boxes if e['box']['id']==tabs[1])[field][3]=24.
 global_button=p.button('GLOBAL MOTION',494,152,152,'global_motion_button')
-hint(global_button,'Two shared LFOs, eight routes, and a separate amount for every destination.')
+hint(global_button,'Four shared LFOs, two envelopes, sixteen routes, and a separate amount for every destination.')
+panel_view_button=p.button('PANEL',20,160,106,'panel_view_button',toggle=True)
+perform_view_button=p.button('PERFORM',138,160,106,'perform_view_button',toggle=True)
+sequence_button=p.button('SEQUENCE',874,160,136,'sequence_button')
 cap_a = p.button('STORE SCENE A',700,152,144,'capture_a')
 cap_b = p.button('STORE SCENE B',856,152,144,'capture_b')
 morph = p.dial('scene_morph','Scene A → B',1012,130,0,1,0,1,88,64)
@@ -320,21 +324,35 @@ expanded_performance=p.box('bpatcher',[20,200,1240,440],ins=0,outs=0,ui=True,
     embed=0,offset=[0.,0.],border=0,clickthrough=0,enablehscroll=0,enablevscroll=0)
 finish_page(start,3)
 
+start=len(p.boxes)
+synth_perform=p.box('bpatcher',[20,208,1240,440],ins=0,outs=0,ui=True,
+    varname='synth_perform',name='Synth_Perform.maxpat',args=['#0'],
+    embed=0,offset=[0.,0.],border=0,clickthrough=0,enablehscroll=0,enablevscroll=0)
+finish_page(start,4)
+
 # Hidden host values are the authoritative preset state. The companion UI
 # reflects these values without feeding its set messages back into the host.
-for key in SPEC['expanded_parameters']+SPEC['global_parameters']+SPEC.get('phrase_parameters',[]):
+for key in SPEC['expanded_parameters']+SPEC['global_parameters']+SPEC.get('phrase_parameters',[])+SPEC.get('sequencer_parameters',[]):
     lo,hi,integer=SPEC['schema'][key]
     controls[key]=p.box('number' if integer else 'flonum',ins=1,outs=2,
         types=['int' if integer else 'float','bang'],varname=key,
         minimum=lo,maximum=hi,parameter_enable=0)
 
 # Common articulation and measured output: no navigation required.
-p.panel(20,650,396,90,varname='amplitude_panel')
+p.panel(20,650,396,146,varname='amplitude_panel')
 p.label('AMPLITUDE · ALL PLAY MODES',32,654,366,16,10,ACCENT)
 for i,(end,title) in enumerate([('attack','Attack ms'),('decay','Decay ms'),('sustain','Sustain'),('release','Release ms')]):
     hint(dial('c_'+end,title,24+98*i,675,w=90,h=60),
          'Shared amplitude envelope for every engine. Drone uses Attack/Decay on entry and Sustain for level; Release follows a gate fall.')
 master=p.dial('master','Master dB',434,665,-60,0,-18,4,84,68)
+amp_curve=p.box('jsui',[32,740,372,48],ins=1,outs=1,types=[''],ui=True,
+    varname='amplitude_curve',filename='synth_visual.js',jsarguments=['envelope','c_'],border=0)
+hint(amp_curve,'Shared amplitude envelope. Drag A / D horizontally, Sustain vertically, or Release horizontally. Release is inactive while Drone holds the gate. Native knobs retain exact numeric access.')
+for index in range(1,5):
+    x=530+(index-1)*184
+    p.label('LFO '+str(index),x,746,172,14,10,ACCENT,varname='panel_lfo_label_'+str(index))
+    q=p.box('jsui',[x,763,172,31],ins=1,outs=0,ui=True,varname='panel_lfo_curve_'+str(index),filename='synth_visual.js',jsarguments=['lfo'],border=0,ignoreclick=1)
+    hint(q,'Waveform and phase of Global LFO '+str(index)+'. The phase marker follows the actual audio engine. Open GLOBAL MOTION to edit all controls and assignments.')
 monitor_strip=p.box('bpatcher',[530,650,730,90],ins=2,outs=0,ui=True,
     varname='monitor_strip',name='Monitor_Strip.maxpat',args=['#0'],
     embed=0,offset=[0.,0.],border=0,clickthrough=0,enablehscroll=0,enablevscroll=0)
@@ -352,7 +370,18 @@ p.label('v'+SPEC['version']+' · 30 factory sounds · Speech browser and phrases
 assert set(controls)==set(SPEC['schema']), (set(SPEC['schema'])-set(controls),set(controls)-set(SPEC['schema']))
 
 # Controller and the coupled DSP voice.
-ctrl=p.obj('js oscillator_presets.js #0',outs=5,types=['','','','bang','float'],varname='controller')
+ctrl=p.obj('js oscillator_presets.js #0',outs=7,types=['','','','bang','float','',''],varname='controller')
+seq=SequencerHost(p,ctrl,controls)
+panel_edits=p.obj('r #0-panel-command',ins=0,varname='panel_command_receive');p.wire(panel_edits,ctrl)
+panel_state=p.obj('s #0-panel-state',outs=0,varname='panel_state_send')
+for key in SPEC['schema']:send_to(controls[key],'context '+key,panel_state)
+send_to(seq.mode,'context effective_mode',panel_state)
+panel_ui=p.obj('js synth_panel_ui.js #0',outs=0,varname='synth_panel_ui')
+panel_state_receive=p.obj('r #0-panel-state',ins=0,varname='panel_state_receive');p.wire(panel_state_receive,panel_ui)
+panel_motion_receive=p.obj('r #0-global-motion-state',ins=0,varname='panel_motion_receive');p.wire(panel_motion_receive,panel_ui)
+send_to(amp_curve,'panel_edit',ctrl)
+for button,value in [(panel_view_button,0),(perform_view_button,1)]:
+    message=p.msg('panel_view '+str(value));p.wire(button,message);p.wire(message,ctrl)
 save_worker=p.obj('node.script save_bundle_node.js @autostart 1 @watch 0',outs=2,varname='save_bundle_node')
 send_to(save_worker,'save_bundle_event',ctrl)
 workspace=p.obj('js workspace_recovery.js #0',outs=0,varname='workspace_recovery')
@@ -361,6 +390,11 @@ for bus in ['workspace-command','workspace-result']:
 audition=p.obj('js frame_audition.js #0',outs=0,varname='frame_audition')
 audition_command=p.obj('r #0-frame-audition-command',ins=0);p.wire(audition_command,audition)
 gm=GlobalMotion(p,controls)
+for lane,source in enumerate(seq.lanes):p.wire(source,gm.sequencer_lanes[lane])
+sequence_window=p.obj('Sequence_Editor #0',ins=1,outs=0,varname='sequencer_window')
+sequence_open=p.msg('open');sequence_pcontrol=p.obj('pcontrol',varname='sequencer_pcontrol')
+sequence_receive=p.obj('r #0-sequencer-open',ins=0,varname='sequencer_open_receive')
+p.wire(sequence_button,sequence_open);p.wire(sequence_receive,sequence_open);p.wire(sequence_open,sequence_pcontrol);p.wire(sequence_pcontrol,sequence_window)
 global_window=p.obj('Global_Motion #0',ins=1,outs=0,varname='global_motion_window')
 global_open=p.msg('open');global_pcontrol=p.obj('pcontrol')
 p.wire(global_button,global_open);p.wire(global_open,global_pcontrol);p.wire(global_pcontrol,global_window)
@@ -369,6 +403,7 @@ phrase_open=p.msg('open');phrase_pcontrol=p.obj('pcontrol',varname='speech_phras
 phrase_open_receive=p.obj('r #0-speech-phrase-open',ins=0,varname='speech_phrase_open_receive')
 p.wire(phrase_open_receive,phrase_open);p.wire(phrase_open,phrase_pcontrol);p.wire(phrase_pcontrol,phrase_window)
 global_state=p.obj('s #0-global-motion-state',outs=0,varname='global_motion_state_send')
+send_to(seq.mode,'context effective_mode',global_state)
 global_focus=p.obj('r #0-global-motion-open',ins=0,varname='global_motion_open_receive')
 focus_order=p.obj('t b l',outs=2,types=['bang','list'])
 p.wire(global_focus,focus_order);p.wire(focus_order,global_open)
@@ -393,6 +428,7 @@ for key in SPEC.get('phrase_parameters',[])+['a_lpg_colour','b_lpg_colour']:
 flux=p.obj('FLUX_ES8 #0',ins=1,outs=7,types=['signal']*7,varname='flux_bridge')
 flux_out=[signal_out(flux,i) for i in range(7)]
 flux_active=flux_out[6]
+performed_flux_active=p.binary('*~',flux_active,p.unary('!-~ 1.',seq.active))
 flux_open=p.msg('open')
 flux_control=p.obj('pcontrol')
 p.wire(flux_button,flux_open); p.wire(flux_open,flux_control); p.wire(flux_control,flux)
@@ -403,19 +439,23 @@ flux_stop=p.msg('0'); p.wire(flux_mute,flux_stop); p.wire(flux_stop,play)
 flux_targets=p.obj('r #0-flux-targets',ins=0)
 flux_target_route=p.obj('route cv_target1 cv_target2',outs=3,types=['','',''])
 p.wire(flux_targets,flux_target_route)
-core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=6+len(MOTION_SOURCES),outs=7,types=['signal']*7,varname='coupled_engine')
+core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=8+len(MOTION_SOURCES),outs=7,types=['signal']*7,varname='coupled_engine')
 core_out=[signal_out(core,i) for i in range(7)]
 core_send=p.obj('s #0-core-params',outs=0)
-for key in SPEC['core_parameters']+['mode','pulse_rate']:
+for key in SPEC['core_parameters']+['pulse_rate']:
     send_to(controls[key],key,core_send)
+send_to(seq.mode,'mode',core_send)
+for key in ['seq_lane1_target','seq_lane1_amount','seq_lane2_target','seq_lane2_amount']:send_to(controls[key],key,core_send)
 for key in SPEC['global_parameters']:
     if key.startswith('gm_route') or key=='gm_bypass':send_to(controls[key],key,core_send)
 for i,source in enumerate(MOTION_SOURCES):p.wire(gm.outputs[source['value_output']],core,di=6+i)
+for i,lane in enumerate(gm.sequencer_lanes):p.wire(lane,core,di=6+len(MOTION_SOURCES)+i)
 freq=p.obj('mtof')
 p.wire(controls['note'],freq)
 freq_sig=p.smooth(freq,130.81278265,5)
 cv_hz=p.unary('mtof~',flux_out[0])
-selected_hz=xfade(freq_sig,cv_hz,flux_active)
+selected_hz=xfade(freq_sig,cv_hz,performed_flux_active)
+selected_hz=xfade(selected_hz,p.unary('mtof~',seq.note),seq.active)
 base_selected_hz=selected_hz
 global_pitch=p.unary('clip~ -48. 48.',gm.delta('pitch'))
 pitch_factor=p.obj('pow~ 2.',ins=2,types=['signal'],varname='global_pitch_factor')
@@ -423,26 +463,30 @@ p.wire(p.unary('*~ 0.08333333333333333',global_pitch),pitch_factor)
 selected_hz=p.binary('*~',selected_hz,pitch_factor)
 p.wire(selected_hz,core)
 manual_note=p.smooth(controls['note'],48.,5)
-selected_note=xfade(manual_note,flux_out[0],flux_active)
+selected_note=xfade(manual_note,flux_out[0],performed_flux_active)
+selected_note=xfade(selected_note,seq.note,seq.active)
 selected_note=p.binary('+~',selected_note,global_pitch)
 held_gate=p.obj('sig~ 0.',types=['signal'])
 p.wire(ctrl,held_gate,so=2)
-selected_gate=xfade(held_gate,flux_out[2],flux_active)
+selected_gate=xfade(held_gate,flux_out[2],performed_flux_active)
+selected_gate=xfade(selected_gate,seq.gate,seq.active)
 p.wire(selected_gate,core,di=1)
 click=p.obj('click~',types=['signal'])
 p.wire(ctrl,click,so=3)
-selected_trigger=xfade(click,flux_out[3],flux_active)
+selected_trigger=xfade(click,flux_out[3],performed_flux_active)
+selected_trigger=xfade(selected_trigger,seq.trigger,seq.active)
 p.wire(selected_trigger,core,di=2)
 velocity=p.obj('sig~ 1.',types=['signal'])
 p.wire(ctrl,velocity,so=4)
 unity=p.obj('sig~ 1.',types=['signal'])
-selected_velocity=xfade(velocity,unity,flux_active)
+selected_velocity=xfade(velocity,unity,performed_flux_active)
+selected_velocity=xfade(selected_velocity,seq.velocity,seq.active)
 p.wire(selected_velocity,core,di=3)
 p.wire(flux_out[4],core,di=4)
 p.wire(flux_out[5],core,di=5)
 # VEL is a separate common gain, including Drone and Pulse. Under FLUX, the
 # core receives velocity 1 so Keys does not apply the same expression twice.
-expression=xfade(unity,flux_out[1],flux_active)
+expression=xfade(unity,flux_out[1],performed_flux_active)
 
 notein=p.obj('notein',outs=3,types=['int']*3)
 notes=p.obj('pack 0 0 1',ins=3)
@@ -494,7 +538,7 @@ for name in ['a','b']:
         p.wire(p.obj('loadmess '+text),e)
     p.wire(p.obj('loadmess 1'),e,di=4)
     speech_state=p.obj('pak 0 0 0',ins=3)
-    for index,key in enumerate([name+'_model',name+'_speech_words','mode']):p.wire(controls[key],speech_state,di=index)
+    for index,key in enumerate([name+'_model',name+'_speech_words','mode']):p.wire(seq.mode if key=='mode' else controls[key],speech_state,di=index)
     speech_unpack=p.obj('unpack i i i',outs=3,types=['int','int','int'])
     p.wire(speech_state,speech_unpack)
     speech_on=p.obj('expr ($i1 == 7) && ($i2 != 0) && ($i3 > 0)',ins=3)
@@ -520,7 +564,7 @@ for name in ['a','b']:
     # Continuous models sustain with the shared ADSR in Keys mode; physical/
     # percussion models keep their own excitation. Pulse excites all models.
     mode_model=p.obj('pak 0 0 0',ins=3)
-    p.wire(controls['mode'],mode_model)
+    p.wire(seq.mode,mode_model)
     p.wire(controls[name+'_model'],mode_model,di=1)
     p.wire(controls[name+'_speech_words'],mode_model,di=2)
     unpack=p.obj('unpack i i i',outs=3,types=['int','int','int'])
@@ -588,7 +632,7 @@ gate_delta=p.unary('delta~',threshold)
 edge=p.obj('>~ 0.',ins=2,types=['signal'])
 p.wire(gate_delta,edge)
 pulse_on=p.obj('== 2',ins=2)
-p.wire(controls['mode'],pulse_on)
+p.wire(seq.mode,pulse_on)
 pulse_mul=p.obj('*~ 0.',ins=2,types=['signal'])
 p.wire(edge,pulse_mul)
 p.wire(pulse_on,pulse_mul,di=1)
@@ -711,12 +755,14 @@ mix_r=xfade(core_out[1],legacy_r,engine_mix)
 audition_runtime=p.obj('r #0-frame-audition-runtime',ins=0,varname='frame_audition_runtime')
 audition_signal=p.smooth(audition_runtime,0.,8)
 expanded_hz=xfade(selected_hz,base_selected_hz,audition_signal)
-expanded=p.obj('Expanded_Oscillators_v061 #0',ins=4+len(MOTION_SOURCES),outs=6,types=['signal']*6,varname='expanded_engine')
+expanded=p.obj('Expanded_Oscillators_v061 #0',ins=6+len(MOTION_SOURCES),outs=6,types=['signal']*6,varname='expanded_engine')
 expanded_out=[signal_out(expanded,i) for i in range(6)]
 for i,source in enumerate([expanded_hz,trigger,flux_out[4],flux_out[5]]): p.wire(source,expanded,di=i)
 for i,source in enumerate(MOTION_SOURCES):p.wire(gm.outputs[source['value_output']],expanded,di=4+i)
+for i,lane in enumerate(gm.sequencer_lanes):p.wire(lane,expanded,di=4+len(MOTION_SOURCES)+i)
 expanded_send=p.obj('s #0-expanded-params',outs=0)
 for key in SPEC['expanded_parameters']: send_to(controls[key],key,expanded_send)
+for key in ['seq_lane1_target','seq_lane1_amount','seq_lane2_target','seq_lane2_amount']:send_to(controls[key],key,expanded_send)
 for key in SPEC['global_parameters']:
     if key.startswith('gm_route') or key=='gm_bypass':send_to(controls[key],key,expanded_send)
 expanded_edits=p.obj('r #0-expanded-edit',ins=0); send_to(expanded_edits,'expanded_edit',ctrl)
@@ -809,13 +855,13 @@ p.wire(status_set,status)
 loadbang=p.obj('loadbang')
 defer=p.obj('deferlow')
 wait=p.obj('delay 80',ins=2)
-order=p.obj('t b b b b b',outs=5,types=['bang']*5)
+order=p.obj('t b b b b b b',outs=6,types=['bang']*6)
 p.wire(loadbang,defer)
 p.wire(defer,wait)
 p.wire(wait,order)
-for i in range(4):
+for i in range(5):
     reg=p.msg('register_page '+str(i)+' '+' '.join(pages[i]))
-    p.wire(order,reg,so=4-i)
+    p.wire(order,reg,so=5-i)
     p.wire(reg,ctrl)
 initialize=p.msg('init '+str(SPEC['startup_factory']))
 p.wire(order,initialize)
@@ -826,6 +872,105 @@ p.wire(initialize,ctrl)
 p.panel(20,72,368,54,varname='factory_browser_panel')
 factory_panel=p.boxes[-1]['box']
 factory_panel.update(bordercolor=ACCENT,bgcolor=[0.13,0.18,0.10,1.0])
+
+# Keep canonical objects and patch cords, while placing all engine families in
+# the same left-source / centre-interaction / right-source geography.
+def place(name, x=None, y=None, w=None, h=None):
+    box=next((entry['box'] for entry in p.boxes if entry['box'].get('varname')==name),None)
+    if not box:return
+    for field in ['patching_rect','presentation_rect']:
+        if field not in box:continue
+        for index,value in enumerate([x,y,w,h]):
+            if value is not None:box[field][index]=float(value)
+for page in [0,2]:
+    for name in pages[page]:
+        box=next(entry['box'] for entry in p.boxes if entry['box'].get('varname')==name)
+        x,y,w,h=box['presentation_rect']
+        if x>=780:place(name,x=x-320)
+        elif x>=400:place(name,x=x+500)
+        if page==0 and y>=486 and x<780:place(name,y=y+74)
+place('core_shared_panel',x=20,y=560,w=1240,h=62)
+# The shared core strip's explanation follows its controls, not source B.
+for name in pages[0]:
+    box=next(entry['box'] for entry in p.boxes if entry['box'].get('varname')==name)
+    if box.get('maxclass')=='comment' and box.get('text','').startswith('Shared by A + B'):
+        place(name,x=440,y=568,w=780,h=42)
+for name,x,w in [('tab_core',268,130),('tab_plaits',410,148),('tab_expanded',570,124),('global_motion_button',706,156)]:place(name,x=x,y=160,w=w)
+place('engine_context',y=194,w=1236)
+place('tab_motion',x=1022,y=160,w=238,h=32)
+place('expanded_performance',y=208)
+place('capture_a',x=648,y=126,w=116,h=24)
+place('capture_b',x=776,y=126,w=116,h=24)
+place('scene_morph',x=434,y=738,w=84,h=58)
+place('transport_status',x=928,y=56,w=332,h=18)
+place('pulse_rate_note',x=1084,y=132,w=176,h=14)
+for entry in p.boxes:
+    box=entry['box']
+    if box.get('maxclass')=='comment' and box.get('text','').startswith('Store two sounds.'):
+        box['text']='Scene A/B · morph below'
+        for field in ['patching_rect','presentation_rect']:box[field]=[918.,128.,156.,22.]
+    if box.get('presentation') and box.get('presentation_rect',[0,0])[1]>=744 and box.get('varname') not in ['amplitude_curve'] and not box.get('varname','').startswith('panel_lfo_'):
+        # Leave room for the envelope shape and global source overview.
+        for field in ['patching_rect','presentation_rect']:box[field][1]+=62
+factory_box.update(bgcolor=[.20,.15,.09,1.],bgfillcolor=[.20,.15,.09,1.])
+factory_panel.update(bgcolor=[.20,.15,.09,1.])
+
+# One compact sound/transport strip and one navigation strip. Source controls
+# keep their native sizes; the recovered height comes from repeated headers.
+for entry in p.boxes:
+    box=entry['box']
+    if not box.get('presentation'):continue
+    if box['presentation_rect'][1]>=194:
+        for field in ['patching_rect','presentation_rect']:box[field][1]-=56
+    text=box.get('text','')
+    if box.get('maxclass')=='comment' and text=='COMPLEX DUAL OSCILLATOR':
+        for field in ['patching_rect','presentation_rect']:box[field]=[20.,6.,368.,32.]
+        box['fontsize']=22
+    elif box.get('maxclass')=='comment' and text.startswith('A + B · sound shaping'):
+        box['text']='A/B pair · v'+SPEC['version']
+        for field in ['patching_rect','presentation_rect']:box[field]=[20.,128.,220.,18.]
+        box['fontsize']=10
+    elif box.get('maxclass')=='comment' and text in ['PLAY MODE','NOTE','PULSE HZ']:
+        x={'PLAY MODE':576,'NOTE':728,'PULSE HZ':910}[text]
+        for field in ['patching_rect','presentation_rect']:box[field]=[float(x),44.,130. if text=='PLAY MODE' else 78.,12.]
+    elif box.get('maxclass')=='comment' and text=='Scene A/B · morph below':
+        # Scene captures and the labelled morph dial already state this scope.
+        box['presentation']=0
+place('factory_browser_panel',x=394,y=1,w=412,h=43)
+place('factory_browser_label',x=400,y=1,w=400,h=12)
+next(e['box'] for e in p.boxes if e['box'].get('varname')=='factory_browser_label')['fontsize']=9
+place('factory',x=400,y=15,w=400,h=26)
+for name,x,w in [('play',812,110),('hit_button',934,80),('audio_settings',1026,132),('panic_button',1170,90)]:place(name,x=x,y=10,w=w,h=30)
+for name,x,w in [('save_button',20,100),('load_button',132,100),('sound_undo',244,100),('sound_redo',356,68),('auto_play',436,118),('gate',810,88),('flux_settings_button',1002,124)]:place(name,x=x,y=58,w=w,h=28)
+place('mode',x=576,y=60,w=140,h=26)
+place('note',x=728,y=60,w=70,h=26)
+place('pulse_rate',x=910,y=60,w=80,h=26)
+place('performance_source',x=1002,y=44,w=258,h=12)
+place('transport_status',x=1138,y=60,w=122,h=26)
+for name,x,w in [('panel_view_button',20,88),('perform_view_button',120,96),('tab_core',244,112),('tab_plaits',368,132),('tab_expanded',512,112),('global_motion_button',636,144),('sequence_button',792,120),('tab_motion',924,146),('capture_a',1082,80),('capture_b',1174,86)]:place(name,x=x,y=94,w=w,h=28)
+for name,text in [('capture_a','STORE A'),('capture_b','STORE B'),('tab_motion','CORE MOTION')]:
+    box=next(e['box'] for e in p.boxes if e['box'].get('varname')==name);box.update(text=text,texton=text)
+for name in ['panel_view_button','perform_view_button']:
+    box=next(e['box'] for e in p.boxes if e['box'].get('varname')==name)
+    box.update(active=1,fontface=1,fontsize=12,activebgoncolor=ACCENT,activetextoncolor=BG,bordercolor=ACCENT)
+place('engine_context',x=252,y=128,w=540,h=18)
+place('pulse_rate_note',x=806,y=128,w=126,h=18)
+place('sound_history_status',x=944,y=128,w=316,h=18)
+for entry in p.boxes:
+    box=entry['box']
+    if not box.get('presentation'):continue
+    name=box.get('varname','');text=box.get('text','')
+    if name=='view' or box.get('maxclass')=='comment' and text in ['WAVEFORM','SPECTRUM'] and box['presentation_rect'][1]>=700:
+        for field in ['patching_rect','presentation_rect']:box[field][1]-=6
+    if name in ['scope','spectrum']:
+        for field in ['patching_rect','presentation_rect']:box[field][1]-=8
+    if name=='status' or box.get('maxclass')=='comment' and text.startswith('Plaits / Warps:'):
+        for field in ['patching_rect','presentation_rect']:box[field][1]-=12
+    if box.get('maxclass')=='comment' and text.startswith('v'+SPEC['version']+' ·'):
+        box['text']='v'+SPEC['version']+' · 30 sounds · Panel + Perform · 16 steps / 2 mod lanes · all material editors and workspace recovery retained'
+        for field in ['patching_rect','presentation_rect']:box[field][1]-=10
+
+panel_ready=p.obj('loadmess init');p.wire(panel_ready,panel_ui)
 
 for entry in p.boxes:
     if entry['box']['maxclass']=='textbutton':
@@ -841,6 +986,7 @@ patcher=dict(fileversion=1,appversion=dict(major=8,minor=6,revision=5,architectu
                                {'name':'complex_voice.maxpat','bootpath':'.','type':'JSON','implicit':1},
                                {'name':'coupled_core.gendsp','bootpath':'.','type':'gDSP','implicit':1},
                                {'name':'legacy_trigger.gendsp','bootpath':'.','type':'gDSP','implicit':1},
+                               {'name':'sequencer_core.gendsp','bootpath':'.','type':'gDSP','implicit':1},
                                {'name':'FLUX_ES8.maxpat','bootpath':'.','type':'JSON','implicit':1},
                                {'name':'Expanded_Oscillators_v061.maxpat','bootpath':'.','type':'JSON','implicit':1},
                                {'name':'Expanded_Performance.maxpat','bootpath':'.','type':'JSON','implicit':1},
@@ -852,13 +998,16 @@ patcher['dependency_cache'] += [{'name':name,'bootpath':'.','type':'TEXT' if nam
     for name in ['save_bundle_node.js','save_bundle_store.cjs','workspace_paths.cjs',
                  'workspace_recovery.js','frame_audition.js','global_motion_indicators.js',
                  'global_motion_range.js','global_motion_badge.js','Global_Motion.maxpat',
-                 'speech_catalog.js','Speech_Phrases.maxpat','speech_phrase_ui.js']]
+                 'speech_catalog.js','Speech_Phrases.maxpat','speech_phrase_ui.js',
+                 'Synth_Perform.maxpat','synth_perform_ui.js','synth_panel_ui.js',
+                 'synth_visual.js','Sequence_Editor.maxpat','sequence_ui.js']]
 build_indicator_script()
 (ROOT/'Complex_Dual_Oscillator.maxpat').write_text(json.dumps({'patcher':patcher},indent=2)+'\n')
+(ROOT/'synth_panel_ui.js').write_text('var panelMotionSpec='+json.dumps(MOTION_SPEC,separators=(',',':'))+';\n'+(ROOT/'source/synth_panel_ui.js').read_text())
 (ROOT/'parameter_schema.json').write_text(json.dumps(dict(schema=SPEC['format'],model_count=16,
     controls=list(controls),excluded_from_presets=SPEC['excluded_from_presets'],
     hardware_settings='dual-oscillator-flux/1',
-    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':6+len(MOTION_SOURCES),'FLUX_ES8':1,'Global_Motion':1},
+    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':8+len(MOTION_SOURCES),'FLUX_ES8':1,'Global_Motion':1,'Sequence_Editor':1},
     external_outputs={'vb.mi.plts~':3,'vb.mi.wrps~':2,'poly~ complex_voice':7},
     pages=pages,initial_page=3,startup_factory=SPEC['startup_factory'],
     common_amplitude_controls=['c_attack','c_decay','c_sustain','c_release']),indent=2)+'\n')

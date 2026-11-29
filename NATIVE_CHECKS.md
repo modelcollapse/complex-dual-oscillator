@@ -1,10 +1,70 @@
-# Native Max checks — 0.11.0
+# Native Max checks — 0.12.0
 
-Version 0.11.0 passed a fresh **56-assertion native run across 43 cases and 44 signal captures**, plus the complete **43-suite offline gate with no blocked suites**. The [canonical report](verification_native_lfo_expansion.json) and byte-identical [UX alias](verification_native_ux.json) bind all 43 current runtime files and the current 150-source offline snapshot, including the recovery fix. Two refreshed native screenshot observations are recorded separately. [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
+**Verified 0.12.0:** all **47 offline suites** passed with zero blocked suites in 126.035 seconds. The complete native run passed **67 checks across 39 cases**, with **38 real 21-channel captures**, in 287.590 seconds. All **51 runtime files** and **178 checked source hashes** match the tested build. Three original native screenshots and the normal-entrypoint startup observation are separate evidence. Native widget callbacks do not establish a physical mouse or human listening pass.
+
+The [native report](verification_native_sequencer.json) and byte-identical [UX alias](verification_native_ux.json) record all **39 cases and 67 checks**, with **38 actual 21-channel signal captures**. They bind the exact current offline source map and all **51 delivered runtime files**. Three screenshot observations and a normal unaliased startup observation are separate. Historical results do not qualify the changed runtime.
+
+## Full automated scope
+
+| Area | Cases | Checks |
+|---|---:|---:|
+| Stopped startup and native clock ownership | 1 | 2 |
+| Forward / Reverse / Random | 3 | 6 |
+| Lengths 1 / 7 / 16 | 3 | 3 |
+| Short gates, tie/rest and leading tie | 3 | 6 |
+| Transpose limits | 2 | 2 |
+| Straight and swing timing | 2 | 3 |
+| Drone / Keys / Pulse articulation | 3 | 4 |
+| Three engine paths, sounding and stopped | 3 | 6 |
+| Independent lanes, sum, bypasses, bound and context | 6 | 10 |
+| Save, migration and workspace selection | 1 | 4 |
+| MIDI/HOLD/HIT, Stop/restart and Panic | 5 | 10 |
+| Held-input, FLUX and material-import interlocks | 3 | 3 |
+| Actual window, proxies and Panel/Perform callbacks | 3 | 6 |
+| Window cleanup and fresh DSP restoration | 1 | 2 |
+| **Complete executed plan** | **39** | **67** |
+
+Native Gen DSP advances the production sequencer at the audio sample clock. The suite never manufactures ticks or gate-off deadlines. The 21 capture lanes contain actual sequence note/active, host pitch/gate/trigger/velocity, two smoothed lane signals, Coupled/Expanded/Plaits raw audio, pre-mute stereo output, and direct Gen Step, TickCount, parity, latched interval samples and epoch. Frame counts use the measured capture duration with a 50 ms guard; capture overrun is rejected before allocation/readback.
+
+Straight/swing evidence compares recorded DSP sample offsets, parity, latched interval samples and epoch. Independent fractional-sample carry checks keep cumulative boundary error within one sample; Note gate widths remain within two samples. Deferred JavaScript/UI timestamps never qualify audio timing. Lane evidence checks each polarity and independent amount against the delivered arithmetic, with a declared 120 ms steady-state analysis guard and unchanged error limits. Engine cases compare nonzero output with stopped quiet output. Save-worker and migration checks preserve 978 format-8 values and add 318 exact defaults across current sound and two distinct scenes, with full material comparisons.
+
+The host writes Active 0 before resetting base values or epoch, and activates only after startup state is ready. Native MIDI/HOLD/HIT takeover, Stop/restart and Panic cases must detect any unintended reset-trigger vector in the actual signals. The separate deterministic adverse-interleaving regression does not replace those native checks.
+
+The tie/rest case deliberately saves Gate 0.25 on its terminal Tie. Actual held-pitch/velocity gate continuity must remain unbroken, proving that Tie carries the full step while ignoring its saved Pitch, Velocity and Gate. Leading ties remain silent.
+
+UI cases send messages through actual production widgets and pcontrol wiring and read back native state. They include 192 accepted Perform field comparisons across model-dependent bounds changes, plus all 64 step fields and both fractional multisliders. All 16 Gate boxes must retain decimal format6, accept fractional callbacks and restore the original states and all 432 values. Velocity inputs1/111/127/0 must yield canonical and native widget values1/111/127/1 across all 16 sliders, including a clipped-zero attempt starting from accepted1; the original 432 values and step states must be restored. The incoming lane-display check reads all 32 native values after a nonzero canonical apply and all 32 after canonical edits, before sending a widget list; mixed-sign fractions expose stale bulk refresh. These tests do not claim physical mouse interaction or a human listening pass.
+
+The existing UI proxy check passed **24 prepared-lane stages and 162 native control readbacks**. Four families—Chord OUT/AUX, Speech Voice, Warps Algorithm and Wet—each exercise baseline, armed, target Off, Amount 0, disabled and rearmed states. The probe keeps Global Motion bypassed, all 32 lane step values zero, and playback stopped. It verifies actual Panel control activity, Perform rotary activity/ignoreclick, direct-field cantchange/ignoreclick, Warps control availability and dry-mix hints. Every field and view must be restored afterward. These are constituent readbacks within the 67 assertions, not additional assertions or a physical mouse pass.
+
+## Lifecycle and normal entrypoint
+
+The aliased fixture isolates its buses/workspace, disables autowatch and hard-mutes both speaker routes. Its report binds transformed copies to exact production sources. Cleanup closes the owned editor and restores the prior global DSP state with a fresh native reply. A private disposal hook may close only the completed test parent after terminal cleanup; request/freebang witnesses are distinguished from the separately observed external absence of the window.
+
+A separate observation opens the ordinary, unaliased `Complex_Dual_Oscillator.maxpat`, verifies its version/window and stopped startup, and keeps those observations distinct from fixture callbacks. For workspace recovery, compare the resulting saved checkpoint with the intended source; a saved-status footer alone is insufficient proof.
+
+## Current screenshots
+
+The three current native JPEGs were observed at 17:24–17:25 UTC on 2026-11-29, with playback and DSP stopped:
+
+| File | Observed state |
+|---|---|
+| `22-tactile-panel.jpg` | Ordinary unmodified entry point, Panel, Expanded factory 11, Drone, AUTO PLAY ON. |
+| `23-tactile-perform.jpg` | Private muted staged Perform view; A / interaction / B and both source lane summaries. |
+| `24-step-sequencer.jpg` | Same private muted preview, all 16 steps, both lane editors and nearby transport. |
+
+The [screenshot manifest](media/images/screenshots/manifest_v012.json) binds original image bytes, observed native states and the final runtime/report hashes. The table identifies staged preview states. Screenshots are separate from signal assertions and do not prove audible output.
+
+## Additional manual checks
+
+Open the complete package, inspect fresh console errors, choose the intended audio device and audition at a suitable level. Check factory articulation, Speech/phrases, source editing, imports/recording, Auto Play and MIDI/HOLD alongside the new sequencer. Verify stopped recovery of applied material and unfinished drafts in a fresh session. Test sustained CPU/RAM, latency, underruns, and optional FLUX/ES-8 only on the intended machine and hardware.
+
+## Historical native record — 0.11.0
+
+Version 0.11.0 passed a fresh **56-assertion native run across 43 cases and 44 signal captures**, plus the complete **43-suite offline gate with no blocked suites**. The [canonical report](https://github.com/modelcollapse/complex-dual-oscillator/blob/v0.11.0/verification_native_lfo_expansion.json) and byte-identical [UX alias](https://github.com/modelcollapse/complex-dual-oscillator/blob/v0.11.0/verification_native_ux.json) bind all 43 current runtime files and the current 150-source offline snapshot, including the recovery fix. Two refreshed native screenshot observations are recorded separately. [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
 
 The workspace recovery fix accepts only narrowly bounded binary64 round-off in continuous current-parameter readback; discrete controls, scenes and material stay exact. This prevents a valid knob readback from stopping restoration before editor extras. The focused LFO fixture and deterministic recovery suite have different scopes; actual user-workspace restoration also requires its own saved-state comparison.
 
-## Current focused scope
+### Historical focused LFO scope
 
 The isolated fixture captures the production global generator and engine signal paths with speaker routes muted. It observes native widget callbacks for LFO banks, route pages and source-menu IDs. These callbacks exercise actual Max controls; they do not establish a full-app physical mouse-click pass. Read each case's measured signals and acceptance details rather than inferring execution from a listed feature.
 
@@ -33,7 +93,7 @@ Two original native JPEGs were refreshed and visually reviewed separately from t
 
 Both captures show two configured active assignments in each bank/page summary and visible envelope cards. Free clocks leave Division controls inactive, and Drone leaves envelope Release inactive. Observed physical bank/page switches retained hidden assignments. Those observations are separate from unattended assertions; they do not establish a whole-app physical mouse test or audible output from the stopped captures.
 
-## Manual acceptance checks — 0.11.0
+### Historical manual acceptance checks — 0.11.0
 
 The checks below describe additional acceptance work. Listing them does not mean the current fixture executed every interaction or combination.
 

@@ -7,20 +7,20 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 4858,
-      "connections": 6987,
-      "named_objects": 595
+      "boxes": 6052,
+      "connections": 8969,
+      "named_objects": 878
     },
     {
       "file": "complex_voice.maxpat",
-      "boxes": 41,
-      "connections": 20,
+      "boxes": 45,
+      "connections": 22,
       "named_objects": 0
     },
     {
       "file": "coupled_core.gendsp",
-      "boxes": 39,
-      "connections": 19,
+      "boxes": 43,
+      "connections": 21,
       "named_objects": 0
     },
     {
@@ -30,9 +30,9 @@
       "named_objects": 0
     }
   ],
-  "core_signal_inputs": 12,
+  "core_signal_inputs": 14,
   "core_signal_outputs": 7,
-  "core_parameters": 110,
+  "core_parameters": 114,
   "documented_oversampling_factor": 4,
   "connected_parameter_routes_checked": true,
   "controller_gate_trigger_velocity_routes_checked": true,
@@ -43,35 +43,39 @@
   "bounded_shared_pitch_after_manual_cv_selection_checked": true,
   "native_pow_pitch_operator_checked": true,
   "signal_only_msp_graph_acyclic": true,
+  "sequencer_stop_disables_before_epoch_update": true,
   "threshold_before_pulse_edge_checked": true,
   "legacy_pulse_mode_gate_checked": true,
   "legacy_trigger_conditioner_routes_checked": true,
   "presentation_bounds": {
     "width": 1280.0,
     "height": 900.0,
-    "objects_checked": 309
+    "objects_checked": 321
   },
   "initial_page_visibility_checked": true,
   "core_only_motion_visibility_applied_to_geometry": true,
   "interactive_controls_do_not_overlap": true,
   "interactive_control_counts_by_page": {
-    "0": 54,
-    "1": 41,
-    "2": 83,
-    "3": 28
+    "0": 57,
+    "1": 44,
+    "2": 86,
+    "3": 31,
+    "4": 31
   },
   "foreground_ui_rectangles_do_not_overlap": true,
   "foreground_object_counts_by_page": {
-    "0": 90,
-    "1": 74,
-    "2": 143,
-    "3": 50
+    "0": 101,
+    "1": 85,
+    "2": 154,
+    "3": 61,
+    "4": 61
   },
   "registered_page_object_counts": {
     "0": 80,
     "1": 39,
     "2": 129,
-    "3": 1
+    "3": 1,
+    "4": 1
   },
   "requires_native_verification": [
     "GenExpr compilation in Max",

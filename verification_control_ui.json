@@ -16,6 +16,10 @@
   "plaits_models": 16,
   "stable_plaits_parameter_names_and_ranges": true,
   "global_saved_parameter_count": 98,
+  "retained_v011_parameter_count": 326,
+  "new_sequencer_parameter_count": 106,
+  "retained_action_groups": 44,
+  "panel_perform_navigation_separate_from_scope_view": true,
   "global_motion_accessible_on_all_engines": true,
   "global_routes_default_off": true,
   "shared_control_regions": {

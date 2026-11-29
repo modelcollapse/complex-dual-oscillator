@@ -1,14 +1,50 @@
 # Complex Dual Oscillator
 
-Shape sounds with **four shared LFOs and 16 independent routes**. Browse Speech's **92 named words**, audition them beside the controls, or build a phrase of up to **16 words**. This Max/MSP instrument combines Coupled, Plaits / Warps and nine Expanded A/B synthesis methods, with shared amplitude controls, a tuner and stereo meters. The FLUX/ES-8 connection is optional.
+Shape sound with two oscillators, four shared LFOs and a **16-step sequencer with two dedicated modulation lanes**. The Max/MSP instrument combines Coupled, Plaits / Warps and nine Expanded A/B methods, with editable waves, shared amplitude controls, a tuner and stereo meters. Computer audio and Manual/MIDI work without the optional FLUX/ES-8 connection.
 
-**Version 0.11.0** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.11.0/Complex_Dual_Oscillator_v0_11_0.zip) · [LFO guide](source/GLOBAL_LFO_GUIDE.md) · [Speech guide](source/SPEECH_BROWSER_GUIDE.md) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
+**Version 0.12.0** · [Complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.12.0/Complex_Dual_Oscillator_v0_12_0.zip) · [Build and testing](TESTING.md) · [Native scope](NATIVE_CHECKS.md) · [Changes](CHANGELOG.md)
 
-Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
+Extract the complete folder and open **Complex_Dual_Oscillator.maxpat** in desktop Max with Gen. Startup remains Expanded, factory 11, Drone, PLAY off and master −18 dB. AUTO PLAY is enabled for accepted explicit sound selections; opening or recovering a workspace stays stopped.
 
-Version 0.11.0 passed **43 offline suites with no blocked suites** and a fresh **56-assertion native run across 43 cases and 44 signal captures**, including the revised recovery runtime. Two original native screenshot observations are recorded separately. Native, offline and screenshot evidence bind the current runtime hashes directly. [Scope, reports and limits](NATIVE_CHECKS.md) · [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
+**Verified 0.12.0:** all **47 offline suites** passed with zero blocked suites in 126.035 seconds. The complete native run passed **67 checks across 39 cases**, with **38 real 21-channel captures**, in 287.590 seconds. All **51 runtime files** and **178 checked source hashes** match the tested build. Three original native screenshots and the normal-entrypoint startup observation are separate evidence. Native widget callbacks do not establish a physical mouse or human listening pass.
 
-## What changed in 0.11.0
+## What changed in 0.12.0
+
+- Added **SEQUENCE**, a native 16-step editor backed by a Gen~ audio-sample clock with Pitch, Velocity, Gate and Rest / Note / Tie on every step. Set Length 1–16, Tempo 30–300 BPM, Swing 0–75%, Forward / Reverse / Random, and Transpose −48…+48 semitones. The performed pitch remains within MIDI 12–108.
+- Added **two dedicated modulation lanes**, each with 16 bipolar values, its own destination and a signed amount across the existing 138 targets. They add to Global Motion assignments without using its 16 rows. Off or Amount 0 bypasses a lane while keeping its values. Global Motion's bypass controls its own routes; sequencer lanes stop with the sequencer.
+- Kept dependent controls editable while preparing lane motion. With the sequencer **Enabled**, an assigned lane with a nonzero amount can make OUT-only Plaits controls audible by moving OUT/AUX or Speech Voice, so those controls stay available even before START and with zero step values. This is independent of Global Motion bypass. Disabled, Off or Amount 0 restores the base-setting dependency.
+- Added **Panel / Perform** views in the compact 1280×900 main window. Perform presents A, interaction and B controls together, with accepted material/motion summaries. Detailed source and engine controls remain available in Panel. Motion summaries group source-specific Global Motion routes and sequencer lanes under A or B, including shared-method Level and Pan destinations; pair-wide destinations stay under Interaction. Positive and negative lane amounts count equally. Navigation preserves the sound, waveform-monitor choice and Undo history.
+- Added saved-sound format **`dual-oscillator/9` with 432 parameters**: all 326 format-8 fields plus 106 sequencer fields. Older sounds and scenes receive disabled, neutral sequencer defaults. Loading `seq_enabled` never starts the clock.
+
+## Play a sequence
+
+1. Click **SEQUENCE**. All 16 steps and both lane editors stay visible; Length determines which steps run while retaining the remaining values.
+2. Choose **Keys / MIDI** for articulated notes and rests, or **Pulse** to have the sequencer replace the Pulse clock. **Drone** holds the tone through rests while pitch and modulation steps advance.
+3. Edit pitches and velocities. Rest/Tie steps retain but dim and lock their unused Pitch, Velocity and Gate controls; switch back to Note to edit them. **Note** retriggers. **Rest** releases a gated note. **Tie** holds the previous pitch and velocity for the full step without retriggering; its saved Pitch, Velocity and Gate are ignored. A leading Tie is silent.
+4. Press the editor's **START**. **STOP** releases sequencer ownership, zeros its lanes and stops playback. **PANIC** also clears held MIDI, HOLD and HIT.
+5. MIDI notes, HOLD or HIT take over from a running sequence. Release them before starting another sequence. FLUX input, source edits and auditions must finish before START can take ownership.
+
+Gen~ owns note, gate, trigger, velocity and lane boundaries; JavaScript telemetry only updates the interface. The sequencer performs through runtime signals; it does not rewrite the saved base Note or articulation. Keep a comfortable master level when combining modulation routes.
+
+## Current interface captures
+
+Three original native JPEGs were observed with playback and DSP stopped. Panel shows the ordinary unmodified entry point; Perform and Sequence use a private muted preview with staged values. The [screenshot manifest](media/images/screenshots/manifest_v012.json) records their bytes, observed states and matching runtime/report hashes. Interface observations are separate from signal and widget assertions.
+
+![Native Panel with source controls and nearby transport](media/images/screenshots/22-tactile-panel.jpg)
+
+*Normal startup: Expanded, factory 11, Drone, PLAY stopped and AUTO PLAY ON.*
+
+![Native Perform with A, interaction and B controls](media/images/screenshots/23-tactile-perform.jpg)
+
+*Staged Perform view with accepted material and motion summaries, including the stopped sequencer assignment under each source.*
+
+![Native Sequence Editor with all sixteen steps and both modulation lanes](media/images/screenshots/24-step-sequencer.jpg)
+
+*Staged Sequence Editor with all 16 steps, both bipolar lane editors and nearby Start / Stop / Panic. The clock remains stopped.*
+
+The compact header and A / interaction / B hierarchy were informed by the official [Pigments 7 overview](https://support.arturia.com/hc/en-us/articles/23729034214940-Pigments-New-in-Pigments-7), [Phase Plant overview](https://kilohearts.com/docs/phase_plant) and [Twin 3 overview](https://www.fabfilter.com/help/twin/using/overview).
+
+## Earlier changes — 0.11.0
 
 - Expanded Global Motion to **four independent LFOs** and **16 routes**. Each LFO has seven shapes, its own Free Hz or Tempo sync setting, trigger restart and slew. The existing engine-specific LFOs and two global envelopes remain available.
 - Added **LFO 1–2 / LFO 3–4** banks and **ROUTES 1–8 / ROUTES 9–16** pages within the same window. Hidden pages keep their assignments; summaries show active and assigned route counts. A knob's assignment badge reveals its matching route page and LFO bank.
@@ -16,9 +52,9 @@ Version 0.11.0 passed **43 offline suites with no blocked suites** and a fresh *
 - Added sound format **`dual-oscillator/8` with 326 parameters**. All 282 format-7 values remain part of the contract; 44 added settings cover the two LFOs and eight extra routes. Formats 1–7 preserve current sound and scene values, old source IDs, and inactive defaults for new routes.
 - Fixed workspace recovery stopping on tiny binary64 round-off in continuous knob readback. Discrete controls, scenes and material still require exact agreement; meaningful parameter differences remain errors. A successful recovery restores editor drafts and view/volume state and leaves playback stopped.
 
-## Global Motion interface — 0.11.0
+## Historical Global Motion interface — 0.11.0
 
-Two original native JPEGs show the paged Global Motion workspace with playback stopped and DSP off. The bars are static; these images locate controls and assignments. The [0.11 manifest](media/images/screenshots/manifest_v011.json) binds original image bytes, observed states and current runtime hashes. These two visual observations are separate from the 56 automated assertions.
+Two original native JPEGs show the paged Global Motion workspace with playback stopped and DSP off. The bars are static; these images locate controls and assignments. The [0.11 manifest](media/images/screenshots/manifest_v011.json) binds original image bytes, observed states and that version's runtime hashes. These two visual observations are separate from the 56 automated assertions.
 
 ![Global Motion LFO 1–2 and routes 1–8](media/images/screenshots/20-global-lfos-1-2.jpg)
 
@@ -207,7 +243,7 @@ AUTO PLAY controls whether a factory selection starts playback. The factory's sa
 - Made all 18 factory presets open in Drone in 0.6.2. Version 0.6.3 replaces that blanket default with the per-preset modes below while preserving loaded user modes.
 - Fixed large sound JSON truncation and fresh audio loads that retained a one-millisecond staging buffer, including saved WAV sidecar restoration.
 
-The current saved sound identifier is `dual-oscillator/6`; versions 1–5 import with their original parameter meanings and defaults for added controls. The methods are original implementations and credited Mutable Instruments ports; this project does not claim measured emulation of individual Eurorack modules.
+The current saved sound identifier is `dual-oscillator/9`; formats 1–8 import with their original parameter meanings and defaults for added controls. The methods are original implementations and credited Mutable Instruments ports; this project does not claim measured emulation of individual Eurorack modules.
 
 ## Direct controls
 
@@ -215,6 +251,8 @@ The patch opens directly to Expanded, using starting sound 11 (Wavetable A / Cla
 
 | Action | Direct access |
 |---|---|
+| Choose a working view | PANEL keeps detailed controls; PERFORM presents rotary controls across A / interaction / B without changing the sound. |
+| Sequence notes and modulation | SEQUENCE opens all 16 steps, two lane editors and nearby Start / Stop / Panic. |
 | Choose an engine | COUPLED, PLAITS / WARPS or EXPANDED buttons. There is no duplicate Engine menu. |
 | Hear selections automatically | AUTO PLAY starts enabled. A changed engine or waveform/model, or an explicit factory selection, starts after the selection settles; turn it off for silent selection. |
 | Shape Expanded A/B | Method controls, tuning, level, pan, folding, LFOs and interaction share one view. |
@@ -256,7 +294,7 @@ The main strip shows stereo output peak bars, RMS and a combined guard count (le
 | Plaits / Warps | Two original 16-model Plaits ports, model-aware macro captions, OUT/AUX blends, and Warps processing. |
 | Expanded sources | Two independent source selectors, each with nine methods, plus editable material and sample-level interaction. |
 
-The shared amplitude controls remain on the main screen for every engine. The **CORE MOTION** page contains the coupled core’s timbre envelope and LFOs; Expanded has its own visible A/B LFOs. Manual/MIDI offers Drone, Keys and Pulse, with HOLD/HIT and last-held-note priority. This remains one played composite voice. The oscillator bank is not an independently articulated polyphonic keyboard allocator.
+The engine family belongs to the A/B pair; source method choices stay within that family. The shared amplitude controls remain on the main screen for every engine. The **CORE MOTION** page contains the coupled core’s timbre envelope and LFOs; Expanded has its own visible A/B LFOs. Manual/MIDI offers Drone, Keys and Pulse, with HOLD/HIT and last-held-note priority. This remains one played composite voice. The oscillator bank is not an independently articulated polyphonic keyboard allocator.
 
 Existing controls are described in **source/LEGACY_INSTRUMENT_GUIDE.md**. FLUX wiring, calibration and physical input mapping are in **FLUX_ES8_SETUP.md**.
 
@@ -429,7 +467,7 @@ These presets are parameter starting points; their listening quality requires au
 
 ## Save sounds and scenes
 
-**SAVE SOUND** uses format `dual-oscillator/8`, storing 326 sound parameters (the frozen previous 282 plus 12 LFO settings and 32 extra-route settings) plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Current and scene-only source audio is collected into immutable 32-bit float WAV files beside the preset. The JSON commits last; an interrupted or failed save preserves the previous saved sound. Keep the JSON and its WAV sidecars together when moving a sound. Saving uses the Node for Max runtime included with desktop Max; no package installation is needed.
+**SAVE SOUND** uses format `dual-oscillator/9`, storing 432 sound parameters (the frozen 326 format-8 fields plus 106 sequencer settings) plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Current and scene-only source audio is collected into immutable 32-bit float WAV files beside the preset. The JSON commits last; an interrupted or failed save preserves the previous saved sound. Keep the JSON and its WAV sidecars together when moving a sound. Saving uses the Node for Max runtime included with desktop Max; no package installation is needed.
 
 Only applied material and applied phrase settings are saved or captured into scenes. Unfinished wave/partial/phrase drafts and Undo/Redo histories are excluded from sound presets. Use **SAVE WORKSPACE** in the source editor to preserve the current applied sound, captured scenes and their audio, every unfinished wave/partial edit, unfinished phrase text, and editor selection together.
 
@@ -437,7 +475,7 @@ Workspace changes are saved automatically after edits settle. Its footer reports
 
 Click **RECOVER WORKSPACE** to restore that earlier workspace. Recovery first preserves the current workspace, then restores the previous applied sound and drafts with playback stopped. It also restores the selected editor, frame/partial, master level and display choices. Recovery is manual and does not restore Undo/Redo history. Hardware calibration and audio-input routing remain separate settings.
 
-Versions 1–7 import with their original parameter meanings. Format 7 retains its frozen 282-field contract; the two new LFOs receive defaults and routes 9–16 start Off with zero amounts in the current sound and both scenes. Saved source IDs remain 1/2 for LFO 1/2 and 3/4 for Envelope 1/2; the new LFO 3/4 use IDs 5/6, and all 138 destination IDs stay unchanged. Format 6 retains its frozen 260-field contract and existing Speech choices. Formats 1–6 acquire A/B LPG colour 0.5 and default phrase settings; the original 132 modulation destination IDs remain stable. Formats 1–3 acquire disabled global routes; version 3 still requires all 196 original controls. Version 4 retains all 231 original controls and routes; the added enabled switches default on, master bypass defaults off, and slew defaults to zero. New envelopes remain inaudible until assigned. Formats 1–5 acquire **Legacy / scan** Speech routing, zero Speed/Prosody, Carrier A, Modulator B and the explicit vocoder pre-gain default. The same migration applies to captured scenes and workspace checkpoints. Phrase text is a workspace draft; only applied phrase slots belong to sound presets. Hardware calibration and analysis/recording input choices remain separate settings; the new Warps modulator choice is part of the sound. SAVE SOUND does not save PLAY, master volume or monitoring choices.
+Formats 1–8 import with their original parameter meanings. The frozen 326 format-8 fields remain intact in current and captured scene values; each older section gains 106 defaults with the sequencer disabled and lane targets/amounts Off/zero.  Format 7 retains its frozen 282-field contract; the two new LFOs receive defaults and routes 9–16 start Off with zero amounts in the current sound and both scenes. Saved source IDs remain 1/2 for LFO 1/2 and 3/4 for Envelope 1/2; the new LFO 3/4 use IDs 5/6, and all 138 destination IDs stay unchanged. Format 6 retains its frozen 260-field contract and existing Speech choices. Formats 1–6 acquire A/B LPG colour 0.5 and default phrase settings; the original 132 modulation destination IDs remain stable. Formats 1–3 acquire disabled global routes; version 3 still requires all 196 original controls. Version 4 retains all 231 original controls and routes; the added enabled switches default on, master bypass defaults off, and slew defaults to zero. New envelopes remain inaudible until assigned. Formats 1–5 acquire **Legacy / scan** Speech routing, zero Speed/Prosody, Carrier A, Modulator B and the explicit vocoder pre-gain default. The same migration applies to captured scenes and workspace checkpoints. Phrase text is a workspace draft; only applied phrase slots belong to sound presets. Hardware calibration and analysis/recording input choices remain separate settings; the new Warps modulator choice is part of the sound. SAVE SOUND does not save PLAY, master volume or monitoring choices.
 
 Scene morphing interpolates numeric controls with appropriate logarithmic scaling where specified. Discrete methods switch at the midpoint. When scene materials differ, their midpoint replacement stops playback and leaves it stopped; press Play after completion. Host material restores, initialization and recording do not inherit an editor's Apply & Listen request. The numeric state commits only after its corresponding material restore succeeds. Invalid or missing source files are reported.
 

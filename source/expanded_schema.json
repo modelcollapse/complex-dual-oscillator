@@ -1626,6 +1626,26 @@
       0,
       1,
       1
+    ],
+    "seq_lane1_target": [
+      0,
+      138,
+      0
+    ],
+    "seq_lane1_amount": [
+      -1,
+      1,
+      0
+    ],
+    "seq_lane2_target": [
+      0,
+      138,
+      0
+    ],
+    "seq_lane2_amount": [
+      -1,
+      1,
+      0
     ]
   },
   "buffers": {
@@ -1678,7 +1698,9 @@
     "global_env1",
     "global_env2",
     "global_lfo3",
-    "global_lfo4"
+    "global_lfo4",
+    "sequencer_lane1",
+    "sequencer_lane2"
   ],
   "outputs": [
     "stereo_L",

@@ -25,14 +25,15 @@ function routes(h){
 }
 
 check('All existing factories preserve their sound values and add disabled shared routes',()=>{
- assert.equal(spec.format,'dual-oscillator/8');assert.equal(spec.version,'0.11.0');assert.equal(spec.v3_parameters.length,196);assert.equal(spec.v4_parameters.length,231);assert.equal(spec.global_parameters.length,98);
+ assert.equal(spec.format,'dual-oscillator/9');assert.equal(spec.version,'0.12.0');assert.equal(spec.v3_parameters.length,196);assert.equal(spec.v4_parameters.length,231);assert.equal(spec.global_parameters.length,98);
  assert.equal(spec.v5_parameters.length,250);assert.equal(spec.vocal_parameters.length,10);
- assert.equal(Object.keys(spec.schema).length,326);assert.equal(spec.v6_parameters.length,260);assert.equal(spec.v7_parameters.length,282);assert.equal(new Set([...spec.v3_parameters,...spec.global_parameters]).size,294);
+ assert.equal(Object.keys(spec.schema).length,432);assert.equal(spec.v6_parameters.length,260);assert.equal(spec.v7_parameters.length,282);assert.equal(spec.v8_parameters.length,326);assert.equal(new Set([...spec.v3_parameters,...spec.global_parameters]).size,294);
  assert.deepEqual(spec.v5_parameters,[...new Set([...spec.v3_parameters,...spec.global_parameters.filter(k=>spec.v7_parameters.includes(k))])]);
  assert.equal(new Set([...spec.v5_parameters,...spec.vocal_parameters]).size,260);
  const h=setup();routes(h);
  for(let i=0;i<18;i++){
   h.c.factory(i);h.flush();assert.deepEqual(gm(h.state()),motion.defaults,'Factory '+(i+1)+' accidentally enables global motion');
+  assert.deepEqual(projection(h.state(),spec.sequencer_parameters),spec.sequencer_defaults,'Factory '+(i+1)+' accidentally enables sequencing');
  }
 });
 check('Sixteen routes, independent amounts and LFO configurations roundtrip through saved sounds and scenes',()=>{
@@ -41,7 +42,7 @@ check('Sixteen routes, independent amounts and LFO configurations roundtrip thro
  h.c.global_edit('gm_lfo2_rate',.024);h.c.setControl('a_speech_words',0);h.c.setControl('warps_mod_source',4);h.flush();h.c.capture_scene(1);const b=h.state();
  h.c.global_edit('gm_route1_amount',.03);h.flush();const current=h.state();
  h.c.save_to('global sound.json');const saved=JSON.parse(h.files['global sound.json']);
- assert.equal(saved.format,'dual-oscillator/8');assert.equal(saved.version,'0.11.0');assert.deepEqual(saved.parameters,current);assert.deepEqual(saved.scene_a,a);assert.deepEqual(saved.scene_b,b);
+ assert.equal(saved.format,'dual-oscillator/9');assert.equal(saved.version,'0.12.0');assert.deepEqual(saved.parameters,current);assert.deepEqual(saved.scene_a,a);assert.deepEqual(saved.scene_b,b);
  h.c.factory(0);h.flush();h.c.load_from('global sound.json');h.flush();
  assert.deepEqual(h.state(),current);assert.deepEqual(h.scenes(),{a,b});
  for(let i=1;i<=motion.route_count;i++)assert.equal(h.values['gm_route'+i+'_amount'],current['gm_route'+i+'_amount']);
@@ -140,7 +141,7 @@ check('New factory examples declare suitable Drone or Pulse and route original m
   assert(Array.from({length:8},(_,n)=>n+1).some(n=>values['gm_route'+n+'_target']>0&&values['gm_route'+n+'_amount']!==0));
  }
 });
-check('Current format 8 rejects incomplete or nonnumeric global fields and scenes without partial mutation',()=>{
+check('Current format 9 rejects incomplete or nonnumeric global fields and scenes without partial mutation',()=>{
  const h=setup();routes(h);const before=h.state(),scenes=h.scenes();
  for(const field of ['parameters','scene_a','scene_b']){
   const missing=h.document();delete missing[field].gm_route8_amount;missing.parameters.note=90;
@@ -148,7 +149,7 @@ check('Current format 8 rejects incomplete or nonnumeric global fields and scene
   const invalid=h.document();invalid[field].gm_lfo1_rate='0.25';h.loadDocument(invalid);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.match(h.last(1),/Invalid numeric/);
  }
 });
-check('Current format 7 strictly requires all vocal controls in current values and both scenes',()=>{
+check('Current format 9 strictly requires all vocal controls in current values and both scenes',()=>{
  const h=setup();routes(h);h.c.capture_scene(0);h.c.capture_scene(1);const before=h.state(),scenes=h.scenes();
  for(const field of ['parameters','scene_a','scene_b'])for(const key of spec.vocal_parameters){
   const missing=h.document();delete missing[field][key];h.loadDocument(missing);h.flush();assert.deepEqual(h.state(),before);assert.deepEqual(h.scenes(),scenes);assert.match(h.last(1),new RegExp('Missing parameter: '+key));
@@ -197,7 +198,7 @@ check('Panel queries reflect saved intent and full context silently while preser
  h.c.jsarguments=['oscillator_presets.js','global-test'];const messages=[];h.c.messnamed=(...a)=>messages.push(a);
  const before=h.state(),scenes=h.scenes(),history=h.c.soundUndoStack.length;h.clear();h.c.global_edit('query');
  const reflected=messages.filter(a=>a[0]==='global-test-global-motion-state'&&a[1]==='reflect'),context=messages.filter(a=>a[0]==='global-test-global-motion-state'&&a[1]==='context');
- const liveKeys=['a_speech_word_bank','a_lpg_active','b_speech_word_bank','b_lpg_active','external_input'];
+ const liveKeys=['a_speech_word_bank','a_lpg_active','b_speech_word_bank','b_lpg_active','external_input','effective_mode'];
  assert.equal(reflected.length,spec.global_parameters.length);
  assert.equal(context.length,Object.keys(spec.schema).length-spec.global_parameters.length+liveKeys.length);
  for(const key of liveKeys)assert.equal(context.filter(a=>a[2]===key).length,1,'Missing or duplicate read-only context '+key);
@@ -249,12 +250,12 @@ check('Frozen format 7 is strict in every section and clamps corrupt sources to 
  const d={format:'dual-oscillator/7',parameters:plain(old)};d.parameters.gm_route1_source=6;d.parameters.gm_route1_target=138;
  h.loadDocument(d);h.flush();assert.equal(h.values.gm_route1_source,4);assert.equal(h.values.gm_route1_target,138);
 });
-check('New LFO settings and sixteen routes save, scene morph, and validate as current format 8',()=>{
+check('New LFO settings and sixteen routes save, scene morph, and validate as current format 9',()=>{
  const h=setup();routes(h);h.c.global_edit('gm_lfo3_rate',.04);h.c.global_edit('gm_lfo4_rate',.09);
  h.c.global_edit('gm_lfo3_wave',6);h.c.global_edit('gm_lfo4_slew',1700);h.c.global_edit('gm_route9_source',5);h.c.global_edit('gm_route16_source',6);h.flush();
  h.c.capture_scene(0);const a=h.state();h.c.global_edit('gm_lfo3_rate',4);h.c.global_edit('gm_lfo4_rate',9);h.flush();h.c.capture_scene(1);const b=h.state();
  h.c.morph(.5);h.flush();assert(Math.abs(h.values.gm_lfo3_rate-.4)<1e-10);assert(Math.abs(h.values.gm_lfo4_rate-.9)<1e-10);
- h.c.save_to('expanded-motion.json');const d=JSON.parse(h.files['expanded-motion.json']);assert.equal(d.format,'dual-oscillator/8');assert.equal(Object.keys(d.parameters).length,326);
+ h.c.save_to('expanded-motion.json');const d=JSON.parse(h.files['expanded-motion.json']);assert.equal(d.format,'dual-oscillator/9');assert.equal(Object.keys(d.parameters).length,432);
  assert.deepEqual(d.scene_a,a);assert.deepEqual(d.scene_b,b);h.c.factory(0);h.flush();h.c.load_from('expanded-motion.json');h.flush();assert.deepEqual(h.state(),d.parameters);
  for(const section of ['parameters','scene_a','scene_b']){
   const bad=plain(d);delete bad[section].gm_route16_enabled;const before=h.state();h.loadDocument(bad);h.flush();assert.deepEqual(h.state(),before);assert.match(h.last(1),/Missing parameter: gm_route16_enabled/);
@@ -266,8 +267,8 @@ check('Speech identity protection and Prepare cover routes nine through sixteen'
  assert.equal(h.values.gm_route16_target,idFor('a_morph'));assert.equal(h.values.gm_route16_amount,.3);assert.equal(h.values.gm_route16_source,6);
 });
 
-const files=['oscillator_presets.js','instrument_spec.json','source/global_motion_spec.json','source/format7_contract.json','source/controller_body.js','source/validate_controller.cjs','source/verify_global_motion_controller.cjs'];
-const report={status:'passed',scope:'Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/7 migration, frozen /5 and /7 contracts, current /8 validation, vocal compatibility, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.',parameters:Object.keys(spec.schema).length,global_parameters:spec.global_parameters.length,legacy_v3_parameters:196,formats_tested:[1,2,3,4,5,7,8],checks,
+const files=['oscillator_presets.js','instrument_spec.json','source/global_motion_spec.json','source/format7_contract.json','source/format8_contract.json','source/sequencer_spec.json','source/sequencer_body.js','source/controller_body.js','source/validate_controller.cjs','source/verify_global_motion_controller.cjs'];
+const report={status:'passed',scope:'Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/7 migration, frozen /5 and /7 contracts, current /9 validation, vocal compatibility, neutral sequencer additions, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.',parameters:Object.keys(spec.schema).length,global_parameters:spec.global_parameters.length,legacy_v3_parameters:196,formats_tested:[1,2,3,4,5,7,9],checks,
  source_sha256:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')]))};
 fs.writeFileSync(path.join(root,'verification_global_motion_controller.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({global_motion_controller_groups:checks.length,parameters:Object.keys(spec.schema).length,formats_tested:report.formats_tested,passed:true}));

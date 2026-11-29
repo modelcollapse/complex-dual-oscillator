@@ -59,6 +59,7 @@ def main():
         ('Gen lexical safety', [py, 'source/verify_gen_lexing.py'], None),
         ('Expanded DSP', [py, 'source/verify_expanded_dsp.py'], None),
         ('Global Motion DSP', [py, 'source/verify_global_motion.py'], None),
+        ('sequencer modulation DSP', [py, 'source/verify_sequencer_dsp.py'], None),
         ('sample, spectral and monitor DSP', [py, 'source/verify_sample_spectral.py'], None),
         ('recording counter', [py, 'source/verify_recording_counter.py'], None),
         ('atomic portable sound saves', ['node', 'source/verify_save_safety.cjs'], None),
@@ -71,6 +72,9 @@ def main():
         ('compiled speech catalog', [py, 'source/verify_speech_catalog.py'], None),
         ('native speech fixture contract', ['node', 'source/verify_native_speech_browser.cjs'], None),
         ('native LFO fixture contract', ['node', 'source/verify_native_lfo_expansion.cjs'], None),
+        ('native sequencer fixture contract', ['node', 'source/verify_native_sequencer.cjs'], None),
+        ('sequencer controller', ['node', 'source/verify_sequencer_controller.cjs'], None),
+        ('tactile and sequencer UI', ['node', 'source/verify_synth_ui.cjs'], None),
         ('speech browser controls', ['node', 'source/verify_speech_browser.cjs'], None),
         ('speech phrase reader', ['node', 'source/verify_speech_phrases.cjs'], None),
         ('Global Motion controller', ['node', 'source/verify_global_motion_controller.cjs'], None),
@@ -97,7 +101,7 @@ def main():
         ('material and recording stress', ['node', 'source/stress_materials.cjs'], None),
     ]
     start = time.perf_counter()
-    report = {'status': 'running', 'version': '0.11.0',
+    report = {'status': 'running', 'version': '0.12.0',
               'scope': 'Offline numerical references, deterministic Max API mocks and serialized graph audits.',
               'native_max_executed': False, 'native_externals_executed': False,
               'hardware_tested': False, 'realtime_cpu_tested': False,

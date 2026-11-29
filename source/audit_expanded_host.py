@@ -34,8 +34,8 @@ def run():
     assert len(opening)==1 and mg.direct(opening[0],mn['expanded_engine']['id'])
     editor_receive=next(b for b in eg.boxes.values() if b.get('text')=='r #1-expanded-editor-command')
     assert eg.direct(editor_receive['id'],en['expanded_ui']['id'])
-    assert mn['expanded_engine']['numinlets']==4+len(sources) and mn['expanded_engine']['numoutlets']==6
-    assert en['expanded_gen']['numinlets']==6+len(sources) and en['expanded_gen']['numoutlets']==6
+    assert mn['expanded_engine']['numinlets']==6+len(sources) and mn['expanded_engine']['numoutlets']==6
+    assert en['expanded_gen']['numinlets']==8+len(sources) and en['expanded_gen']['numoutlets']==6
     ex=mn['expanded_engine']['id'];ge=en['expanded_gen']['id']
     core=mn['coupled_engine']['id'];flux=mg.bridge_outputs(mn['flux_bridge']['id'],7)
     audition=mg.chain(mn['frame_audition_runtime']['id'],['pack 0. 8','line~ 0.0'])
@@ -51,6 +51,10 @@ def run():
         assert mg.signal_input(ex,4+index)==shared_motion[output]
         inlet=next(b for b in eg.boxes.values() if b['maxclass']=='inlet' and b.get('index')==5+index)
         assert eg.signal_input(ge,6+index)==(inlet['id'],0)
+    for lane in (1,2):
+        assert mg.signal_input(ex,3+len(sources)+lane)==(mn[f'sequencer_lane{lane}_signal']['id'],0)
+        inlet=next(b for b in eg.boxes.values() if b['maxclass']=='inlet' and b.get('index')==4+len(sources)+lane)
+        assert eg.signal_input(ge,5+len(sources)+lane)==(inlet['id'],0)
     spec=json.loads((ROOT/'source/expanded_schema.json').read_text())
     sound=json.loads((ROOT/'instrument_spec.json').read_text())
     gen_code=(ROOT/'expanded_core_v061.genexpr').read_text()
@@ -63,7 +67,7 @@ def run():
         assert pg.following(pn['ui_'+key]['id'],'prepend param '+key)
         assert key in sound['schema']
         routes=mg.following(mn[key]['id'],'prepend '+key)
-        assert len(routes)==1 and mg.direct(routes[0]['id'],send['id'])
+        assert len([route for route in routes if mg.direct(route['id'],send['id'])])==1
         assert eg.following(en[key]['id'],'prepend param '+key)
     assert spec['buffers']['auditionWT']==[22528,1]
     assert set(spec['runtime_parameters'])>= {'audition_on','audition_side'}
@@ -74,12 +78,17 @@ def run():
         assert len(bindings)==1 and eg.direct(bindings[0]['id'],ge)
     route_keys={key for key in motion['schema'] if key.startswith('gm_route') or key=='gm_bypass'}
     assert len(route_keys)==1+4*motion['route_count']
-    assert set(spec['runtime_parameters'])&set(sound['schema'])==route_keys
-    material_runtime=set(spec['runtime_parameters'])-route_keys
+    lane_keys={f'seq_lane{lane}_{field}' for lane in (1,2) for field in ('target','amount')}
+    assert set(spec['runtime_parameters'])&set(sound['schema'])==route_keys|lane_keys
+    material_runtime=set(spec['runtime_parameters'])-route_keys-lane_keys
     assert material_runtime.isdisjoint(sound['schema'])
     assert all(spec['runtime_parameters'][key][:2]==motion['schema'][key][:2] for key in route_keys)
+    for key in lane_keys:
+        assert spec['runtime_parameters'][key][:2]==sound['schema'][key][:2]
+        routes=mg.following(mn[key]['id'],'prepend '+key)
+        assert len([route for route in routes if mg.direct(route['id'],send['id'])])==1
     assert spec['inputs']==['frequency_hz','trigger','gesture1','gesture2','audioA','audioB']+[
-        'global_'+('env' if source['kind']=='envelope' else 'lfo')+str(source['index']) for source in sources]
+        'global_'+('env' if source['kind']=='envelope' else 'lfo')+str(source['index']) for source in sources]+['sequencer_lane1','sequencer_lane2']
     assert mn['monitor']['text']=='Monitor #0'
     assert len([b for b in mg.boxes.values() if b.get('text')=='Monitor #0'])==1
     assert mg.signal_input(mn['monitor']['id'],0)==mg.signal_input(mn['audio_out']['id'],0)

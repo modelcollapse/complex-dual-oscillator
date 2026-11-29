@@ -147,7 +147,7 @@ class Expanded:
         if v.ndim==1:v=v[:,None]
         if not self.lib.ex_buffer(self.ptr,name.encode(),v.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),v.shape[0],v.shape[1]):raise KeyError(name)
     def render(self,inputs,traces=False):
-        x=np.ascontiguousarray(inputs,dtype=np.float64);assert x.ndim==2 and x.shape[1] in (6,8,10,INPUT_COUNT)
+        x=np.ascontiguousarray(inputs,dtype=np.float64);assert x.ndim==2 and x.shape[1] in (6,8,10,12,INPUT_COUNT)
         if x.shape[1]<INPUT_COUNT:x=np.pad(x,((0,0),(0,INPUT_COUNT-x.shape[1])))
         y=np.empty((len(x),6));t=np.empty((len(x),len(TRACE_NAMES))) if traces else None
         P=ctypes.POINTER(ctypes.c_double)

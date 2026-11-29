@@ -1,33 +1,70 @@
 # Verification and development
 
-The ready-to-open instrument is `Complex_Dual_Oscillator.maxpat`. Desktop Max includes the Node for Max runtime used by saving; no separate Node installation, Python or compiler is needed to play it. The tools below are for rebuilding and checking the source.
+Open `Complex_Dual_Oscillator.maxpat` to use the instrument. Desktop Max includes the Node for Max runtime used by saving; playing needs no separate Python, Node or compiler installation. The commands below rebuild and test the source.
 
-## Run the automated gate
+## Current 0.12.0 acceptance
 
-The offline gate uses Python 3.12, NumPy, Node.js 22 and a C++17 compiler with undefined-behavior sanitizer support. It has been exercised on Linux with g++. GitHub Actions runs the same command on Ubuntu 24.04.
+**Verified 0.12.0:** all **47 offline suites** passed with zero blocked suites in 126.035 seconds. The complete native run passed **67 checks across 39 cases**, with **38 real 21-channel captures**, in 287.590 seconds. All **51 runtime files** and **178 checked source hashes** match the tested build. Three original native screenshots and the normal-entrypoint startup observation are separate evidence. Native widget callbacks do not establish a physical mouse or human listening pass.
+
+The offline gate requires **47 suites**, including four additions: sequencer controller/actual-clock graph contracts, sequencer modulation DSP, tactile/Sequence Editor UI and native-fixture analysis. The new Gen clock/core has numerical coverage within the sequencer DSP suite. The completed full native run passed **39 cases, 67 checks and 38 finite 21-channel captures**. The ten-check pilot is a short integration test and never qualifies a release.
 
 ```bash
 python3 -m pip install -r requirements-test.txt
 python3 source/verify_all.py
 ```
 
-The revised v0.11.0 recovery runtime passed **43/43 suites with no blocked suites** in 108.993 seconds. The runner validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual executed count, status, commands, durations and hashes. Coverage descriptions do not substitute for execution reports; detailed `verification_*.json` files retain assertions and measurements.
+The gate uses Python with NumPy, Node.js and a C++17 compiler with undefined-behavior sanitizer support. `verification_release.json` records status, executed commands and exact source hashes. A failed, blocked, partial or changed-source run is incomplete. Numerical Gen references, deterministic Max mocks and serialized graphs do not launch Max.
 
-The fresh current native LFO run passed **56 assertions across 43 cases**, with **44 signal captures**. Its canonical report is [verification_native_lfo_expansion.json](verification_native_lfo_expansion.json), with a byte-identical `verification_native_ux.json` alias. Two original native screenshot observations are recorded separately in `manifest_v011.json`; both captures have playback stopped and DSP off. The [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml), [offline report](verification_release.json) and [native scope](NATIVE_CHECKS.md) identify actual execution and source bindings.
+Run the four focused additions independently:
 
-The focused native run covers four independent sources, seven shapes, tempo sync, restart/slew, retained envelopes, all 16 routes, bypass/stacking, three engine paths, persistence, actual paging/source-menu callbacks and fresh DSP restoration. It observes production signal taps in an isolated muted fixture. Native callbacks do not establish a full-app physical mouse-click pass, human listening or real-time CPU deadlines.
+```bash
+python3 source/verify_sequencer_dsp.py
+node source/verify_sequencer_controller.cjs
+node source/verify_synth_ui.cjs
+node source/verify_native_sequencer.cjs
+```
 
-The 0.10.0 Speech run is historical: **214 assertions across 114 cases**, including 96 word captures, retained in [verification_native_speech_browser_v010.json](verification_native_speech_browser_v010.json). It compared production Speech features with expected-word and adjacent wrong-word external instances, covering 92 fixed identities across A/B plus four endpoint repeats. Its [CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46215775246) and runtime hashes belong to 0.10.0, not the changed current runtime.
+Generate an isolated full fixture only after the exact current offline gate passes:
 
-The 0.9.1 run of 210 unattended assertions across 73 cases, with six separate derived mouse-state checks, is historical: [report](verification_native_autoplay_v091.json), [mouse artifacts and protocol distinction](NATIVE_CHECKS.md#historical-native-record--091), [CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46209490559). Historical 0.9.0 passed 37 offline suites and 847 native checks, including 258 A/B/play-mode voice cases and all 30 factories: [native record](verification_native_voices_v090.json), [CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717). Those runs do not cover the changed 0.11.0 controller.
+```bash
+python3 source/native_sequencer_fixture.py --directory /tmp/dualosc012-seq-r1 --revision r1 --mode full
+```
 
-The historical 0.8.0 release passed 35 offline suites and 99 native checks. Version 0.7.0 passed 51 native checks and five separate visual observations; its local gate passed 29/30 with a macOS UBSan loader block. Retained reports and screenshot manifests identify their original versions and source hashes.
+Use a fresh directory and revision every time. Generation writes files and does not open Max. Open the reported parent via the native UI. The fixture copies the canonical launcher with private aliases, a separate bus/workspace namespace, JavaScript autowatch off and two zero-gain speaker routes. It captures actual sequence and audio signals while Gen DSP owns musical deadlines at the audio sample clock. It never advances steps by directly calling the JavaScript tick/gate-off handlers.
 
-## Current runtime evidence
+The report file bridge is ordinary on-disk JSON: `native_sequencer_report.json` is written after initialization and each case. Wait for `finished_at`, `cleanup_pending:false`, all planned cases/checks and fresh DSP restoration. The suite closes its Sequence Editor; separately verify that the owned parent was unloaded. Keep the user's workspace/audio backups outside the published fixture and evidence.
 
-The native run binds the current 150-source offline snapshot and all 43 delivered runtime files, including the revised workspace recovery code. The screenshot manifest binds its original image bytes to that same runtime and native report. Rebuilding or changing checked source requires refreshed verification before publication.
+Full evidence binds the exact current offline source map, all **51 original runtime files**, transformed fixture files, generator, sequencer spec/body/host, and both acceptance scripts. The executed suite bytes are `native_sequencer_suite.js`, one newline, then `native_sequencer_ui_cases.js`; separate hashes identify both source components. The package rejects a pilot, stale report, missing capture, changed source map or synthetic evidence.
 
-The native fixture restored its initial DSP state from 0 back to 0 with a fresh reply after 111 ms, and observed the owned Global Motion window closed after 111 ms. Screenshot observations are separate from those automated checks. A partial run or a report from changed runtime hashes is rejected.
+## What the sequencer tests cover
+
+| Layer | Scope |
+|---|---|
+| Gen audio clock | Actual order, seeded random traversal, lengths 1/7/16, gate width, rest/tie, pitch limits, straight/swing deadlines and all three articulations measured from raw sample positions. |
+| Native signal paths | Captured sequence note, active state, host pitch/gate/trigger/velocity, both smoothed lanes, three raw engine pairs, final stereo output before hard speaker mute, and the five Gen boundary/parity/duration/epoch outputs (21 channels total). |
+| Lane arithmetic | Each lane independently, signed sums, zero/Off bypass, independence from Global Motion bypass, shared stacking bound, engine/method availability and unchanged bases. |
+| Native ownership | MIDI/HOLD/HIT takeover; Stop/restart and Panic; refusal while held/manual, FLUX or asynchronous material import owns transport. |
+| Persistence | Actual save worker, 432-field roundtrip, distinct scenes/materials; format-8's 978 old current/scene values plus 318 exact new defaults; stopped workspace recovery and separate Panel/scope selection. |
+| Native UI | Production Sequence button/pcontrol, all 64 step widgets/two multisliders, real widget messages, fractional lane values, 192 Perform direct-field readbacks across model remaps, 64 incoming lane-widget readbacks before direct list inputs,16 fractional-Gate roundtrips,64 velocity-boundary readbacks at 1/111/127/0→1, 24 prepared-lane stages/162 native control readbacks across Plaits and Warps, and Panel/Perform navigation with unchanged sound/Undo. |
+| Separate observations | Normal unaliased startup, three screenshots and actual user-workspace saved-state comparison. These are outside the 67 assertions. |
+
+Host shutdown deactivates the Gen sequencer before changing base values or its epoch; startup activates it last. The independent DSP regression exercises adverse message interleaving, with the old order as a negative control. Native takeover, Stop/restart and Panic checks must verify that no reset edge leaks into the performed signals.
+
+The UI regression checks source grouping for both Global Motion routes and sequencer lanes, including targets without optional side metadata, negative and zero lane amounts, bypassed assignments and pair-wide destinations. The check preserves the frozen destination metadata and IDs.
+
+The completed native run measured a maximum step-boundary error of 0.5 sample and a short-gate width error of 0.125 sample. The takeover checks found no post-halt gate/trigger leakage. Cleanup closed the Sequence Editor and restored DSP to its prior off state with a fresh native reply in 197 ms.
+
+Musical interval and gate-width evidence comes from captured raw sample boundaries. JavaScript Date/receipt times may bound test orchestration and acquisition bookkeeping, but cannot establish musical deadlines.
+
+Tie holds previous pitch/velocity for the full step without retriggering and ignores its saved Pitch, Velocity and Gate. The native tie/rest case saves Gate 0.25 and checks actual uninterrupted gate continuity to reject an early release.
+
+The prepared-lane check spans Chord OUT/AUX, Speech Voice, Warps Algorithm and Wet dependencies, each through baseline, armed, target Off, Amount 0, disabled and rearmed states. It reads actual Panel/Perform control availability and hints with Global Motion bypassed, both lanes’ step values zero, and playback stopped, then restores all 432 values and the prior view. These 24 stages and 162 readbacks remain within the existing 67-check plan. Eligibility redraws depend on Enabled, destination and zero/nonzero amount changes; a nonzero amount drag or display-only runtime progress must not repaint the rotary controls.
+
+A native widget callback is not a physical mouse-click pass. A finite, nonzero capture establishes signal flow at that setting, not listening quality, all voice/range combinations, sustained CPU or memory growth, latency, underruns, Windows execution or hardware behavior. Display summaries are accepted-state information, not an audio-rate benchmark.
+
+## Historical reports
+
+Version 0.11.0's 43-suite/56-check LFO report, 0.10.0's 214-check Speech report, 0.9.1's selection/mouse report and 0.9.0's every-voice report retain their original hashes and scope. They are regression history, not current 0.12.0 native execution. Retain versioned copies before updating canonical report aliases.
 
 ## Workspace recovery and binary64 round-off
 
@@ -56,10 +93,10 @@ Only finite, in-range, schema-known continuous current parameters may differ by 
 | Shared modulation host | Actual serialized global source/route graph, Coupled/Expanded signal feeds, Plaits/Warps controls, accepted-state proxy buses and actual output/phase snapshot meters. |
 | Shared modulation controller/UI | 138 destinations with the original 132 IDs stable; 16 independent amounts and bypasses, /1–/8 imports, strict scene validation, compatibility defaults, destination search/filter remapping, saved selections, Undo/Redo, pending latest edits, silent authoritative queries, context/transport and overlap checks. |
 | Every Expanded voice context | All 81 A/B method pairs retain editable reverse sync; base-setting density/response/resonance feedback; unknown/last-observed rate handling; both-side source/grid/spectrum readiness; pair/B pitch scope; explicit engine activation; read-only context polling; centered-Radial detection and OFFSET ORBIT’s selected-X-only edit. |
-| Vocal controls and compatibility | 326-field format-8 contract, frozen 282-field format-7 and 260-field format-6 values/IDs, /1–/7 migration and strict /8 validation, Speech word-bank activity and Morph bridge, Warps carrier/modulator/gain wiring, Freeze/Thaw, AUX dependencies and Drone/Core modulation activity. These checks inspect generated graphs and deterministic controller mocks. |
+| Vocal controls and compatibility | 432-field format-9 contract with the frozen 326-field format-8 contract, frozen 282-field format-7 and 260-field format-6 values/IDs, /1–/8 migration and strict /9 validation, Speech word-bank activity and Morph bridge, Warps carrier/modulator/gain wiring, Freeze/Thaw, AUX dependencies and Drone/Core modulation activity. These checks inspect generated graphs and deterministic controller mocks. |
 | Speech catalog and browser | All 92 names/order/frame boundaries verified against bundled binary payloads; every named A/B word/scan mapping, hysteresis-safe bank selection, menu/Prev/Next callbacks, full-word gate estimates, base/live labels, active/offline scope, shared mix, cancellation and atomic sound history. |
 | Speech phrases | Up to 16 fixed-vocabulary slots; no partial apply on unsupported text; explicit clear-word preparation; cross-bank selection/settling, Loop/extra Gap, queued and mid-word Stop, MIDI/HOLD ownership, retained Undo history and recoverable text drafts. |
-| Native fixture contracts | Current 43-case/56-assertion LFO plan plus retained Speech fixture-generation checks; isolated buses/workspace, muted speaker routes, production signal taps, native callback routes, source bindings and fresh DSP restoration. Fixture-generation checks do not execute Max. |
+| Native fixture contracts | Current 39-case/67-check sequencer plan plus retained historical LFO/Speech fixture-generation checks; isolated buses/workspace, muted speaker routes, production signal taps, native callback routes, source bindings and fresh DSP restoration. Fixture-generation checks do not execute Max. |
 | Wave thumbnails | Actual bank/draft rendering data, starter/custom detection, A/B and frame selection, larger-bank paging, retained drafts and material history reflection. |
 | Portable save safety | Current and uncached scene-only audio, immutable sidecars, atomic JSON commit, corrupted source rejection, failure injection and preservation of prior saved bundles. |
 | Workspace recovery | Isolated session directories, previous-checkpoint discovery, interrupted close journals, debounce, all draft maps including unfinished phrase text, save callbacks, manual stopped recovery and preservation of newer edits; narrow binary64 continuous-current readback acceptance with exact discrete, scene and material rejection. |
@@ -72,7 +109,7 @@ The original coupled core, CV/trigger conditioning, spectral/sample processing a
 
 ## Evidence boundaries
 
-For 0.11.0, the LFO expansion and retained voice, Speech/phrase, Auto Play, compatibility, recovery and modulation checks must come from reports matching the current runtime hashes. The full Speech identity run belongs to 0.10.0. The full every-voice native run belongs to 0.9.0, and the selection/mouse run belongs to 0.9.1. Read each report’s version, hashes, completed cases and actual status; a prior native or CI run does not cover changed code.
+For 0.12.0, the focused sequencer native checks and all 47 offline suites must bind the current source/runtime hashes. The full four-LFO native run belongs to 0.11.0, full Speech identities to 0.10.0, every-voice native coverage to 0.9.0, and selection/mouse coverage to 0.9.1. Read each report's version, hashes, completed cases and actual status; historical native or CI runs do not cover changed code.
 
 The numerical tests mechanically translate the delivered GenExpr into a restricted C++ reference. Controller tests run the delivered JavaScript with deterministic Max API mocks. Graph checks read the actual `.maxpat` JSON. None of these launches Max or its Gen compiler.
 
@@ -105,7 +142,7 @@ The additional 0.9.1 suite can run directly:
 node source/verify_auto_play.cjs
 ```
 
-Its 28 groups use deterministic Max API mocks. They do not count as native audio execution. Current focused native Speech checks are separate from this retained suite and historical selection/voice runs; workspace recovery also has its own mocked suite.
+Its 28 groups use deterministic Max API mocks. They do not count as native audio execution. The historical focused native Speech checks are separate from this retained suite and historical selection/voice runs; workspace recovery also has its own mocked suite.
 
 The four additional 0.10.0 suites can run directly:
 
@@ -120,16 +157,6 @@ The catalog checks encoded payloads in the delivered macOS arm64/x86_64 and Wind
 
 Filesystem tests use temporary isolated workspace roots and do not write the user's normal recovery directory. Mocked recovery/audition tests exercise lifecycle ordering and preservation; they do not establish audible native preview or a successful Max shutdown/relaunch. Native fixtures must isolate their namespace and workspace root too.
 
-## Current native fixture
-
-Generate a fresh isolated acceptance fixture after rebuilding and passing the offline gate:
-
-```bash
-python3 source/native_lfo_expansion_fixture.py --directory /tmp/dualosc011-lfo-r1 --revision r1
-```
-
-Use a new directory and revision for every attempt. The generator does not launch Max. Open only its reported fixture through the native UI, keep its speaker routes muted, and close it after verification. Read [NATIVE_CHECKS.md](NATIVE_CHECKS.md) for the complete plan and report boundaries. Preserve and verify the user's workspace/audio before replacing an instrument or restarting Max.
-
 ## Rebuild generated files
 
 The generators under `source/` are the authoritative editable sources. Run them from the repository root in this order:
@@ -143,12 +170,15 @@ python3 source/build_expanded_core.py
 python3 source/build_materials.py
 python3 source/build_speech_catalog.py
 python3 source/build_controller.py
+python3 source/build_sequencer_core.py
 python3 source/build_expanded_host.py
 python3 source/build_expanded_performance.py
 python3 source/build_global_motion.py
 python3 source/global_motion_indicators.py
 python3 source/build_monitor.py
 python3 source/build_speech_phrases.py
+python3 source/build_sequence_editor.py
+python3 source/build_synth_perform.py
 python3 source/build_instrument.py
 python3 source/verify_all.py
 ```
@@ -173,9 +203,9 @@ This verifies that the checked code has not changed, writes `package_manifest.js
 
 Packaging compares the entire current source-hash map with the verified map, including the dependency manifest, parsed build contract and CI workflow. It also rechecks the bundled third-party hashes. Adding, removing or changing a checked source file requires running the gate again.
 
-On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the other suites. This is an incomplete gate, not a passing stress result. The normal 0.11.0 release requires all 43 suites; native evidence cannot turn an unexecuted or failing offline suite into a pass. Any explicitly supported packaging exception must state the incomplete result and match that version’s source hashes.
+On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the other suites. This is an incomplete gate, not a passing stress result. The 0.12.0 release requires all 47 suites; native evidence cannot turn an unexecuted or failing offline suite into a pass. Any explicitly supported packaging exception must state the incomplete result and match that version’s source hashes.
 
-`verification_native_lfo_expansion.json` binds the complete current native plan to the delivered runtime/suite/fixture hashes; `verification_native_ux.json` must match byte for byte. The packager requires all 43 cases/56 assertions, the two Global Motion captures and `manifest_v011.json`. Image bytes, runtime/report hashes and separate visual observations are checked independently. A partial run is rejected. The 0.10.0 Speech report `verification_native_speech_browser_v010.json` and three-image `manifest_v010.json` retain historical scope, alongside earlier Auto Play/mouse and every-voice artifacts.
+`verification_native_sequencer.json` must bind the complete 0.12.0 native plan to the delivered runtime/suite/fixture hashes; `verification_native_ux.json` must match byte for byte. The packager requires all 39 cases/67 assertions, 38 real 21-channel captures, all 51 runtime-file bindings, three original JPEGs with `manifest_v012.json`, and the separate normal-entrypoint report. Image bytes, runtime/report hashes and separate visual observations are checked independently. A partial run is rejected. The 0.11.0 LFO report and two-image `manifest_v011.json`, 0.10.0 Speech report `verification_native_speech_browser_v010.json` and three-image `manifest_v010.json` retain historical scope, alongside earlier Auto Play/mouse and every-voice artifacts.
 
 The historical 0.9.0 fixture generator is `source/native_voice_fixture.py`; its suite enumerated A/B voices and play modes, read native controls and captured guarded stereo before fixture-only zero-gain speaker routes. Captured output establishes only the cases actually recorded in its report. It does not establish perceptual quality, every parameter combination, hardware inputs or visual layout. Earlier fix4/Drone/0.8.0 reports remain historical evidence for their recorded hashes.
 

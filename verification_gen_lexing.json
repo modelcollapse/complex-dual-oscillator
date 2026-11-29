@@ -1,13 +1,14 @@
 {
   "status": "passed",
-  "scope": "Gen pass-comparison lexical ambiguity and exact embedded-source parity; native Gen compilation is checked separately.",
-  "genexpr_files_checked": 7,
-  "embedded_codeboxes_checked": 7,
+  "scope": "Gen pass-comparison ambiguity, conservative integral-literal portability and exact embedded-source parity; native Gen compilation is checked separately.",
+  "numeric_lexical_negative_controls": 7,
+  "genexpr_files_checked": 8,
+  "embedded_codeboxes_checked": 8,
   "source_sha256": {
-    "coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
-    "coupled_core.gendsp": "28acb90cec17d21f422d27f753b96b11cd605b8eb2ae51383fbd91d38dc0fb0d",
-    "expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
-    "expanded_core_v061.gendsp": "2c3c0d872c6376c6b28ff5f3e05cf86821518e40eebb93918d29cd32b0b06810",
+    "coupled_core.genexpr": "7af24033860a1533bf77b0433894513d13540bc122aad3af8777b56473507ca9",
+    "coupled_core.gendsp": "76e75eb48df3ff2d66e10b644239d9269b8925f0e45425dfe89c6d83eeffe7e5",
+    "expanded_core_v061.genexpr": "6bea9a05ed26d9f85d67a63fd71e63207d7895aa54467b35161d65834572384f",
+    "expanded_core_v061.gendsp": "f5b06bb4b72055e524d7eb3fa50e3475a901e6c901b37443ac6e1058593547be",
     "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
     "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
     "global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
@@ -17,6 +18,8 @@
     "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
     "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
     "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
-    "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab"
+    "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+    "sequencer_core.genexpr": "d443cf581b8983e9229ea2133060c533db22568ffde6e4ceb147cfef31777108",
+    "sequencer_core.gendsp": "428c0e4a26cedbb68504dd20b28659876706c4a5a98eb12cfb4bbb264f337031"
   }
 }

@@ -1,0 +1,4587 @@
+{
+  "version": "0.11.0",
+  "native": true,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Fresh isolated fixture starts stopped with all expected LFO output lanes",
+      "passed": true,
+      "case_id": "startup",
+      "details": {
+        "play": 0,
+        "lfos": 4,
+        "routes": 16,
+        "outputs": 10,
+        "channels": 17
+      }
+    },
+    {
+      "name": "LFO 1 actual independent free rate",
+      "passed": true,
+      "case_id": "free/1",
+      "details": {
+        "lfo": 1,
+        "source_id": 1,
+        "expected_rate": 2,
+        "measured_rate": 1.9999999915415654,
+        "value_output": 0,
+        "phase_output": 2,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 0,
+          "max_phase_wave_error": 1.9166670045533962e-07,
+          "low": -1,
+          "high": 1,
+          "max_step": 0.0002617993886815384,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "name": "LFO 1 value agrees with its own phase and waveform",
+      "passed": true,
+      "case_id": "free/1",
+      "details": {
+        "lfo": 1,
+        "source_id": 1,
+        "expected_rate": 2,
+        "measured_rate": 1.9999999915415654,
+        "value_output": 0,
+        "phase_output": 2,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 0,
+          "max_phase_wave_error": 1.9166670045533962e-07,
+          "low": -1,
+          "high": 1,
+          "max_step": 0.0002617993886815384,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "name": "LFO 2 actual independent free rate",
+      "passed": true,
+      "case_id": "free/2",
+      "details": {
+        "lfo": 2,
+        "source_id": 2,
+        "expected_rate": 3,
+        "measured_rate": 2.999999997956351,
+        "value_output": 1,
+        "phase_output": 3,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 1,
+          "max_phase_wave_error": 1.1920928955078125e-07,
+          "low": -0.9999086856842041,
+          "high": 0.9999086856842041,
+          "max_step": 0.00025004148483276367,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "name": "LFO 2 value agrees with its own phase and waveform",
+      "passed": true,
+      "case_id": "free/2",
+      "details": {
+        "lfo": 2,
+        "source_id": 2,
+        "expected_rate": 3,
+        "measured_rate": 2.999999997956351,
+        "value_output": 1,
+        "phase_output": 3,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 1,
+          "max_phase_wave_error": 1.1920928955078125e-07,
+          "low": -0.9999086856842041,
+          "high": 0.9999086856842041,
+          "max_step": 0.00025004148483276367,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "name": "LFO 3 actual independent free rate",
+      "passed": true,
+      "case_id": "free/3",
+      "details": {
+        "lfo": 3,
+        "source_id": 5,
+        "expected_rate": 5,
+        "measured_rate": 4.999999989497916,
+        "value_output": 6,
+        "phase_output": 7,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 2,
+          "max_phase_wave_error": 5.960464477539063e-08,
+          "low": -0.9999141097068787,
+          "high": 0.9998775124549866,
+          "max_step": 1.9997916221618652,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "name": "LFO 3 value agrees with its own phase and waveform",
+      "passed": true,
+      "case_id": "free/3",
+      "details": {
+        "lfo": 3,
+        "source_id": 5,
+        "expected_rate": 5,
+        "measured_rate": 4.999999989497916,
+        "value_output": 6,
+        "phase_output": 7,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 2,
+          "max_phase_wave_error": 5.960464477539063e-08,
+          "low": -0.9999141097068787,
+          "high": 0.9998775124549866,
+          "max_step": 1.9997916221618652,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "name": "LFO 4 actual independent free rate",
+      "passed": true,
+      "case_id": "free/4",
+      "details": {
+        "lfo": 4,
+        "source_id": 6,
+        "expected_rate": 7,
+        "measured_rate": 6.999999938463469,
+        "value_output": 8,
+        "phase_output": 9,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 3,
+          "max_phase_wave_error": 5.960464477539063e-08,
+          "low": -0.9999893307685852,
+          "high": 0.9999690055847168,
+          "max_step": 1.999708354473114,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "name": "LFO 4 value agrees with its own phase and waveform",
+      "passed": true,
+      "case_id": "free/4",
+      "details": {
+        "lfo": 4,
+        "source_id": 6,
+        "expected_rate": 7,
+        "measured_rate": 6.999999938463469,
+        "value_output": 8,
+        "phase_output": 9,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 3,
+          "max_phase_wave_error": 5.960464477539063e-08,
+          "low": -0.9999893307685852,
+          "high": 0.9999690055847168,
+          "max_step": 1.999708354473114,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "name": "LFO 1 follows tempo division rather than saved free rate",
+      "passed": true,
+      "case_id": "sync/1",
+      "details": {
+        "lfo": 1,
+        "source_id": 1,
+        "division": 4,
+        "expected_rate": 2,
+        "measured_rate": 1.9999999875782044,
+        "ignored_free_rate": 16,
+        "capture_index": 1
+      }
+    },
+    {
+      "name": "LFO 2 follows tempo division rather than saved free rate",
+      "passed": true,
+      "case_id": "sync/2",
+      "details": {
+        "lfo": 2,
+        "source_id": 2,
+        "division": 5,
+        "expected_rate": 4,
+        "measured_rate": 3.999999975156409,
+        "ignored_free_rate": 19,
+        "capture_index": 1
+      }
+    },
+    {
+      "name": "LFO 3 follows tempo division rather than saved free rate",
+      "passed": true,
+      "case_id": "sync/3",
+      "details": {
+        "lfo": 3,
+        "source_id": 5,
+        "division": 6,
+        "expected_rate": 8,
+        "measured_rate": 7.999999995537801,
+        "ignored_free_rate": 22,
+        "capture_index": 1
+      }
+    },
+    {
+      "name": "LFO 4 follows tempo division rather than saved free rate",
+      "passed": true,
+      "case_id": "sync/4",
+      "details": {
+        "lfo": 4,
+        "source_id": 6,
+        "division": 7,
+        "expected_rate": 6,
+        "measured_rate": 5.999999962734613,
+        "ignored_free_rate": 25,
+        "capture_index": 1
+      }
+    },
+    {
+      "name": "Waveform 0 is bounded and correct on every LFO",
+      "passed": true,
+      "case_id": "wave/0",
+      "details": {
+        "wave": 0,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 0,
+            "max_phase_wave_error": 1.8659014802691054e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 0.20224663615226746,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 0,
+            "max_phase_wave_error": 1.8659014802691054e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 0.9997877478599548,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 0,
+            "max_phase_wave_error": 1.9470937573373703e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 0.6229475140571594,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 0,
+            "max_phase_wave_error": 1.8659014802691054e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 0.9267463088035583,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 2
+      }
+    },
+    {
+      "name": "Waveform 1 is bounded and correct on every LFO",
+      "passed": true,
+      "case_id": "wave/1",
+      "details": {
+        "wave": 1,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 1,
+            "max_phase_wave_error": 1.1920928955078125e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.2686666548252106,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 1,
+            "max_phase_wave_error": 1.1920928955078125e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.2686666548252106,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 1,
+            "max_phase_wave_error": 1.1920928955078125e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.2686666548252106,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 1,
+            "max_phase_wave_error": 1.1920928955078125e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.2686666548252106,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 3
+      }
+    },
+    {
+      "name": "Waveform 2 is bounded and correct on every LFO",
+      "passed": true,
+      "case_id": "wave/2",
+      "details": {
+        "wave": 2,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 2,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 2,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 2,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 2,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 4
+      }
+    },
+    {
+      "name": "Waveform 3 is bounded and correct on every LFO",
+      "passed": true,
+      "case_id": "wave/3",
+      "details": {
+        "wave": 3,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 3,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 3,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 3,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 3,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 5
+      }
+    },
+    {
+      "name": "Waveform 4 is bounded and correct on every LFO",
+      "passed": true,
+      "case_id": "wave/4",
+      "details": {
+        "wave": 4,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 4,
+            "max_phase_wave_error": 0,
+            "low": -1,
+            "high": 1,
+            "max_step": 2,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 4,
+            "max_phase_wave_error": 0,
+            "low": -1,
+            "high": 1,
+            "max_step": 2,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 4,
+            "max_phase_wave_error": 0,
+            "low": -1,
+            "high": 1,
+            "max_step": 2,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 4,
+            "max_phase_wave_error": 0,
+            "low": -1,
+            "high": 1,
+            "max_step": 2,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 6
+      }
+    },
+    {
+      "name": "Waveform 5 is bounded and correct on every LFO",
+      "passed": true,
+      "case_id": "wave/5",
+      "details": {
+        "wave": 5,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 5,
+            "max_phase_wave_error": null,
+            "low": -0.6341673135757446,
+            "high": 0.4801696538925171,
+            "max_step": 1.1143369674682617,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5888,
+              "max_error": 1.7676939023658633e-08,
+              "frames_checked": 16576,
+              "cycles_observed": 2,
+              "seed": 1
+            },
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 5,
+            "max_phase_wave_error": null,
+            "low": -0.9457904100418091,
+            "high": -0.2715354263782501,
+            "max_step": 0.5806563794612885,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5888,
+              "max_error": 1.3074895832687616e-08,
+              "frames_checked": 16576,
+              "cycles_observed": 2,
+              "seed": 2
+            },
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 5,
+            "max_phase_wave_error": null,
+            "low": -0.46112969517707825,
+            "high": -0.16019998490810394,
+            "max_step": 0.3009297102689743,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5888,
+              "max_error": 9.735231287777424e-09,
+              "frames_checked": 16576,
+              "cycles_observed": 2,
+              "seed": 3
+            },
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 5,
+            "max_phase_wave_error": null,
+            "low": -0.577161431312561,
+            "high": 0.6508171558380127,
+            "max_step": 1.2279785871505737,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5888,
+              "max_error": 1.913576852530241e-08,
+              "frames_checked": 16576,
+              "cycles_observed": 2,
+              "seed": 4
+            },
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 7
+      }
+    },
+    {
+      "name": "Waveform 6 is bounded and correct on every LFO",
+      "passed": true,
+      "case_id": "wave/6",
+      "details": {
+        "wave": 6,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 6,
+            "max_phase_wave_error": null,
+            "low": -0.6341671943664551,
+            "high": 0.4801696538925171,
+            "max_step": 0.00027858465909957886,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5696,
+              "max_error": 5.287852822277728e-08,
+              "frames_checked": 16864,
+              "cycles_observed": 2,
+              "seed": 1
+            },
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 6,
+            "max_phase_wave_error": null,
+            "low": -0.9457904100418091,
+            "high": -0.2715354263782501,
+            "max_step": 0.00014519691467285156,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5696,
+              "max_error": 5.2185813226302e-08,
+              "frames_checked": 16864,
+              "cycles_observed": 2,
+              "seed": 2
+            },
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 6,
+            "max_phase_wave_error": null,
+            "low": -0.46112966537475586,
+            "high": 0.6923560500144958,
+            "max_step": 0.000303417444229126,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5696,
+              "max_error": 7.452465911050865e-08,
+              "frames_checked": 16864,
+              "cycles_observed": 2,
+              "seed": 3
+            },
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 6,
+            "max_phase_wave_error": null,
+            "low": -0.8363990187644958,
+            "high": 0.6508171558380127,
+            "max_step": 0.0003069974482059479,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5696,
+              "max_error": 6.930766904833519e-08,
+              "frames_checked": 16864,
+              "cycles_observed": 2,
+              "seed": 4
+            },
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 8
+      }
+    },
+    {
+      "name": "All four Restart controls reset on the recorded HIT edge and preserve free phase when off",
+      "passed": true,
+      "case_id": "retrigger",
+      "details": {
+        "on": {
+          "passed": true,
+          "retrigger": true,
+          "trigger_edge_frame": 6720,
+          "lfos": [
+            {
+              "lfo": 1,
+              "phase": 0,
+              "previous_phase": 0.4645625352859497,
+              "expected_phase": 0,
+              "phase_error": 0,
+              "passed": true
+            },
+            {
+              "lfo": 2,
+              "phase": 0,
+              "previous_phase": 0.03955211862921715,
+              "expected_phase": 0,
+              "phase_error": 0,
+              "passed": true
+            },
+            {
+              "lfo": 3,
+              "phase": 0,
+              "previous_phase": 0.597531259059906,
+              "expected_phase": 0,
+              "phase_error": 0,
+              "passed": true
+            },
+            {
+              "lfo": 4,
+              "phase": 0,
+              "previous_phase": 0.9875104427337646,
+              "expected_phase": 0,
+              "phase_error": 0,
+              "passed": true
+            }
+          ],
+          "capture_index": 9
+        },
+        "off": {
+          "passed": true,
+          "retrigger": false,
+          "trigger_edge_frame": 6720,
+          "lfos": [
+            {
+              "lfo": 1,
+              "phase": 0.7013333439826965,
+              "previous_phase": 0.7012916803359985,
+              "expected_phase": 0.7013333470026653,
+              "phase_error": 3.019968719542021e-09,
+              "passed": true
+            },
+            {
+              "lfo": 2,
+              "phase": 0.5519999861717224,
+              "previous_phase": 0.5519375205039978,
+              "expected_phase": 0.5520000205039978,
+              "phase_error": 3.433227535598604e-08,
+              "passed": true
+            },
+            {
+              "lfo": 3,
+              "phase": 0.25333333015441895,
+              "previous_phase": 0.25322917103767395,
+              "expected_phase": 0.25333333770434063,
+              "phase_error": 7.54992168783275e-09,
+              "passed": true
+            },
+            {
+              "lfo": 4,
+              "phase": 0.9546666741371155,
+              "previous_phase": 0.9545208215713501,
+              "expected_phase": 0.9546666549046834,
+              "phase_error": 1.9232432091342844e-08,
+              "passed": true
+            }
+          ],
+          "capture_index": 10
+        }
+      }
+    },
+    {
+      "name": "Slew independently smooths every LFO without flattening its motion",
+      "passed": true,
+      "case_id": "slew",
+      "details": {
+        "lfos": [
+          {
+            "lfo": 1,
+            "direct_max_step": 2,
+            "slewed_max_step": 0.0002713799476623535,
+            "slewed_span": 0.6054507195949554,
+            "passed": true
+          },
+          {
+            "lfo": 2,
+            "direct_max_step": 2,
+            "slewed_max_step": 0.0002713799476623535,
+            "slewed_span": 0.6054507195949554,
+            "passed": true
+          },
+          {
+            "lfo": 3,
+            "direct_max_step": 2,
+            "slewed_max_step": 0.0002716481685638428,
+            "slewed_span": 0.6067606806755066,
+            "passed": true
+          },
+          {
+            "lfo": 4,
+            "direct_max_step": 2,
+            "slewed_max_step": 0.0002716481685638428,
+            "slewed_span": 0.6067485809326172,
+            "passed": true
+          }
+        ],
+        "direct_capture": 11,
+        "slewed_capture": 12
+      }
+    },
+    {
+      "name": "Legacy source 3 remains Envelope 1 with unipolar sustain and release",
+      "passed": true,
+      "case_id": "envelope/1",
+      "details": {
+        "legacy_source_id": 3,
+        "envelope": 1,
+        "expected_sustain": 0.35,
+        "held": {
+          "low": 0.3499999940395355,
+          "high": 0.3499999940395355,
+          "peak": 0.3499999940395355,
+          "rms": 0.34999999403949955,
+          "max_step": 0,
+          "finite": true
+        },
+        "released": {
+          "low": 0,
+          "high": 0,
+          "peak": 0,
+          "rms": 0,
+          "max_step": 0,
+          "finite": true
+        },
+        "pitch": {
+          "passed": true,
+          "source_id": 3,
+          "source_kind": "envelope",
+          "source_output": 4,
+          "amount": 0.25,
+          "max_relative_error": 2.9123466415341916e-08,
+          "pitch_range": {
+            "low": 233.7560272216797,
+            "high": 233.7560272216797,
+            "peak": 233.7560272216797,
+            "rms": 233.75602722169108,
+            "max_step": 0,
+            "finite": true
+          },
+          "source_range": {
+            "low": 0.3499999940395355,
+            "high": 0.3499999940395355,
+            "peak": 0.3499999940395355,
+            "rms": 0.34999999403949955,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 13
+        },
+        "held_capture": 13,
+        "released_capture": 14
+      }
+    },
+    {
+      "name": "Legacy source 4 remains Envelope 2 with unipolar sustain and release",
+      "passed": true,
+      "case_id": "envelope/2",
+      "details": {
+        "legacy_source_id": 4,
+        "envelope": 2,
+        "expected_sustain": 0.65,
+        "held": {
+          "low": 0.6499999761581421,
+          "high": 0.6499999761581421,
+          "peak": 0.6499999761581421,
+          "rms": 0.6499999761582297,
+          "max_step": 0,
+          "finite": true
+        },
+        "released": {
+          "low": 0,
+          "high": 0,
+          "peak": 0,
+          "rms": 0,
+          "max_step": 0,
+          "finite": true
+        },
+        "pitch": {
+          "passed": true,
+          "source_id": 4,
+          "source_kind": "envelope",
+          "source_output": 5,
+          "amount": 0.25,
+          "max_relative_error": 2.49043259072704e-08,
+          "pitch_range": {
+            "low": 246.22947692871094,
+            "high": 246.22947692871094,
+            "peak": 246.22947692871094,
+            "rms": 246.2294769286978,
+            "max_step": 0,
+            "finite": true
+          },
+          "source_range": {
+            "low": 0.6499999761581421,
+            "high": 0.6499999761581421,
+            "peak": 0.6499999761581421,
+            "rms": 0.6499999761582297,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 15
+        },
+        "held_capture": 15,
+        "released_capture": 16
+      }
+    },
+    {
+      "name": "Route 1 independently carries source 1 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/1",
+      "details": {
+        "passed": true,
+        "source_id": 1,
+        "source_kind": "lfo",
+        "source_output": 0,
+        "amount": 0.25,
+        "max_relative_error": 6.446461591963351e-08,
+        "pitch_range": {
+          "low": 184.99720764160156,
+          "high": 261.6255798339844,
+          "peak": 261.6255798339844,
+          "rms": 228.4568752904302,
+          "max_step": 0.0101318359375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.7537568775769314,
+          "max_step": 0.00026179940323345363,
+          "finite": true
+        },
+        "capture_index": 17,
+        "route": 1,
+        "saved_source": 1,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 2 independently carries source 2 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/2",
+      "details": {
+        "passed": true,
+        "source_id": 2,
+        "source_kind": "lfo",
+        "source_output": 1,
+        "amount": -0.2,
+        "max_relative_error": 4.214135782124819e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 221.92715264930223,
+          "max_step": 0.0121002197265625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6740196583435256,
+          "max_step": 0.00039269907574635,
+          "finite": true
+        },
+        "capture_index": 18,
+        "route": 2,
+        "saved_source": 2,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 3 independently carries source 3 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/3",
+      "details": {
+        "passed": true,
+        "source_id": 3,
+        "source_kind": "envelope",
+        "source_output": 4,
+        "amount": 0.25,
+        "max_relative_error": 2.9123466415341916e-08,
+        "pitch_range": {
+          "low": 233.7560272216797,
+          "high": 233.7560272216797,
+          "peak": 233.7560272216797,
+          "rms": 233.75602722169629,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.3499999940395355,
+          "high": 0.3499999940395355,
+          "peak": 0.3499999940395355,
+          "rms": 0.3499999940394981,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 19,
+        "route": 3,
+        "saved_source": 3,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 4 independently carries source 4 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/4",
+      "details": {
+        "passed": true,
+        "source_id": 4,
+        "source_kind": "envelope",
+        "source_output": 5,
+        "amount": -0.2,
+        "max_relative_error": 1.6208882211104157e-08,
+        "pitch_range": {
+          "low": 201.0429229736328,
+          "high": 201.0429229736328,
+          "peak": 201.0429229736328,
+          "rms": 201.04292297362792,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.6499999761581421,
+          "high": 0.6499999761581421,
+          "peak": 0.6499999761581421,
+          "rms": 0.6499999761582453,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 20,
+        "route": 4,
+        "saved_source": 4,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 5 independently carries source 5 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/5",
+      "details": {
+        "passed": true,
+        "source_id": 5,
+        "source_kind": "lfo",
+        "source_output": 6,
+        "amount": 0.25,
+        "max_relative_error": 6.166480315215145e-08,
+        "pitch_range": {
+          "low": 184.99720764160156,
+          "high": 261.62554931640625,
+          "peak": 261.62554931640625,
+          "rms": 225.23453258387275,
+          "max_step": 0.02532958984375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -0.9999999403953552,
+          "high": 0.9999999403953552,
+          "peak": 0.9999999403953552,
+          "rms": 0.7096419633968641,
+          "max_step": 0.0006544984644278884,
+          "finite": true
+        },
+        "capture_index": 21,
+        "route": 5,
+        "saved_source": 5,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 6 independently carries source 6 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/6",
+      "details": {
+        "passed": true,
+        "source_id": 6,
+        "source_kind": "lfo",
+        "source_output": 8,
+        "amount": -0.2,
+        "max_relative_error": 4.276081657668083e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 224.4328956601176,
+          "max_step": 0.0282135009765625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 0.9999999403953552,
+          "peak": 1,
+          "rms": 0.6878826067145588,
+          "max_step": 0.0009162978385575116,
+          "finite": true
+        },
+        "capture_index": 22,
+        "route": 6,
+        "saved_source": 6,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 7 independently carries source 1 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/7",
+      "details": {
+        "passed": true,
+        "source_id": 1,
+        "source_kind": "lfo",
+        "source_output": 0,
+        "amount": 0.25,
+        "max_relative_error": 6.286595004149738e-08,
+        "pitch_range": {
+          "low": 191.06497192382812,
+          "high": 261.6255798339844,
+          "peak": 261.6255798339844,
+          "rms": 232.29059013352523,
+          "max_step": 0.0101318359375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -0.8137606382369995,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6333439820815323,
+          "max_step": 0.0002617993981740563,
+          "finite": true
+        },
+        "capture_index": 23,
+        "route": 7,
+        "saved_source": 1,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 8 independently carries source 2 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/8",
+      "details": {
+        "passed": true,
+        "source_id": 2,
+        "source_kind": "lfo",
+        "source_output": 1,
+        "amount": -0.2,
+        "max_relative_error": 4.290319268130314e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 220.75884541492684,
+          "max_step": 0.0121002197265625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6856577238761997,
+          "max_step": 0.0003926990902982652,
+          "finite": true
+        },
+        "capture_index": 24,
+        "route": 8,
+        "saved_source": 2,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 9 independently carries source 3 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/9",
+      "details": {
+        "passed": true,
+        "source_id": 3,
+        "source_kind": "envelope",
+        "source_output": 4,
+        "amount": 0.25,
+        "max_relative_error": 2.9123466415341916e-08,
+        "pitch_range": {
+          "low": 233.7560272216797,
+          "high": 233.7560272216797,
+          "peak": 233.7560272216797,
+          "rms": 233.75602722169717,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.3499999940395355,
+          "high": 0.3499999940395355,
+          "peak": 0.3499999940395355,
+          "rms": 0.34999999403949783,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 25,
+        "route": 9,
+        "saved_source": 3,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 10 independently carries source 4 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/10",
+      "details": {
+        "passed": true,
+        "source_id": 4,
+        "source_kind": "envelope",
+        "source_output": 5,
+        "amount": -0.2,
+        "max_relative_error": 1.6208882211104157e-08,
+        "pitch_range": {
+          "low": 201.0429229736328,
+          "high": 201.0429229736328,
+          "peak": 201.0429229736328,
+          "rms": 201.0429229736279,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.6499999761581421,
+          "high": 0.6499999761581421,
+          "peak": 0.6499999761581421,
+          "rms": 0.6499999761582469,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 26,
+        "route": 10,
+        "saved_source": 4,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 11 independently carries source 5 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/11",
+      "details": {
+        "passed": true,
+        "source_id": 5,
+        "source_kind": "lfo",
+        "source_output": 6,
+        "amount": 0.25,
+        "max_relative_error": 6.166480315215145e-08,
+        "pitch_range": {
+          "low": 184.99720764160156,
+          "high": 261.62554931640625,
+          "peak": 261.62554931640625,
+          "rms": 224.19613056551034,
+          "max_step": 0.02532958984375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -0.9999999403953552,
+          "high": 0.9999999403953552,
+          "peak": 0.9999999403953552,
+          "rms": 0.6981560617582834,
+          "max_step": 0.0006544984353240579,
+          "finite": true
+        },
+        "capture_index": 27,
+        "route": 11,
+        "saved_source": 5,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 12 independently carries source 6 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/12",
+      "details": {
+        "passed": true,
+        "source_id": 6,
+        "source_kind": "lfo",
+        "source_output": 8,
+        "amount": -0.2,
+        "max_relative_error": 4.175569673695635e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 222.7858995958629,
+          "max_step": 0.0282135009765625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 0.9999999403953552,
+          "peak": 1,
+          "rms": 0.7180039536598856,
+          "max_step": 0.0009162978385575116,
+          "finite": true
+        },
+        "capture_index": 28,
+        "route": 12,
+        "saved_source": 6,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 13 independently carries source 1 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/13",
+      "details": {
+        "passed": true,
+        "source_id": 1,
+        "source_kind": "lfo",
+        "source_output": 0,
+        "amount": 0.25,
+        "max_relative_error": 6.446461591963351e-08,
+        "pitch_range": {
+          "low": 189.69692993164062,
+          "high": 261.6255798339844,
+          "peak": 261.6255798339844,
+          "rms": 231.36116126343933,
+          "max_step": 0.0101318359375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -0.8552286028862,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6380814437450743,
+          "max_step": 0.0002617993903665794,
+          "finite": true
+        },
+        "capture_index": 29,
+        "route": 13,
+        "saved_source": 1,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 14 independently carries source 2 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/14",
+      "details": {
+        "passed": true,
+        "source_id": 2,
+        "source_kind": "lfo",
+        "source_output": 1,
+        "amount": -0.2,
+        "max_relative_error": 4.3596828604705524e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 223.85562064931892,
+          "max_step": 0.0121002197265625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6987472093514756,
+          "max_step": 0.0003926990902982652,
+          "finite": true
+        },
+        "capture_index": 30,
+        "route": 14,
+        "saved_source": 2,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 15 independently carries source 3 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/15",
+      "details": {
+        "passed": true,
+        "source_id": 3,
+        "source_kind": "envelope",
+        "source_output": 4,
+        "amount": 0.25,
+        "max_relative_error": 2.9123466415341916e-08,
+        "pitch_range": {
+          "low": 233.7560272216797,
+          "high": 233.7560272216797,
+          "peak": 233.7560272216797,
+          "rms": 233.75602722169705,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.3499999940395355,
+          "high": 0.3499999940395355,
+          "peak": 0.3499999940395355,
+          "rms": 0.34999999403949783,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 31,
+        "route": 15,
+        "saved_source": 3,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Route 16 independently carries source 4 through actual pitch routing",
+      "passed": true,
+      "case_id": "route/16",
+      "details": {
+        "passed": true,
+        "source_id": 4,
+        "source_kind": "envelope",
+        "source_output": 5,
+        "amount": -0.2,
+        "max_relative_error": 1.6208882211104157e-08,
+        "pitch_range": {
+          "low": 201.0429229736328,
+          "high": 201.0429229736328,
+          "peak": 201.0429229736328,
+          "rms": 201.04292297362792,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.6499999761581421,
+          "high": 0.6499999761581421,
+          "peak": 0.6499999761581421,
+          "rms": 0.6499999761582457,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 32,
+        "route": 16,
+        "saved_source": 4,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "name": "Master and route bypass return to base while retaining route 16 settings",
+      "passed": true,
+      "case_id": "bypass-stacking",
+      "details": {
+        "active": {
+          "passed": true,
+          "expected_hz": 270.8517709358816,
+          "pitch_range": {
+            "low": 270.8517761230469,
+            "high": 270.8517761230469,
+            "peak": 270.8517761230469,
+            "rms": 270.8517761230149,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 33
+        },
+        "master_bypass": {
+          "passed": true,
+          "expected_hz": 220,
+          "pitch_range": {
+            "low": 220,
+            "high": 220,
+            "peak": 220,
+            "rms": 220,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 34
+        },
+        "route_bypass": {
+          "passed": true,
+          "expected_hz": 220,
+          "pitch_range": {
+            "low": 220,
+            "high": 220,
+            "peak": 220,
+            "rms": 220,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 35
+        },
+        "settings_retained": true
+      }
+    },
+    {
+      "name": "Opposite routes cancel and sixteen stacked routes respect the shared \u00b148 st bound",
+      "passed": true,
+      "case_id": "bypass-stacking",
+      "details": {
+        "opposite_routes": {
+          "passed": true,
+          "expected_hz": 220,
+          "pitch_range": {
+            "low": 220,
+            "high": 220,
+            "peak": 220,
+            "rms": 220,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 36
+        },
+        "sixteen_routes": {
+          "passed": true,
+          "expected_hz": 3520,
+          "pitch_range": {
+            "low": 3520,
+            "high": 3520,
+            "peak": 3520,
+            "rms": 3520,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 37
+        },
+        "maximum_semitones": 48
+      }
+    },
+    {
+      "name": "Engine 0 representative voice produces finite nonzero native audio",
+      "passed": true,
+      "case_id": "engine/0",
+      "details": {
+        "engine": 0,
+        "target": "c_level_a",
+        "route": 16,
+        "source_id": 6,
+        "base_audio": {
+          "low": -0.06248897686600685,
+          "high": 0.06248897686600685,
+          "peak": 0.06248897686600685,
+          "rms": 0.04417686255176543,
+          "max_step": 0.0017994898953475058,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.16247133910655975,
+          "high": 0.16247133910655975,
+          "peak": 0.16247133910655975,
+          "rms": 0.11488458608269801,
+          "max_step": 0.00467867380939424,
+          "finite": true
+        },
+        "audio_rms_ratio": 2.6005600997146163,
+        "expected_level_ratio": 2.6,
+        "actual_timbre_delta": null,
+        "base_capture": 38,
+        "modulated_capture": 39
+      }
+    },
+    {
+      "name": "Engine 0 receives the new source through route 16 at its actual control/level path",
+      "passed": true,
+      "case_id": "engine/0",
+      "details": {
+        "engine": 0,
+        "target": "c_level_a",
+        "route": 16,
+        "source_id": 6,
+        "base_audio": {
+          "low": -0.06248897686600685,
+          "high": 0.06248897686600685,
+          "peak": 0.06248897686600685,
+          "rms": 0.04417686255176543,
+          "max_step": 0.0017994898953475058,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.16247133910655975,
+          "high": 0.16247133910655975,
+          "peak": 0.16247133910655975,
+          "rms": 0.11488458608269801,
+          "max_step": 0.00467867380939424,
+          "finite": true
+        },
+        "audio_rms_ratio": 2.6005600997146163,
+        "expected_level_ratio": 2.6,
+        "actual_timbre_delta": null,
+        "base_capture": 38,
+        "modulated_capture": 39
+      }
+    },
+    {
+      "name": "Engine 1 representative voice produces finite nonzero native audio",
+      "passed": true,
+      "case_id": "engine/1",
+      "details": {
+        "engine": 1,
+        "target": "a_timbre",
+        "route": 16,
+        "source_id": 5,
+        "base_audio": {
+          "low": -0.09008894115686417,
+          "high": 0.7066075801849365,
+          "peak": 0.7066075801849365,
+          "rms": 0.2687881362203391,
+          "max_step": 0.5982084774877876,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.5700889229774475,
+          "high": 0.3460221588611603,
+          "peak": 0.5700889229774475,
+          "rms": 0.27705068077704653,
+          "max_step": 0.5982084721326828,
+          "finite": true
+        },
+        "audio_rms_ratio": 1.030739989766268,
+        "expected_level_ratio": null,
+        "actual_timbre_delta": {
+          "low": 0.4000000059604645,
+          "high": 0.4000000059604645,
+          "peak": 0.4000000059604645,
+          "rms": 0.4000000059604274,
+          "max_step": 0,
+          "finite": true
+        },
+        "base_capture": 40,
+        "modulated_capture": 41
+      }
+    },
+    {
+      "name": "Engine 1 receives the new source through route 16 at its actual control/level path",
+      "passed": true,
+      "case_id": "engine/1",
+      "details": {
+        "engine": 1,
+        "target": "a_timbre",
+        "route": 16,
+        "source_id": 5,
+        "base_audio": {
+          "low": -0.09008894115686417,
+          "high": 0.7066075801849365,
+          "peak": 0.7066075801849365,
+          "rms": 0.2687881362203391,
+          "max_step": 0.5982084774877876,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.5700889229774475,
+          "high": 0.3460221588611603,
+          "peak": 0.5700889229774475,
+          "rms": 0.27705068077704653,
+          "max_step": 0.5982084721326828,
+          "finite": true
+        },
+        "audio_rms_ratio": 1.030739989766268,
+        "expected_level_ratio": null,
+        "actual_timbre_delta": {
+          "low": 0.4000000059604645,
+          "high": 0.4000000059604645,
+          "peak": 0.4000000059604645,
+          "rms": 0.4000000059604274,
+          "max_step": 0,
+          "finite": true
+        },
+        "base_capture": 40,
+        "modulated_capture": 41
+      }
+    },
+    {
+      "name": "Engine 2 representative voice produces finite nonzero native audio",
+      "passed": true,
+      "case_id": "engine/2",
+      "details": {
+        "engine": 2,
+        "target": "x_a_level",
+        "route": 16,
+        "source_id": 6,
+        "base_audio": {
+          "low": -0.09882799535989761,
+          "high": 0.09882799535989761,
+          "peak": 0.09882799535989761,
+          "rms": 0.06992900600196626,
+          "max_step": 0.0028459414606913924,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.25695279240608215,
+          "high": 0.25695279240608215,
+          "peak": 0.25695279240608215,
+          "rms": 0.1818209386120605,
+          "max_step": 0.007399447727948427,
+          "finite": true
+        },
+        "audio_rms_ratio": 2.600078980200978,
+        "expected_level_ratio": 2.6,
+        "actual_timbre_delta": null,
+        "base_capture": 42,
+        "modulated_capture": 43
+      }
+    },
+    {
+      "name": "Engine 2 receives the new source through route 16 at its actual control/level path",
+      "passed": true,
+      "case_id": "engine/2",
+      "details": {
+        "engine": 2,
+        "target": "x_a_level",
+        "route": 16,
+        "source_id": 6,
+        "base_audio": {
+          "low": -0.09882799535989761,
+          "high": 0.09882799535989761,
+          "peak": 0.09882799535989761,
+          "rms": 0.06992900600196626,
+          "max_step": 0.0028459414606913924,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.25695279240608215,
+          "high": 0.25695279240608215,
+          "peak": 0.25695279240608215,
+          "rms": 0.1818209386120605,
+          "max_step": 0.007399447727948427,
+          "finite": true
+        },
+        "audio_rms_ratio": 2.600078980200978,
+        "expected_level_ratio": 2.6,
+        "actual_timbre_delta": null,
+        "base_capture": 42,
+        "modulated_capture": 43
+      }
+    },
+    {
+      "name": "Native save worker round-trips all new LFO/route settings and both scenes",
+      "passed": true,
+      "case_id": "persistence",
+      "details": {
+        "save_status": "saved",
+        "format": "dual-oscillator/8",
+        "parameter_count": 326,
+        "scene_a_equal": true,
+        "scene_b_equal": true,
+        "new_lfo_rates": [
+          0.317,
+          3.17
+        ],
+        "route16_source": 6
+      }
+    },
+    {
+      "name": "Native format 7 decoder preserves every original value across three sections",
+      "passed": true,
+      "case_id": "persistence",
+      "details": {
+        "old_values_checked": 846,
+        "old_mismatches": []
+      }
+    },
+    {
+      "name": "Native format 7 migration adds inert new routes and the exact new LFO defaults",
+      "passed": true,
+      "case_id": "persistence",
+      "details": {
+        "new_default_values_checked": 132,
+        "mismatches": [],
+        "legacy_source_ids": [
+          1,
+          1
+        ],
+        "new_route16": {
+          "source": 6,
+          "target": 0,
+          "amount": 0
+        }
+      }
+    },
+    {
+      "name": "Global Motion opens through its real application pcontrol path",
+      "passed": true,
+      "case_id": "paging",
+      "details": {
+        "requested_via": "global-motion-open -> focus/open/pcontrol",
+        "before_visible": false,
+        "after_visible": true,
+        "title": "[LFO_Check_011_r4_Motion] (presentation)",
+        "error": null,
+        "elapsed_ms": 129
+      }
+    },
+    {
+      "name": "Real LFO bank and route page callbacks change only the view",
+      "passed": true,
+      "case_id": "paging",
+      "details": {
+        "lfo_bank": 1,
+        "route_page": 1,
+        "all_parameters_unchanged": true,
+        "undo_length_before": 0,
+        "undo_length_after": 0
+      }
+    },
+    {
+      "name": "Natural source menu selects stable LFO 4 ID and badge focus reveals its hidden route/bank",
+      "passed": true,
+      "case_id": "paging",
+      "details": {
+        "source_menu_ids": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "selected_menu_index": 3,
+        "accepted_source_id": 6,
+        "route": 16,
+        "target": 1,
+        "lfo_bank": 1,
+        "route_page": 1,
+        "focus_target": "pitch"
+      }
+    },
+    {
+      "name": "Owned Global Motion window closes through its connected pcontrol",
+      "passed": true,
+      "case_id": "cleanup",
+      "details": {
+        "requested_via": "connected production Global Motion pcontrol.close",
+        "before_visible": true,
+        "after_visible": false,
+        "closed": true,
+        "error": null,
+        "elapsed_ms": 111
+      }
+    },
+    {
+      "name": "Fixture restores prior DSP with a fresh native reply",
+      "passed": true,
+      "case_id": "cleanup",
+      "details": {
+        "requested": 0,
+        "observed": 0,
+        "fresh_reply": true,
+        "reply_count": 1,
+        "elapsed_ms": 111
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "startup",
+      "checks": 1,
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "free/1",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "lfo": 1,
+        "source_id": 1,
+        "expected_rate": 2,
+        "measured_rate": 1.9999999915415654,
+        "value_output": 0,
+        "phase_output": 2,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 0,
+          "max_phase_wave_error": 1.9166670045533962e-07,
+          "low": -1,
+          "high": 1,
+          "max_step": 0.0002617993886815384,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "id": "free/2",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "lfo": 2,
+        "source_id": 2,
+        "expected_rate": 3,
+        "measured_rate": 2.999999997956351,
+        "value_output": 1,
+        "phase_output": 3,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 1,
+          "max_phase_wave_error": 1.1920928955078125e-07,
+          "low": -0.9999086856842041,
+          "high": 0.9999086856842041,
+          "max_step": 0.00025004148483276367,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "id": "free/3",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "lfo": 3,
+        "source_id": 5,
+        "expected_rate": 5,
+        "measured_rate": 4.999999989497916,
+        "value_output": 6,
+        "phase_output": 7,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 2,
+          "max_phase_wave_error": 5.960464477539063e-08,
+          "low": -0.9999141097068787,
+          "high": 0.9998775124549866,
+          "max_step": 1.9997916221618652,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "id": "free/4",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "lfo": 4,
+        "source_id": 6,
+        "expected_rate": 7,
+        "measured_rate": 6.999999938463469,
+        "value_output": 8,
+        "phase_output": 9,
+        "capture_index": 0,
+        "shape": {
+          "passed": true,
+          "wave": 3,
+          "max_phase_wave_error": 5.960464477539063e-08,
+          "low": -0.9999893307685852,
+          "high": 0.9999690055847168,
+          "max_step": 1.999708354473114,
+          "procedural_random": null
+        }
+      }
+    },
+    {
+      "id": "sync/1",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "lfo": 1,
+        "source_id": 1,
+        "division": 4,
+        "expected_rate": 2,
+        "measured_rate": 1.9999999875782044,
+        "ignored_free_rate": 16,
+        "capture_index": 1
+      }
+    },
+    {
+      "id": "sync/2",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "lfo": 2,
+        "source_id": 2,
+        "division": 5,
+        "expected_rate": 4,
+        "measured_rate": 3.999999975156409,
+        "ignored_free_rate": 19,
+        "capture_index": 1
+      }
+    },
+    {
+      "id": "sync/3",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "lfo": 3,
+        "source_id": 5,
+        "division": 6,
+        "expected_rate": 8,
+        "measured_rate": 7.999999995537801,
+        "ignored_free_rate": 22,
+        "capture_index": 1
+      }
+    },
+    {
+      "id": "sync/4",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "lfo": 4,
+        "source_id": 6,
+        "division": 7,
+        "expected_rate": 6,
+        "measured_rate": 5.999999962734613,
+        "ignored_free_rate": 25,
+        "capture_index": 1
+      }
+    },
+    {
+      "id": "wave/0",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "wave": 0,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 0,
+            "max_phase_wave_error": 1.8659014802691054e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 0.20224663615226746,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 0,
+            "max_phase_wave_error": 1.8659014802691054e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 0.9997877478599548,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 0,
+            "max_phase_wave_error": 1.9470937573373703e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 0.6229475140571594,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 0,
+            "max_phase_wave_error": 1.8659014802691054e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 0.9267463088035583,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 2
+      }
+    },
+    {
+      "id": "wave/1",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "wave": 1,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 1,
+            "max_phase_wave_error": 1.1920928955078125e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.2686666548252106,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 1,
+            "max_phase_wave_error": 1.1920928955078125e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.2686666548252106,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 1,
+            "max_phase_wave_error": 1.1920928955078125e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.2686666548252106,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 1,
+            "max_phase_wave_error": 1.1920928955078125e-07,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.2686666548252106,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 3
+      }
+    },
+    {
+      "id": "wave/2",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "wave": 2,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 2,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 2,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 2,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 2,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 4
+      }
+    },
+    {
+      "id": "wave/3",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "wave": 3,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 3,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 3,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 3,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 3,
+            "max_phase_wave_error": 5.960464477539063e-08,
+            "low": -1,
+            "high": 1,
+            "max_step": 1.999666690826416,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 5
+      }
+    },
+    {
+      "id": "wave/4",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "wave": 4,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 4,
+            "max_phase_wave_error": 0,
+            "low": -1,
+            "high": 1,
+            "max_step": 2,
+            "procedural_random": null,
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 4,
+            "max_phase_wave_error": 0,
+            "low": -1,
+            "high": 1,
+            "max_step": 2,
+            "procedural_random": null,
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 4,
+            "max_phase_wave_error": 0,
+            "low": -1,
+            "high": 1,
+            "max_step": 2,
+            "procedural_random": null,
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 4,
+            "max_phase_wave_error": 0,
+            "low": -1,
+            "high": 1,
+            "max_step": 2,
+            "procedural_random": null,
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 6
+      }
+    },
+    {
+      "id": "wave/5",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "wave": 5,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 5,
+            "max_phase_wave_error": null,
+            "low": -0.6341673135757446,
+            "high": 0.4801696538925171,
+            "max_step": 1.1143369674682617,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5888,
+              "max_error": 1.7676939023658633e-08,
+              "frames_checked": 16576,
+              "cycles_observed": 2,
+              "seed": 1
+            },
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 5,
+            "max_phase_wave_error": null,
+            "low": -0.9457904100418091,
+            "high": -0.2715354263782501,
+            "max_step": 0.5806563794612885,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5888,
+              "max_error": 1.3074895832687616e-08,
+              "frames_checked": 16576,
+              "cycles_observed": 2,
+              "seed": 2
+            },
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 5,
+            "max_phase_wave_error": null,
+            "low": -0.46112969517707825,
+            "high": -0.16019998490810394,
+            "max_step": 0.3009297102689743,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5888,
+              "max_error": 9.735231287777424e-09,
+              "frames_checked": 16576,
+              "cycles_observed": 2,
+              "seed": 3
+            },
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 5,
+            "max_phase_wave_error": null,
+            "low": -0.577161431312561,
+            "high": 0.6508171558380127,
+            "max_step": 1.2279785871505737,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5888,
+              "max_error": 1.913576852530241e-08,
+              "frames_checked": 16576,
+              "cycles_observed": 2,
+              "seed": 4
+            },
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 7
+      }
+    },
+    {
+      "id": "wave/6",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "wave": 6,
+        "lfos": [
+          {
+            "passed": true,
+            "wave": 6,
+            "max_phase_wave_error": null,
+            "low": -0.6341671943664551,
+            "high": 0.4801696538925171,
+            "max_step": 0.00027858465909957886,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5696,
+              "max_error": 5.287852822277728e-08,
+              "frames_checked": 16864,
+              "cycles_observed": 2,
+              "seed": 1
+            },
+            "lfo": 1,
+            "source_id": 1
+          },
+          {
+            "passed": true,
+            "wave": 6,
+            "max_phase_wave_error": null,
+            "low": -0.9457904100418091,
+            "high": -0.2715354263782501,
+            "max_step": 0.00014519691467285156,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5696,
+              "max_error": 5.2185813226302e-08,
+              "frames_checked": 16864,
+              "cycles_observed": 2,
+              "seed": 2
+            },
+            "lfo": 2,
+            "source_id": 2
+          },
+          {
+            "passed": true,
+            "wave": 6,
+            "max_phase_wave_error": null,
+            "low": -0.46112966537475586,
+            "high": 0.6923560500144958,
+            "max_step": 0.000303417444229126,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5696,
+              "max_error": 7.452465911050865e-08,
+              "frames_checked": 16864,
+              "cycles_observed": 2,
+              "seed": 3
+            },
+            "lfo": 3,
+            "source_id": 5
+          },
+          {
+            "passed": true,
+            "wave": 6,
+            "max_phase_wave_error": null,
+            "low": -0.8363990187644958,
+            "high": 0.6508171558380127,
+            "max_step": 0.0003069974482059479,
+            "procedural_random": {
+              "passed": true,
+              "trigger_edge_frame": 5696,
+              "max_error": 6.930766904833519e-08,
+              "frames_checked": 16864,
+              "cycles_observed": 2,
+              "seed": 4
+            },
+            "lfo": 4,
+            "source_id": 6
+          }
+        ],
+        "capture_index": 8
+      }
+    },
+    {
+      "id": "retrigger",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "on": {
+          "passed": true,
+          "retrigger": true,
+          "trigger_edge_frame": 6720,
+          "lfos": [
+            {
+              "lfo": 1,
+              "phase": 0,
+              "previous_phase": 0.4645625352859497,
+              "expected_phase": 0,
+              "phase_error": 0,
+              "passed": true
+            },
+            {
+              "lfo": 2,
+              "phase": 0,
+              "previous_phase": 0.03955211862921715,
+              "expected_phase": 0,
+              "phase_error": 0,
+              "passed": true
+            },
+            {
+              "lfo": 3,
+              "phase": 0,
+              "previous_phase": 0.597531259059906,
+              "expected_phase": 0,
+              "phase_error": 0,
+              "passed": true
+            },
+            {
+              "lfo": 4,
+              "phase": 0,
+              "previous_phase": 0.9875104427337646,
+              "expected_phase": 0,
+              "phase_error": 0,
+              "passed": true
+            }
+          ],
+          "capture_index": 9
+        },
+        "off": {
+          "passed": true,
+          "retrigger": false,
+          "trigger_edge_frame": 6720,
+          "lfos": [
+            {
+              "lfo": 1,
+              "phase": 0.7013333439826965,
+              "previous_phase": 0.7012916803359985,
+              "expected_phase": 0.7013333470026653,
+              "phase_error": 3.019968719542021e-09,
+              "passed": true
+            },
+            {
+              "lfo": 2,
+              "phase": 0.5519999861717224,
+              "previous_phase": 0.5519375205039978,
+              "expected_phase": 0.5520000205039978,
+              "phase_error": 3.433227535598604e-08,
+              "passed": true
+            },
+            {
+              "lfo": 3,
+              "phase": 0.25333333015441895,
+              "previous_phase": 0.25322917103767395,
+              "expected_phase": 0.25333333770434063,
+              "phase_error": 7.54992168783275e-09,
+              "passed": true
+            },
+            {
+              "lfo": 4,
+              "phase": 0.9546666741371155,
+              "previous_phase": 0.9545208215713501,
+              "expected_phase": 0.9546666549046834,
+              "phase_error": 1.9232432091342844e-08,
+              "passed": true
+            }
+          ],
+          "capture_index": 10
+        }
+      }
+    },
+    {
+      "id": "slew",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "lfos": [
+          {
+            "lfo": 1,
+            "direct_max_step": 2,
+            "slewed_max_step": 0.0002713799476623535,
+            "slewed_span": 0.6054507195949554,
+            "passed": true
+          },
+          {
+            "lfo": 2,
+            "direct_max_step": 2,
+            "slewed_max_step": 0.0002713799476623535,
+            "slewed_span": 0.6054507195949554,
+            "passed": true
+          },
+          {
+            "lfo": 3,
+            "direct_max_step": 2,
+            "slewed_max_step": 0.0002716481685638428,
+            "slewed_span": 0.6067606806755066,
+            "passed": true
+          },
+          {
+            "lfo": 4,
+            "direct_max_step": 2,
+            "slewed_max_step": 0.0002716481685638428,
+            "slewed_span": 0.6067485809326172,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "envelope/1",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "legacy_source_id": 3,
+        "envelope": 1,
+        "expected_sustain": 0.35,
+        "held": {
+          "low": 0.3499999940395355,
+          "high": 0.3499999940395355,
+          "peak": 0.3499999940395355,
+          "rms": 0.34999999403949955,
+          "max_step": 0,
+          "finite": true
+        },
+        "released": {
+          "low": 0,
+          "high": 0,
+          "peak": 0,
+          "rms": 0,
+          "max_step": 0,
+          "finite": true
+        },
+        "pitch": {
+          "passed": true,
+          "source_id": 3,
+          "source_kind": "envelope",
+          "source_output": 4,
+          "amount": 0.25,
+          "max_relative_error": 2.9123466415341916e-08,
+          "pitch_range": {
+            "low": 233.7560272216797,
+            "high": 233.7560272216797,
+            "peak": 233.7560272216797,
+            "rms": 233.75602722169108,
+            "max_step": 0,
+            "finite": true
+          },
+          "source_range": {
+            "low": 0.3499999940395355,
+            "high": 0.3499999940395355,
+            "peak": 0.3499999940395355,
+            "rms": 0.34999999403949955,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 13
+        },
+        "held_capture": 13,
+        "released_capture": 14
+      }
+    },
+    {
+      "id": "envelope/2",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "legacy_source_id": 4,
+        "envelope": 2,
+        "expected_sustain": 0.65,
+        "held": {
+          "low": 0.6499999761581421,
+          "high": 0.6499999761581421,
+          "peak": 0.6499999761581421,
+          "rms": 0.6499999761582297,
+          "max_step": 0,
+          "finite": true
+        },
+        "released": {
+          "low": 0,
+          "high": 0,
+          "peak": 0,
+          "rms": 0,
+          "max_step": 0,
+          "finite": true
+        },
+        "pitch": {
+          "passed": true,
+          "source_id": 4,
+          "source_kind": "envelope",
+          "source_output": 5,
+          "amount": 0.25,
+          "max_relative_error": 2.49043259072704e-08,
+          "pitch_range": {
+            "low": 246.22947692871094,
+            "high": 246.22947692871094,
+            "peak": 246.22947692871094,
+            "rms": 246.2294769286978,
+            "max_step": 0,
+            "finite": true
+          },
+          "source_range": {
+            "low": 0.6499999761581421,
+            "high": 0.6499999761581421,
+            "peak": 0.6499999761581421,
+            "rms": 0.6499999761582297,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 15
+        },
+        "held_capture": 15,
+        "released_capture": 16
+      }
+    },
+    {
+      "id": "route/1",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 1,
+        "source_kind": "lfo",
+        "source_output": 0,
+        "amount": 0.25,
+        "max_relative_error": 6.446461591963351e-08,
+        "pitch_range": {
+          "low": 184.99720764160156,
+          "high": 261.6255798339844,
+          "peak": 261.6255798339844,
+          "rms": 228.4568752904302,
+          "max_step": 0.0101318359375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.7537568775769314,
+          "max_step": 0.00026179940323345363,
+          "finite": true
+        },
+        "capture_index": 17,
+        "route": 1,
+        "saved_source": 1,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/2",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 2,
+        "source_kind": "lfo",
+        "source_output": 1,
+        "amount": -0.2,
+        "max_relative_error": 4.214135782124819e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 221.92715264930223,
+          "max_step": 0.0121002197265625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6740196583435256,
+          "max_step": 0.00039269907574635,
+          "finite": true
+        },
+        "capture_index": 18,
+        "route": 2,
+        "saved_source": 2,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/3",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 3,
+        "source_kind": "envelope",
+        "source_output": 4,
+        "amount": 0.25,
+        "max_relative_error": 2.9123466415341916e-08,
+        "pitch_range": {
+          "low": 233.7560272216797,
+          "high": 233.7560272216797,
+          "peak": 233.7560272216797,
+          "rms": 233.75602722169629,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.3499999940395355,
+          "high": 0.3499999940395355,
+          "peak": 0.3499999940395355,
+          "rms": 0.3499999940394981,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 19,
+        "route": 3,
+        "saved_source": 3,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/4",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 4,
+        "source_kind": "envelope",
+        "source_output": 5,
+        "amount": -0.2,
+        "max_relative_error": 1.6208882211104157e-08,
+        "pitch_range": {
+          "low": 201.0429229736328,
+          "high": 201.0429229736328,
+          "peak": 201.0429229736328,
+          "rms": 201.04292297362792,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.6499999761581421,
+          "high": 0.6499999761581421,
+          "peak": 0.6499999761581421,
+          "rms": 0.6499999761582453,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 20,
+        "route": 4,
+        "saved_source": 4,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/5",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 5,
+        "source_kind": "lfo",
+        "source_output": 6,
+        "amount": 0.25,
+        "max_relative_error": 6.166480315215145e-08,
+        "pitch_range": {
+          "low": 184.99720764160156,
+          "high": 261.62554931640625,
+          "peak": 261.62554931640625,
+          "rms": 225.23453258387275,
+          "max_step": 0.02532958984375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -0.9999999403953552,
+          "high": 0.9999999403953552,
+          "peak": 0.9999999403953552,
+          "rms": 0.7096419633968641,
+          "max_step": 0.0006544984644278884,
+          "finite": true
+        },
+        "capture_index": 21,
+        "route": 5,
+        "saved_source": 5,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/6",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 6,
+        "source_kind": "lfo",
+        "source_output": 8,
+        "amount": -0.2,
+        "max_relative_error": 4.276081657668083e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 224.4328956601176,
+          "max_step": 0.0282135009765625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 0.9999999403953552,
+          "peak": 1,
+          "rms": 0.6878826067145588,
+          "max_step": 0.0009162978385575116,
+          "finite": true
+        },
+        "capture_index": 22,
+        "route": 6,
+        "saved_source": 6,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/7",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 1,
+        "source_kind": "lfo",
+        "source_output": 0,
+        "amount": 0.25,
+        "max_relative_error": 6.286595004149738e-08,
+        "pitch_range": {
+          "low": 191.06497192382812,
+          "high": 261.6255798339844,
+          "peak": 261.6255798339844,
+          "rms": 232.29059013352523,
+          "max_step": 0.0101318359375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -0.8137606382369995,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6333439820815323,
+          "max_step": 0.0002617993981740563,
+          "finite": true
+        },
+        "capture_index": 23,
+        "route": 7,
+        "saved_source": 1,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/8",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 2,
+        "source_kind": "lfo",
+        "source_output": 1,
+        "amount": -0.2,
+        "max_relative_error": 4.290319268130314e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 220.75884541492684,
+          "max_step": 0.0121002197265625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6856577238761997,
+          "max_step": 0.0003926990902982652,
+          "finite": true
+        },
+        "capture_index": 24,
+        "route": 8,
+        "saved_source": 2,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/9",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 3,
+        "source_kind": "envelope",
+        "source_output": 4,
+        "amount": 0.25,
+        "max_relative_error": 2.9123466415341916e-08,
+        "pitch_range": {
+          "low": 233.7560272216797,
+          "high": 233.7560272216797,
+          "peak": 233.7560272216797,
+          "rms": 233.75602722169717,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.3499999940395355,
+          "high": 0.3499999940395355,
+          "peak": 0.3499999940395355,
+          "rms": 0.34999999403949783,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 25,
+        "route": 9,
+        "saved_source": 3,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/10",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 4,
+        "source_kind": "envelope",
+        "source_output": 5,
+        "amount": -0.2,
+        "max_relative_error": 1.6208882211104157e-08,
+        "pitch_range": {
+          "low": 201.0429229736328,
+          "high": 201.0429229736328,
+          "peak": 201.0429229736328,
+          "rms": 201.0429229736279,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.6499999761581421,
+          "high": 0.6499999761581421,
+          "peak": 0.6499999761581421,
+          "rms": 0.6499999761582469,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 26,
+        "route": 10,
+        "saved_source": 4,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/11",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 5,
+        "source_kind": "lfo",
+        "source_output": 6,
+        "amount": 0.25,
+        "max_relative_error": 6.166480315215145e-08,
+        "pitch_range": {
+          "low": 184.99720764160156,
+          "high": 261.62554931640625,
+          "peak": 261.62554931640625,
+          "rms": 224.19613056551034,
+          "max_step": 0.02532958984375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -0.9999999403953552,
+          "high": 0.9999999403953552,
+          "peak": 0.9999999403953552,
+          "rms": 0.6981560617582834,
+          "max_step": 0.0006544984353240579,
+          "finite": true
+        },
+        "capture_index": 27,
+        "route": 11,
+        "saved_source": 5,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/12",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 6,
+        "source_kind": "lfo",
+        "source_output": 8,
+        "amount": -0.2,
+        "max_relative_error": 4.175569673695635e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 222.7858995958629,
+          "max_step": 0.0282135009765625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 0.9999999403953552,
+          "peak": 1,
+          "rms": 0.7180039536598856,
+          "max_step": 0.0009162978385575116,
+          "finite": true
+        },
+        "capture_index": 28,
+        "route": 12,
+        "saved_source": 6,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/13",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 1,
+        "source_kind": "lfo",
+        "source_output": 0,
+        "amount": 0.25,
+        "max_relative_error": 6.446461591963351e-08,
+        "pitch_range": {
+          "low": 189.69692993164062,
+          "high": 261.6255798339844,
+          "peak": 261.6255798339844,
+          "rms": 231.36116126343933,
+          "max_step": 0.0101318359375,
+          "finite": true
+        },
+        "source_range": {
+          "low": -0.8552286028862,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6380814437450743,
+          "max_step": 0.0002617993903665794,
+          "finite": true
+        },
+        "capture_index": 29,
+        "route": 13,
+        "saved_source": 1,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/14",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 2,
+        "source_kind": "lfo",
+        "source_output": 1,
+        "amount": -0.2,
+        "max_relative_error": 4.3596828604705524e-08,
+        "pitch_range": {
+          "low": 191.5211181640625,
+          "high": 252.71363830566406,
+          "peak": 252.71363830566406,
+          "rms": 223.85562064931892,
+          "max_step": 0.0121002197265625,
+          "finite": true
+        },
+        "source_range": {
+          "low": -1,
+          "high": 1,
+          "peak": 1,
+          "rms": 0.6987472093514756,
+          "max_step": 0.0003926990902982652,
+          "finite": true
+        },
+        "capture_index": 30,
+        "route": 14,
+        "saved_source": 2,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/15",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 3,
+        "source_kind": "envelope",
+        "source_output": 4,
+        "amount": 0.25,
+        "max_relative_error": 2.9123466415341916e-08,
+        "pitch_range": {
+          "low": 233.7560272216797,
+          "high": 233.7560272216797,
+          "peak": 233.7560272216797,
+          "rms": 233.75602722169705,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.3499999940395355,
+          "high": 0.3499999940395355,
+          "peak": 0.3499999940395355,
+          "rms": 0.34999999403949783,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 31,
+        "route": 15,
+        "saved_source": 3,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "route/16",
+      "checks": 1,
+      "passed": true,
+      "details": {
+        "passed": true,
+        "source_id": 4,
+        "source_kind": "envelope",
+        "source_output": 5,
+        "amount": -0.2,
+        "max_relative_error": 1.6208882211104157e-08,
+        "pitch_range": {
+          "low": 201.0429229736328,
+          "high": 201.0429229736328,
+          "peak": 201.0429229736328,
+          "rms": 201.04292297362792,
+          "max_step": 0,
+          "finite": true
+        },
+        "source_range": {
+          "low": 0.6499999761581421,
+          "high": 0.6499999761581421,
+          "peak": 0.6499999761581421,
+          "rms": 0.6499999761582457,
+          "max_step": 0,
+          "finite": true
+        },
+        "capture_index": 32,
+        "route": 16,
+        "saved_source": 4,
+        "saved_target": 1,
+        "other_route_targets": []
+      }
+    },
+    {
+      "id": "bypass-stacking",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "cancelled": {
+          "passed": true,
+          "expected_hz": 220,
+          "pitch_range": {
+            "low": 220,
+            "high": 220,
+            "peak": 220,
+            "rms": 220,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 36
+        },
+        "bounded": {
+          "passed": true,
+          "expected_hz": 3520,
+          "pitch_range": {
+            "low": 3520,
+            "high": 3520,
+            "peak": 3520,
+            "rms": 3520,
+            "max_step": 0,
+            "finite": true
+          },
+          "capture_index": 37
+        }
+      }
+    },
+    {
+      "id": "engine/0",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "engine": 0,
+        "target": "c_level_a",
+        "route": 16,
+        "source_id": 6,
+        "base_audio": {
+          "low": -0.06248897686600685,
+          "high": 0.06248897686600685,
+          "peak": 0.06248897686600685,
+          "rms": 0.04417686255176543,
+          "max_step": 0.0017994898953475058,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.16247133910655975,
+          "high": 0.16247133910655975,
+          "peak": 0.16247133910655975,
+          "rms": 0.11488458608269801,
+          "max_step": 0.00467867380939424,
+          "finite": true
+        },
+        "audio_rms_ratio": 2.6005600997146163,
+        "expected_level_ratio": 2.6,
+        "actual_timbre_delta": null,
+        "base_capture": 38,
+        "modulated_capture": 39
+      }
+    },
+    {
+      "id": "engine/1",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "engine": 1,
+        "target": "a_timbre",
+        "route": 16,
+        "source_id": 5,
+        "base_audio": {
+          "low": -0.09008894115686417,
+          "high": 0.7066075801849365,
+          "peak": 0.7066075801849365,
+          "rms": 0.2687881362203391,
+          "max_step": 0.5982084774877876,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.5700889229774475,
+          "high": 0.3460221588611603,
+          "peak": 0.5700889229774475,
+          "rms": 0.27705068077704653,
+          "max_step": 0.5982084721326828,
+          "finite": true
+        },
+        "audio_rms_ratio": 1.030739989766268,
+        "expected_level_ratio": null,
+        "actual_timbre_delta": {
+          "low": 0.4000000059604645,
+          "high": 0.4000000059604645,
+          "peak": 0.4000000059604645,
+          "rms": 0.4000000059604274,
+          "max_step": 0,
+          "finite": true
+        },
+        "base_capture": 40,
+        "modulated_capture": 41
+      }
+    },
+    {
+      "id": "engine/2",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "engine": 2,
+        "target": "x_a_level",
+        "route": 16,
+        "source_id": 6,
+        "base_audio": {
+          "low": -0.09882799535989761,
+          "high": 0.09882799535989761,
+          "peak": 0.09882799535989761,
+          "rms": 0.06992900600196626,
+          "max_step": 0.0028459414606913924,
+          "finite": true
+        },
+        "modulated_audio": {
+          "low": -0.25695279240608215,
+          "high": 0.25695279240608215,
+          "peak": 0.25695279240608215,
+          "rms": 0.1818209386120605,
+          "max_step": 0.007399447727948427,
+          "finite": true
+        },
+        "audio_rms_ratio": 2.600078980200978,
+        "expected_level_ratio": 2.6,
+        "actual_timbre_delta": null,
+        "base_capture": 42,
+        "modulated_capture": 43
+      }
+    },
+    {
+      "id": "persistence",
+      "checks": 3,
+      "passed": true,
+      "details": {
+        "old_numeric_values": 846,
+        "new_defaults": 132,
+        "saved_round_trip": true
+      }
+    },
+    {
+      "id": "paging",
+      "checks": 3,
+      "passed": true,
+      "details": {
+        "window_open": {
+          "requested_via": "global-motion-open -> focus/open/pcontrol",
+          "before_visible": false,
+          "after_visible": true,
+          "title": "[LFO_Check_011_r4_Motion] (presentation)",
+          "error": null,
+          "elapsed_ms": 129
+        },
+        "page": {
+          "lfo_bank": 1,
+          "route_page": 1,
+          "all_parameters_unchanged": true,
+          "undo_length_before": 0,
+          "undo_length_after": 0
+        },
+        "source_selection": {
+          "source_menu_ids": [
+            1,
+            2,
+            5,
+            6,
+            3,
+            4
+          ],
+          "selected_menu_index": 3,
+          "accepted_source_id": 6,
+          "route": 16,
+          "target": 1,
+          "lfo_bank": 1,
+          "route_page": 1,
+          "focus_target": "pitch"
+        }
+      }
+    },
+    {
+      "id": "cleanup",
+      "checks": 2,
+      "passed": true,
+      "details": {
+        "window_close": {
+          "requested_via": "connected production Global Motion pcontrol.close",
+          "before_visible": true,
+          "after_visible": false,
+          "closed": true,
+          "error": null,
+          "elapsed_ms": 111
+        },
+        "dsp_restore": {
+          "requested": 0,
+          "observed": 0,
+          "fresh_reply": true,
+          "reply_count": 1,
+          "elapsed_ms": 111
+        }
+      }
+    }
+  ],
+  "planned_cases": [
+    {
+      "id": "startup",
+      "expected_checks": 1
+    },
+    {
+      "id": "free/1",
+      "expected_checks": 2
+    },
+    {
+      "id": "free/2",
+      "expected_checks": 2
+    },
+    {
+      "id": "free/3",
+      "expected_checks": 2
+    },
+    {
+      "id": "free/4",
+      "expected_checks": 2
+    },
+    {
+      "id": "sync/1",
+      "expected_checks": 1
+    },
+    {
+      "id": "sync/2",
+      "expected_checks": 1
+    },
+    {
+      "id": "sync/3",
+      "expected_checks": 1
+    },
+    {
+      "id": "sync/4",
+      "expected_checks": 1
+    },
+    {
+      "id": "wave/0",
+      "expected_checks": 1
+    },
+    {
+      "id": "wave/1",
+      "expected_checks": 1
+    },
+    {
+      "id": "wave/2",
+      "expected_checks": 1
+    },
+    {
+      "id": "wave/3",
+      "expected_checks": 1
+    },
+    {
+      "id": "wave/4",
+      "expected_checks": 1
+    },
+    {
+      "id": "wave/5",
+      "expected_checks": 1
+    },
+    {
+      "id": "wave/6",
+      "expected_checks": 1
+    },
+    {
+      "id": "retrigger",
+      "expected_checks": 1
+    },
+    {
+      "id": "slew",
+      "expected_checks": 1
+    },
+    {
+      "id": "envelope/1",
+      "expected_checks": 1
+    },
+    {
+      "id": "envelope/2",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/1",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/2",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/3",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/4",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/5",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/6",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/7",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/8",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/9",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/10",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/11",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/12",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/13",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/14",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/15",
+      "expected_checks": 1
+    },
+    {
+      "id": "route/16",
+      "expected_checks": 1
+    },
+    {
+      "id": "bypass-stacking",
+      "expected_checks": 2
+    },
+    {
+      "id": "engine/0",
+      "expected_checks": 2
+    },
+    {
+      "id": "engine/1",
+      "expected_checks": 2
+    },
+    {
+      "id": "engine/2",
+      "expected_checks": 2
+    },
+    {
+      "id": "persistence",
+      "expected_checks": 3
+    },
+    {
+      "id": "paging",
+      "expected_checks": 3
+    },
+    {
+      "id": "cleanup",
+      "expected_checks": 2
+    }
+  ],
+  "captures": [
+    {
+      "index": 0,
+      "frames": 33600,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 750,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 700
+    },
+    {
+      "index": 1,
+      "frames": 31632,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 709,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 659
+    },
+    {
+      "index": 2,
+      "frames": 23280,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 535,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 485
+    },
+    {
+      "index": 3,
+      "frames": 23232,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 534,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 484
+    },
+    {
+      "index": 4,
+      "frames": 23376,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 537,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 487
+    },
+    {
+      "index": 5,
+      "frames": 23280,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 535,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 485
+    },
+    {
+      "index": 6,
+      "frames": 23280,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 535,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 485
+    },
+    {
+      "index": 7,
+      "frames": 22464,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 518,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 468
+    },
+    {
+      "index": 8,
+      "frames": 22560,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 520,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 470
+    },
+    {
+      "index": 9,
+      "frames": 28848,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 651,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 601
+    },
+    {
+      "index": 10,
+      "frames": 28848,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 651,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 601
+    },
+    {
+      "index": 11,
+      "frames": 17760,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 420,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 370
+    },
+    {
+      "index": 12,
+      "frames": 28848,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 651,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 601
+    },
+    {
+      "index": 13,
+      "frames": 16848,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 401,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 351
+    },
+    {
+      "index": 14,
+      "frames": 12048,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 301,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 251
+    },
+    {
+      "index": 15,
+      "frames": 16800,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 400,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 350
+    },
+    {
+      "index": 16,
+      "frames": 12048,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 301,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 251
+    },
+    {
+      "index": 17,
+      "frames": 18048,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 426,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 376
+    },
+    {
+      "index": 18,
+      "frames": 17760,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 420,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 370
+    },
+    {
+      "index": 19,
+      "frames": 18576,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 437,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 387
+    },
+    {
+      "index": 20,
+      "frames": 18576,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 437,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 387
+    },
+    {
+      "index": 21,
+      "frames": 17808,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 421,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 371
+    },
+    {
+      "index": 22,
+      "frames": 18864,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 443,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 393
+    },
+    {
+      "index": 23,
+      "frames": 18768,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 441,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 391
+    },
+    {
+      "index": 24,
+      "frames": 17760,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 420,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 370
+    },
+    {
+      "index": 25,
+      "frames": 18912,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 444,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 394
+    },
+    {
+      "index": 26,
+      "frames": 18768,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 441,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 391
+    },
+    {
+      "index": 27,
+      "frames": 18720,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 440,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 390
+    },
+    {
+      "index": 28,
+      "frames": 17760,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 420,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 370
+    },
+    {
+      "index": 29,
+      "frames": 19248,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 451,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 401
+    },
+    {
+      "index": 30,
+      "frames": 17760,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 420,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 370
+    },
+    {
+      "index": 31,
+      "frames": 18864,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 443,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 393
+    },
+    {
+      "index": 32,
+      "frames": 18624,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 438,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 388
+    },
+    {
+      "index": 33,
+      "frames": 14448,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 351,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 301,
+      "settled_after_hit_ms": 101
+    },
+    {
+      "index": 34,
+      "frames": 14448,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 351,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 301
+    },
+    {
+      "index": 35,
+      "frames": 14352,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 349,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 299
+    },
+    {
+      "index": 36,
+      "frames": 14496,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 352,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 302
+    },
+    {
+      "index": 37,
+      "frames": 16848,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 401,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 351
+    },
+    {
+      "index": 38,
+      "frames": 21696,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 502,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 452,
+      "settled_after_hit_ms": 100
+    },
+    {
+      "index": 39,
+      "frames": 21600,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 500,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 450,
+      "settled_after_hit_ms": 103
+    },
+    {
+      "index": 40,
+      "frames": 21600,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 500,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 450,
+      "settled_after_hit_ms": 101
+    },
+    {
+      "index": 41,
+      "frames": 21552,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 499,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 449,
+      "settled_after_hit_ms": 100
+    },
+    {
+      "index": 42,
+      "frames": 21744,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 503,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 453,
+      "settled_after_hit_ms": 101
+    },
+    {
+      "index": 43,
+      "frames": 23280,
+      "finite": true,
+      "channels": 17,
+      "capture_elapsed_ms": 535,
+      "capture_guard_ms": 50,
+      "capture_measured_ms": 485,
+      "settled_after_hit_ms": 106
+    }
+  ],
+  "speaker_routes_muted": 2,
+  "scope": "Actual delivered Gen LFO values/phases, recorded trigger/gate and routed pitch signals, raw representative engine output, native widget callbacks and read-only window visibility. No physical mouse, human listening, hardware-input, Windows, sustained CPU or leak claim.",
+  "mouse_click_checks": [],
+  "provenance": {
+    "runtime_source_sha256": {
+      "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+      "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+      "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+      "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+      "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+      "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+      "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+      "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
+      "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+      "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
+      "frame_audition.js": "da8e3fbbf15eb96d994e50d72d11ccd302a1cfb50c944ea7f4f808449a2c4bcb",
+      "performance_ui.js": "a35e593914ae60527aec8c0c088f57cd4e281ee335dbf865635a279fb3eb1d94",
+      "Speech_Phrases.maxpat": "25c3aabe6dfea1fe91760a5a6bd52813d31a850712a8d106b0e3579c8bdee08d",
+      "global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
+      "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
+      "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+      "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+      "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+      "workspace_recovery.js": "b2a41596044006b2f663dfd0b1004033c79cc35ed7fd2606360651c710156dc6",
+      "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
+      "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
+      "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+      "oscillator_presets.js": "c0cf74aae28665f5f20c88a9a086517ba2aa15fd685c9c63a2ff1edebb92dc67",
+      "global_motion_badge.js": "8dca951b94f31a4576414936e275c6beb718a83dffd38b1c412f749dd37ecd57",
+      "global_motion_indicators.js": "b95a7609a2dbe3bd82860ef1c7eda3ab5fafbb34d5ca21a2a4f06841833e2c8d",
+      "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+      "global_lfo.gendsp": "209fa6175caef0761f74bf4dff5924d49e70bc552d1960d1496e39231d8480da",
+      "expanded_ui.js": "11bd5167aab209a9d8d2cdeabe3473a66640b3dea931e5ac39c291ddbb2eca09",
+      "complex_voice.maxpat": "dd03a466eae0a34843436f462a0f27cc4803d8fc9d07a328bb110e9b1eff1ee1",
+      "global_motion_range.js": "78b0910876010988963f43da4362e7be394e37ff23e04efee308a282cb7801cf",
+      "speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
+      "Complex_Dual_Oscillator.maxpat": "b45baba0081f622507ee6b4bb5f108154152850ab5b8aca275917a67ea36e23a",
+      "expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
+      "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+      "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
+      "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+      "coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
+      "Expanded_Oscillators_v061.maxpat": "ccc3ae3dd0c2b9010eb900d08649661773afcf0ad3d3d6fc69651fdf5cb1101a",
+      "speech_phrase_ui.js": "f8e5d89ee1c0edbe02fbb4abe4ae0ba52fef6d060d75134ffd1181892519299e",
+      "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+      "coupled_core.gendsp": "28acb90cec17d21f422d27f753b96b11cd605b8eb2ae51383fbd91d38dc0fb0d",
+      "expanded_core_v061.gendsp": "2c3c0d872c6376c6b28ff5f3e05cf86821518e40eebb93918d29cd32b0b06810",
+      "Global_Motion.maxpat": "b65107415731a35557d5bf507cfad9a12716693e44a7ba6fdaf765c9ad30475a"
+    },
+    "runtime_files_hashed": 43,
+    "suite_sha256": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
+    "suite_source_sha256": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
+    "fixture_sha256": "7abb9139c7f70b1afc7261c578ba3a16f3192f1a67e803aba6e8ce084fb0f8a1",
+    "fixture_generator_sha256": "29b31c4cd83d37d19092cff0ef14b7243b3f646607f87312902913f8dc600c14",
+    "base_fixture_generator_sha256": "40710deb559a4e2bc4801a5a6effd46a7c6e0755e900733a192b511074d68497",
+    "motion_spec_sha256": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75",
+    "offline_source_sha256": {
+      ".github/workflows/verify.yml": "46493bb2431197cc9c86ffab8aa9ad56d5937b41f8643c4362209debc8ffb714",
+      "Complex_Dual_Oscillator.maxpat": "b45baba0081f622507ee6b4bb5f108154152850ab5b8aca275917a67ea36e23a",
+      "Expanded_Oscillators_v061.maxpat": "ccc3ae3dd0c2b9010eb900d08649661773afcf0ad3d3d6fc69651fdf5cb1101a",
+      "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
+      "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+      "Global_Motion.maxpat": "b65107415731a35557d5bf507cfad9a12716693e44a7ba6fdaf765c9ad30475a",
+      "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
+      "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+      "Speech_Phrases.maxpat": "25c3aabe6dfea1fe91760a5a6bd52813d31a850712a8d106b0e3579c8bdee08d",
+      "complex_voice.maxpat": "dd03a466eae0a34843436f462a0f27cc4803d8fc9d07a328bb110e9b1eff1ee1",
+      "coupled_core.gendsp": "28acb90cec17d21f422d27f753b96b11cd605b8eb2ae51383fbd91d38dc0fb0d",
+      "coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
+      "dependency_manifest.json": "6c1d8473b4af83ddf36e5a97bf046bf22f975be1516519998344c8f8ee39859a",
+      "expanded_core_v061.gendsp": "2c3c0d872c6376c6b28ff5f3e05cf86821518e40eebb93918d29cd32b0b06810",
+      "expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
+      "expanded_ui.js": "11bd5167aab209a9d8d2cdeabe3473a66640b3dea931e5ac39c291ddbb2eca09",
+      "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+      "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+      "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+      "frame_audition.js": "da8e3fbbf15eb96d994e50d72d11ccd302a1cfb50c944ea7f4f808449a2c4bcb",
+      "global_lfo.gendsp": "209fa6175caef0761f74bf4dff5924d49e70bc552d1960d1496e39231d8480da",
+      "global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
+      "global_motion_badge.js": "8dca951b94f31a4576414936e275c6beb718a83dffd38b1c412f749dd37ecd57",
+      "global_motion_indicators.js": "b95a7609a2dbe3bd82860ef1c7eda3ab5fafbb34d5ca21a2a4f06841833e2c8d",
+      "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
+      "global_motion_range.js": "78b0910876010988963f43da4362e7be394e37ff23e04efee308a282cb7801cf",
+      "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
+      "instrument_spec.json": "f363300daa02ed249c7f47c5692169e164346e8cde0d02488e2c8b62e7000ca7",
+      "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+      "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+      "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+      "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
+      "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+      "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+      "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+      "oscillator_presets.js": "c0cf74aae28665f5f20c88a9a086517ba2aa15fd685c9c63a2ff1edebb92dc67",
+      "parameter_schema.json": "4fba2b762fe8c4b9aac63ce152785d6f1d1e69d056b1582bbed60ee5dba098e7",
+      "performance_ui.js": "a35e593914ae60527aec8c0c088f57cd4e281ee335dbf865635a279fb3eb1d94",
+      "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+      "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+      "requirements-test.txt": "99f43573522565d7c480efd1f954892948033915df6a4e685327e995d3396eb6",
+      "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
+      "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+      "source/BUILD_CONTRACT.md": "8a3ba9b6af7ce3a37059eaf14b261dffa1649e28f6ec0b96ed2e79a90edd8707",
+      "source/audit_control_ui.py": "b296defc9339f0f3a119ae8b72257fee2a443d52dd77275ae15d8e8bc61380fe",
+      "source/audit_expanded_host.py": "67efe103c0430b34c9c23b9d3454e04358f71acbcdd39a002aff0d8c7a69a001",
+      "source/audit_flux_host.py": "4b6e5e0e8988fc7eb029c38757f39bf25446b75cf66120701792819bfcd4149f",
+      "source/audit_host.py": "c4403a44ad09ddf45ca89a6a85bbf10d5b330ed369ff31b17f32b5a8ef1cec29",
+      "source/build_controller.py": "316d985c932acd1d1857c778d278c6178b73d6fa41da9be71a0402d691d61171",
+      "source/build_core.py": "0698bb10e04b599e92ee8738b2311dbd74855075a2c072c5ad35e46a20c5b9d7",
+      "source/build_expanded_core.py": "633b2c66b7533f2c89568392b268a9e60108359ab6c229df1ad3f8391c957f60",
+      "source/build_expanded_host.py": "1650c05e8bc19be702cdf07837cdc480464ed9a704c70a88291b0c44bee6bda1",
+      "source/build_expanded_performance.py": "9c5ef4d4fd72e98408535c0f45030065725f94380ab9e23dcdb5a2e21edb0744",
+      "source/build_flux.py": "d47009b1601851aa86ccecc67d5e7a06a0180a3a813fc5807b4c1a49f151964b",
+      "source/build_flux_controller.py": "0c799b8de70af86b10ce3903a7dba3ddb24af25b36e642e3f084110d17e16853",
+      "source/build_global_lfo.py": "41bc50bb794dd0418a4cd42a23159f8af05bcf824bed601ef9a9bf3b7f28aa47",
+      "source/build_global_motion.py": "ebb091903bf687f3aca4cb81531e36a64f254e3e635d2a91a20d0988d3ffc38c",
+      "source/build_instrument.py": "47f5cb9f8fe3e6e818457abad0308ba147ffc8c29da8e93d2c4e2698f43ae704",
+      "source/build_materials.py": "3decebc620b791a704631681e29ccd037aea126016d79fdedb91f6749e7895df",
+      "source/build_monitor.py": "f2f5d6e179befa53bfff3e20f2e88368045a2c0a3901a85f3a748dd2613600b4",
+      "source/build_speech_catalog.py": "7046cdae7d6ff60ae5f7363fa0553955c4ca899a7b39089ff984e7312ed9a394",
+      "source/build_speech_phrases.py": "c025e39ef687655afe76294ebb83e52bc47227021e68065db444ed83448346bf",
+      "source/controller_body.js": "99661ef989ee6ca4387ea16eab04dc6105a9263540361b61245b10ada9caf219",
+      "source/core_parameter_contract.json": "73bca96ab99aa69384fe10555f8e40142cddd9565e335dcf9c92cace6d8cbcb5",
+      "source/dsp_reference.py": "0c24565b265da4a8c059ad992dea4959a9e1a61641c3db256e57ac2a0e6100c5",
+      "source/expanded_context_helpers.js": "145845d3523df5f75e06a7cb6c341638b21dd68b0b37483a025bb144fda8b103",
+      "source/expanded_sample_parts.py": "afe9241a681b491e1c70c1c00df90bf7061eb156239739178fa208e68bc8d6f2",
+      "source/expanded_schema.json": "0e9adf0038a6b0307e834f0a7d828f2f1f9a6a6951d3446a51dd7eaed0591aed",
+      "source/expanded_ui_body.js": "31eead124b1fe7f25304e48589e3708d08052ac8a7fc1a77fc87e9c7b9e54414",
+      "source/flux_contract.json": "ce62a567aaa0180049ecd61b3936cfa12e91ec442973f4b7a81877afa2aa2375",
+      "source/flux_controller_body.js": "965a3356ac80f53035424d88a2e70830685312a373eea9416f01ba12ffe86a4b",
+      "source/flux_dsp_contract.json": "dd7d2d1e9d8febe980e2ce08ec70e5dcc62570b8da5b8c65b84dc80a5392cca7",
+      "source/flux_dsp_reference.py": "b4dad5a118c4c2ce8231a590f61a0c26062ef361dfe66eacce65ef0b51aa85ea",
+      "source/format6_contract.json": "6b66c5ec4929d0379f8c5f2771e9e5bd618d7ba4817cfda59ace4ca1c06a97d3",
+      "source/format7_contract.json": "e10ea54ef8bca9e1c85a4fdfc885ff686e957a4f6c26b545813ff1b83a96c8bc",
+      "source/global_motion_codegen.py": "8c458b0f6a2bde8cbf19a93086bccde8bdfbf8b3bdfc43ae0786f660130c9621",
+      "source/global_motion_context.js": "c834fe0f6fd3c245330117fa56334f2423c5f22792cc83e5e43e2e2ec5e32e1d",
+      "source/global_motion_host.py": "991ce5740a9b765f358f2434468840658a9af38e562006026a21d20a02db28f4",
+      "source/global_motion_indicators.py": "66279ebfffcbe212689635ed0b812df4e0e166caa3d542f16efce36200580272",
+      "source/global_motion_indicators_body.js": "d47621c518b188c19ce8e9b134ce32b4530b9b5a79ed60584dddddc990f9b1a0",
+      "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75",
+      "source/global_motion_ui_body.js": "5c28568fa24e6e6165863923b6a2588b9e9ff6c813e638d1038dfbde87fffc6d",
+      "source/legacy_spec.json": "7666a8c3f0e1ce0084fcde75b25589b7fb1070720f6b3def9f296d7b2286bcaf",
+      "source/material_bundle_fixture.cjs": "4c667db2c75f46dca6976d1705a20f4ef1e461591280188fbe0c4250415ddd5e",
+      "source/materials_body.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+      "source/monitor_strip_body.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+      "source/native_auto_play_fixture.py": "5cd16d9ecb2c78e03dbc270274efc87c98bde47770be46d36297405f6f974245",
+      "source/native_auto_play_suite.js": "7d222f03f2c1856e5d6f42080d40e66ce5f3b6f7880108d24569995e31f4916e",
+      "source/native_lfo_expansion_fixture.py": "29b31c4cd83d37d19092cff0ef14b7243b3f646607f87312902913f8dc600c14",
+      "source/native_lfo_expansion_suite.js": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
+      "source/native_speech_browser_fixture.py": "9afb1947c7bd8c7b68b15a80f5c5d36ddf84ab88da8e0fcc48919fa4e8a78e72",
+      "source/native_speech_browser_suite.js": "272805a64166cc787c71c7b66485153010b036a530162915ef0d27e72f0c0026",
+      "source/native_vocal_cases.js": "a44c56c7bb7f887356a2e579a97ad2ca137c502b1655c2f3b07ef2d2c188bb07",
+      "source/native_voice_fixture.py": "40710deb559a4e2bc4801a5a6effd46a7c6e0755e900733a192b511074d68497",
+      "source/native_voice_suite.js": "796eb923f3a814f9efb49bdfb9337ab6d8d850683e49236c86b5ce652ca86727",
+      "source/package_release.py": "4997b264da279931f9f6966525c2194d49ccd5ceff5f362e930565b1df9c093e",
+      "source/patch_build.py": "a33879f390a04ed7dc0d964325ec795cd3ab2743456b0e381ebc24e3e6f2c6d3",
+      "source/performance_ui_body.js": "305bd46c5d58add50de8707117fd61397cde8458ec66ce27142804a2cf8f9414",
+      "source/plaits_models.json": "2a7abd01cad3704cb6f650d07fbffa402bae28e99d13cd801715b8e8bc3d30a8",
+      "source/render_audio_examples.py": "3a98f76ff7140ca589d4eaab8befee6dd8942519953a0c612767a747fea107ee",
+      "source/render_layout_preview.py": "5298c05e9562b3b9a53baa1849c0917afa6dcd2da0411283b1b30aa3c0a12556",
+      "source/speech_catalog.json": "ccf0f0cdf7c68d84fe5d60d4a5648a4f5a76d07ed8dbbb61eff10e7a149a58f9",
+      "source/speech_phrase_body.js": "f810448cce0b83e14ceefe2f5d449e83e07a31085847bda3c13f38f0ea65337f",
+      "source/speech_phrase_ui_body.js": "bfb177ebbe247ac05b04848efa14d68967669b5e12cdc781c0957a9f58323788",
+      "source/stress_controller.cjs": "49b13ad6e175c10048e1eca129fcd0ccc80bc8ef4364d92fac7a4766a79f0735",
+      "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa",
+      "source/stress_materials.cjs": "642577e42818aaa984106daa890e5aee1d40fbf18e43e26fd150bb5dcdcac5ed",
+      "source/validate_controller.cjs": "be8ce68df18f80e3117bf3068a4fe0e2b0fa05e0a7ea9ba1eb90ae9881768a0b",
+      "source/validate_flux_controller.cjs": "5662aefe4c44e38b6c5b2b5c301a9aef2326bce4e9d081c904ee12a668cf4089",
+      "source/verify_all.py": "4cfc20665dbd830c5f02c8e6160d60e3eb527fe3b8b92477df7e3e9bdc0db8a6",
+      "source/verify_auto_play.cjs": "55eb87f999e16d20e8dec6dfc48f624d1bf2fd1cdd26aa73898eb278806b081f",
+      "source/verify_core_cv.py": "d5754f0b3e4c6f64287aa237a3434804cafc0948247b5cee6d6796b6f0307cd5",
+      "source/verify_dsp.py": "0711232ab23e0a4f3c78b0aa0ffd6824ffca1bb2ad14ac0fd5d54ac09a87062d",
+      "source/verify_expanded_context.cjs": "793b5c84a650b2061bad6e8e5d3314ce8dab665b4a584ce18853555ef8a8c1d6",
+      "source/verify_expanded_dsp.py": "0364f410b0aaee4f496f333105fa633fbee82ac0797ee811e18bc67493cef61f",
+      "source/verify_expanded_ui.cjs": "841198d471e3c9d3b80ee1c64bc85838b9ae90e6bcc0558f5d01683fdebfa8e1",
+      "source/verify_flux_dsp.py": "38ed6ff67bde453612d02a1aa06fb9f383d739702ecde1d606c1a57dcf5f0796",
+      "source/verify_frame_audition.cjs": "059127581aa33ea664e352c287b2ad76b8965155d4b1f8167b3e306ade7f42f7",
+      "source/verify_gen_lexing.py": "373d38e391ff5d9cfa3b8da4e6f052fcd2f3744fa2bd98c423c003d0b8cc295a",
+      "source/verify_global_motion.py": "5b26096cb6d5498a836dacab5a35822574b26319b10bc82a066426e635ab174e",
+      "source/verify_global_motion_controller.cjs": "35365d887a3c6f14c419c52c329d588424adef7f681eb179c1cb6774f79203cf",
+      "source/verify_global_motion_host.py": "d1cc01c3ef69747014105c4ea295635257db46148397cdb0cc878b8f167b413e",
+      "source/verify_global_motion_indicators.cjs": "ed0a36bc91b7b2c985c62f04c610305f4ed1723b9ac0cf0b26616dfdd7bc6a16",
+      "source/verify_global_motion_ui.cjs": "3050e7679ac22e363d3c427c44e2ade80afcfd0111fc4386fe3809330a6027c0",
+      "source/verify_material_ux.cjs": "565e84025a76a7ef8399d91dfbe3615cddf3244b983ee2668fa6310bef8741bf",
+      "source/verify_materials.cjs": "493da05dde62c0d191598fce32ab009d5be51358500499c33830a2d45752ac3d",
+      "source/verify_materials_messages.cjs": "8e8dad86dd88a7aee8492d5b92a21fba01a86511b071390d74661f0441a0148d",
+      "source/verify_monitor.cjs": "52fdb9422348b2e018e46c647a9638ba5e0d972d60316cba9d0dd583a1cce9ab",
+      "source/verify_monitor_strip.cjs": "316a17db4f65de6553855ab3ad43ff5e9358e44a6fbf80c625da37a5d9176927",
+      "source/verify_native_lfo_expansion.cjs": "2aa9d5b1474c99e6cfc2955d9bfd104851b0d3257333c39216ebbcf59a095c3d",
+      "source/verify_native_speech_browser.cjs": "858c9a7e5a2ce9a63a56425fa43cec2978fc745fc761981dec112c45e469d94c",
+      "source/verify_performance_ui.cjs": "210bca194519f9f394b2f1f10cead6e588583180ba3f0b9f68f4fcc2f4e1d2ee",
+      "source/verify_recording_counter.py": "9afb83f5ed4c3dd8c8b4a741dc7f5eeaed5ea21931e8a942b38006133dc4c19d",
+      "source/verify_sample_spectral.py": "076874bedc1ab52738976c473e3ad216ef9e488ccee92e6e574ca19fa65089a7",
+      "source/verify_save_safety.cjs": "05eeac10d51fd5df64e008ed693c0a3db716672e081eb248714705eac232884a",
+      "source/verify_sound_history.cjs": "19117fd710601666ed86d24b449c3f6a772434b4cb1fa41c26ef1ea763df786f",
+      "source/verify_speech_browser.cjs": "c9d1e99bf59c0226098c9eef6c822fc18b7c7ff55dabf4a70b7fca4308e445b4",
+      "source/verify_speech_catalog.cjs": "7fe12b8a82a49f2a7996e413db009206b9fa79268aebdf42e36881e035b4b0dd",
+      "source/verify_speech_catalog.py": "225584da5379397cba289deb8c8c43e40d14502450e7636da9b01d2ad1658d1b",
+      "source/verify_speech_phrases.cjs": "e196f46e9d175b9236cc68609a08dfb1125c9b1d4555950a6e4b270fab8c8360",
+      "source/verify_transport_ux.cjs": "c1cfa42b7223b844486b9987b0c5de58a72bae7a41d4faa6bca963e636be742e",
+      "source/verify_trigger.py": "d3184fa6530792f48bfc3a5ebd864a7cb33db932a6c8487ea7599a06a5391247",
+      "source/verify_vocal_controls.cjs": "f86dad4a7c75dce1c5391d78f635127d406345562887a4109a2776b13d767ad9",
+      "source/verify_workspace_paths.cjs": "6087c4dbd291829ff80079f45f4593ee6c5edba6f276316d773c99ed43f8ff75",
+      "source/verify_workspace_recovery.cjs": "35807cedb6f2b79f856842e5e47207eff349734e59648592aef94a496316bfe8",
+      "speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
+      "speech_phrase_ui.js": "f8e5d89ee1c0edbe02fbb4abe4ae0ba52fef6d060d75134ffd1181892519299e",
+      "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+      "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+      "workspace_recovery.js": "b2a41596044006b2f663dfd0b1004033c79cc35ed7fd2606360651c710156dc6"
+    }
+  },
+  "source_sha256": {
+    "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+    "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+    "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+    "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+    "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+    "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+    "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
+    "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+    "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
+    "frame_audition.js": "da8e3fbbf15eb96d994e50d72d11ccd302a1cfb50c944ea7f4f808449a2c4bcb",
+    "performance_ui.js": "a35e593914ae60527aec8c0c088f57cd4e281ee335dbf865635a279fb3eb1d94",
+    "Speech_Phrases.maxpat": "25c3aabe6dfea1fe91760a5a6bd52813d31a850712a8d106b0e3579c8bdee08d",
+    "global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
+    "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
+    "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+    "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+    "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+    "workspace_recovery.js": "b2a41596044006b2f663dfd0b1004033c79cc35ed7fd2606360651c710156dc6",
+    "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
+    "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
+    "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+    "oscillator_presets.js": "c0cf74aae28665f5f20c88a9a086517ba2aa15fd685c9c63a2ff1edebb92dc67",
+    "global_motion_badge.js": "8dca951b94f31a4576414936e275c6beb718a83dffd38b1c412f749dd37ecd57",
+    "global_motion_indicators.js": "b95a7609a2dbe3bd82860ef1c7eda3ab5fafbb34d5ca21a2a4f06841833e2c8d",
+    "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+    "global_lfo.gendsp": "209fa6175caef0761f74bf4dff5924d49e70bc552d1960d1496e39231d8480da",
+    "expanded_ui.js": "11bd5167aab209a9d8d2cdeabe3473a66640b3dea931e5ac39c291ddbb2eca09",
+    "complex_voice.maxpat": "dd03a466eae0a34843436f462a0f27cc4803d8fc9d07a328bb110e9b1eff1ee1",
+    "global_motion_range.js": "78b0910876010988963f43da4362e7be394e37ff23e04efee308a282cb7801cf",
+    "speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
+    "Complex_Dual_Oscillator.maxpat": "b45baba0081f622507ee6b4bb5f108154152850ab5b8aca275917a67ea36e23a",
+    "expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
+    "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+    "coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
+    "Expanded_Oscillators_v061.maxpat": "ccc3ae3dd0c2b9010eb900d08649661773afcf0ad3d3d6fc69651fdf5cb1101a",
+    "speech_phrase_ui.js": "f8e5d89ee1c0edbe02fbb4abe4ae0ba52fef6d060d75134ffd1181892519299e",
+    "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+    "coupled_core.gendsp": "28acb90cec17d21f422d27f753b96b11cd605b8eb2ae51383fbd91d38dc0fb0d",
+    "expanded_core_v061.gendsp": "2c3c0d872c6376c6b28ff5f3e05cf86821518e40eebb93918d29cd32b0b06810",
+    "Global_Motion.maxpat": "b65107415731a35557d5bf507cfad9a12716693e44a7ba6fdaf765c9ad30475a"
+  },
+  "fixture": {
+    "generator": "source/native_lfo_expansion_fixture.py",
+    "suite": "source/native_lfo_expansion_suite.js",
+    "fixture_sha256": "7abb9139c7f70b1afc7261c578ba3a16f3192f1a67e803aba6e8ce084fb0f8a1",
+    "suite_sha256": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
+    "lifecycle_augmentation": {
+      "kind": "private_fixture_housekeeping_not_an_acceptance_check",
+      "created_at": "2026-11-29T04:40:19.230908+00:00",
+      "helper": "/Users/bryanabdul/Documents/Codex/2026-11-27/i-ve-hit-the-limit-of/work/lfo_expansion_011/augment_fixture_lifecycle.py",
+      "helper_sha256": "ba10a0a53a41662ac804bd4744cf2f05e908dc7df083d9e8932b2778197c88b6",
+      "js": "owned_fixture_lifecycle.js",
+      "js_sha256": "500e30eba513b954579ff63aff418874c36f9bcaa05ec7ba7e9b7b1e3405e46c",
+      "suite_varname": "voicecheck_suite",
+      "suite_sha256_unchanged": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
+      "nonce": "a5b141f66092456d9bc616e5f33746dd",
+      "poll_interval_ms": 100,
+      "timeout_ms_without_disposal": 360000,
+      "terminal_condition": "actual suite JS report finished_at present, cleanup_pending false, status passed/failed",
+      "dispose_target": "containing fixture thispatcher",
+      "close_path": "monitor outlet -> deferlow -> dispose -> thispatcher",
+      "freebang_path": "owned child freebang -> child outlet -> native_freed -> parent monitor",
+      "request_witness": "fixture_lifecycle_request.json",
+      "teardown_started_witness": "fixture_lifecycle_teardown.json",
+      "full_unload_requires_external_observation": true,
+      "fixture_sha256_before_augmentation": "57859a7a32feac28b7bd902e3b96a7de2fd8341ec10d1290ea3d61d8527fee3d",
+      "fixture_sha256": "7abb9139c7f70b1afc7261c578ba3a16f3192f1a67e803aba6e8ce084fb0f8a1",
+      "production_runtime_hashes_unchanged": true,
+      "all_existing_nonfixture_files_unchanged_sha256": {
+        "LFO_Check_011_r4_monitor_core.gendsp": "f8ef17f6bc11f59fffd1b01cf0d0a2d9af10e17cd9dde253da4712e4c1e62657",
+        "LFO_Check_011_r4_Monitor.maxpat": "073c47757e07a24ad90764a55c098f481bd1d70348fe0cb8214a9bed67954435",
+        "instrument_spec.json": "f363300daa02ed249c7f47c5692169e164346e8cde0d02488e2c8b62e7000ca7",
+        "LFO_Check_011_r4_global_motion_meter.js": "ea7dde5bbb18594f63b6958d3c7b4754e96802e43fba0f951d2c3f377a3ee25b",
+        "LFO_Check_011_r4_voice.maxpat": "1f4a700ee0cd450db6f9f7de01f432085f2616e6ed341177b9d96f164032abff",
+        "LFO_Check_011_r4_flux_settings.js": "bf271a85d035a2491c072de76fc93e0f8411d6f74cb828f313dd8b5ac60b7f19",
+        "LFO_Check_011_r4_Monitor_Strip.maxpat": "f8e7d4a909daf59d851e3c7af4430b9bfa667bce2f9d70de3f15a8f16438d6d5",
+        "LFO_Check_011_r4_save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+        "LFO_Check_011_r4_oscillator_materials_v061.js": "42ac44b8f7dab78f180ad1696fe5ff31a73af8b1f7f757956e45cb689295589a",
+        "LFO_Check_011_r4_monitor_strip.js": "e8f8d874e7ec1eb565952e236ce26c91867b8f11fa15d21eabbc8e55ad5c0367",
+        "LFO_Check_011_r4_Editor.maxpat": "b3060bfc480a8c393d8917963052b9ee69d7e202161c7b3b4e16e4a4b3d02cd5",
+        "excitation.wav": "c3f0c1e786658c817d84cf99410c70caebd86787469ddaf035edb7451153695d",
+        "LFO_Check_011_r4_expanded_core_v061.gendsp": "8753e5e29a50811fa7041dea11fda95713e202bad17f3742243fb3eb010270f9",
+        "LFO_Check_011_r4_Motion.maxpat": "5b8caba7f5dbf36ebfee5e23df5c4c5067f3076312811af91ea83535d774d84a",
+        "LFO_Check_011_r4_global_motion_badge.js": "27ce2b31ea06806ad10494b2bdb16e2516bc0b0459a7233c476939725c24803c",
+        "LFO_Check_011_r4_coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
+        "LFO_Check_011_r4_Speech_Phrases.maxpat": "e1416f5b586097bf85914ad9258aa240bf61bff2cf810208403da4acd62e7fd9",
+        "LFO_Check_011_r4_flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+        "LFO_Check_011_r4_workspace_recovery.js": "f74496b618c97aefff2225e19b52aaf4ad8e55bc4b09ae6eee4f270a39ab1414",
+        "LFO_Check_011_r4_frame_audition.js": "f836def9b29b7797ee9e172c4b708a0b0543150674451cedebf481c28e374db1",
+        "LFO_Check_011_r4_performance_ui.js": "7a3699fe31b6f12ba96d3945b4de8a9831e9470cfdee4dbef75beb9f361894fe",
+        "LFO_Check_011_r4_global_motion_range.js": "4d9abe5376b24061956fa9dae2d610fee60e1cbba95c69e9287b815d5847247d",
+        "LFO_Check_011_r4_legacy_trigger.gendsp": "0421b44abe6ae3fb28391cbf8188be6c5af4a657a4be02b50c4f95b7a23cc776",
+        "LFO_Check_011_r4_flux_input.gendsp": "c6591e308f44f2293ddbaf071d7c480f1f073638867da37a21e3fffb592e9bcb",
+        "LFO_Check_011_r4_speech_phrase_ui.js": "f786d02b30f980c08508e89b8b3cc33ed8369cf83e82096a541be32605da59b1",
+        "LFO_Check_011_r4_global_motion_indicators.js": "f2259b28163583cc8f31e866117375429977402ec93657531d666dd8430f2659",
+        "LFO_Check_011_r4_workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+        "LFO_Check_011_r4_coupled_core.gendsp": "c2779d7844f937e52b59ecee20520a8be6503abf3f074e0dfbbb679fe291169b",
+        "LFO_Check_011_r4_global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
+        "LFO_Check_011_r4_expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
+        "LFO_Check_011_r4_monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+        "LFO_Check_011_r4_wave_bank_thumbnails.js": "167ef5c23f0072c99ed44e667be0e88e022beed604e53dc88ce8432f2f674739",
+        "LFO_Check_011_r4_legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+        "LFO_Check_011_r4_oscillator_presets.js": "dc0a06d77089b933cc5f3c82ca1e7cb45332a37619f2d74a4eafa55e3f6149b1",
+        "LFO_Check_011_r4_suite.js": "4a1659acee66ed98d63d5c50c16631eca9cc0df05f46b4557c7e7a414dc6475a",
+        "LFO_Check_011_r4_global_lfo.gendsp": "5e7d788f5918c4ac10d7468fd821e3dd0eaf9f1c9b1714a071457f5f1963d009",
+        "LFO_Check_011_r4_monitor.js": "dacc005eadb88d32f73910624cfef82b2948480943279733e090993dc28fca41",
+        "LFO_Check_011_r4_speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
+        "LFO_Check_011_r4_Performance.maxpat": "f4d49fd880e128f12a72f146306f17ca5bef6cb8fae82c47d73be07881016819",
+        "LFO_Check_011_r4_recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+        "LFO_Check_011_r4_FLUX_ES8.maxpat": "edce714f2365dd6e50bb9adef6b8171714e5ad05c97e852445c2227a59a579c5",
+        "LFO_Check_011_r4_save_bundle_node.js": "59adbf97abe6a2bfeb22fe39e35facc530d03ce0e52f1cc773ee24e409356721",
+        "LFO_Check_011_r4_expanded_ui.js": "b29884d1864e69fdfc03b8981cb53ae8320a200e3d434ad4143375cb75a85a84",
+        "LFO_Check_011_r4_global_motion_ui.js": "03fae50cfc8cf879d75681e2e5cea30240be291cf2cd16fd053a68f108675a03",
+        "LFO_Check_011_r4_recording_counter.gendsp": "3eb80213545946b89ea535b0a392fd710a73f32b67a3695ffeb64b117935a6b5"
+      },
+      "graph": {
+        "added_parent_objects": [
+          "owned_lifecycle_monitor",
+          "owned_lifecycle_defer",
+          "owned_lifecycle_dispose",
+          "owned_lifecycle_thispatcher",
+          "owned_lifecycle_teardown_child",
+          "owned_lifecycle_freed_message"
+        ],
+        "added_parent_wires": [
+          {
+            "source": [
+              "owned_lifecycle_monitor",
+              0
+            ],
+            "destination": [
+              "owned_lifecycle_defer",
+              0
+            ]
+          },
+          {
+            "source": [
+              "owned_lifecycle_defer",
+              0
+            ],
+            "destination": [
+              "owned_lifecycle_dispose",
+              0
+            ]
+          },
+          {
+            "source": [
+              "owned_lifecycle_dispose",
+              0
+            ],
+            "destination": [
+              "owned_lifecycle_thispatcher",
+              0
+            ]
+          },
+          {
+            "source": [
+              "owned_lifecycle_teardown_child",
+              0
+            ],
+            "destination": [
+              "owned_lifecycle_freed_message",
+              0
+            ]
+          },
+          {
+            "source": [
+              "owned_lifecycle_freed_message",
+              0
+            ],
+            "destination": [
+              "owned_lifecycle_monitor",
+              0
+            ]
+          }
+        ],
+        "parent_box_count_before": 4869,
+        "parent_box_count_after": 4875,
+        "parent_wire_count_before": 7012,
+        "parent_wire_count_after": 7017,
+        "dsp_objects_added": 0,
+        "global_close_commands": 0,
+        "manual_inputs_to_freebang": 0
+      },
+      "official_installed_references": {
+        "thispatcher": "/Applications/Max.app/Contents/Resources/C74/docs/refpages/max-ref/thispatcher.maxref.xml",
+        "deferlow": "/Applications/Max.app/Contents/Resources/C74/docs/refpages/max-ref/deferlow.maxref.xml",
+        "freebang": "/Applications/Max.app/Contents/Resources/C74/docs/refpages/max-ref/freebang.maxref.xml",
+        "lifecycle": "/Applications/Max.app/Contents/Resources/C74/docs/userguide/content/patcher_lifecycle.json"
+      }
+    },
+    "lifecycle_external_observation": {
+      "recorded_at": "2026-11-29T04:45:34.042465+00:00",
+      "native_r4_request": "/private/tmp/dualosc011-lfo-r4/fixture_lifecycle_request.json",
+      "native_r4_teardown": "/private/tmp/dualosc011-lfo-r4/fixture_lifecycle_teardown.json",
+      "external_cua_observed_preview_r2_after_native_r4_disposal": true,
+      "external_window_menu_no_native_r4_parent": true,
+      "window_menu_documents": [
+        "Demo011_r2_Review (presentation)",
+        "[Demo011_r2_Motion] (presentation)"
+      ],
+      "preview_and_Max_closed_observed": true,
+      "scope": "CUA Window menu showed only the private screenshot preview and its Motion child after R4 completed native teardown. No normal user session was open during R4. This housekeeping observation is separate from the56native assertions."
+    }
+  },
+  "planned_case_count": 43,
+  "planned_check_count": 56,
+  "acceptance_complete_plan": true,
+  "lfo_count": 4,
+  "route_count": 16,
+  "sources": [
+    {
+      "id": 1,
+      "label": "LFO 1",
+      "kind": "lfo",
+      "index": 1,
+      "value_output": 0,
+      "phase_output": 2
+    },
+    {
+      "id": 2,
+      "label": "LFO 2",
+      "kind": "lfo",
+      "index": 2,
+      "value_output": 1,
+      "phase_output": 3
+    },
+    {
+      "id": 3,
+      "label": "Envelope 1",
+      "kind": "envelope",
+      "index": 1,
+      "value_output": 4,
+      "phase_output": 4
+    },
+    {
+      "id": 4,
+      "label": "Envelope 2",
+      "kind": "envelope",
+      "index": 2,
+      "value_output": 5,
+      "phase_output": 5
+    },
+    {
+      "id": 5,
+      "label": "LFO 3",
+      "kind": "lfo",
+      "index": 3,
+      "value_output": 6,
+      "phase_output": 7
+    },
+    {
+      "id": 6,
+      "label": "LFO 4",
+      "kind": "lfo",
+      "index": 4,
+      "value_output": 8,
+      "phase_output": 9
+    }
+  ],
+  "capture_channels": 17,
+  "global_output_count": 10,
+  "lanes": {
+    "trigger": 11,
+    "gate": 12,
+    "pitch_hz": 13,
+    "coupled_audio": 14,
+    "expanded_audio": 15,
+    "plaits_audio": 16,
+    "plaits_timbre_delta": 17
+  },
+  "started_at": "2026-11-29T04:41:26.985Z",
+  "initial_dsp": 0,
+  "native_sample_rate": 48000,
+  "current_case": "cleanup",
+  "motion_window_open": {
+    "requested_via": "global-motion-open -> focus/open/pcontrol",
+    "before_visible": false,
+    "after_visible": true,
+    "title": "[LFO_Check_011_r4_Motion] (presentation)",
+    "error": null,
+    "elapsed_ms": 129
+  },
+  "cleanup_pending": false,
+  "motion_window_cleanup": {
+    "requested_via": "connected production Global Motion pcontrol.close",
+    "before_visible": true,
+    "after_visible": false,
+    "closed": true,
+    "error": null,
+    "elapsed_ms": 111
+  },
+  "dsp_restore": {
+    "requested": 0,
+    "observed": 0,
+    "fresh_reply": true,
+    "reply_count": 1,
+    "elapsed_ms": 111
+  },
+  "finished_at": "2026-11-29T04:44:14.950Z",
+  "checks_passed": 56,
+  "native_checks_total": 56,
+  "native_output_audio_captured": true,
+  "automated_checks_passed": 56,
+  "mouse_checks_passed": 0,
+  "synthetic_fixture": false,
+  "visual_checks": [
+    {
+      "name": "LFO1\u20132 and routes1\u20138 render with both envelopes and hidden-page activity summaries",
+      "passed": true,
+      "observed_at": "2026-11-29T04:45:00.302Z",
+      "evidence": "media/images/screenshots/20-global-lfos-1-2.jpg",
+      "observation": "DSP off; Stopped; Sine0.11Hz and Triangle0.07Hz in FreeHz, disabled divisions/tempo and Drone release; rows1/5 assigned to A Position20% and B Pan10%; both route pages and LFO banks report2active. All controls/readable labels visible."
+    },
+    {
+      "name": "Physical page clicks expose LFO3\u20134 and routes9\u201316 without losing the first-page assignments",
+      "passed": true,
+      "observed_at": "2026-11-29T04:45:19.071Z",
+      "evidence": "media/images/screenshots/21-global-lfos-3-4.jpg",
+      "observation": "DSP off; Stopped; Rampup0.043Hz and Smoothrandom0.019Hz; rows9/16 use LFO3 A Level10% and LFO4 B Position15%; green selected bank/page tabs and summaries show both hidden first-page routes retained; both ADSR cards remain visible; no foreground overlap or clipped controls."
+    }
+  ],
+  "visual_checks_passed": 2,
+  "native_ui_rendered": true,
+  "speakers_muted": true,
+  "max_version": "9.2.1 (b6a40ee953d)",
+  "visual_capture_context": {
+    "method": "Original unmodified native Max CUA screenshots, getScreenshot bytes written directly as JPEG with Node filesystem I/O; no image processing.",
+    "fixture": "/private/tmp/dualosc011-public-preview-r2",
+    "provenance_sha256": "c93bb7f1387e663f8e4561b7312664b1f3141602f008a6f5d68e69c61f7486d6",
+    "speaker_routes_muted": 2,
+    "initialization": "Bounded private setup, factory11/Expanded A+B Wavetable, local depths0; four assigned routes and all four shared LFOs. Previewready records all326params and no pending initializer tasks.",
+    "physical_ui_actions_claimed": "Only two CUA coordinate clicks on existing LFO3\u20134 and ROUTES9\u201316 page buttons were visually observed; no full-app mouse interaction claim.",
+    "playing": false,
+    "dsp_on": false,
+    "source_bars_are_not_evidence_of_sounding_output": true,
+    "dsp_state_basis": "Native R4 observed fresh DSP restoration0; private preview does not change DSP, no subsequent DSP input was sent, and screenshot power icon is off. Meter bars are static UI displays."
+  }
+}

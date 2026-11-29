@@ -27,6 +27,7 @@ def run():
     sound=json.loads((ROOT/'instrument_spec.json').read_text())
     assert spec['instrument_version']=='0.11.0' and spec['sound_format']=='dual-oscillator/8'
     assert spec['route_count']==16 and len(spec['schema'])==98
+    assert sound['format']=='dual-oscillator/9' and len(sound['schema'])==432
     sources=sorted(spec['sources'],key=lambda source:source['id'])
     assert [source['id'] for source in sources]==list(range(1,7))
     assert [(source['kind'],source['index']) for source in sources]==[('lfo',1),('lfo',2),('envelope',1),('envelope',2),('lfo',3),('lfo',4)]
@@ -121,6 +122,13 @@ def run():
         routes=graph.following(mn[key]['id'],'prepend '+key)
         assert any(graph.direct(route['id'],core_sender['id']) for route in routes)
         assert any(graph.direct(route['id'],expanded_sender['id']) for route in routes)
+    for lane in (1,2):
+        for field in ('target','amount'):
+            key=f'seq_lane{lane}_{field}'
+            routes=graph.following(mn[key]['id'],'prepend '+key)
+            assert any(graph.direct(route['id'],core_sender['id']) for route in routes)
+            assert any(graph.direct(route['id'],expanded_sender['id']) for route in routes)
+            assert sound['defaults'][key]==0
     def only(items):
         assert len(items)==1,items
         return items[0]
@@ -143,6 +151,40 @@ def run():
         enabled=only(graph.chain(mn[f'gm_route{row}_enabled']['id'],['pack 0. 10','line~ 1.0']))
         enabled_product=only([b for b in graph.following(enabled,'*~',inlet=1) if graph.signal_input(b['id'])==(amount_product['id'],0)])
         assert len([b for b in graph.following(master,'*~',inlet=1) if graph.signal_input(b['id'])==(enabled_product['id'],0)])==1
+    # Two additional lane rows retain their own capacity and signed amount.
+    # They must not borrow a global row or acquire the global-LFO bypass gate.
+    audio_seq=mn['sequencer_audio_core']
+    assert audio_seq['text']=='gen~ sequencer_core' and audio_seq['numoutlets']==12
+    assert not graph.signal_inputs(audio_seq['id'])
+    rate=mn['sequencer_lane_dsp_state'];samples=mn['sequencer_lane_ramp_integer']
+    assert rate['text']=='dspstate~' and rate['numoutlets']==4
+    assert graph.chain(rate['id'],['* 0.005','+ 0.5','i'],outlet=1)==[samples['id']]
+    lane_target_branches=0
+    for lane in (1,2):
+        signal=mn[f'sequencer_lane{lane}_signal']
+        assert signal['text']=='rampsmooth~ 240 240'
+        raw=mn[f'sequencer_lane{lane}_raw_signal']
+        assert raw['text']=='*~ 1.'
+        assert graph.signal_input(raw['id'])==(audio_seq['id'],3+lane)
+        assert graph.signal_input(signal['id'])==(raw['id'],0)
+        assert graph.direct(samples['id'],signal['id'],inlet=1) and graph.direct(samples['id'],signal['id'],inlet=2)
+        amount=only(graph.chain(mn[f'seq_lane{lane}_amount']['id'],['pack 0. 10','line~ 0.0']))
+        product=only([b for b in graph.following(amount,'*~',inlet=1)
+                      if graph.signal_input(b['id'])==(signal['id'],0)])
+        assert graph.signal_input(product['id'],1)==(amount,0)
+        assert not graph.direct(master,product['id']), 'Sequencer lanes are independent of global-LFO bypass'
+        matched=[]
+        for target in spec['targets'][1:]:
+            selectors=graph.following(mn[f'seq_lane{lane}_target']['id'],'== '+str(target['id']))
+            if not selectors:continue  # Core/Expanded-only targets live in Gen.
+            assert len(selectors)==1
+            selector=selectors[0]
+            selected=only(graph.chain(selector['id'],['pack 0. 10','line~ 0.0']))
+            branch=only([b for b in graph.following(selected,'*~',inlet=1)
+                         if graph.signal_input(b['id'])==(product['id'],0)])
+            assert graph.signal_input(branch['id'],1)==(selected,0)
+            matched.append(target['key']);lane_target_branches+=1
+        assert 'pitch' in matched and 'a_timbre' in matched
     for target in spec['targets'][1:]:
         if target.get('virtual'):continue
         assert not graph.signal_inputs(mn[target['key']]['id']), 'Live modulation must not feed back into stored base controls'
@@ -150,26 +192,34 @@ def run():
         output=source['value_output']
         assert graph.signal_input(mn['coupled_engine']['id'],6+index)==values[output]
         assert graph.signal_input(mn['expanded_engine']['id'],4+index)==values[output]
-    assert mn['coupled_engine']['numinlets']==6+len(sources)
-    assert mn['expanded_engine']['numinlets']==4+len(sources)
+    for offset,lane in enumerate((1,2)):
+        ref=(mn[f'sequencer_lane{lane}_signal']['id'],0)
+        assert graph.signal_input(mn['coupled_engine']['id'],6+len(sources)+offset)==ref
+        assert graph.signal_input(mn['expanded_engine']['id'],4+len(sources)+offset)==ref
+    assert mn['coupled_engine']['numinlets']==6+len(sources)+2
+    assert mn['expanded_engine']['numinlets']==4+len(sources)+2
     voice=SignalGraph(read('complex_voice.maxpat'))
     voice_gen=next(box for box in voice.boxes.values() if box.get('text')=='gen~ coupled_core')
-    assert voice_gen['numinlets']==6+len(sources)
-    for index in range(6+len(sources)):
+    assert voice_gen['numinlets']==6+len(sources)+2
+    for index in range(6+len(sources)+2):
         inlet=next(box for box in voice.boxes.values() if box.get('text')=='in~ '+str(index+1))
         assert voice.signal_input(voice_gen['id'],index)==(inlet['id'],0)
     expanded_host=SignalGraph(read('Expanded_Oscillators_v061.maxpat'))
     expanded_gen=next(box for box in expanded_host.boxes.values() if box.get('varname')=='expanded_gen')
-    assert expanded_gen['numinlets']==6+len(sources)
+    assert expanded_gen['numinlets']==6+len(sources)+2
     for index,source in enumerate(sources):
         inlet=next(box for box in expanded_host.boxes.values() if box.get('maxclass')=='inlet' and box.get('index')==5+index)
         assert expanded_host.signal_input(expanded_gen['id'],6+index)==(inlet['id'],0)
+    for offset in range(2):
+        inlet=next(box for box in expanded_host.boxes.values()
+                   if box.get('maxclass')=='inlet' and box.get('index')==5+len(sources)+offset)
+        assert expanded_host.signal_input(expanded_gen['id'],6+len(sources)+offset)==(inlet['id'],0)
     for name in ['coupled_core.gendsp','expanded_core_v061.gendsp']:
         inner=read(name)
         inner_gen=next(entry['box'] for entry in inner['boxes'] if entry['box']['maxclass']=='codebox')
-        assert inner_gen['numinlets']==6+len(sources)
+        assert inner_gen['numinlets']==6+len(sources)+2
         actual_inputs=set(map(int,re.findall(r'\bin([0-9]+)\b',clean_code(inner_gen['code']))))
-        assert actual_inputs==set(range(1,7+len(sources)))
+        assert actual_inputs==set(range(1,7+len(sources)+2))
     # Max expr supports only $i1..$i9/$f1..$f9. The 16-route vocal live
     # update detector must use bounded groups rather than a 16-input expr.
     for box in graph.boxes.values():
@@ -238,10 +288,14 @@ def run():
             a,b,c,d=second['presentation_rect']
             assert not(min(x+w,a+c)>max(x,a) and min(y+h,b+d)>max(y,b)),(first.get('varname'),second.get('varname'))
     hashes=['Complex_Dual_Oscillator.maxpat','Global_Motion.maxpat','global_lfo.gendsp','global_lfo.genexpr',
-            'global_motion_ui.js','global_motion_meter.js','source/global_motion_spec.json']
+            'global_motion_ui.js','global_motion_meter.js','source/global_motion_spec.json',
+            'source/sequencer_spec.json','source/sequencer_host.py','source/global_motion_host.py']
     return {'status':'passed','scope':'Serialized Max cords, saved schema/catalog, UI proxy and transport routes, actual audio-engine value/phase snapshot meters, stored-base separation and presentation bounds; not native Max or perceptual verification.',
             'native_max_executed':False,'gen_compiler_executed':False,'patches':details,
             'saved_global_parameters':len(spec['schema']),'independent_routes':spec['route_count'],
+            'additional_independent_sequencer_lanes_checked':2,
+            'host_sequencer_target_selector_branches_checked':lane_target_branches,
+            'sequencer_lanes_independent_of_global_bypass':True,
             'continuous_destinations':len(spec['targets'])-1,'shared_audio_lfo_inputs_checked':spec['lfo_count'],'shared_audio_envelope_inputs_checked':spec['envelope_count'],'source_selector_branches_checked':len(sources)*spec['route_count'],'envelope_gate_control_boundary_checked':True,
             'rising_edge_control_boundary_checked':True,'signal_only_msp_graph_acyclic':True,
             'direct_trigger_cycle_regression_rejected':True,

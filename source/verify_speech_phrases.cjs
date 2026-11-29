@@ -45,7 +45,7 @@ check('Unsupported text and excess-length drafts preserve every saved sound para
 check('Applying a phrase is one Undo edit and its parameters survive sound serialization',()=>{
  const h=setup(),before=h.state();h.c.speech_phrase_draft('red - blue');assert.equal(h.c.speech_phrase_apply(),true);h.flush();
  assert.equal(h.values.sp_phrase_length,3);assert.equal(h.values.sp_phrase_word1,0);assert.equal(h.values.sp_phrase_word2,-1);assert.equal(h.values.sp_phrase_word3,4);assert.equal(h.values.sp_phrase_word4,-1);
- assert.equal(h.values.play,0);const doc=h.document();assert.equal(doc.format,'dual-oscillator/8');assert.equal(doc.parameters.sp_phrase_word3,4);
+ assert.equal(h.values.play,0);const doc=h.document();assert.equal(doc.format,'dual-oscillator/9');assert.equal(doc.parameters.sp_phrase_word3,4);
  h.c.undo_sound();h.flush();assert.deepEqual(h.state(),before);h.c.redo_sound();h.flush();assert.equal(h.values.sp_phrase_word3,4);
 });
 check('A pending phrase apply rejects newer numeric edits and preserves its Undo boundary',()=>{
@@ -138,5 +138,5 @@ check('Phrase-editor text echo keeps cursor state and its deferred key Task is b
  c.phrase_state(JSON.stringify(state));messages=[];c.phrase_state(JSON.stringify(state));assert(!messages.some(a=>a[0]==='phrase_text'));
  c.draft_key();c.draft_key();assert.equal(frees,1);tasks.at(-1).fn();assert.equal(frees,2);assert.equal(c.keyTask,null);assert(messages.some(a=>a[0]==='phrase_text'&&a[1]==='bang'));
 });
-fs.writeFileSync(path.join(root,'verification_speech_phrases.json'),JSON.stringify({version:'0.11.0',status:'passed',native:false,scope:'Deterministic phrase parsing, history, transport lifecycle, bounded state, UI tasks and host-window inlet/pcontrol graph; no audio or native window execution.',checks,checks_passed:checks.length},null,2)+'\n');
+fs.writeFileSync(path.join(root,'verification_speech_phrases.json'),JSON.stringify({version:'0.12.0',status:'passed',native:false,scope:'Deterministic phrase parsing, history, transport lifecycle, bounded state, UI tasks and host-window inlet/pcontrol graph; no audio or native window execution.',checks,checks_passed:checks.length},null,2)+'\n');
 console.log(JSON.stringify({speech_phrase_groups:checks.length,passed:true}));

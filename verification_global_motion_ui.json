@@ -70,6 +70,10 @@
       "passed": true
     },
     {
+      "name": "Armed sequencer lane dependencies remain independent of global bypass and current step values",
+      "passed": true
+    },
+    {
       "name": "Naive Speech full AUX dims OUT-only macros unless Voice or OUT/AUX can move",
       "passed": true
     },
@@ -107,8 +111,8 @@
     }
   ],
   "source_sha256": {
-    "Global_Motion.maxpat": "b65107415731a35557d5bf507cfad9a12716693e44a7ba6fdaf765c9ad30475a",
-    "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
+    "Global_Motion.maxpat": "d88b74a560b6de33bda2cf3b23dc0897cabaeef54039654e5968d6e2915184ad",
+    "global_motion_ui.js": "7059af4164154bc005f7f12d62b34ad71eba24a444c91948e3df1c8003a463b2",
     "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
     "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75"
   }

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "scope": "Deterministic Max API mocks, exact migration/Undo/cancellation checks, and an in-memory generated Max graph; native audio is verified separately.",
   "checks": [
     {
@@ -74,12 +74,12 @@
   ],
   "groups": 17,
   "source_sha256": {
-    "source/controller_body.js": "99661ef989ee6ca4387ea16eab04dc6105a9263540361b61245b10ada9caf219",
-    "source/build_controller.py": "316d985c932acd1d1857c778d278c6178b73d6fa41da9be71a0402d691d61171",
-    "source/build_instrument.py": "47f5cb9f8fe3e6e818457abad0308ba147ffc8c29da8e93d2c4e2698f43ae704",
+    "source/controller_body.js": "d976592243f7badb10e4da3bc21b163b24807e5fe77cb19e1f9aa9269a73ed68",
+    "source/build_controller.py": "c6553fdc4f53ed766e19604ac4f564bc19fac10f8ed2fcc50a3514c089a299b2",
+    "source/build_instrument.py": "856d082612ee1db2e5e65f9e0093a68ef52078589eeb7557b6d202efd190bcea",
     "source/format6_contract.json": "6b66c5ec4929d0379f8c5f2771e9e5bd618d7ba4817cfda59ace4ca1c06a97d3",
     "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75",
     "speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
-    "oscillator_presets.js": "c0cf74aae28665f5f20c88a9a086517ba2aa15fd685c9c63a2ff1edebb92dc67"
+    "oscillator_presets.js": "f374f8d233860674cdab2645243edcbc6617e65f72852248cfbb5c806a10f736"
   }
 }

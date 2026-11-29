@@ -80,9 +80,11 @@ def global_delta(graph, signal, target, controls, route_count):
         assert output == 0
         name = selected.get('varname', '')
         match = re.fullmatch(r'gm_route([0-9]+)_target', name)
-        assert match and 1 <= int(match[1]) <= route_count and selected['id'] == controls[name]['id']
+        lane = re.fullmatch(r'seq_lane([12])_target',name)
+        assert (match and 1 <= int(match[1]) <= route_count or lane) and selected['id'] == controls[name]['id']
         routes.append(name)
-    assert len(routes) == route_count and set(routes) == {f'gm_route{i}_target' for i in range(1, route_count+1)}
+    expected={f'gm_route{i}_target' for i in range(1, route_count+1)}|{'seq_lane1_target','seq_lane2_target'}
+    assert len(routes) == route_count+2 and set(routes) == expected
 
 
 def global_base(graph, signal, target, controls, route_count):
@@ -269,14 +271,22 @@ def audit(root: Path):
     core_outputs = mg.bridge_outputs(core['id'], 7)
     velocity = only(mg.following(main_controller_box['id'], 'sig~ 1.', outlet=4), 'MIDI velocity')
     core_velocity = mg.signal_input(core['id'], 3)
-    _, flux_velocity_term = sum_inputs(mg, core_velocity)
+    outer_first,_=sum_inputs(mg,core_velocity)
+    manual_cv_velocity,_=product_inputs(mg,outer_first)
+    mg.assert_xfade(core_velocity,manual_cv_velocity,mn['sequencer_velocity_signal']['id'],mn['sequencer_active_signal']['id'])
+    _, flux_velocity_term = sum_inputs(mg, manual_cv_velocity)
     unity_ref, unity_weight = product_inputs(mg, flux_velocity_term)
     unity = mg.boxes[unity_ref[0]]
     assert unity_ref[1] == 0 and unity.get('text') == 'sig~ 1.'
-    assert unity['id'] != velocity['id'] and unity_weight == active
+    assert unity['id'] != velocity['id']
+    flux_owner,seq_complement=product_inputs(mg,unity_weight)
+    assert flux_owner==active
+    assert mg.boxes[seq_complement[0]].get('text')=='!-~ 1.'
+    assert mg.signal_input(seq_complement[0])==(mn['sequencer_active_signal']['id'],0)
+    active=unity_weight
     # Other unity signals legitimately drive file-reader playback. Select the
     # one actually used by Core velocity, then verify that complete crossfade.
-    mg.assert_xfade(core_velocity, velocity['id'], unity['id'], active)
+    mg.assert_xfade(manual_cv_velocity, velocity['id'], unity['id'], active)
     for i in (4, 5):
         assert mg.signal_input(core['id'], i) == cv[i]
     legacy_trigger = mn['legacy_trigger']
@@ -314,7 +324,8 @@ def audit(root: Path):
         speech_state, outlet = only(incoming(mg, speech_unpack['id']), name+' Speech state pack')
         assert speech_state.get('text') == 'pak 0 0 0' and outlet == 0
         for index, key in enumerate((name+'_model', name+'_speech_words', 'mode')):
-            assert [(box['id'], output) for box, output in incoming(mg, speech_state['id'], index)] == [(mn[key]['id'], 0)]
+            owner=mn['sequencer_effective_mode'] if key=='mode' else mn[key]
+            assert [(box['id'], output) for box, output in incoming(mg, speech_state['id'], index)] == [(owner['id'], 0)]
         h_clock, morph_clock = mn['speech_h_clock_'+name], mn['speech_morph_clock_'+name]
         assert h_clock.get('text') == morph_clock.get('text') == 'qmetro 2'
         selected, outlet = only(incoming(mg, h_clock['id']), name+' selected Speech clock')
@@ -358,7 +369,9 @@ def audit(root: Path):
     assert mg.boxes[pitch_motion[0]].get('text') == 'clip~ -48. 48.'
     global_delta(mg, mg.signal_input(pitch_motion[0]), motion_targets['pitch'], mn, motion_spec['route_count'])
     manual_note = only(mg.chain(mn['note']['id'], ['pack 0. 5', 'line~ 48.0']), 'manual semitone ramp')
-    mg.assert_xfade(original_selected_note, manual_note, cv[0], active)
+    manual_cv_note=product_inputs(mg,sum_inputs(mg,original_selected_note)[0])[0]
+    mg.assert_xfade(original_selected_note,manual_cv_note,mn['sequencer_note_signal']['id'],mn['sequencer_active_signal']['id'])
+    mg.assert_xfade(manual_cv_note, manual_note, cv[0], active)
     b_note, b_offsets = sum_inputs(mg, mg.signal_input(b['id'], 1))
     assert b_note == selected_note
     semitones, cents = sum_inputs(mg, b_offsets)
@@ -465,7 +478,8 @@ def audit(root: Path):
     assert len(speech_parameters)==2 and len(phrase_parameters)==20
     assert len(set(speech_parameters+phrase_parameters))==22
     assert not set(speech_parameters+phrase_parameters) & set(contract['settings'])
-    assert len(sound['schema']) == 71 + len(sound['expanded_parameters']) + len(motion_spec['schema']) + len(vocal_parameters) + len(speech_parameters) + len(phrase_parameters)
+    assert len(sound['sequencer_parameters'])==106 and len(sound['v8_parameters'])==326
+    assert len(sound['schema']) == 71 + len(sound['expanded_parameters']) + len(motion_spec['schema']) + len(vocal_parameters) + len(speech_parameters) + len(phrase_parameters) + len(sound['sequencer_parameters'])
     assert set(motion_spec['schema']) <= set(sound['schema'])
     assert contract['format'] == 'dual-oscillator-flux/1'
     assert not {'cv_target1', 'cv_target2'} & set(sound['core_parameters'])

@@ -1,7 +1,8 @@
 var host = this;
 var mutating = 0;
-var pageGroups = [[], [], [], []];
+var pageGroups = [[], [], [], [], []];
 var currentPage = 0;
+var panelView = 0;
 var sceneA = null;
 var sceneB = null;
 var sceneMaterialsA = null;
@@ -113,6 +114,10 @@ function expandedVoiceSelection(key) {
 }
 
 function motionMayMove(key) {
+    if (uiValue('seq_enabled') !== 0) for (var lane=1;lane<=2;lane++) {
+        var prefix='seq_lane'+lane+'_', destination=globalTargets[Math.round(uiValue(prefix+'target'))];
+        if (destination && destination.key===key && uiValue(prefix+'amount')!==0) return true;
+    }
     if (uiValue('gm_bypass') !== 0) return false;
     for (var i=1;i<=globalRouteCount;i++) {
         var stem='gm_route'+i+'_', target=globalTargets[Math.round(uiValue(stem+'target'))];
@@ -145,7 +150,8 @@ function cancelSpeechAudition() {
     if(pending && transportAlive)transportReflect();
 }
 function speechSide(side) { return side === 'a' || side === 'b'; }
-function speechTriggered(side) { return speechCatalogTriggered(Math.round(uiValue('mode')), uiValue(side+'_speech_words')); }
+function performanceMode() { var mode=Math.round(uiValue('mode'));return typeof sequencerState!=='undefined'&&sequencerState.running&&mode>0 ? 1 : mode; }
+function speechTriggered(side) { return speechCatalogTriggered(performanceMode(), uiValue(side+'_speech_words')); }
 function speechBaseValue(side, suffix) {
     var key = side+'_'+suffix;
     return pendingValues && own(pendingValues,key) ? pendingValues[key] : uiValue(key);
@@ -226,7 +232,7 @@ function speechApplyWord(side, bankIndex, wordIndex, history) {
     return true;
 }
 function speechDuration(side,bank,word) {
-    var advanced=uiValue(side+'_speech_words')!==0 && Math.round(uiValue('mode'))!==0;
+    var advanced=uiValue(side+'_speech_words')!==0 && performanceMode()!==0;
     var baseSpeed=uiValue(side+'_speech_speed');
     var speed=advanced && own(speechEffective,side) && speechEffective[side].baseSpeed===baseSpeed ? speechEffective[side].speed : baseSpeed;
     var result=speechCatalogDurationMs(bank,word,advanced ? speed : 0,uiValue(side+'_timbre'));
@@ -234,6 +240,7 @@ function speechDuration(side,bank,word) {
 }
 function scheduleSpeechAudition(side,options) {
     options=options || {};
+    sequencerHalt('Speech audition');
     cancelSpeechAudition();
     var generation=speechAuditionGeneration,started=new Date().getTime();
     function valid() { return transportAlive && generation===speechAuditionGeneration && (!options.automatic || uiValue('auto_play')>0); }
@@ -316,7 +323,7 @@ function speechBank(side) {
 }
 
 function configureSpeech(side) {
-    var model=Math.round(uiValue(side+'_model')), mode=Math.round(uiValue('mode'));
+    var model=Math.round(uiValue(side+'_model')), mode=performanceMode();
     var advanced=model===7 && uiValue(side+'_speech_words')!==0 && mode!==0;
     speechBridgeOn[side]=advanced && Math.round(uiValue('engine'))===1;
     var bank=speechBank(side), word=advanced && bank>=0;
@@ -378,18 +385,21 @@ function plaits_speech_mod_active(side,value) {
 }
 function plaitsLpgEligible(side) {
     if(Math.round(uiValue('engine'))!==1)return false;
-    var model=Math.round(uiValue(side+'_model')),mode=Math.round(uiValue('mode'));
+    var model=Math.round(uiValue(side+'_model')),mode=performanceMode();
     var triggered=mode===2 || (mode===1 && model===7 && uiValue(side+'_speech_words')!==0);
     return model<11 && !(model===7 && speechBank(side)>=0) && triggered;
 }
 function publishSpeechContext(side,force) {
     if(typeof messnamed!=='function' || typeof jsarguments==='undefined')return;
-    var bank=speechBank(side),lpg=plaitsLpgEligible(side),signature=[bank,lpg,externalInput].join('|'),key='speech-live:'+side;
+    var bank=speechBank(side),lpg=plaitsLpgEligible(side),signature=[bank,lpg,externalInput,performanceMode()].join('|'),key='speech-live:'+side;
     if(force || uiContextCache[key]!==signature){
         uiContextCache[key]=signature;
         messnamed(String(jsarguments[1])+'-global-motion-state','context',side+'_speech_word_bank',bank);
         messnamed(String(jsarguments[1])+'-global-motion-state','context',side+'_lpg_active',lpg?1:0);
-        if(side==='a')messnamed(String(jsarguments[1])+'-global-motion-state','context','external_input',externalInput?1:0);
+        if(side==='a'){
+            messnamed(String(jsarguments[1])+'-global-motion-state','context','external_input',externalInput?1:0);
+            messnamed(String(jsarguments[1])+'-global-motion-state','context','effective_mode',performanceMode());
+        }
     }
 }
 
@@ -423,6 +433,7 @@ function auditionInvalidate(reason, stop) {
 }
 function audition_prepare(token) {
     if (!transportAlive || transportUpdating() || transitionPhase !== 'idle') return false;
+    sequencerHalt('Source audition');
     var resume = frameAudition ? frameAudition.resume : uiValue('play') > 0;
     auditionInvalidate('replaced', false);
     frameAudition = {token:String(token), epoch:transportEpoch, resume:resume};
@@ -496,6 +507,7 @@ function sound_edit(name) {
     var value;
     try { value = sanitize(name, uiValue(name)); }
     catch (ignored) { return; }
+    if(name.indexOf('seq_')===0)sequencer_parameter_changed(name);
     if(!mutating && !soundHistoryMuted && (!soundObserved || soundObserved[name]!==value))speechInterrupt('Sound edited');
     if (!soundObserved) {
         if (!mutating && !soundHistoryMuted && transitionPhase !== 'waiting' && transitionPhase !== 'materials') soundObserved = capture();
@@ -602,6 +614,7 @@ function transportOutput() {
 }
 
 function transportCancelResume() {
+    if(!sequencerTransportStarting)sequencerHalt('Transport or sound changed');
     speechInterrupt('Playback or sound changed');
     cancelAutoPlaySelection();
     auditionInvalidate('transport or sound changed', true);
@@ -612,6 +625,9 @@ function transportCancelResume() {
 function transportRequest(value) {
     if (!transportAlive) return;
     var wanted = Number(value) > 0 ? 1 : 0;
+    // Explicit Stop must mute before Halt restores a saved Pulse mode. Manual
+    // MIDI/HOLD/HIT takeover calls Halt directly and keeps accepted playback.
+    if(!wanted&&sequencerState.running)transportWrite(0);
     transportCancelResume();
     if (wanted && transportUpdating()) {
         transportWrite(0);
@@ -626,6 +642,7 @@ function transportRequest(value) {
 function play_changed(value) {
     if (transportInternal || !transportAlive) return;
     if (!isFinite(Number(value))) return;
+    if(Number(value)<=0&&sequencerState.running)transportOutput();
     if (autoPlayPending || speechAuditionTask || transportUpdating()) transportRequest(0);
     else { transportCancelResume(); transportOutput(); transportReflect(); }
 }
@@ -649,6 +666,7 @@ function material_mute() { if (transportAlive) transportWrite(0); }
 function material_begin(token, policy) {
     token = Number(token); policy = String(policy);
     if (!transportAlive || !isFinite(token) || token !== Math.floor(token) || token <= transportLastToken) return;
+    sequencerHalt('Materials changed');
     transportLastToken = token;
     speechInterrupt('Materials changed');
     cancelAutoPlaySelection();
@@ -906,9 +924,11 @@ function refreshControlContext() {
     uiBoxActive('hit_button', !externalInput);
     uiLabel('performance_source', externalInput ?
         'Input: FLUX / ES-8\nPitch, VEL and gestures.\nNOTE / HOLD / HIT inactive.' :
+        typeof sequencerState!=='undefined'&&sequencerState.running ?
+        (performanceMode()===0 ? 'Input: Sequencer · Drone\nHeld tone; rests advance motion.' : 'Input: Sequencer · Gated\nMIDI / HOLD / HIT take over.') :
         'Input: Manual / MIDI\nLast held note takes priority');
     var engine = Math.round(uiValue('engine'));
-    var mode = Math.round(uiValue('mode'));
+    var mode = performanceMode();
     var coreSelected = engine === 0;
     var motionButton = control('tab_motion', false);
     if (motionButton) motionButton.hidden = !coreSelected;
@@ -1078,6 +1098,7 @@ function sanitize(name, value) {
 
 function setControl(name, value) {
     var number = sanitize(name, value);
+    if(name.indexOf('seq_')===0)sequencerInvalidateSettings();
     mergePendingParameter(name, number);
     control(name).message(schema[name][2] ? 'int' : 'float', number);
 }
@@ -1173,6 +1194,7 @@ function writeValues(values, historyChange) {
     updatePage(currentPage === 1 && values.engine === 0 ? 1 : enginePage(values.engine));
     refreshControlContext();
     soundHistoryApplied(values, historyChange);
+    sequencer_reflect();
 }
 
 function finishTransition(generation, message) {
@@ -1249,6 +1271,7 @@ function commitPending(generation) {
 }
 
 function queueValues(values, message, scenes, materials, historyChange) {
+    sequencerHalt('Sound replaced');
     speechInterrupt('Sound replaced');
     cancelAutoPlaySelection();
     transportReflect();
@@ -1309,7 +1332,7 @@ function updatePage(index) {
     for (var pageIndex = 0; pageIndex < pageGroups.length; pageIndex++) {
         for (var j = 0; j < pageGroups[pageIndex].length; j++) {
             var object = control(pageGroups[pageIndex][j], false);
-            if (object) object.hidden = pageIndex !== currentPage;
+            if (object) object.hidden = panelView ? pageIndex !== 4 : pageIndex !== currentPage;
         }
     }
     var selectedEngine = Math.round(uiValue('engine'));
@@ -1317,12 +1340,28 @@ function updatePage(index) {
     optionalSet('tab_motion', currentPage === 1 ? 1 : 0);
     optionalSet('tab_plaits', selectedEngine === 1 ? 1 : 0);
     optionalSet('tab_expanded', selectedEngine === 2 ? 1 : 0);
+    optionalSet('panel_view_button',panelView===0 ? 1 : 0);
+    optionalSet('perform_view_button',panelView===1 ? 1 : 0);
+    for(var viewIndex=0;viewIndex<2;viewIndex++){
+        var viewButton=control(viewIndex===0?'panel_view_button':'perform_view_button',false),selected=panelView===viewIndex;
+        if(viewButton){
+            viewButton.message('activebgcolor',selected?1:.245,selected?.69:.265,selected?.30:.28,1);
+            viewButton.message('activebgoncolor',selected?1:.245,selected?.69:.265,selected?.30:.28,1);
+            viewButton.message('activetextcolor',selected?.055:.95,selected?.060:.93,selected?.066:.875,1);
+            viewButton.message('activetextoncolor',selected?.055:.95,selected?.060:.93,selected?.066:.875,1);
+        }
+    }
+}
+
+function panel_view(value) {
+    var next=Number(value);if(!isFinite(next))return false;
+    panelView=next>0?1:0;updatePage(currentPage);return true;
 }
 
 function register_page() {
     var args = arrayfromargs(arguments);
     var index = Number(args.shift());
-    if (!isFinite(index) || index < 0 || index > 3 || index !== Math.floor(index)) return;
+    if (!isFinite(index) || index < 0 || index > 4 || index !== Math.floor(index)) return;
     for (var i = 0; i < args.length; i++) {
         var name = String(args[i]);
         if (pageGroups[index].indexOf(name) < 0) pageGroups[index].push(name);
@@ -1352,6 +1391,7 @@ function page(index) {
 
 function engine_changed(value) {
     if (mutating) return;
+    sequencerHalt('Engine changed');
     auditionInvalidate('engine changed', true);
     var engine = sanitize('engine', Number(value));
     mergePendingParameter('engine', engine);
@@ -1407,6 +1447,7 @@ function discreteDifference(a, b) {
 function morph(value) {
     var number = Number(value);
     if (!isFinite(number)) return;
+    sequencerHalt('Scene changed');
     speechInterrupt('Scene changed');
     cancelAutoPlaySelection();
     transportReflect();
@@ -1443,7 +1484,7 @@ function cancelHit() {
 }
 
 function emitGate() {
-    lastGate = heldNotes.length || manualHeld || hitHeld ? 1 : 0;
+    lastGate = typeof sequencerState!=='undefined'&&sequencerState.running ? sequencerState.gate : heldNotes.length || manualHeld || hitHeld ? 1 : 0;
     outlet(2, lastGate);
 }
 
@@ -1474,6 +1515,7 @@ function midi(pitch, velocity, channel) {
     if (!isFinite(p) || !isFinite(v) || !isFinite(ch)) return;
     p = Math.round(p); v = Math.round(v); ch = Math.round(ch);
     if (p < 0 || p > 127 || v < 0 || v > 127 || ch < 1 || ch > 16) return;
+    if(v>0)sequencerHalt('MIDI note took control');
     speechInterrupt('MIDI performance');
     cancelHit();
     var previous = currentNote();
@@ -1497,6 +1539,7 @@ function midi(pitch, velocity, channel) {
 
 function manual_gate(value) {
     if (mutating || externalInput) return;
+    if(Number(value)>0)sequencerHalt('Manual HOLD took control');
     speechInterrupt('Manual HOLD');
     cancelHit();
     manualHeld = Number(value) > 0;
@@ -1508,6 +1551,7 @@ function manual_gate(value) {
 
 function hit(durationMs) {
     if (externalInput) return null;
+    sequencerHalt('HIT took control');
     speechInterrupt('Manual HIT');
     var duration=Number(durationMs);
     if(durationMs===undefined){
@@ -1561,6 +1605,7 @@ function external_input(value) {
 
 function mode_changed(value) {
     if (mutating) return;
+    sequencerHalt('Play mode changed');
     speechInterrupt('Play mode changed');
     var mode = sanitize('mode', Number(value));
     mergePendingParameter('mode', mode);
@@ -1666,6 +1711,19 @@ function importVersion7(values) {
     return validate(result);
 }
 
+function importVersion8(values) {
+    if(!values||typeof values!=='object'||values instanceof Array)throw new Error('Version 8 parameters are required');
+    var result=clone(base);
+    for(var i=0;i<v8Parameters.length;i++){
+        var key=v8Parameters[i];
+        if(!own(values,key))throw new Error('Missing version 8 parameter: '+key);
+        result[key]=sanitize(key,values[key]);
+    }
+    // Ignore unknown future fields in old documents. Playback-only state is
+    // never imported; all additions have the declared silent defaults.
+    return validate(result);
+}
+
 function decodePreset(data, filename) {
     if (!data || typeof data !== 'object' || !data.parameters) throw new Error('Choose a Complex Dual Oscillator sound JSON file');
     if (own(data, 'engine_models') && data.engine_models !== 16) throw new Error('This sound expects a different Plaits model set');
@@ -1678,8 +1736,9 @@ function decodePreset(data, filename) {
     var v5 = data.format === 'dual-oscillator/5';
     var v6 = data.format === 'dual-oscillator/6';
     var v7 = data.format === 'dual-oscillator/7';
-    if (!old && !v3 && !v4 && !v5 && !v6 && !v7 && data.format !== 'dual-oscillator/8') throw new Error('Unsupported sound format');
-    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : v5 ? importVersion5 : v6 ? importVersion6 : v7 ? importVersion7 : validate;
+    var v8 = data.format === 'dual-oscillator/8';
+    if (!old && !v3 && !v4 && !v5 && !v6 && !v7 && !v8 && data.format !== 'dual-oscillator/9') throw new Error('Unsupported sound format');
+    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : v5 ? importVersion5 : v6 ? importVersion6 : v7 ? importVersion7 : v8 ? importVersion8 : validate;
     var values = reader(data.parameters);
     if (!old && filename && (data.materials || data.scene_materials_a || data.scene_materials_b)) {
         var gm = materialsManager(true);
@@ -1796,7 +1855,7 @@ function workspace_prepare(sessionId,replyBus,recoveryRoot) {
 function workspace_document() {
     var g=materialsManager(false);
     if(g&&g.busy)throw new Error('Wait for the material edit or recording to finish');
-    var data={format:'dual-oscillator/8',version:'0.11.0',engine_models:16,parameters:validate(capture()),
+    var data={format:'dual-oscillator/9',version:'0.12.0',engine_models:16,parameters:validate(capture()),
               scene_a:sceneA?validate(sceneA):null,scene_b:sceneB?validate(sceneB):null,
               materials:g?validateMaterials(JSON.parse(g.snapshot())):null,
               scene_materials_a:sceneMaterialsA?validateMaterials(sceneMaterialsA):null,
@@ -1856,6 +1915,7 @@ function load_from() {
 }
 
 function init(startupFactory) {
+    sequencerReset();
     speechInterrupt('Instrument initialized');
     plaitsEffectiveH={};plaitsEffectiveM={};speechEffective={};speechBaseBanks={};speechMenuCache={};
     autoPlayReady = false;
@@ -1878,7 +1938,7 @@ function init(startupFactory) {
     try {
         transportWrite(0);
         control('master').message('float', -18.0);
-        control('view').message('int', 0);
+        panelView=0;control('view').message('int', 0);
         optionalSet('scene_morph', 0);
         optionalSet('auto_play', 1);
         autoPlayReflect();

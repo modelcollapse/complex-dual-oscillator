@@ -64,6 +64,11 @@ check('Drone stage and AUX dependency activity matches route feedback without mu
  assert.equal(c.rangeFor(fm).activeMask,1,'Hardware/local modulation can supply FM depth');
  const before=JSON.stringify(c.state);c.context('mode',1);c.context('a_aux',1);assert.equal(JSON.stringify(c.state),before);
 });
+check('Sequencer-dependent availability never adds sequencer assignments to global range arithmetic',()=>{
+ const {c,boxes}=harness(),id=k=>spec.targets.find(t=>t.key===k).id;c.context('engine',1);c.context('a_model',6);c.context('a_aux',1);const t=route(c,1,'a_harmonics',1,.2);c.register(t.key,t.key,0,1);assert.equal(c.rangeFor(t).activeMask,0);
+ c.context('seq_enabled',1);c.context('seq_lane1_target',id('a_aux'));c.context('seq_lane1_amount',-.2);assert.equal(c.rangeFor(t).activeMask,1);assert.equal(c.rangeFor(t).assigned,1,'Only the actual global route is counted');const writes=boxes.mod_range_a_harmonics.messages.length;c.context('seq_lane1_amount',-.3);c.context('seq_lane1_amount',.4);assert.equal(boxes.mod_range_a_harmonics.messages.length,writes,'Nonzero amount changes do not redraw eligibility');
+ c.reflect('gm_bypass',1);assert.equal(c.motionTargetState(t).inactive,'','Lane eligibility is independent of global bypass');assert.equal(c.rangeFor(t).activeMask,0,'Global bypass still suppresses the global range');c.context('seq_enabled',0);assert(c.motionTargetState(t).inactive.includes('OUT only'));c.context('seq_enabled',1);c.context('seq_lane1_amount',0);assert(c.motionTargetState(t).inactive.includes('OUT only'));c.context('seq_lane1_amount',-.2);c.context('seq_lane1_target',0);assert(c.motionTargetState(t).inactive.includes('OUT only'));
+});
 check('Bypass and model changes retain the assignment shortcut but suppress inactive ranges',()=>{
  const {c}=harness();c.context('x_a_model',1);c.context('x_a_position',.4);const t=route(c,1,'x_a_position',1,.2);
  c.reflect('gm_route1_enabled',0);let r=c.rangeFor(t);assert.equal(r.assigned,1);assert.equal(r.mask,1);assert.equal(r.activeMask,0);near(r.low,.4);

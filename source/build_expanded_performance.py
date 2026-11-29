@@ -122,6 +122,12 @@ ready = p.obj('loadmess init')
 p.wire(ready, ui)
 
 assert set(controls) == set(SPEC['schema']), (set(SPEC['schema']) - set(controls))
+for entry in p.boxes:
+    box=entry['box']
+    if not box.get('presentation'):continue
+    x=box['presentation_rect'][0]
+    delta=-474 if x>=948 else 304 if x>=474 else 0
+    for field in ['presentation_rect','patching_rect']:box[field][0]+=delta
 doc = {
     'fileversion': 1,
     'appversion': {'major': 8, 'minor': 6, 'revision': 5, 'architecture': 'x64', 'modernui': 1},

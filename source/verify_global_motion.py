@@ -406,7 +406,10 @@ def check_routes():
         if isinstance(e,core_ref.Core):
             # Core.render intentionally rejects nonfinite caller data. Exercise
             # the exact translated DSP guard below that public API as well.
-            data=np.ascontiguousarray(x);y=np.empty((len(x),7));trace_data=np.empty((len(x),len(core_ref.TRACE_NAMES)))
+            # This low-level call bypasses Core.render's legacy-port padding.
+            # Supply the current stride explicitly, leaving appended sequence
+            # inputs zero while injecting invalid values into the old LFO ports.
+            data=np.ascontiguousarray(np.pad(x,((0,0),(0,len(core_ref.INPUT_NAMES)-x.shape[1]))));y=np.empty((len(x),7));trace_data=np.empty((len(x),len(core_ref.TRACE_NAMES)))
             ptr=ctypes.POINTER(ctypes.c_double)
             e.lib.core_render(e.handle,data.ctypes.data_as(ptr),y.ctypes.data_as(ptr),trace_data.ctypes.data_as(ptr),len(x))
             actual=trace_data[-1,core_ref.TRACE_NAMES.index(prefix+key)]

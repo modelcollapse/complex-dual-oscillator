@@ -2,7 +2,7 @@
   "status": "passed",
   "scope": "Deterministic Max-control API mocks with seeded hostile scheduling; no native Max, audio or UI execution.",
   "seed": 1812799526,
-  "operations": 24358,
+  "operations": 24359,
   "counts": {
     "mixed_rounds": 320,
     "midi_events": 10000,
@@ -65,6 +65,14 @@
       "rounds": 600
     },
     {
+      "name": "Stopped sequencer feedback and resets cannot authorize running, commands, unknown fields or another instance",
+      "passed": true,
+      "operations": 1,
+      "stopped_state_schema_parameters_checked": 106,
+      "malformed_state_mutations_rejected": 15,
+      "zero_only_reset_names": 3
+    },
+    {
       "name": "Every retained main sound control reaches live_edit and Expanded remains on the proxy route",
       "passed": true,
       "operations": 0,
@@ -82,11 +90,11 @@
     "This measures control-state correctness, not CPU, audible clicks or native memory use."
   ],
   "source_sha256": {
-    "oscillator_presets.js": "c0cf74aae28665f5f20c88a9a086517ba2aa15fd685c9c63a2ff1edebb92dc67",
-    "instrument_spec.json": "f363300daa02ed249c7f47c5692169e164346e8cde0d02488e2c8b62e7000ca7",
-    "Complex_Dual_Oscillator.maxpat": "b45baba0081f622507ee6b4bb5f108154152850ab5b8aca275917a67ea36e23a",
-    "source/controller_body.js": "99661ef989ee6ca4387ea16eab04dc6105a9263540361b61245b10ada9caf219",
-    "source/validate_controller.cjs": "be8ce68df18f80e3117bf3068a4fe0e2b0fa05e0a7ea9ba1eb90ae9881768a0b",
-    "source/stress_controller.cjs": "49b13ad6e175c10048e1eca129fcd0ccc80bc8ef4364d92fac7a4766a79f0735"
+    "oscillator_presets.js": "f374f8d233860674cdab2645243edcbc6617e65f72852248cfbb5c806a10f736",
+    "instrument_spec.json": "72bfde6084c62eeaace8262a6401ddf0190ff7c5961c09b9960b1d4b8a73649d",
+    "Complex_Dual_Oscillator.maxpat": "991b16d2ea58d23ca4aab07e8f5c58331a115b015945d4bb4dbe2d82abb6d376",
+    "source/controller_body.js": "d976592243f7badb10e4da3bc21b163b24807e5fe77cb19e1f9aa9269a73ed68",
+    "source/validate_controller.cjs": "04c5da2c525d456b4590e2213a8d1544ba97b81a75404d11670a235468ec2014",
+    "source/stress_controller.cjs": "24e8cdd7feb55176a45c9c0841db54ce7cf3d0d12e68c8c53a3128cb40bdde1d"
   }
 }

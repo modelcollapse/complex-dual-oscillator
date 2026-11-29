@@ -30,7 +30,9 @@ const starts=h=>h.bus.filter(args=>args[0]==='speech-browser-transport-output'&&
 function quiet(h){assert.equal(h.values.play,0);assert.equal(starts(h).length,0);assert.deepEqual(h.outputs(3),[]);}
 
 check('Format 7 appends 22 settings and preserves the complete frozen 260-field and target-ID contracts',()=>{
- assert.equal(spec.format,'dual-oscillator/8');assert.equal(spec.version,'0.11.0');assert.equal(Object.keys(spec.schema).length,326);
+ assert.equal(spec.format,'dual-oscillator/9');assert.equal(spec.version,'0.12.0');assert.equal(Object.keys(spec.schema).length,432);
+ assert.equal(spec.v8_parameters.length,326);assert.equal(spec.sequencer_parameters.length,106);
+ assert.equal(spec.defaults.seq_enabled,0);assert.equal(spec.defaults.seq_lane1_target,0);assert.equal(spec.defaults.seq_lane2_target,0);
  assert.deepEqual(spec.v6_parameters,frozen.parameters);assert.deepEqual(motion.targets.slice(0,133),frozen.global_targets);
  assert.deepEqual(motion.targets.slice(133).map(t=>t.key),['a_speech_speed','a_speech_prosody','b_speech_speed','b_speech_prosody','a_lpg_colour','b_lpg_colour']);
  for(const side of ['a','b']){assert.deepEqual(spec.schema[side+'_lpg_colour'],[0,1,0]);assert.equal(spec.defaults[side+'_lpg_colour'],.5);}
@@ -67,7 +69,7 @@ check('Format 6/7 omissions reject every scene atomically; format 7 saves new va
   for(const key of [...spec.speech_parameters,...spec.phrase_parameters]){const bad=h.document();delete bad[field][key];h.loadDocument(bad);h.flush();assert.deepEqual(h.state(),before);assert.match(h.last(1),/Missing parameter/);}
  }
  h.c.setControl('a_lpg_colour',.12);h.c.setControl('sp_phrase_word1',91);h.flush();h.c.save_to('speech.json');const saved=JSON.parse(h.files['speech.json']);
- assert.equal(saved.format,'dual-oscillator/8');assert.equal(saved.parameters.a_lpg_colour,.12);assert.equal(saved.parameters.sp_phrase_word1,91);
+ assert.equal(saved.format,'dual-oscillator/9');assert.equal(saved.parameters.a_lpg_colour,.12);assert.equal(saved.parameters.sp_phrase_word1,91);
 });
 check('Startup reflects derived bank/word menus silently and never captures them in sound state',()=>{
  const h=raw();h.initialize(10);quiet(h);assert.equal(h.values.auto_play,1);assert.equal(h.named.a_speech_bank.items.length,5);

@@ -219,13 +219,17 @@ test('Latest live edits and MIDI survive the pending preset/model transition wit
 
 test('Schema, defaults and all factories contain valid complete sound states', () => {
     const h = instrument().initialize();
-    assert.equal(specification.format, 'dual-oscillator/8');
-    assert.equal(specification.version, '0.11.0');
+    assert.equal(specification.format, 'dual-oscillator/9');
+    assert.equal(specification.version, '0.12.0');
+    assert.equal(specification.v8_parameters.length,326,'Version 8 keeps its frozen sound contract');
+    assert.equal(specification.sequencer_parameters.length,106);
+    assert.equal(specification.defaults.seq_enabled,0);
+    for(const n of [1,2])assert.equal(specification.defaults['seq_lane'+n+'_target'],0);
     assert.equal(specification.vocal_parameters.length, 10);
     assert.equal(specification.v5_parameters.length, 250, 'Version 5 keeps its frozen sound contract');
     assert.equal(specification.v6_parameters.length,260,'Version 6 keeps its frozen sound contract');
     assert.equal(specification.speech_parameters.length,2);assert.equal(specification.phrase_parameters.length,20);
-    assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length + specification.global_parameters.length + specification.vocal_parameters.length + specification.speech_parameters.length + specification.phrase_parameters.length);
+    assert.equal(Object.keys(specification.schema).length, 71 + specification.expanded_parameters.length + specification.global_parameters.length + specification.vocal_parameters.length + specification.speech_parameters.length + specification.phrase_parameters.length + specification.sequencer_parameters.length);
     assert.equal(specification.core_parameters.length, 41);
     assert.equal(specification.factories.length, 30);
     assert.deepEqual(h.state(), specification.defaults);

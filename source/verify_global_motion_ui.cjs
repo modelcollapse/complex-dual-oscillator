@@ -225,6 +225,18 @@ check('LPG Colour uses independent authoritative voice feedback with a conservat
   c.context(side+'_lpg_active',0);c.context(side+'_lpg_active',1);assert.equal(JSON.stringify(c.state),saved);assert.equal(h.calls.length,calls);
  }
 });
+check('Armed sequencer lane dependencies remain independent of global bypass and current step values',()=>{
+ for(const side of ['a','b']){
+  const h=harness(),c=h.c;c.context('engine',1);c.context('mode',1);c.context(side+'_model',6);c.context(side+'_aux',1);c.context('seq_enabled',1);c.context('seq_lane2_target',idFor(side+'_aux'));c.context('seq_lane2_amount',-.2);
+  const chord=spec.targets[idFor(side+'_harmonics')];assert.equal(c.motionTargetState(chord).inactive,'');assert(c.motionMayModulate(side+'_aux'));c.reflect('gm_bypass',1);assert.equal(c.motionTargetState(chord).inactive,'','Global bypass must not disable an independent lane dependency');
+  for(const [key,value]of[['seq_enabled',0],['seq_lane2_amount',0],['seq_lane2_target',0]]){const before=c.contexts[key];c.context(key,value);assert(c.motionTargetState(chord).inactive.includes('OUT only'));c.context(key,before);assert.equal(c.motionTargetState(chord).inactive,'');}
+  c.context('seq_lane2_target',idFor((side==='a'?'b':'a')+'_aux'));assert(c.motionTargetState(chord).inactive,'The other source cannot satisfy this dependency');
+  c.context(side+'_model',7);c.context(side+'_harmonics',0);c.context(side+'_depth',0);c.context('seq_lane2_target',idFor(side+'_harmonics'));c.context('seq_lane2_amount',.2);
+  for(const role of ['timbre','morph'])assert.equal(c.motionTargetState(spec.targets[idFor(side+'_'+role)]).inactive,'','An armed Voice lane can leave Naive Speech');
+  c.context('seq_enabled',0);for(const role of ['timbre','morph'])assert(c.motionTargetState(spec.targets[idFor(side+'_'+role)]).inactive.includes('OUT only'));
+  assert.equal(h.calls.length,1,'Read-only context never sends parameter edits');
+ }
+});
 check('Naive Speech full AUX dims OUT-only macros unless Voice or OUT/AUX can move',()=>{
  for(const side of ['a','b'])for(const role of ['timbre','morph']){
   const h=harness(),c=h.c,other=side==='a'?'b':'a';c.context('engine',1);c.context('mode',1);c.context('external_input',0);

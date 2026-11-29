@@ -1,0 +1,103 @@
+{
+  "version": "0.12.0",
+  "passed": true,
+  "scope": "Mechanical C++ execution of exact delivered Coupled/Expanded target sums and sample-clock sequencer Gen equations; not native Max/Gen compiler or Plaits.",
+  "checks": [
+    {
+      "name": "Coupled all declared target scales sum both independent lanes and route16 without changing bases",
+      "passed": true,
+      "targets": 29
+    },
+    {
+      "name": "Coupled lane saturation is finite for linear/log targets and zero signals restore retained bases",
+      "passed": true
+    },
+    {
+      "name": "Coupled off targets and zero amounts are bit-identically neutral; legacy12 inputs zero-pad",
+      "passed": true
+    },
+    {
+      "name": "Expanded all declared target scales sum both independent lanes and route16 without changing bases",
+      "passed": true,
+      "targets": 87
+    },
+    {
+      "name": "Expanded lane saturation is finite for linear/log targets and zero signals restore retained bases",
+      "passed": true
+    },
+    {
+      "name": "Expanded off targets and zero amounts are bit-identically neutral; legacy12 inputs zero-pad",
+      "passed": true
+    },
+    {
+      "name": "Exact regenerated Gen body has106 retained configuration parameters, zero signal inputs and12 authoritative outputs",
+      "passed": true
+    },
+    {
+      "name": "Audio-clock boundaries/one-sample triggers carry fractional remainder across all tempo/swing extremes and three sample rates",
+      "passed": true,
+      "details": {
+        "configurations": 36,
+        "max_cumulative_error_samples": 0.5
+      }
+    },
+    {
+      "name": "Forward/Reverse and independently calculated32-bit LCG Random traverse lengths1/7/16 and restart deterministically on epoch change",
+      "passed": true
+    },
+    {
+      "name": "Exact delivered16-bit LCG decomposition matches independent uint32 modulo arithmetic across signed boundaries and2057 seed vectors",
+      "passed": true,
+      "details": {
+        "seed_vectors": 2057
+      }
+    },
+    {
+      "name": "Note lookahead and Tie hold through full steps without retrigger; Rest and leading Tie preserve base pitch with no gate/trigger",
+      "passed": true
+    },
+    {
+      "name": "Every Gate closes at its integer sample deadline, including1%,25% and100% at three sample rates",
+      "passed": true
+    },
+    {
+      "name": "Pitch/velocity/Gate/lanes/tempo latch at boundaries; late edits never move an existing deadline or reopen a released note",
+      "passed": true
+    },
+    {
+      "name": "Two independent signed lanes, pitch/velocity limits and disabled/stopped neutrality hold at every sample",
+      "passed": true
+    },
+    {
+      "name": "Active0 precedes epoch/base changes under1/64/1024/6000-sample interleavings; an epoch-first negative control reproduces the native phantom restart",
+      "passed": true,
+      "details": {
+        "interleaving_gaps_samples": [
+          1,
+          64,
+          1024,
+          6000
+        ]
+      }
+    },
+    {
+      "name": "Retained target/amount parameters cannot disturb clock/order/raw-lane outputs or mutate any base sound value",
+      "passed": true
+    }
+  ],
+  "checks_passed": 16,
+  "route_rows_preserved": 16,
+  "dedicated_lanes": 2,
+  "source_sha256": {
+    "coupled_core.genexpr": "7af24033860a1533bf77b0433894513d13540bc122aad3af8777b56473507ca9",
+    "expanded_core_v061.genexpr": "6bea9a05ed26d9f85d67a63fd71e63207d7895aa54467b35161d65834572384f",
+    "source/global_motion_codegen.py": "44dfba9bf31d615e7e916ae9d3fd61509cdfa9021599ed34020670d60aeeeb41",
+    "source/global_motion_host.py": "4b39c24825bc590126a145a9b655c49452a409f81923ecf80f3c482dce046cfa",
+    "source/verify_sequencer_dsp.py": "52bcf7f0df9cfc658becd05801bf05d2b77488dfdcff0505fc3e16318e0bef63",
+    "source/verify_sequencer_engine.py": "187c16fdc49a8f9193a327536d594f69a3ef6cf4c9febd11dcacf4432ee82a92",
+    "source/sequencer_reference.py": "e6ad2843d311a0cbe66ad0ecd50bac47c223fd0390d300e80cee90ec78064cf5",
+    "source/build_sequencer_core.py": "ab5f0c511ff7e5f73ec9b9bc613a5114536a3f8b589a95c52953e19f164083a6",
+    "sequencer_core.genexpr": "d443cf581b8983e9229ea2133060c533db22568ffde6e4ceb147cfef31777108",
+    "sequencer_core.gendsp": "428c0e4a26cedbb68504dd20b28659876706c4a5a98eb12cfb4bbb264f337031"
+  }
+}

@@ -162,7 +162,7 @@ class SignalGraph:
 def audit(root: Path) -> dict:
     motion=json.loads((root/'source/global_motion_spec.json').read_text())
     motion_sources=sorted(motion['sources'],key=lambda source:source['id'])
-    core_inputs=6+len(motion_sources)
+    core_inputs=8+len(motion_sources)
     motion_outputs=1+max(max(source['value_output'],source['phase_output']) for source in motion_sources)
     paths = [root/'Complex_Dual_Oscillator.maxpat', root/'complex_voice.maxpat', root/'coupled_core.gendsp',
              root/'legacy_trigger.gendsp']
@@ -193,7 +193,7 @@ def audit(root: Path) -> dict:
     wrps = [b for b in main_boxes if b.get('text', '').startswith('vb.mi.wrps~')]
     assert len(wrps) == 1 and wrps[0]['numinlets'] == 6 and wrps[0]['numoutlets'] == 2
     controller = next(b for b in main_boxes if b.get('text', '').startswith('js oscillator_presets.js'))
-    assert controller['numoutlets'] == 5
+    assert controller['numoutlets'] == 7
     assert any(b.get('text', '').startswith('notein') for b in main_boxes)
     assert not any(b.get('text', '').startswith('stripnote') for b in main_boxes), 'Note-offs must reach controller'
 
@@ -215,7 +215,8 @@ def audit(root: Path) -> dict:
     assert hardware_params <= set(params)
     for p in set(params) - hardware_params:
         assert p in named, f'No control for {p}'
-        route = following(named[p]['id'], f'prepend {p}')
+        owner=named['sequencer_effective_mode'] if p=='mode' else named[p]
+        route = following(owner['id'], f'prepend {p}')
         assert any(direct(b['id'], sender['id']) for b in route), f'No connected host route for {p}'
     assert not hardware_params & set(named), 'Hardware target settings belong to the FLUX window'
 
@@ -231,13 +232,52 @@ def audit(root: Path) -> dict:
     flux = named['flux_bridge']
     assert flux['text'] == 'FLUX_ES8 #0' and flux['numoutlets'] == 7
     cv = signal.bridge_outputs(flux['id'], 7)
-    active = cv[6]
+    seq_active=(named['sequencer_active_signal']['id'],0)
+    seq_note=(named['sequencer_note_signal']['id'],0)
+    # Hardware remains unchanged while sequence override is zero. During an
+    # accepted sequence the explicit product prevents simultaneous CV ownership.
+    audio_seq=named['sequencer_audio_core']
+    assert audio_seq['text']=='gen~ sequencer_core' and audio_seq['numoutlets']==12
+    assert not signal.signal_inputs(audio_seq['id']), 'Clock has no audio feedback input'
+    # Trigger's right outlet executes first. Stop/arm disable Gen before any
+    # base-note or epoch update; run activation remains after both updates.
+    route=named['sequencer_runtime_route']
+    run_pre=named['sequencer_run_preflight']; arm_pre=named['sequencer_arm_preflight']
+    assert run_pre['text']=='t l l' and arm_pre['text']=='t l 0'
+    assert direct(route['id'],run_pre['id']) and direct(route['id'],arm_pre['id'],outlet=1)
+    assert direct(run_pre['id'],named['sequencer_runtime_unpack']['id'])
+    assert direct(arm_pre['id'],named['sequencer_arm_unpack']['id'])
+    assert named['sequencer_run_stop_flag']['text']=='unpack 0'
+    assert named['sequencer_run_stop_select']['text']=='sel 0'
+    assert named['sequencer_stop_before_epoch']['text']=='0'
+    assert direct(run_pre['id'],named['sequencer_run_stop_flag']['id'],outlet=1)
+    assert direct(named['sequencer_run_stop_flag']['id'],named['sequencer_run_stop_select']['id'])
+    assert direct(named['sequencer_run_stop_select']['id'],named['sequencer_stop_before_epoch']['id'])
+    assert direct(named['sequencer_stop_before_epoch']['id'],named['sequencer_runtime_active']['id'])
+    assert direct(arm_pre['id'],named['sequencer_runtime_active']['id'],outlet=1)
+    assert direct(named['sequencer_runtime_active']['id'],audio_seq['id'])
+    for output,key in enumerate(['note','gate','trigger','velocity','lane1_raw','lane2_raw','active','step','tick','phase','interval_samples','epoch']):
+        wrapper=named['sequencer_'+key+'_signal']
+        assert wrapper['text']=='*~ 1.' and signal.signal_input(wrapper['id'])==(audio_seq['id'],output)
+    def underlying_first(result):
+        return signal.signal_input(signal.signal_input(result[0])[0])
+    gate_result=signal.signal_input(poly['id'],1)
+    manual_cv_gate=underlying_first(gate_result)
+    signal.assert_xfade(gate_result,manual_cv_gate,named['sequencer_gate_signal']['id'],seq_active)
+    gate_b=signal.signal_input(manual_cv_gate[0],1)
+    active=signal.signal_input(gate_b[0],1)
+    assert signal.boxes[active[0]].get('text')=='*~'
+    assert signal.signal_input(active[0])==cv[6]
+    complement=signal.signal_input(active[0],1)
+    assert signal.boxes[complement[0]].get('text')=='!-~ 1.' and signal.signal_input(complement[0])==seq_active
     held = following(controller['id'], 'sig~ 0.', outlet=2)
     assert len(held) == 1
-    signal.assert_xfade(signal.signal_input(poly['id'], 1), held[0]['id'], cv[2], active)
+    signal.assert_xfade(manual_cv_gate, held[0]['id'], cv[2], active)
     velocity = following(controller['id'], 'sig~ 1.', outlet=4)
     assert len(velocity) == 1
-    velocity_mix=signal.signal_input(poly['id'],3)
+    velocity_result=signal.signal_input(poly['id'],3)
+    velocity_mix=underlying_first(velocity_result)
+    signal.assert_xfade(velocity_result,velocity_mix,named['sequencer_velocity_signal']['id'],seq_active)
     cv_velocity_term=signal.signal_input(velocity_mix[0],1)
     unity=signal.signal_input(cv_velocity_term[0],0)
     assert unity[1]==0 and signal.boxes[unity[0]].get('text')=='sig~ 1.'
@@ -246,7 +286,9 @@ def audit(root: Path) -> dict:
     clicks = following(controller['id'], 'click~', outlet=3)
     assert len(clicks) == 1
     selected_trigger = signal.signal_input(poly['id'], 2)
-    signal.assert_xfade(selected_trigger, clicks[0]['id'], cv[3], active)
+    manual_cv_trigger=underlying_first(selected_trigger)
+    signal.assert_xfade(selected_trigger,manual_cv_trigger,named['sequencer_trigger_signal']['id'],seq_active)
+    signal.assert_xfade(manual_cv_trigger, clicks[0]['id'], cv[3], active)
     assert signal.signal_input(poly['id'], 4) == cv[4]
     assert signal.signal_input(poly['id'], 5) == cv[5]
     shared_lfo=named['global_lfo']
@@ -254,6 +296,11 @@ def audit(root: Path) -> dict:
     shared_motion=signal.bridge_outputs(shared_lfo['id'],motion_outputs)
     for index,source in enumerate(motion_sources):
         assert signal.signal_input(poly['id'],6+index)==shared_motion[source['value_output']]
+    for lane in (1,2):
+        source=named[f'sequencer_lane{lane}_signal']
+        assert source['text']=='rampsmooth~ 240 240'
+        assert signal.signal_input(source['id'])==(named[f'sequencer_lane{lane}_raw_signal']['id'],0)
+        assert signal.signal_input(poly['id'],5+len(motion_sources)+lane)==(source['id'],0)
     manual_hz = chain(named['note']['id'], ['mtof', 'pack 0. 5', 'line~ 130.81278265'])
     converted_cv = following(cv[0][0], 'mtof~')
     assert len(manual_hz) == len(converted_cv) == 1
@@ -268,19 +315,26 @@ def audit(root: Path) -> dict:
     assert pitch_exponent[1]==0 and signal.boxes[pitch_exponent[0]].get('text')=='*~ 0.08333333333333333'
     pitch_semitones=signal.signal_input(pitch_exponent[0])
     assert pitch_semitones[1]==0 and signal.boxes[pitch_semitones[0]].get('text')=='clip~ -48. 48.'
-    signal.assert_xfade(selected_hz, manual_hz[0], converted_cv[0]['id'], active)
+    manual_cv=signal.signal_input(signal.signal_input(selected_hz[0],0)[0])
+    seq_hz=signal.following(seq_note[0],'mtof~')
+    assert len(seq_hz)==1
+    signal.assert_xfade(selected_hz,manual_cv,seq_hz[0]['id'],seq_active)
+    signal.assert_xfade(manual_cv, manual_hz[0], converted_cv[0]['id'], active)
     plaits_a=named['engine_a']
     plaits_pitch=signal.signal_input(plaits_a['id'],1)
     assert plaits_pitch[1]==0 and signal.boxes[plaits_pitch[0]].get('text')=='+~'
     assert signal.signal_input(plaits_pitch[0],1)==pitch_semitones
     manual_note=chain(named['note']['id'],['pack 0. 5','line~ 48.0'])
     assert len(manual_note)==1
-    signal.assert_xfade(signal.signal_input(plaits_pitch[0],0),manual_note[0],cv[0],active)
+    note_override=signal.signal_input(plaits_pitch[0],0)
+    manual_cv_note=signal.signal_input(signal.signal_input(note_override[0],0)[0])
+    signal.assert_xfade(note_override,manual_cv_note,seq_note,seq_active)
+    signal.assert_xfade(manual_cv_note,manual_note[0],cv[0],active)
 
     pulse_edges = chain(poly['id'], ['*~ 1.', '>~ 0.5', 'delta~', '>~ 0.'], outlet=6)
     assert len(pulse_edges) == 1, 'Threshold resampled effective gate before differentiating'
     pulse_gates = following(pulse_edges[0], '*~ 0.')
-    mode_checks = following(named['mode']['id'], '== 2')
+    mode_checks = following(named['sequencer_effective_mode']['id'], '== 2')
     assert any(direct(m['id'], g['id'], inlet=1) for m in mode_checks for g in pulse_gates), \
         'Effective-gate triggers must be restricted to Pulse mode'
     conditioners = following(selected_trigger[0], 'gen~ legacy_trigger')
@@ -333,7 +387,8 @@ def audit(root: Path) -> dict:
     assert not set(common_names) & set(registered), 'A common control is hidden as part of a page'
     assert all(not named[n].get('hidden', 0) for n in common_names if n!='tab_motion')
     assert named['tab_motion'].get('hidden')==1, 'Core-only motion is initially hidden while Expanded is selected'
-    assert not named['engine'].get('presentation'), 'Engine selection is represented by buttons only'
+    assert not named['engine'].get('presentation'), 'Canonical pair-family value stays behind the three visible family selectors'
+    assert all(named[key].get('presentation') for key in ['tab_core','tab_plaits','tab_expanded'])
     assert schema['initial_page']==3 and schema['startup_factory']==10
     initializer=next(b for b in main_boxes if b.get('text')=='init 10')
     assert direct(initializer['id'],controller['id'])
@@ -398,6 +453,7 @@ def audit(root: Path) -> dict:
         'bounded_shared_pitch_after_manual_cv_selection_checked':True,
         'native_pow_pitch_operator_checked':True,
         'signal_only_msp_graph_acyclic':True,
+        'sequencer_stop_disables_before_epoch_update':True,
         'threshold_before_pulse_edge_checked': True,
         'legacy_pulse_mode_gate_checked': True,
         'legacy_trigger_conditioner_routes_checked': True,

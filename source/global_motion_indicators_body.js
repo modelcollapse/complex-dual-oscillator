@@ -9,7 +9,7 @@ function init(){for(var k in motionSpec.defaults)if(own(motionSpec.defaults,k)&&
 function register(key,target,lo,hi,exponent){key=String(key);target=String(target);if(!targetForKey(target))return;exponent=Number(exponent);widgets[key]={target:target,low:Number(lo),high:Number(hi),exponent:isFinite(exponent)&&exponent>0?exponent:1,baseKey:key};refreshOne(key);}
 function focus_target(){} // The shared accepted-state bus also carries route-reveal requests.
 function reflect(key,value){key=String(key);value=Number(value);if(!own(motionSpec.schema,key)||!isFinite(value))return;var b=motionSpec.schema[key];if(value<b[0]||value>b[1]||(b[2]&&value!==Math.round(value)))return;state[key]=value;refresh();}
-function context(key,value){value=Number(value);if(!isFinite(value))return;contexts[String(key)]=value;refresh();}
+function context(key,value){key=String(key);value=Number(value);if(!isFinite(value))return;var previous=contexts[key];contexts[key]=value;if(/^seq_lane[12]_amount$/.test(key)&&!!Number(previous)===!!value)return;refresh();}
 function meter(index,value,phase){index=Number(index);value=Number(value);var source=sourceForId(index);if(index!==Math.round(index)||!source||!isFinite(value))return;samples[index]=clamp(value,source.kind==='envelope'?0:-1,1);refresh();}
 function isActive(t){
  return !motionTargetState(t).inactive;

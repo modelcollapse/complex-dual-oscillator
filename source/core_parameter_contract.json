@@ -12,7 +12,9 @@
     "global_env1",
     "global_env2",
     "global_lfo3",
-    "global_lfo4"
+    "global_lfo4",
+    "sequencer_lane1",
+    "sequencer_lane2"
   ],
   "outputs": [
     "left",
@@ -685,6 +687,30 @@
       "max": 1,
       "default": 1,
       "integer": true
+    },
+    "seq_lane1_target": {
+      "min": 0,
+      "max": 138,
+      "default": 0,
+      "integer": true
+    },
+    "seq_lane1_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
+    },
+    "seq_lane2_target": {
+      "min": 0,
+      "max": 138,
+      "default": 0,
+      "integer": true
+    },
+    "seq_lane2_amount": {
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "integer": false
     }
   },
   "gesture_targets": {

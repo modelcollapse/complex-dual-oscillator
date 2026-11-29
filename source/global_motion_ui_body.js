@@ -17,8 +17,8 @@ function showPageGroups(kind,page){
 }
 function pageButton(name,selected){
  var o=obj(name);if(!o)return;
- o.message('activebgcolor',selected ? .73 : .22,selected ? .90 : .26,selected ? .43 : .29,1);
- o.message('activetextcolor',selected ? .055 : .93,selected ? .065 : .95,selected ? .080 : .95,1);
+ o.message('activebgcolor',selected ? 1 : .245,selected ? .69 : .265,selected ? .30 : .28,1);
+ o.message('activetextcolor',selected ? .055 : .95,selected ? .060 : .93,selected ? .066 : .875,1);
 }
 function refreshPages(){
  showPageGroups('lfos',lfoBank);showPageGroups('routes',routePage);
@@ -116,7 +116,8 @@ function reflect(key,value){
 }
 function context(key,value){
  key=String(key);value=Number(value);if(!isFinite(value))return;
- contexts[key]=value;
+ var previous=contexts[key];contexts[key]=value;
+ if(/^seq_lane[12]_amount$/.test(key)&&!!Number(previous)===!!value)return;
  if(key==='engine'){set('motion_engine_status','Current engine: '+(engines[Math.round(value)]||'Unknown'));rebuildMenus(false);}
  if(key==='mode')refreshEnvelopeContext();
  refreshRoutes();
@@ -173,6 +174,10 @@ function refreshEnvelopeContext(){
   hint(key,drone?'Inactive in Drone, which holds the envelope gate open. Keys / Pulse uses this saved release.':'Release time after the Keys / Pulse gate closes, in milliseconds.');
  }
 }
+function refreshCurves(){
+ for(var i=1;i<=motionSpec.lfo_count;i++){var prefix='gm_lfo'+i+'_',source=null;for(var j=0;j<motionSpec.sources.length;j++)if(motionSpec.sources[j].kind==='lfo'&&motionSpec.sources[j].index===i)source=motionSpec.sources[j];var meter=source?meters[source.id]:null,q=obj('lfo_curve_'+i);if(q)q.message('lfo',state[prefix+'wave']||0,meter?meter.phase:0,state[prefix+'rate']||0);}
+ for(i=1;i<=2;i++){prefix='gm_env'+i+'_';q=obj('env_curve_'+i);if(q)q.message('envelope',state[prefix+'attack']||0,state[prefix+'decay']||0,state[prefix+'sustain']||0,state[prefix+'release']||0,contexts.mode||0);}
+}
 function refresh(){
  var tempoActive=false;
  for(var i=1;i<=motionSpec.lfo_count;i++){
@@ -186,6 +191,7 @@ function refresh(){
  }
  active('ui_gm_tempo',tempoActive);
  refreshEnvelopeContext();
+ refreshCurves();
  refreshRoutes();
 }
 function meter(index,value,phase){
@@ -196,6 +202,7 @@ function meter(index,value,phase){
  value=clamp(value,envelope?0:-1,1);phase=clamp(phase,0,1);
  meters[index]={value:value,phase:phase};
  var o=obj('motion_meter_'+index);if(o)o.message('meter',value,phase,envelope?1:0);
+ if(!envelope){o=obj('lfo_curve_'+source.index);if(o)o.message('lfo',state['gm_lfo'+source.index+'_wave']||0,phase,state['gm_lfo'+source.index+'_rate']||0);}
 }
 function command(action){
  action=String(action);

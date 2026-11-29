@@ -39,7 +39,30 @@ function phraseStateFeedback(event,id){
 function speechContextFeedback(event,id){
  if(event.length!==4||event[0]!==id+'-global-motion-state'||event[1]!=='context'||!Number.isInteger(event[3]))return false;
  if(['a_speech_word_bank','b_speech_word_bank'].includes(event[2]))return event[3]>=-1&&event[3]<=4;
+ if(event[2]==='effective_mode')return event[3]>=0&&event[3]<=2;
  return ['a_lpg_active','b_lpg_active','external_input'].includes(event[2])&&[0,1].includes(event[3]);
+}
+function stoppedSequenceFeedback(event,id){
+ if(event.length!==3||event[0]!==id+'-sequencer-ui'||event[1]!=='state'||typeof event[2]!=='string')return false;
+ let state;try{state=JSON.parse(event[2]);}catch{return false;}
+ const keys=['version','running','enabled','step','tick','epoch','note','gate','velocity','lanes','status','articulation','articulation_help','parameters'];
+ if(!state||Array.isArray(state)||typeof state!=='object'||Object.keys(state).length!==keys.length||!keys.every(key=>Object.hasOwn(state,key)))return false;
+ if(state.version!=='0.12.0'||state.running!==false||typeof state.enabled!=='boolean'||state.step!==0||state.gate!==0)return false;
+ if(!Number.isSafeInteger(state.tick)||state.tick<0||!Number.isSafeInteger(state.epoch)||state.epoch<0)return false;
+ if(!Number.isFinite(state.note)||state.note<12||state.note>108||!Number.isFinite(state.velocity)||state.velocity<0||state.velocity>1)return false;
+ if(!Array.isArray(state.lanes)||state.lanes.length!==2||state.lanes.some(value=>value!==0))return false;
+ if(!['Drone','Gated'].includes(state.articulation)||typeof state.status!=='string'||state.status.length>512||typeof state.articulation_help!=='string'||state.articulation_help.length>512)return false;
+ const parameters=state.parameters;
+ if(!parameters||Array.isArray(parameters)||typeof parameters!=='object'||Object.keys(parameters).length!==spec.sequencer_parameters.length)return false;
+ for(const key of spec.sequencer_parameters){
+  const [low,high,integer]=spec.schema[key],value=parameters[key];
+  if(!Object.hasOwn(parameters,key)||!Number.isFinite(value)||value<low||value>high||(integer&&!Number.isInteger(value)))return false;
+ }
+ return state.enabled===(parameters.seq_enabled>0);
+}
+function stoppedSequenceSignal(event,id){
+ return event.length===3&&event[0]===id+'-sequencer-signal'&&
+  ['seq_active','seq_lane1','seq_lane2'].includes(event[1])&&event[2]===0;
 }
 function bounded(h){
  for(const [key,[lo,hi,int]]of Object.entries(spec.schema)){
@@ -129,7 +152,7 @@ check('Ten thousand MIDI, HIT, HOLD, input-switch and PANIC events never leave a
   if(i%100===0)h.clear();
  }
  call(()=>h.c.expanded_command('panic'));h.advance(500);settled(h);assert.equal(h.c.lastGate,0);
- assert(h.bus.every(e=>e[0]==='stress-expanded-cancel-recording'||e[0]==='stress-expanded-editor-command'||e[0]==='stress-transport-output'||(e[0]==='stress-workspace-command'&&e[1]==='changed')||phraseStateFeedback(e,'stress')||speechContextFeedback(e,'stress')));
+ assert(h.bus.every(e=>e[0]==='stress-expanded-cancel-recording'||e[0]==='stress-expanded-editor-command'||e[0]==='stress-transport-output'||(e[0]==='stress-workspace-command'&&e[1]==='changed')||phraseStateFeedback(e,'stress')||speechContextFeedback(e,'stress')||stoppedSequenceFeedback(e,'stress')||stoppedSequenceSignal(e,'stress')));
  const feedback=h.bus.find(e=>phraseStateFeedback(e,'stress'));assert(feedback,'Phrase companion feedback was not exercised');
  assert(!phraseStateFeedback(feedback,'another-instance'),'Cross-instance phrase feedback accepted');
  assert(!phraseStateFeedback([feedback[0],'phrase_command',feedback[2]],'stress'),'Phrase command accepted as feedback');
@@ -140,6 +163,8 @@ check('Ten thousand MIDI, HIT, HOLD, input-switch and PANIC events never leave a
  assert(!speechContextFeedback(['stress-global-motion-state','context','a_lpg_active',-1],'stress'),'Invalid LPG state accepted');
  assert(!speechContextFeedback(['stress-global-motion-state','context','engine',1],'stress'),'Unrelated context key accepted');
  assert(!speechContextFeedback(['another-instance-global-motion-state','context','external_input',1],'stress'),'Cross-instance context accepted');
+ assert(!speechContextFeedback(['stress-global-motion-state','context','effective_mode',3],'stress'),'Invalid effective articulation accepted');
+ assert(!speechContextFeedback(['stress-global-motion-state','context','effective_mode',1.5],'stress'),'Fractional effective articulation accepted');
  counts.midi_events=10000;
  return {events:10000,reference_model:'Independent channel/pitch note stack, manual gate and 120 ms HIT deadline'};
 });
@@ -231,9 +256,37 @@ check('Four instrument instances stay isolated and stale callbacks cannot surviv
   settled(h);call(()=>h.c.factory(17));call(()=>h.c.hit());const retiring=[h.c.applyTask,h.c.hitTask].filter(Boolean);
   call(()=>h.c.notifydeleted());const after=JSON.stringify(h.values);
   for(const t of retiring)call(()=>t.fn.call(t.scope));assert.equal(JSON.stringify(h.values),after);assert.equal(live(h).length,0);
-  assert(h.bus.every(e=>e[0]===h.c.jsarguments[1]+'-expanded-cancel-recording'||e[0]===h.c.jsarguments[1]+'-expanded-editor-command'||e[0]===h.c.jsarguments[1]+'-transport-output'||phraseStateFeedback(e,h.c.jsarguments[1])||speechContextFeedback(e,h.c.jsarguments[1])));
+  assert(h.bus.every(e=>e[0]===h.c.jsarguments[1]+'-expanded-cancel-recording'||e[0]===h.c.jsarguments[1]+'-expanded-editor-command'||e[0]===h.c.jsarguments[1]+'-transport-output'||phraseStateFeedback(e,h.c.jsarguments[1])||speechContextFeedback(e,h.c.jsarguments[1])||stoppedSequenceFeedback(e,h.c.jsarguments[1])||stoppedSequenceSignal(e,h.c.jsarguments[1])));
  }
  counts.isolated_instruments=4;counts.interleaved_instance_rounds=600;return {instruments:4,rounds:600};
+});
+
+check('Stopped sequencer feedback and resets cannot authorize running, commands, unknown fields or another instance',()=>{
+ const h=setup(10,'feedback-check');call(()=>h.c.init(10));settled(h);
+ const event=h.bus.find(e=>stoppedSequenceFeedback(e,'feedback-check'));
+ assert(event,'Actual stopped sequencer state feedback was not exercised');
+ assert(!stoppedSequenceFeedback(event,'another-instance'));
+ assert(!stoppedSequenceFeedback([event[0],'sequencer_start',event[2]],'feedback-check'));
+ assert(!stoppedSequenceFeedback([event[0],event[1],'{invalid'],'feedback-check'));
+ const original=JSON.parse(event[2]);
+ const mutations=[
+  s=>{s.version='0.11.0';},s=>{s.running=true;},s=>{s.step=1;},s=>{s.gate=1;},
+  s=>{s.lanes[0]=.1;},s=>{s.lanes.push(0);},s=>{s.velocity=Infinity;},s=>{s.unexpected=true;},
+  s=>{delete s.parameters.seq_step16_state;},s=>{s.parameters.seq_step16_pitch=109;},
+  s=>{s.parameters.seq_step16_pitch=60.5;},s=>{s.parameters.seq_lane2_step16='0';},
+  s=>{s.parameters.seq_lane2_step16=NaN;},s=>{s.parameters.unexpected=0;},s=>{s.enabled=!s.enabled;}
+ ];
+ for(const mutate of mutations){const state=plain(original);mutate(state);assert(!stoppedSequenceFeedback([event[0],event[1],JSON.stringify(state)],'feedback-check'));}
+ for(const name of ['seq_active','seq_lane1','seq_lane2']){
+  const reset=h.bus.find(e=>e[0]==='feedback-check-sequencer-signal'&&e[1]===name);
+  assert(reset&&stoppedSequenceSignal(reset,'feedback-check'),'Actual '+name+' reset missing');
+  assert(!stoppedSequenceSignal(reset,'another-instance'));
+  assert(!stoppedSequenceSignal([reset[0],name,1],'feedback-check'));
+  assert(!stoppedSequenceSignal([reset[0],name,0,'extra'],'feedback-check'));
+ }
+ assert(!stoppedSequenceSignal(['feedback-check-sequencer-signal','seq_note',0],'feedback-check'));
+ assert(!stoppedSequenceSignal(['feedback-check-sequencer-signal','sequencer_start',0],'feedback-check'));
+ return {stopped_state_schema_parameters_checked:spec.sequencer_parameters.length,malformed_state_mutations_rejected:mutations.length,zero_only_reset_names:3};
 });
 
 check('Every retained main sound control reaches live_edit and Expanded remains on the proxy route',()=>{

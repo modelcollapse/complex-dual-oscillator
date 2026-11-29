@@ -234,8 +234,8 @@ class Core:
         if not self.handle:
             raise RuntimeError('Core has been closed')
         data = np.ascontiguousarray(inputs, dtype=np.float64)
-        if data.ndim != 2 or data.shape[1] not in (4, 6, 8, 10, len(INPUT_NAMES)):
-            raise ValueError(f'Inputs must be N x {len(INPUT_NAMES)} internal-rate samples, or legacy N x 4/N x 6/N x 8/N x 10')
+        if data.ndim != 2 or data.shape[1] not in (4, 6, 8, 10, 12, len(INPUT_NAMES)):
+            raise ValueError(f'Inputs must be N x {len(INPUT_NAMES)} internal-rate samples, or legacy N x 4/N x 6/N x 8/N x 10/N x 12')
         if data.shape[1] < len(INPUT_NAMES):
             data = np.pad(data, ((0, 0), (0, len(INPUT_NAMES) - data.shape[1])))
         if not np.isfinite(data).all():

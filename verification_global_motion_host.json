@@ -6,9 +6,9 @@
   "patches": [
     {
       "file": "Global_Motion.maxpat",
-      "boxes": 329,
+      "boxes": 333,
       "connections": 223,
-      "named_objects": 201
+      "named_objects": 207
     },
     {
       "file": "global_lfo.gendsp",
@@ -19,6 +19,9 @@
   ],
   "saved_global_parameters": 98,
   "independent_routes": 16,
+  "additional_independent_sequencer_lanes_checked": 2,
+  "host_sequencer_target_selector_branches_checked": 44,
+  "sequencer_lanes_independent_of_global_bypass": true,
   "continuous_destinations": 138,
   "shared_audio_lfo_inputs_checked": 4,
   "shared_audio_envelope_inputs_checked": 2,
@@ -35,12 +38,15 @@
   "all_ui_parameters_reach_parent": true,
   "all_visible_foreground_rectangles_nonoverlapping": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "b45baba0081f622507ee6b4bb5f108154152850ab5b8aca275917a67ea36e23a",
-    "Global_Motion.maxpat": "b65107415731a35557d5bf507cfad9a12716693e44a7ba6fdaf765c9ad30475a",
+    "Complex_Dual_Oscillator.maxpat": "991b16d2ea58d23ca4aab07e8f5c58331a115b015945d4bb4dbe2d82abb6d376",
+    "Global_Motion.maxpat": "d88b74a560b6de33bda2cf3b23dc0897cabaeef54039654e5968d6e2915184ad",
     "global_lfo.gendsp": "209fa6175caef0761f74bf4dff5924d49e70bc552d1960d1496e39231d8480da",
     "global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
-    "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
+    "global_motion_ui.js": "7059af4164154bc005f7f12d62b34ad71eba24a444c91948e3df1c8003a463b2",
     "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
-    "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75"
+    "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75",
+    "source/sequencer_spec.json": "6e37066c93b217fd5dbcf9fad80e1c699d031bffc5649fd5553e6737f8f6c92a",
+    "source/sequencer_host.py": "2d6692c8cc54093faa03656ddd7acc16c143c6b6bbbaa03a85f01e049b0e5364",
+    "source/global_motion_host.py": "4b39c24825bc590126a145a9b655c49452a409f81923ecf80f3c482dce046cfa"
   }
 }

@@ -4,7 +4,7 @@
   "native_max_loaded": false,
   "gen_compiler_executed": false,
   "sample_rate": 192000,
-  "source_sha256": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
+  "source_sha256": "7af24033860a1533bf77b0433894513d13540bc122aad3af8777b56473507ca9",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
   "checks": [
     {
@@ -16,7 +16,7 @@
         "measured_b_hz": 110.00000000002207,
         "method": "Interpolated positive zero crossings after 200 ms settling"
       },
-      "elapsed_seconds": 0.12155333301052451
+      "elapsed_seconds": 0.12620829098159447
     },
     {
       "name": "check_tuning",
@@ -57,7 +57,7 @@
           }
         ]
       },
-      "elapsed_seconds": 0.34060245798900723
+      "elapsed_seconds": 0.37180770898703486
     },
     {
       "name": "check_signed_fm",
@@ -68,7 +68,7 @@
         "fraction_negative_steps": 0.41957577572624644,
         "phase_step_max_error_cycles": 2.3830763751231387e-16
       },
-      "elapsed_seconds": 0.0501789579866454
+      "elapsed_seconds": 0.05519545800052583
     },
     {
       "name": "check_envelopes",
@@ -81,7 +81,7 @@
         "amplitude_first_release_sample": 0.2799878472222451,
         "end_release_maximum": 0.0
       },
-      "elapsed_seconds": 0.07496987498598173
+      "elapsed_seconds": 0.08326433302136138
     },
     {
       "name": "check_retrigger",
@@ -92,7 +92,7 @@
         "drone_amplitude_deviation": 0.0,
         "drone_modulation_retrigger_peak": 1.0
       },
-      "elapsed_seconds": 0.08495670795673504
+      "elapsed_seconds": 0.09177962498506531
     },
     {
       "name": "check_pulse_gate",
@@ -107,7 +107,7 @@
         "input_gate": 0,
         "input_velocity": 0.2
       },
-      "elapsed_seconds": 0.1994399170507677
+      "elapsed_seconds": 0.21904745901701972
     },
     {
       "name": "check_event_behaviors",
@@ -153,7 +153,7 @@
           "zero_by_ms": 5.1
         }
       },
-      "elapsed_seconds": 0.18148033297620714
+      "elapsed_seconds": 0.20192858297377825
     },
     {
       "name": "check_stereo",
@@ -165,7 +165,7 @@
         "remaining_channel_difference_after_600ms_return_to_zero": 8.038972265644873e-12,
         "qualification": "Returning from stereo to mono settles through control smoothing and DC filter memory"
       },
-      "elapsed_seconds": 0.10120070801349357
+      "elapsed_seconds": 0.10914941702503711
     },
     {
       "name": "check_stress",
@@ -186,20 +186,20 @@
         "deterministic_seed": 20261127,
         "coverage": "Legal endpoint combinations, not an exhaustive parameter-space proof"
       },
-      "elapsed_seconds": 0.34206083399476483
+      "elapsed_seconds": 0.3050509580061771
     },
     {
       "name": "check_performance",
       "status": "passed",
       "metrics": {
         "rendered_seconds": 2,
-        "elapsed_seconds": 0.17484675004379824,
-        "faster_than_realtime_factor": 11.438588360944713,
+        "elapsed_seconds": 0.1894795830012299,
+        "faster_than_realtime_factor": 10.555226944884177,
         "sample_rate": 192000,
         "includes_trace_capture": false,
         "qualification": "Offline generated C++ throughput on this machine; not Max CPU or latency"
       },
-      "elapsed_seconds": 0.1779250410036184
+      "elapsed_seconds": 0.19291004200931638
     }
   ]
 }

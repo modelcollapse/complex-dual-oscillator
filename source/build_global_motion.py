@@ -97,7 +97,8 @@ for index in range(1, SPEC['lfo_count'] + 1):
     p.label('LFO ' + str(index), x + 16, 130, 80, 24, 16, ACCENT)
     prefix = 'gm_lfo' + str(index) + '_'
     source = next(s for s in SPEC['sources'] if s['kind'] == 'lfo' and s['index'] == index)
-    meter(source['id'], x + 110, 132, 260)
+    meter(source['id'], x + 110, 132, 100)
+    p.box('jsui',[x+222,130,174,26],ins=1,outs=0,ui=True,varname='lfo_curve_'+str(index),filename='synth_visual.js',jsarguments=['lfo'],border=0,ignoreclick=1)
     menu(prefix + 'wave', SPEC['waveforms'], 'Waveform', x + 16, 158, 174)
     menu(prefix + 'sync', ['Free Hz', 'Tempo sync'], 'Clock', x + 202, 158, 128)
     number(prefix + 'rate', 'Rate Hz', x + 342, 158, 164)
@@ -113,7 +114,7 @@ for index, x in [(1, 24), (2, 570)]:
     p.panel(x, 318, 522, 108)
     p.label('ENVELOPE ' + str(index), x + 16, 328, 152, 24, 15, ACCENT)
     meter(index + 2, x + 178, 330, 160)
-    p.label('Note / HIT / Pulse', x + 350, 332, 156, 18, 10, MUTED)
+    p.box('jsui',[x+350,326,156,32],ins=1,outs=0,ui=True,varname='env_curve_'+str(index),filename='synth_visual.js',jsarguments=['envelope','gm_env'+str(index)+'_'],border=0,ignoreclick=1)
     prefix = 'gm_env' + str(index) + '_'
     for field, title, dx in [('attack', 'Attack ms', 16), ('decay', 'Decay ms', 142),
                               ('sustain', 'Sustain 0–1', 268), ('release', 'Release ms', 394)]:
@@ -198,7 +199,8 @@ doc = {
     'boxes': p.boxes, 'lines': p.lines, 'autosave': 0,
     'dependency_cache': [
         {'name': 'global_motion_ui.js', 'type': 'TEXT', 'implicit': 1},
-        {'name': 'global_motion_meter.js', 'type': 'TEXT', 'implicit': 1}]
+        {'name': 'global_motion_meter.js', 'type': 'TEXT', 'implicit': 1},
+        {'name': 'synth_visual.js', 'type': 'TEXT', 'implicit': 1}]
 }
 (ROOT / 'Global_Motion.maxpat').write_text(json.dumps({'patcher': doc}, indent=2) + '\n')
 header = ('autowatch=1; inlets=1; outlets=0;\nvar motionSpec=' +

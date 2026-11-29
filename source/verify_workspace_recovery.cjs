@@ -108,4 +108,27 @@ check('Malformed phrase drafts are rejected before preservation or sound loading
  const h=harness(),prior=h.prior();prior.workspace.speechPhrase={version:1,text:'x'.repeat(513),dirty:true};h.files['/isolated/session-previous/autosave-a.json']=JSON.stringify(prior);
  h.c.recover();assert.equal(h.saves.length,0);assert.equal(h.loads.length,0);assert(h.c.lastStatus.includes('could not start'));
 });
+check('Panel/Perform navigation is independent of all six retained waveform views and restores without playback',()=>{
+ for(const panelView of [undefined,0,1]){
+  const h=harness(),prior=h.prior();prior.workspace.selection.view=5;
+  if(panelView!==undefined)prior.workspace.selection.panelView=panelView;
+  h.files['/isolated/session-previous/autosave-a.json']=JSON.stringify(prior);
+  h.controller.panelView=1;h.controller.panel_view=n=>h.controller.panelView=n;
+  h.c.recover();h.complete();h.advance(60);
+  assert(h.c.lastStatus.startsWith('Workspace recovered'),h.c.lastStatus);
+  assert.equal(h.objects.view.value,5);assert.equal(h.controller.panelView,panelView||0);assert.equal(h.objects.play.value,0);
+ }
+ const h=harness();h.controller.panelView=1;h.c.checkpoint(true,null);
+ assert.equal(h.saves.at(-1).document.workspace.selection.panelView,1);
+ assert.equal(h.saves.at(-1).document.workspace.selection.view,0);
+});
+check('Invalid optional panel navigation is rejected while old workspaces remain valid',()=>{
+ for(const bad of [-1,2,.5,'1',NaN,null]){
+  const h=harness(),prior=h.prior();prior.workspace.selection.panelView=bad;
+  h.c.extrasJSON=JSON.stringify(prior.workspace);
+  assert.throws(()=>vm.runInContext('validateExtras(JSON.parse(extrasJSON))',h.c),/panel view/);
+ }
+ const h=harness();h.prior();h.controller.panelView=1;h.advance(6000);
+ assert.equal(h.saves.length,0,'Navigation alone must not arm autosave');
+});
 fs.writeFileSync(path.join(root,'verification_workspace_recovery.json'),JSON.stringify({status:'passed',scope:'Deterministic Max service callbacks, debounce, preservation and manual recovery; filesystem transaction and native integration verified separately.',checks,checks_passed:checks.length},null,2)+'\n');console.log(JSON.stringify({workspace_recovery_groups:checks.length,passed:true}));

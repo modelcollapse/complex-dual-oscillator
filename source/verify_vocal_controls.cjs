@@ -27,9 +27,13 @@ function harness(){
  return{c,objects,events,named,get lookups(){return lookups;},set(key,value){objects[key].value=value;},last(key,kind){const a=objects[key].messages.filter(x=>x[0]===kind);return a.length?a[a.length-1][1]:undefined;}};
 }
 function check(name,fn){fn();checks.push({name,passed:true});}
-check('Current fields retain frozen 250/260/282 contracts and append silent motion settings',()=>{
- assert.equal(Object.keys(spec.schema).length,326);assert.equal(spec.v5_parameters.length,250);assert.equal(spec.v6_parameters.length,260);
- assert.equal(spec.format,'dual-oscillator/8');assert.equal(spec.speech_parameters.length,2);assert.equal(spec.phrase_parameters.length,20);
+check('Current fields retain frozen 250/260/282/326 contracts and append silent sequencing settings',()=>{
+ assert.equal(Object.keys(spec.schema).length,432);assert.equal(spec.v5_parameters.length,250);assert.equal(spec.v6_parameters.length,260);
+ assert.equal(spec.v8_parameters.length,326);assert.equal(spec.sequencer_parameters.length,106);
+ const frozen=JSON.parse(fs.readFileSync(path.join(root,'source/format8_contract.json'),'utf8'));
+ for(const key of frozen.parameters){assert.deepEqual(spec.schema[key],frozen.schema[key]);assert.equal(spec.defaults[key],frozen.defaults[key]);}
+ assert.equal(spec.defaults.seq_enabled,0);assert.equal(spec.defaults.seq_lane1_target,0);assert.equal(spec.defaults.seq_lane2_target,0);
+ assert.equal(spec.format,'dual-oscillator/9');assert.equal(spec.speech_parameters.length,2);assert.equal(spec.phrase_parameters.length,20);
  assert.equal(spec.defaults.a_speech_words,1);assert.equal(spec.vocal_legacy_defaults.a_speech_words,0);
  assert.deepEqual(spec.schema.warps_pre_gain,[1,10,1]);assert.equal(spec.defaults.warps_pre_gain,4);
 });

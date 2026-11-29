@@ -244,10 +244,11 @@ check('Frame audition sits beside selected-frame context, workspace controls rem
  for(const bus of ['frame_audition_state_receive','workspace_state_receive'])assert(lines.some(l=>l.source[0]===named(bus).id&&l.destination[0]===named('expanded_ui').id));
  assert.equal(named('buffer_auditionWT').text,'buffer~ #1-auditionWT 1. 1');assert(boxes.some(b=>b.text==='loadmess auditionWT #1-auditionWT'));
  const motion=JSON.parse(fs.readFileSync(path.join(root,'source/global_motion_spec.json'),'utf8'));
- assert.equal(motion.sources.length,6);assert.equal(named('expanded_gen').numinlets,12);assert.equal(boxes.filter(b=>b.maxclass==='inlet').length,10);
+ assert.equal(motion.sources.length,6);assert.equal(named('expanded_gen').numinlets,14);assert.equal(boxes.filter(b=>b.maxclass==='inlet').length,12);
  // Existing four performance ports and audio lanes keep their positions;
- // both added LFO signals pass through the appended wrapper ports too.
- for(let i=1;i<=10;i++){const inlet=boxes.find(b=>b.maxclass==='inlet'&&b.index===i);assert(lines.some(l=>l.source[0]===inlet.id&&l.destination[0]===named('expanded_gen').id&&l.destination[1]===(i<=4?i-1:i+1)));}
+ // all six Global Motion inputs retain their positions. Two sequencer lanes
+ // append after them at wrapper11/12 and internal Gen13/14.
+ for(let i=1;i<=12;i++){const inlet=boxes.find(b=>b.maxclass==='inlet'&&b.index===i);assert(inlet,'Missing inlet'+i);assert(lines.some(l=>l.source[0]===inlet.id&&l.destination[0]===named('expanded_gen').id&&l.destination[1]===(i<=4?i-1:i+1)));}
 });
 check('record sync, clock/epoch snapshot ordering, staging callbacks and sample metadata are wired',()=>{
  const p=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Oscillators_v061.maxpat'),'utf8')).patcher,boxes=p.boxes.map(e=>e.box),lines=p.lines.map(e=>e.patchline),named=n=>boxes.find(b=>b.varname===n);

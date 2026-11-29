@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import fnmatch
 from pathlib import Path
 from audit_host import graph_helpers
 
@@ -27,6 +28,145 @@ MODEL_NAMES = ['Virtual analog', 'Waveshaping', 'Two-operator FM',
                'Speech', 'Swarm', 'Filtered noise', 'Particle noise',
                'Inharmonic string', 'Modal resonator', 'Bass drum', 'Snare', 'Hi-hat']
 
+# Frozen0.11 action identities: semantic groups may have intentional mirrors.
+V011_ACTIONS = {'sounds.browse': ['factory'],
+ 'sounds.save_load': ['save_button', 'load_button'],
+ 'history.sound': ['sound_undo', 'sound_redo'],
+ 'transport.play_stop': ['play',
+                         'expanded_play',
+                         'motion_play',
+                         'wave_play',
+                         'partial_play',
+                         'audio_play_a',
+                         'audio_play_b',
+                         'a_speech_play',
+                         'b_speech_play',
+                         'phrase_stop'],
+ 'transport.hit': ['hit_button',
+                   'expanded_hit',
+                   'motion_hit',
+                   'a_speech_hit',
+                   'b_speech_hit',
+                   'phrase_hit'],
+ 'transport.hold': ['gate'],
+ 'transport.panic': ['panic_button', 'expanded_panic', 'motion_panic'],
+ 'transport.auto_audition': ['auto_play'],
+ 'input.keyboard_midi': ['source_mode'],
+ 'scenes.store': ['capture_a', 'capture_b'],
+ 'scenes.morph': ['scene_morph'],
+ 'navigation.play_design': ['tab_core',
+                            'tab_motion',
+                            'tab_plaits',
+                            'tab_expanded',
+                            'expanded_tab_0',
+                            'expanded_tab_1',
+                            'expanded_tab_2',
+                            'expanded_tab_3'],
+ 'navigation.context_editors': ['editor_a', 'editor_b', 'activate_expanded'],
+ 'modulation.navigation': ['global_motion_button',
+                           'motion_lfo_bank_0',
+                           'motion_lfo_bank_1',
+                           'motion_route_page_0',
+                           'motion_route_page_1',
+                           'motion_search',
+                           'motion_filter',
+                           'motion_clear_search'],
+ 'modulation.badges': ['mod_range_*', 'mod_badge_*'],
+ 'materials.wave_drafts': ['mat_side',
+                           'mat_frame',
+                           'mat_count',
+                           'mat_points',
+                           'wave_bank_thumbnails',
+                           'action_move_selected_minus_1',
+                           'action_move_selected_1'],
+ 'materials.wave_apply': ['wave_apply', 'wave_apply_listen', 'wave_revert'],
+ 'materials.frame_audition': ['wave_audition'],
+ 'materials.import_wave': ['action_open_table', 'mat_import_size', 'mat_import_frames'],
+ 'materials.generate_wave': ['mat_basis',
+                             'mat_shape',
+                             'mat_brightness',
+                             'action_generate_frame',
+                             'action_generate_bank'],
+ 'materials.capture_cycle': ['mat_capture_start', 'mat_capture_length', 'action_capture_cycle'],
+ 'materials.partial_drafts': ['mat_partial', 'mat_ratio', 'mat_amplitude', 'mat_phase', 'mat_pan'],
+ 'materials.partial_apply': ['partial_apply',
+                             'partial_apply_listen',
+                             'partial_revert',
+                             'action_harmonic_bank'],
+ 'history.material': ['wave_undo',
+                      'wave_redo',
+                      'partial_undo',
+                      'partial_redo',
+                      'audio_undo_a',
+                      'audio_redo_a',
+                      'audio_undo_b',
+                      'audio_redo_b'],
+ 'materials.audio_load': ['action_open_source_a',
+                          'action_open_source_b',
+                          'action_open_source_listen_a',
+                          'action_open_source_listen_b',
+                          'warps_audio'],
+ 'materials.record': ['action_record_request_a',
+                      'action_record_request_b',
+                      'action_record_stop_a',
+                      'action_record_stop_b',
+                      'record_input_a',
+                      'record_input_b'],
+ 'materials.analysis_input': ['audio_input_a', 'audio_input_b'],
+ 'materials.spectral_capture': ['action_capture_spectrum_a',
+                                'action_capture_spectrum_b',
+                                'spectrum_slot_a',
+                                'spectrum_slot_b'],
+ 'materials.audio_display': ['source_wave_a', 'source_wave_b'],
+ 'materials.offset_orbit': ['hear_orbit_a', 'hear_orbit_b'],
+ 'speech.bank_word': ['a_speech_bank',
+                      'b_speech_bank',
+                      'a_speech_word',
+                      'b_speech_word',
+                      'a_speech_prev',
+                      'a_speech_next',
+                      'b_speech_prev',
+                      'b_speech_next'],
+ 'speech.phrase_draft': ['a_speech_phrase',
+                         'b_speech_phrase',
+                         'phrase_text',
+                         'phrase_insert_bank',
+                         'phrase_insert_word',
+                         'phrase_insert',
+                         'phrase_apply'],
+ 'speech.phrase_prepare': ['phrase_prepare'],
+ 'speech.phrase_play': ['phrase_play', 'phrase_stop', 'phrase_hit', 'phrase_loop'],
+ 'processing.freeze': ['warps_freeze'],
+ 'workspace.save': ['workspace_save'],
+ 'workspace.recover': ['workspace_recover'],
+ 'settings.audio': ['audio_settings', 'audio_out'],
+ 'settings.hardware': ['flux_settings_button',
+                       'source_mode',
+                       'monitor_inputs',
+                       'cv_target1',
+                       'cv_target2',
+                       'g1_bipolar',
+                       'g2_bipolar'],
+ 'settings.hardware_calibration': ['capture_pitch1',
+                                   'capture_pitch2',
+                                   'apply_calibration',
+                                   'capture_vel_min',
+                                   'capture_vel_max',
+                                   'capture_g1_min',
+                                   'capture_g1_center',
+                                   'capture_g1_max',
+                                   'capture_g2_min',
+                                   'capture_g2_center',
+                                   'capture_g2_max'],
+ 'settings.hardware_save_load': ['save_setup', 'load_setup'],
+ 'diagnostics.monitor': ['monitor_details',
+                         'monitor_strip',
+                         'tuner_source',
+                         'reference_hz',
+                         'expected_pitch'],
+ 'diagnostics.reset': ['monitor_reset', 'reset_monitor'],
+ 'diagnostics.scopes': ['scope', 'spectrum', 'view']}
+
 
 def inside(child, parent):
     x, y, w, h = child
@@ -42,8 +182,21 @@ def audit(root: Path):
     pages = json.loads((root/'parameter_schema.json').read_text())['pages']
     controller = named['controller']
     motion=json.loads((root/'source/global_motion_spec.json').read_text())
-    assert spec['version']=='0.11.0' and spec['format']=='dual-oscillator/8'
-    assert len(spec['schema'])==326 and len(motion['schema'])==98
+    assert spec['version']=='0.12.0' and spec['format']=='dual-oscillator/9'
+    assert len(spec['schema'])==432 and len(motion['schema'])==98
+    frozen=json.loads((root/'source/format8_contract.json').read_text())
+    assert frozen['version']=='0.11.0' and frozen['format']=='dual-oscillator/8' and len(frozen['parameters'])==326
+    retained=set(frozen['schema']); sequencer=set(spec['sequencer_parameters'])
+    assert len(retained)==326 and len(sequencer)==106 and retained.isdisjoint(sequencer)
+    assert set(spec['schema'])==retained|sequencer and all(k.startswith('seq_') for k in sequencer)
+    assert {k:spec['schema'][k] for k in retained}==frozen['schema']
+    assert {k:spec['defaults'][k] for k in retained}==frozen['defaults']
+    assert motion['targets']==frozen['global_targets']
+    assert len(spec['factories'])==len(frozen['factories'])==30
+    for old,current in zip(frozen['factories'],spec['factories']):
+        assert current['name']==old['name']
+        assert {k:v for k,v in current['values'].items() if k in retained}==old['values']
+        assert all(current['values'].get(k,spec['defaults'][k])==spec['defaults'][k] for k in sequencer)
     original=set(spec['v2_parameters'])|set(spec['expanded_parameters'])
     vocal = set(spec['vocal_parameters'])
     assert len(vocal) == 10 and original.isdisjoint(vocal) and vocal.isdisjoint(motion['schema'])
@@ -51,7 +204,7 @@ def audit(root: Path):
     phrase=set(spec['phrase_parameters'])
     assert len(speech)==2 and len(phrase)==20
     assert original.isdisjoint(speech|phrase) and vocal.isdisjoint(speech|phrase)
-    assert set(spec['schema'])==original|set(motion['schema'])|vocal|speech|phrase
+    assert retained==original|set(motion['schema'])|vocal|speech|phrase
     assert original.isdisjoint(motion['schema'])
     for key,bounds in motion['schema'].items():
         assert spec['schema'][key]==bounds and spec['defaults'][key]==motion['defaults'][key]
@@ -63,6 +216,27 @@ def audit(root: Path):
     button=named['global_motion_button']
     assert button['presentation'] and not button.get('hidden',0)
     assert all('global_motion_button' not in members for members in pages.values()), 'Global Motion must remain available on every engine page'
+    assert set(pages)=={'0','1','2','3','4'} and pages['4']==['synth_perform']
+    assert named['synth_perform']['name']=='Synth_Perform.maxpat'
+    for key in spec['schema']:
+        assert sum(b.get('varname')==key for b in boxes.values())==1, f'Duplicate or missing canonical value: {key}'
+    for key in sequencer:
+        assert key in named and not named[key].get('presentation'), f'Sequencer base belongs to its visible native proxy: {key}'
+    for key in ['panel_view_button','perform_view_button','sequence_button']:
+        assert named[key].get('presentation') and all(key not in page for page in pages.values())
+    assert named['sequencer_window']['text']=='Sequence_Editor #0'
+    assert direct(named['sequencer_pcontrol']['id'],named['sequencer_window']['id'])
+    assert named['view']['maxclass']=='umenu' and len([v for v in named['view']['items'] if v!=','])==6
+    action_names=set()
+    for filename in ['Complex_Dual_Oscillator.maxpat','Expanded_Oscillators_v061.maxpat',
+                     'Expanded_Performance.maxpat','Global_Motion.maxpat','FLUX_ES8.maxpat',
+                     'Monitor.maxpat','Monitor_Strip.maxpat','Speech_Phrases.maxpat']:
+        document=json.loads((root/filename).read_text())['patcher']
+        action_names.update(entry['box']['varname'] for entry in document['boxes'] if entry['box'].get('varname'))
+    assert len(V011_ACTIONS)==44
+    for group,identities in V011_ACTIONS.items():
+        for identity in identities:
+            assert any(fnmatch.fnmatchcase(name,identity) for name in action_names), f'Retained action missing: {group} / {identity}'
 
     # A dropdown changing the sound is insufficient: it must also reach the
     # context refresh, or its functional labels/activity will become stale.
@@ -173,6 +347,10 @@ def audit(root: Path):
         'plaits_models': len(models),
         'stable_plaits_parameter_names_and_ranges': True,
         'global_saved_parameter_count':len(motion['schema']),
+        'retained_v011_parameter_count':len(retained),
+        'new_sequencer_parameter_count':len(sequencer),
+        'retained_action_groups':len(V011_ACTIONS),
+        'panel_perform_navigation_separate_from_scope_view':True,
         'global_motion_accessible_on_all_engines':True,
         'global_routes_default_off':True,
         'shared_control_regions': shared_controls,

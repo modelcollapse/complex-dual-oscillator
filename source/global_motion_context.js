@@ -1,5 +1,9 @@
 /* Shared read-only audibility rules for route status and native-dial overlays. */
 function motionMayModulate(key){
+ if(Number(contexts.seq_enabled||0)!==0)for(var lane=1;lane<=2;lane++){
+  var prefix='seq_lane'+lane+'_',destination=motionSpec.targets[Math.round(Number(contexts[prefix+'target'])||0)];
+  if(destination&&destination.key===key&&Number(contexts[prefix+'amount']||0)!==0)return true;
+ }
  if(Number(state.gm_bypass||0)!==0)return false;
  for(var i=1;i<=motionSpec.route_count;i++){
   var p='gm_route'+i+'_',t=motionSpec.targets[Math.round(Number(state[p+'target'])||0)];
@@ -8,7 +12,7 @@ function motionMayModulate(key){
  return false;
 }
 function motionTargetState(t){
- var k=t.key,s=t.side,p=s?'x_'+s+'_':'',engine=Math.round(contexts.engine||0),mode=Math.round(contexts.mode||0);
+ var k=t.key,s=t.side,p=s?'x_'+s+'_':'',engine=Math.round(contexts.engine||0),mode=Math.round(own(contexts,'effective_mode')?contexts.effective_mode:contexts.mode||0);
  function inactive(text){return {inactive:'Inactive · '+text,note:''};}
  function note(text){return {inactive:'',note:text};}
  if(t.engine>=0&&t.engine!==engine)return inactive('choose '+['Coupled','Plaits / Warps','Expanded'][t.engine]);

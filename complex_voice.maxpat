@@ -438,6 +438,72 @@
       },
       {
         "box": {
+          "id": "in13",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            1900.0,
+            85.0,
+            70.0,
+            22.0
+          ],
+          "text": "in~ 13",
+          "outlettype": [
+            "signal"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "c-in13",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1900.0,
+            115.0,
+            150.0,
+            22.0
+          ],
+          "text": "sequencer_lane1"
+        }
+      },
+      {
+        "box": {
+          "id": "in14",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            2055.0,
+            85.0,
+            70.0,
+            22.0
+          ],
+          "text": "in~ 14",
+          "outlettype": [
+            "signal"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "c-in14",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            2055.0,
+            115.0,
+            150.0,
+            22.0
+          ],
+          "text": "sequencer_lane2"
+        }
+      },
+      {
+        "box": {
           "id": "params",
           "maxclass": "newobj",
           "numinlets": 0,
@@ -458,7 +524,7 @@
         "box": {
           "id": "core",
           "maxclass": "newobj",
-          "numinlets": 12,
+          "numinlets": 14,
           "numoutlets": 7,
           "patching_rect": [
             40.0,
@@ -831,6 +897,30 @@
           "destination": [
             "core",
             11
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in13",
+            0
+          ],
+          "destination": [
+            "core",
+            12
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in14",
+            0
+          ],
+          "destination": [
+            "core",
+            13
           ]
         }
       },
