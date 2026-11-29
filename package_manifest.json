@@ -1,50 +1,67 @@
 {
-  "package": "Complex_Dual_Oscillator_v0_9_0",
-  "version": "0.9.0",
+  "package": "Complex_Dual_Oscillator_v0_9_1",
+  "version": "0.9.1",
   "repository": "https://github.com/modelcollapse/complex-dual-oscillator",
   "main_patch": "Complex_Dual_Oscillator.maxpat",
   "status": "Offline release verification passed; native UX fixture checks passed within the recorded scope.",
   "native_max_executed": true,
   "native_ui_rendered": true,
   "native_evidence": {
-    "report": "verification_native_voices.json",
-    "sha256": "8222631d627d13f6fe51cb148bd75eb34492824b0d974f92c2f4ee784b021e53",
-    "checks_passed": 847,
-    "scope": "Actual delivered Max DSP/external output captured before two fixture-only zero multipliers; deterministic excitation; not a perceptual or hardware-input review.",
+    "report": "verification_native_autoplay.json",
+    "sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2",
+    "checks_passed": 210,
+    "mouse_checks_passed": 6,
+    "native_checks_total": 216,
+    "scope": "Native UI selection callbacks, accepted transport and controller HIT events, with actual pre-mute DSP capture. Deterministic fixture audio; no private audio, listening or hardware-input assessment.",
     "max_version": "9.2.1 (b6a40ee953d)",
     "native_ui_rendered": true,
     "speakers_muted": true,
-    "native_output_audio_captured": true
+    "native_output_audio_captured": true,
+    "mouse_evidence_import": {
+      "method": "separate_native_capture_state_validation",
+      "report_file": "verification_native_mouse_capture_v091.json",
+      "report_sha256": "22bd506c2246c4797f0190ff188177e18adde0e0c1237fbbc339f1681ee7522f",
+      "provenance_file": "verification_native_mouse_capture_provenance_v091.json",
+      "provenance_sha256": "e8325fc6ffec5d482f397144884b75d18f246811402149a8a77cf7d7d93896f9",
+      "derived_file": "verification_native_mouse_state_checks_v091.json",
+      "derived_sha256": "ab7dabc86e2fa204f4a959c21563ae7bd5e9527dc0762471f35c1fffa66c7047",
+      "verified": true,
+      "original_status": "failed",
+      "original_error": "Physical mouse controls failed their pre-run gate",
+      "original_strict_protocol_passed": false,
+      "all_raw_events_verified": 17,
+      "fresh_automated_startup_separate": true
+    }
   },
   "hardware_connected": false,
   "offline_verification_report": "verification_release.json",
-  "offline_verification_sha256": "c3852f880c383251f9154758a79137972007bd2e289ac76da967dd6c1026c109",
+  "offline_verification_sha256": "8c482fd9c5e3fa4a340d9b2a37afb8b154cfb9f6b0086e32a09eb33dec6fa7a7",
   "offline_evidence": {
     "status": "passed",
-    "passed": 37,
-    "total": 37,
+    "passed": 38,
+    "total": 38,
     "environment_blocked": []
   },
   "historical_evidence": [
     "verification_native_fix4.json",
-    "verification_drone_defaults.json"
+    "verification_drone_defaults.json",
+    "verification_native_voices_v090.json"
+  ],
+  "historical_screenshot_manifests": [
+    "media/images/screenshots/manifest_v090.json"
   ],
   "layout_preview": "UX_Overview.png",
   "layout_preview_version": "0.6.2",
   "native_interface_screenshots": [
-    "media/images/screenshots/11-coupled-voice-controls.jpg",
-    "media/images/screenshots/12-speech-vocoder-controls.jpg",
-    "media/images/screenshots/13-expanded-voice-controls.jpg",
-    "media/images/screenshots/14-source-editor-context.jpg",
-    "media/images/screenshots/15-global-motion-ranges.jpg"
+    "media/images/screenshots/16-auto-play-selection.jpg"
   ],
   "native_screenshot_evidence": {
-    "manifest": "media/images/screenshots/manifest_v090.json",
-    "sha256": "0f8cb8514221f2275322563abafb4d9d47a23f826a296ece959ed09f0c98f0a8",
-    "images_verified": 5,
-    "native_report_sha256": "8222631d627d13f6fe51cb148bd75eb34492824b0d974f92c2f4ee784b021e53",
+    "manifest": "media/images/screenshots/manifest_v091.json",
+    "sha256": "9745c2e1f4e5449085e0b9e2875a572a1fe101d624571a657b222213d2655aa1",
+    "images_verified": 1,
+    "native_report_sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2",
     "runtime_files_verified": 40,
-    "observed_visual_checks_passed": 5
+    "observed_visual_checks_passed": 2
   },
   "sound_format": "dual-oscillator/6",
   "sound_parameters": 260,
@@ -74,18 +91,18 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 16904,
-      "sha256": "d92b1aca77b68227d73d9c4b08b0c1e905633346e2acd949dc31cf808c2c7b1b"
+      "bytes": 18352,
+      "sha256": "94cda8e2d44f2e384a99b80d2786f84994b0a8ca93cb93c5d7c792153bb103ff"
     },
     {
       "path": "CURRENT_VERSION.md",
-      "bytes": 2442,
-      "sha256": "21a7706b448eb774742bae7abf281dab9508f0dae689e8bc0c42b5835eff7484"
+      "bytes": 3193,
+      "sha256": "efdc43bd1c58c13bf6a6cac46fd51422319ffeaacb29080b66e2d8d7fe46fa76"
     },
     {
       "path": "Complex_Dual_Oscillator.maxpat",
-      "bytes": 1960484,
-      "sha256": "130746a7d7cdfe1bc2c45fa155321a539ee374b470fa6ee0558943e47e574ed2"
+      "bytes": 1962883,
+      "sha256": "30bd58d8fd095d7f1b7c957a5e53efe225a2989c3af0e879c35a853766beac01"
     },
     {
       "path": "Expanded_Oscillators_v061.maxpat",
@@ -115,7 +132,7 @@
     {
       "path": "Global_Motion.maxpat",
       "bytes": 223540,
-      "sha256": "0a05eeb5d3b173c9cb605e90ad2428168f17ffe19c22c3142f7eba1d8af5f5ba"
+      "sha256": "831e5cb730613f44863d9e7d2769967a4f90ea0cc2928a50acbb8a5fe20f654a"
     },
     {
       "path": "LICENSE",
@@ -139,8 +156,8 @@
     },
     {
       "path": "NATIVE_CHECKS.md",
-      "bytes": 17694,
-      "sha256": "918b3613b283d484a68ad6cd11b11ac627471d3e5d2b5d07f0336d1e18334b20"
+      "bytes": 23133,
+      "sha256": "a8d7ad709ea7e55033f13c876a02cbc2862d4207c04240c435c4eb3a5dcb6f59"
     },
     {
       "path": "Offline_Reference_Demo.wav",
@@ -149,13 +166,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 46690,
-      "sha256": "5be471de8d70ff04dc58c4aa4d85787a8b31874aae5e821fc6d568a1a9805616"
+      "bytes": 48257,
+      "sha256": "99febeb40a266a6636ae366b4e93e982ecf831f36877548dddf04fb4aa26e0f4"
     },
     {
       "path": "TESTING.md",
-      "bytes": 18457,
-      "sha256": "f839c37fd8e20d8a523a403661b1dcf24a9b4aed5989748d09706ab5c266ee9d"
+      "bytes": 21287,
+      "sha256": "33c15c9776833605a383680745b593944108723a74c3ce0893c5b8b317bd913a"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -174,8 +191,8 @@
     },
     {
       "path": "VOICE_CONTROLS.md",
-      "bytes": 12771,
-      "sha256": "3801dd1291b14be73e881e2eb66625ea9f04fa0c3387342c37721bc0272a8ba8"
+      "bytes": 13177,
+      "sha256": "804ca86e7fa06bbbe29ba4fed30f4ee32f4225d01df3a3f2ebdd4cf808db1ebb"
     },
     {
       "path": "VOICE_CONTROL_RANGES.csv",
@@ -214,8 +231,8 @@
     },
     {
       "path": "expanded_ui.js",
-      "bytes": 59406,
-      "sha256": "15e16f208e60fe57bda0f1d93a847240fc20023a96f38742877d29e342acf1e9"
+      "bytes": 59426,
+      "sha256": "ae737c349974631c48e08827a4df7bd3beefd2fc1f8f04582d9ec936ca127ad8"
     },
     {
       "path": "fix4_changes.json",
@@ -260,7 +277,7 @@
     {
       "path": "global_motion_indicators.js",
       "bytes": 30922,
-      "sha256": "4636a5b48348f13e90ee41eaa4e7af944d26e2a44c4895a7612284f131630df7"
+      "sha256": "bcbf7470653056331941292bd90a45bfb73457baa2f627a10bca88dcedbddda5"
     },
     {
       "path": "global_motion_meter.js",
@@ -274,13 +291,13 @@
     },
     {
       "path": "global_motion_ui.js",
-      "bytes": 36411,
-      "sha256": "0f23899303a3f69f682384dea8857be101a4952feecd681c1be5e091fb0c68c2"
+      "bytes": 36433,
+      "sha256": "02677bcc65e5ff0e2f98008d9bf255365fc1452702cc1fd9de4af4cc3adafa94"
     },
     {
       "path": "instrument_spec.json",
-      "bytes": 56755,
-      "sha256": "84ade058a6adf2f5c33672fe8560dbbe2c36d279cb681a4e1c4442cce61b9c55"
+      "bytes": 56772,
+      "sha256": "737e5425b4f220df7e264dbcae25bed8ee599fd5cb2e53ed025ec7a584556a68"
     },
     {
       "path": "legacy_trigger.gendsp",
@@ -458,6 +475,11 @@
       "sha256": "06b155aa04bcfe461f1acf952e915fe02b0e28166408b6c394339146d76d36dc"
     },
     {
+      "path": "media/images/screenshots/16-auto-play-selection.jpg",
+      "bytes": 578212,
+      "sha256": "b5d1558ea0f41407e670681f6b67846ad6aa2a13ff5e8f0d72e6ef409998bd2d"
+    },
+    {
       "path": "media/images/screenshots/OSCILLATOR_TYPES.md",
       "bytes": 3002,
       "sha256": "949472af5b41f8a1cf83cdaca2ef2b2992b224a9919cead7971c2dde11e120fe"
@@ -481,6 +503,11 @@
       "path": "media/images/screenshots/manifest_v090.json",
       "bytes": 6264,
       "sha256": "0f8cb8514221f2275322563abafb4d9d47a23f826a296ece959ed09f0c98f0a8"
+    },
+    {
+      "path": "media/images/screenshots/manifest_v091.json",
+      "bytes": 5815,
+      "sha256": "9745c2e1f4e5449085e0b9e2875a572a1fe101d624571a657b222213d2655aa1"
     },
     {
       "path": "media/images/screenshots/types/01-classic.jpg",
@@ -569,13 +596,13 @@
     },
     {
       "path": "oscillator_presets.js",
-      "bytes": 130041,
-      "sha256": "7423a829acebf6af0c9b00bef1f16cd37c2679d3efaf61a6dd6ae699c6298dfa"
+      "bytes": 134869,
+      "sha256": "08155b0cceab66b3365a13b821f0fb3000026db5e161df3ce7116b10f00f7acb"
     },
     {
       "path": "parameter_schema.json",
-      "bytes": 11367,
-      "sha256": "927f3d62067ec8133a8b401abaafffdc6a7ff6723b81b6427d312e12f8c44af9"
+      "bytes": 11384,
+      "sha256": "42c719a8146c52828dcda71fef5599b85a9f574312c143786297ba460c744cd9"
     },
     {
       "path": "performance_ui.js",
@@ -609,13 +636,13 @@
     },
     {
       "path": "source/BUILD_CONTRACT.md",
-      "bytes": 17731,
-      "sha256": "83fc1f69e0685351a9b8623be17e91b8c210a7293e3891c89c4cc55efcd8f6ac"
+      "bytes": 19298,
+      "sha256": "149d04a3a09cf9eea941a5670fffd6793c2b89597627c605f9a6260b90353e4c"
     },
     {
       "path": "source/CONTROLLER_NOTES.md",
-      "bytes": 10487,
-      "sha256": "703479a72f558ce74ccafe46284abe3d33df25cce85023a6dccf39e916c557a0"
+      "bytes": 12060,
+      "sha256": "ccf0597e791ecc537f3079d1735351b15d7b4a3fb5907a50889262832bcb51b9"
     },
     {
       "path": "source/DSP_NOTES.md",
@@ -649,8 +676,8 @@
     },
     {
       "path": "source/MATERIALS_USER_GUIDE.md",
-      "bytes": 9162,
-      "sha256": "96cda233033a4c133d1b782bd310040d60149855376b8c79f5f55ccdb838bbd1"
+      "bytes": 10481,
+      "sha256": "2b589eb71565b270fa7009a04d63b30a6f633adb7dc639a5cc15219d45c49812"
     },
     {
       "path": "source/MONITOR_CONTRACT.md",
@@ -659,8 +686,8 @@
     },
     {
       "path": "source/PLAITS_CONTROL_MAP.md",
-      "bytes": 2350,
-      "sha256": "98d9875a234f5b2b50d3a0da5602e08c8cb652b0a3add89dd6ff100aa351b787"
+      "bytes": 2495,
+      "sha256": "4a47f8a6eafaedd5db8399ed14248ff99668f82bf0a153c818e8b37258f85aa7"
     },
     {
       "path": "source/SAMPLE_SPECTRAL_NOTES.md",
@@ -670,7 +697,7 @@
     {
       "path": "source/audit_control_ui.py",
       "bytes": 10835,
-      "sha256": "0a5ec7e82dcee5fa50a0b5c783e140622af95cbff9a193fe52e7d1d9a9a0c84a"
+      "sha256": "1c19040793558b2373e82061637d543ceb0747d2ad6ed082573e87ec0be539a2"
     },
     {
       "path": "source/audit_expanded_host.py",
@@ -684,13 +711,13 @@
     },
     {
       "path": "source/audit_host.py",
-      "bytes": 23667,
-      "sha256": "5cd8710c9ba0b2c558159f0bb144dd3558dd8ea0bd16bed0532cb05ead123a4f"
+      "bytes": 23707,
+      "sha256": "fa1ad6ecc3d705a379d5bd23f967e86c66a4102acfc206edc29724fc9cda9d11"
     },
     {
       "path": "source/build_controller.py",
-      "bytes": 13316,
-      "sha256": "e8a2d2a203def8839d75806802774cdb4b0f1713f2c4fd420ce92df6f7066462"
+      "bytes": 13329,
+      "sha256": "232b26ee41cf766c2be70172a69c7ea3440f7ded18028c742848775435d4fb9f"
     },
     {
       "path": "source/build_core.py",
@@ -730,12 +757,12 @@
     {
       "path": "source/build_global_motion.py",
       "bytes": 8750,
-      "sha256": "d7339ecfb099c1cd94ebcc79514d8f1f5e9d44fdfba0b6694f43a4f66e02edb7"
+      "sha256": "3da46836e5d21a7497381957596226d8d0da33c627484ae5e0d2dcfe22448241"
     },
     {
       "path": "source/build_instrument.py",
-      "bytes": 44666,
-      "sha256": "8af46453ae8c67634a40f5718b5c1a90e95dcb45494e395d3ab428ef461d84c8"
+      "bytes": 45876,
+      "sha256": "4b915bf542868c6d650cc0a3621bc52e9826a7f7c16838fc6d07b275dc5eb32a"
     },
     {
       "path": "source/build_materials.py",
@@ -749,13 +776,13 @@
     },
     {
       "path": "source/controller_body.js",
-      "bytes": 72439,
-      "sha256": "ce56562e6f6374820b8151060a1f7010aac9a7fe625c6c9238c448e5767a239e"
+      "bytes": 77267,
+      "sha256": "275dfcaad81ede7ae1e5fff426a2f072214c8cfdf9b22511ea91313169047935"
     },
     {
       "path": "source/controller_validation.json",
       "bytes": 4545,
-      "sha256": "941e1d548317e64f802ad019b2beb7fce1de5970cf75bc9bf765fc4ff94f4c48"
+      "sha256": "86475f0bb787be06433ecef16d2a8f717f788812f195e02cae11ac4bcb2b8dbd"
     },
     {
       "path": "source/core_parameter_contract.json",
@@ -784,8 +811,8 @@
     },
     {
       "path": "source/expanded_ui_body.js",
-      "bytes": 25133,
-      "sha256": "95863705c76b328c431be2725e950424a1ff1f7af3865b1b6685beea74197f1d"
+      "bytes": 25153,
+      "sha256": "31eead124b1fe7f25304e48589e3708d08052ac8a7fc1a77fc87e9c7b9e54414"
     },
     {
       "path": "source/flux_contract.json",
@@ -840,12 +867,12 @@
     {
       "path": "source/global_motion_spec.json",
       "bytes": 36574,
-      "sha256": "2b806030c098c34e5fa860de9cc005bde88c23d50434e4bbc5095d8f2ba36cdc"
+      "sha256": "0c5f04b66fc243587427be1f3588ddb10709f3f23420f0c74245cfd642fc5b42"
     },
     {
       "path": "source/global_motion_ui_body.js",
-      "bytes": 9970,
-      "sha256": "0cde9646e863556a3f4b92d28a827cebaeb3762e2de219a29f8916dd1dfaf98d"
+      "bytes": 9992,
+      "sha256": "9f9a36b8da528ec2a3a2e7a403ba9a1766db1d69c0963c4a03a19ebdc19dd075"
     },
     {
       "path": "source/legacy_spec.json",
@@ -868,6 +895,16 @@
       "sha256": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899"
     },
     {
+      "path": "source/native_auto_play_fixture.py",
+      "bytes": 13069,
+      "sha256": "5cd16d9ecb2c78e03dbc270274efc87c98bde47770be46d36297405f6f974245"
+    },
+    {
+      "path": "source/native_auto_play_suite.js",
+      "bytes": 37670,
+      "sha256": "7d222f03f2c1856e5d6f42080d40e66ce5f3b6f7880108d24569995e31f4916e"
+    },
+    {
       "path": "source/native_vocal_cases.js",
       "bytes": 9689,
       "sha256": "a44c56c7bb7f887356a2e579a97ad2ca137c502b1655c2f3b07ef2d2c188bb07"
@@ -884,8 +921,8 @@
     },
     {
       "path": "source/package_release.py",
-      "bytes": 15479,
-      "sha256": "ccdfd2b307d81300d45dcf51cddb6889fa9a6b9a643c1bea15294f691d6a24bc"
+      "bytes": 24567,
+      "sha256": "0f6a5afbce0d019e075a815b915f8f447c1ac1492bfa6d99a3a8426d1b420237"
     },
     {
       "path": "source/patch_build.py",
@@ -929,8 +966,8 @@
     },
     {
       "path": "source/validate_controller.cjs",
-      "bytes": 61451,
-      "sha256": "5d57cbdbc4897332af7ada3c3d739dd36ac0acef52a55e709935593ea6aaa7ae"
+      "bytes": 61541,
+      "sha256": "f9034d4c075fc9fd2d714bd59cd50faea82a262612112afb5821c0a3d5421999"
     },
     {
       "path": "source/validate_flux_controller.cjs",
@@ -939,13 +976,18 @@
     },
     {
       "path": "source/verification_notes.md",
-      "bytes": 8342,
-      "sha256": "d53852c71ccd8fe557ec29a7f2bd4c7a95c2aed276c0be40ee57cd18243676b5"
+      "bytes": 8498,
+      "sha256": "4d22d1ad9212c973ba0f8fecbd257feb88dde0bf25de11a250b8c412fde5fde0"
     },
     {
       "path": "source/verify_all.py",
-      "bytes": 9054,
-      "sha256": "ddcb9c3aecec609a62b80847b33fd21810fca909ccff6fa596e622a7c408c22c"
+      "bytes": 9134,
+      "sha256": "b046490270db09e60d42dd4aa2ab2d49f7dd888c7bea503adc3ded8430fff83a"
+    },
+    {
+      "path": "source/verify_auto_play.cjs",
+      "bytes": 21861,
+      "sha256": "55eb87f999e16d20e8dec6dfc48f624d1bf2fd1cdd26aa73898eb278806b081f"
     },
     {
       "path": "source/verify_core_cv.py",
@@ -959,8 +1001,8 @@
     },
     {
       "path": "source/verify_expanded_context.cjs",
-      "bytes": 11153,
-      "sha256": "39c1e60b5e3d2e2156dfe04908be4677acfa67659a0a78ed0835d4cba5168765"
+      "bytes": 11145,
+      "sha256": "793b5c84a650b2061bad6e8e5d3314ce8dab665b4a584ce18853555ef8a8c1d6"
     },
     {
       "path": "source/verify_expanded_dsp.py",
@@ -990,17 +1032,17 @@
     {
       "path": "source/verify_global_motion.py",
       "bytes": 17274,
-      "sha256": "968d409bdb05e13553b6c0834bb6a73dfb6210e2b9f23f65a309929e872d3b42"
+      "sha256": "d2d9a805f09931d9d1984fa7ced8a854b9b9e3a0268afb83763a255297d4ca58"
     },
     {
       "path": "source/verify_global_motion_controller.cjs",
       "bytes": 21412,
-      "sha256": "5821b71ecb043653b57f546dc063f00346aba6195e9628e72f18fd000bf99dd0"
+      "sha256": "36bbc80fec0d51d4ca19847ed6e1a5a3d65cb52921c0b8e974a225430dd12f09"
     },
     {
       "path": "source/verify_global_motion_host.py",
       "bytes": 14470,
-      "sha256": "077e23d245decb7ae3003c33d3aa473ee29d9aafce3944bf0d33de535a997fad"
+      "sha256": "1bf75c05a52a4a4b2fe368718c369ca3c43fc4ca481a5073a1790b923f2e62c3"
     },
     {
       "path": "source/verify_global_motion_indicators.cjs",
@@ -1009,8 +1051,8 @@
     },
     {
       "path": "source/verify_global_motion_ui.cjs",
-      "bytes": 19238,
-      "sha256": "3cd5d9ec890d642952d0f57882bf10f30913fea53b3b8eb641a8752520ef0ad6"
+      "bytes": 19285,
+      "sha256": "1099ab3cdf112922e7ec26baaedf698354d2d4e450d5da3359249549e5f4be40"
     },
     {
       "path": "source/verify_material_ux.cjs",
@@ -1164,8 +1206,8 @@
     },
     {
       "path": "verification_dsp.json",
-      "bytes": 5952,
-      "sha256": "335b4c881d8495d7e8b44c07eb646659c7c6161a2d859fecfccf987432fc59b1"
+      "bytes": 5946,
+      "sha256": "e335e6900a81847e3c3716af5189b736ba8c6a4ef40402bfdb6d9fe459205385"
     },
     {
       "path": "verification_expanded_dsp.json",
@@ -1175,12 +1217,12 @@
     {
       "path": "verification_expanded_host.json",
       "bytes": 3620,
-      "sha256": "3b602f99c54681bed15cc7594392d1a7771041c071d1a307b607c06902fd39f9"
+      "sha256": "1644e62165532f4957ef8560e7c8734b39a988e368ff5ee1a1a10f7f25ed71a5"
     },
     {
       "path": "verification_expanded_ui.json",
       "bytes": 4004,
-      "sha256": "5868594615cdc1d02ade1a0be1053f5aaf1ff941bef303f87881cfda29eea984"
+      "sha256": "bd3f5b7b09aa85527e3047c76e96d427f6c13a276597102227a7b14f47bc0972"
     },
     {
       "path": "verification_flux_dsp.json",
@@ -1190,7 +1232,7 @@
     {
       "path": "verification_flux_host.json",
       "bytes": 5329,
-      "sha256": "5f9858b8e96a7c4af6ad87ea917493ced60ceb1f56a740ea68da54dfa239b9b7"
+      "sha256": "3271f4d7614069b9ba48997e4375e40ff32b4f14efd1b574ff1abda2dc312c42"
     },
     {
       "path": "verification_frame_audition.json",
@@ -1205,17 +1247,17 @@
     {
       "path": "verification_global_motion.json",
       "bytes": 3476,
-      "sha256": "e3d7803758c55ece7b7c75588fd7a9803f54a894060503ef01fc2eb796028962"
+      "sha256": "b907c5375069fd63e5801d6541cfb4d817a2c8045cbac7eadbc66a108d84f2bb"
     },
     {
       "path": "verification_global_motion_controller.json",
       "bytes": 3785,
-      "sha256": "6dbf1b3f8efac6e61880b3407c746bf97d242e968e552ed37505b7cfe3935416"
+      "sha256": "029792fabb6bdac7ce5c76fa9b1a1fdf2a6e8940ba81cac378dfbff250602050"
     },
     {
       "path": "verification_global_motion_host.json",
       "bytes": 1939,
-      "sha256": "2f4a94a9abfa75faa58266be06c9b922be61cdb83c255d57ebed8b3840916e01"
+      "sha256": "fee9dc913aa3a5f47e0a82230bef18e9cd0ab9dfa689aa6db9e72e654bee29f0"
     },
     {
       "path": "verification_global_motion_indicators.json",
@@ -1224,13 +1266,13 @@
     },
     {
       "path": "verification_global_motion_ui.json",
-      "bytes": 2987,
-      "sha256": "b2be4eeef59ddcc7532c5fd16fa7e41bf67d8d40b4b741358a5d309ee6b71b5b"
+      "bytes": 2994,
+      "sha256": "c195478f08a2acb3ccf4e8c26aad74b57a5d6ca4bdb47c55e8c7406f29bf3fd2"
     },
     {
       "path": "verification_host.json",
       "bytes": 2339,
-      "sha256": "26ce8507a3ae88f912419387c28627e839c66931271c4b65f6081dd6759167b1"
+      "sha256": "c89df048d1cc2d58b7607f468a90c96d175a70c2794d778103b05e79ad0c4a3c"
     },
     {
       "path": "verification_material_ux.json",
@@ -1258,14 +1300,34 @@
       "sha256": "b08b66a8c9fc8b085d23b014857364bba355d873c75048b074fd8df777aa8526"
     },
     {
+      "path": "verification_native_autoplay.json",
+      "bytes": 669355,
+      "sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2"
+    },
+    {
       "path": "verification_native_fix4.json",
       "bytes": 5228,
       "sha256": "531c8f6f8a4ddf298965d32bfcc1d6f75acb936847a443fec56669e754206556"
     },
     {
+      "path": "verification_native_mouse_capture_provenance_v091.json",
+      "bytes": 5005,
+      "sha256": "e8325fc6ffec5d482f397144884b75d18f246811402149a8a77cf7d7d93896f9"
+    },
+    {
+      "path": "verification_native_mouse_capture_v091.json",
+      "bytes": 67774,
+      "sha256": "22bd506c2246c4797f0190ff188177e18adde0e0c1237fbbc339f1681ee7522f"
+    },
+    {
+      "path": "verification_native_mouse_state_checks_v091.json",
+      "bytes": 36849,
+      "sha256": "ab7dabc86e2fa204f4a959c21563ae7bd5e9527dc0762471f35c1fffa66c7047"
+    },
+    {
       "path": "verification_native_ux.json",
-      "bytes": 328156,
-      "sha256": "8222631d627d13f6fe51cb148bd75eb34492824b0d974f92c2f4ee784b021e53"
+      "bytes": 669355,
+      "sha256": "bda4fed3138b3d5713dbb0e228f4d645689f37bbb80dc301b093dc5ef1eb18e2"
     },
     {
       "path": "verification_native_ux_v070.json",
@@ -1278,7 +1340,17 @@
       "sha256": "e318a073ac689b90b2ad1a323e9a1de96db369aef79d2a4c7511963e8df48d07"
     },
     {
+      "path": "verification_native_ux_v090.json",
+      "bytes": 328156,
+      "sha256": "8222631d627d13f6fe51cb148bd75eb34492824b0d974f92c2f4ee784b021e53"
+    },
+    {
       "path": "verification_native_voices.json",
+      "bytes": 328156,
+      "sha256": "8222631d627d13f6fe51cb148bd75eb34492824b0d974f92c2f4ee784b021e53"
+    },
+    {
+      "path": "verification_native_voices_v090.json",
       "bytes": 328156,
       "sha256": "8222631d627d13f6fe51cb148bd75eb34492824b0d974f92c2f4ee784b021e53"
     },
@@ -1294,8 +1366,8 @@
     },
     {
       "path": "verification_release.json",
-      "bytes": 21315,
-      "sha256": "c3852f880c383251f9154758a79137972007bd2e289ac76da967dd6c1026c109"
+      "bytes": 21839,
+      "sha256": "8c482fd9c5e3fa4a340d9b2a37afb8b154cfb9f6b0086e32a09eb33dec6fa7a7"
     },
     {
       "path": "verification_sample_spectral.json",
@@ -1310,27 +1382,27 @@
     {
       "path": "verification_sound_history.json",
       "bytes": 1333,
-      "sha256": "14de2248e76b2ad7273847aa9b0852ad39d2d26d012fa0542cd500e057f39b09"
+      "sha256": "6637747a7e0213ae60e4d33f55bc724e95e46e741e12e6b20a565c955f2c19d0"
     },
     {
       "path": "verification_stress_controller.json",
       "bytes": 3593,
-      "sha256": "ba8306fea40207f74dccb47a8a4e179345ff47b39c047c9c94ff2f25cfe19615"
+      "sha256": "e7d4612a91e0d64fad8bb445110370b832da17d769e41a243acdc88aae733bb2"
     },
     {
       "path": "verification_stress_dsp.json",
       "bytes": 4886,
-      "sha256": "274fcee16840eb61975a4c106d9e10dc8e6ecac8068b121ce7df45cc63b2d934"
+      "sha256": "ad9087535889fa39a57f2524a3e4a9eb1dbbc1ac697e688cd92930e70d5acc56"
     },
     {
       "path": "verification_stress_materials.json",
-      "bytes": 3797,
-      "sha256": "c1d1cef550d5e9173b761bec4b94702d3a7a3683dcfc4eae891f07237705e5a2"
+      "bytes": 3798,
+      "sha256": "52b4bc3332bf767288dfdf3cdf201bca3b2a2fd7c388d4342ddf425a713502b7"
     },
     {
       "path": "verification_transport_ux.json",
       "bytes": 1974,
-      "sha256": "51db99d5967b8940586a7b0d1baa244b02d0119239f44a1b769d97e248ac4691"
+      "sha256": "865c6814ec47245386b6bebf6faca5c18b44a8c58fd0c2b7fb17193884021934"
     },
     {
       "path": "verification_trigger.json",

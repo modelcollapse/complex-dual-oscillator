@@ -1,14 +1,22 @@
 # Complex Dual Oscillator
 
-A Max/MSP instrument with three selectable engines: a coupled oscillator core, two Plaits sources with Warps, and an independently selectable nine-method A/B synthesis section. The Expanded playing controls, shared amplitude envelope, measured tuner and stereo output meters are on the main screen. The FLUX/ES-8 connection is optional.
+Choose a factory sound or oscillator type and **AUTO PLAY** auditions it after its settings settle. This Max/MSP instrument offers Coupled, Plaits / Warps and nine Expanded A/B synthesis methods, with shared amplitude controls, a tuner and stereo meters on the main screen. The FLUX/ES-8 connection is optional.
 
-**Version 0.9.0** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.9.0/Complex_Dual_Oscillator_v0_9_0.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
+**Version 0.9.1** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.9.1/Complex_Dual_Oscillator_v0_9_1.zip) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
-The release gate requires **37 offline suites**. Native result: **847 automated native checks passed, including 258 A/B/play-mode voice cases and all 30 factory sounds**. [Current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717), [execution reports and limits](NATIVE_CHECKS.md).
+The release gate requires **38 offline suites**. Native evidence covers **210 automated assertions across 73 cases**, plus **six independent mouse-state checks** from a separate capture. [Scope, reports and limits](NATIVE_CHECKS.md) · [Current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46209490559).
 
-## What changed in 0.9.0
+## What changed in 0.9.1
+
+**AUTO PLAY** starts enabled for each new session. Choosing a factory sound, changing the sound engine, or choosing a different oscillator waveform/model starts playback after the accepted selection and material work settle. Keys gets a short HIT without changing the selected note, held MIDI notes or HOLD. Turn AUTO PLAY off to keep future selections silent; turning it on alone does not play, and turning it off does not stop an already playing sound.
+
+Startup and workspace recovery stay stopped. Loading a saved sound never starts stopped playback. Stop, Panic, disabling AUTO PLAY, Undo and newer load/scene/material operations cancel queued starts and HITs. Offline Expanded edits remain offline. The preference belongs to the session and is excluded from the unchanged format-6, 260-parameter saved sound.
+
+The [current selection view](media/images/screenshots/16-auto-play-selection.jpg) and its [manifest](media/images/screenshots/manifest_v091.json) have a focused scope. The five 0.9.0 captures below retain their original version and evidence.
+
+## Earlier changes — 0.9.0
 
 - Reviewed controls for every Coupled waveform, all 16 Plaits models and all nine Expanded methods on A and B. Context notes explain retained settings, inactive routes and source readiness.
 - Added Speech **Word controls**, signed **Speed** and **Prosody** for triggered LPC word banks. Keys/HIT can articulate words; Drone scans, and **Legacy / scan** preserves the earlier mode-dependent triggering and Morph routing.
@@ -18,7 +26,7 @@ The release gate requires **37 offline suites**. Native result: **847 automated 
 - Added an engine banner on every Source Editor page and an explicit **ACTIVATE EXPANDED** action. Offline edits and unfinished drafts remain available when another engine is selected.
 - Added sound format **`dual-oscillator/6` with 260 parameters**. Formats 1–5 import with legacy Speech routing and defaults for the new fields; applied material and workspace drafts remain compatible.
 
-## Native interface — 0.9.0
+## Historical native interface — 0.9.0
 
 Five unmodified native captures show the three engine views, Source Editor and Global Motion with **transport stopped**. Their [manifest](media/images/screenshots/manifest_v090.json) records image hashes, runtime bindings and visible states. These five visual observations are separate from the 847 automated native checks.
 
@@ -141,7 +149,7 @@ Start with [Classic dual FM](media/audio/01_classic_dual_fm.mp3), [Wavetable sca
 | 29 Resonant window | Pulse | Resonance and bend envelopes |
 | 30 Quiet interval ensemble | Drone | Slowly shifting detune |
 
-Preset selection leaves playback under your control. Keys / MIDI remains available for playing any sound from notes or HOLD.
+AUTO PLAY controls whether a factory selection starts playback. The factory's saved Drone/Pulse articulation is retained; Keys / MIDI remains available for notes, HOLD and HIT.
 
 ## What changed in 0.7.0
 
@@ -175,6 +183,7 @@ The patch opens directly to Expanded, using starting sound 11 (Wavetable A / Cla
 | Action | Direct access |
 |---|---|
 | Choose an engine | COUPLED, PLAITS / WARPS or EXPANDED buttons. There is no duplicate Engine menu. |
+| Hear selections automatically | AUTO PLAY starts enabled. A changed engine or waveform/model, or an explicit factory selection, starts after the selection settles; turn it off for silent selection. |
 | Shape Expanded A/B | Method controls, tuning, level, pan, folding, LFOs and interaction share one view. |
 | Set amplitude | Attack, Decay, Sustain and Release stay below every engine. Drone uses Attack/Decay on entry and settles at Sustain; Release is inactive while its gate stays high. |
 | Check tuning and level | Tuner, source selector, stereo peak/RMS meters and guard status remain visible. DETAILS opens the full monitor; RESET clears held peaks and guard counts. |
@@ -191,7 +200,7 @@ The source editors retain their detailed pages, but opening them no longer requi
 1. Use one active top-level instrument copy at a time. Workspace checkpoints retain applied sound, scenes, unfinished edits and editor selection; **Recover Workspace** restores them explicitly with playback stopped. Undo histories belong to the open instance. Extract this complete folder and open **Complex_Dual_Oscillator.maxpat** from it. Keep its Gen, JavaScript, external bundles and companion patches together.
 2. Use desktop Max with Gen available. The supplied Plaits/Warps externals contain macOS arm64/x86_64 and Windows x86_64 binaries. No new third-party external is required for the expanded engines or tuner.
 3. Choose your audio device with **AUDIO SETTINGS**. Your computer audio output works with **Manual / MIDI** selected; ES-8 and the breakout box are not required.
-4. The patch opens to **EXPANDED**, with **11 Editable wavetable + sine** selected. Wait for material initialization, then press **PLAY**. It starts muted at −18 dB.
+4. The patch opens to **EXPANDED**, with **11 Editable wavetable + sine** selected, PLAY off and master at −18 dB. Wait for material initialization, then press **PLAY**, or choose a sound with **AUTO PLAY** enabled. Merely opening the patch does not play.
 5. Choose the method on either oscillator card and adjust its controls directly. Tuning and levels are below the playing surface. Click **EDIT WAVES**, **EDIT PARTIALS**, **EDIT VOICES**, **EXCITATION AUDIO**, **AUDIO / CAPTURE** or **LOAD / RECORD** when the selected method needs material editing.
 
 Use the version and source hashes in the [native report](verification_native_ux.json) and [offline report](verification_release.json) to identify the tested build. The earlier 0.8.0 result was 99 native checks and 35 offline suites; it is historical evidence for that release, as are its [four-image manifest](media/images/screenshots/manifest_v080.json) and [CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). See [NATIVE_CHECKS.md](NATIVE_CHECKS.md) and [TESTING.md](TESTING.md) for current scope and earlier records.
@@ -245,7 +254,7 @@ The method status and control hints explain these effective limits:
 | Spectral | Response needs at least two analysis cycles. Stored-slot feedback identifies empty frames; Capture Analysis stores the last Live/Held detector result. |
 | Granular | The 16-grain pool caps density at `min(100, 15.5 / duration_seconds)` grains/s. Reverse sync changes grain travel; reset sync resets only the unused carrier phase. |
 
-These are base-setting/status readouts, not measurements of every audio-rate modulation sample. The Source Editor names the current sound engine on every page. **ACTIVATE EXPANDED** changes the selected engine explicitly while preserving playback state and unfinished edits.
+These are base-setting/status readouts, not measurements of every audio-rate modulation sample. The Source Editor names the current sound engine on every page. **ACTIVATE EXPANDED** changes the selected engine explicitly, retains unfinished edits and follows AUTO PLAY. With AUTO PLAY off, it retains playback state.
 
 ## Shared Global Motion
 
@@ -350,12 +359,12 @@ For granular playback, **Source root MIDI** is the keyboard note that reproduces
 
 ## Starting sounds
 
-Factory recall selects the play mode that suits each sound: **14 Drone presets and 4 Pulse presets**. No factory preset starts in Keys mode. Startup remains **11 Editable wavetable + sine**, in Drone with playback stopped.
+The 30 factory sounds contain **21 Drone and nine Pulse presets**. The original 18 listed below contain 14 Drone and four Pulse; [12 additional examples](#new-factory-examples) complete the browser. No factory recalls Keys. Startup remains **11 Editable wavetable + sine**, in Drone with playback stopped.
 
 | Play mode | How it plays |
 |---|---|
 | **Drone** | Sustains continuously while PLAY is on. Use it for continuous oscillators, scanning and evolving textures. |
-| **Pulse** | Retriggers automatically at **PULSE Hz** while PLAY is on. The four Pulse presets below recall their own rates. |
+| **Pulse** | Retriggers automatically at **PULSE Hz** while PLAY is on. The four original Pulse presets below recall their own rates. |
 | **Keys / MIDI** | Responds to incoming MIDI notes or the manual HOLD/HIT controls. Select it manually when you want performed articulation. |
 
 Loaded user sounds retain their saved mode, including Keys. Selecting a factory preset recalls that factory's mode; afterward you can choose another mode manually. The word “pulse” in **04 Sync and pulse** describes the oscillator waveform, so that preset stays in Drone. **09 Speech + ring** also stays in Drone.

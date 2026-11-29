@@ -11,11 +11,17 @@ python3 -m pip install -r requirements-test.txt
 python3 source/verify_all.py
 ```
 
-The v0.9.0 runner requires **37 suites**, validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual executed count, status, commands, durations and hashes. Coverage descriptions below are not substitutes for execution reports. Detailed `verification_*.json` files retain individual assertions and measurements; controller reports are under `source/`.
+The v0.9.1 runner requires **38 suites**, validates bundled dependency hashes and parses the patch JSON. It fails on a failed suite or a code change during the run. `verification_release.json` records the actual executed count, status, commands, durations and hashes. Coverage descriptions below are not substitutes for execution reports. Detailed `verification_*.json` files retain individual assertions and measurements; controller reports are under `source/`.
 
-Current release evidence: native result **847 automated native checks passed, including 258 A/B/play-mode voice cases and all 30 factory sounds**, [current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717), [offline report](verification_release.json), and [native scope](NATIVE_CHECKS.md). Check the version and matching runtime hashes before interpreting a result.
+Current release evidence: **210 automated selection/Auto Play assertions plus six mouse callback checks**, [current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46209490559), [offline report](verification_release.json), and [native scope](NATIVE_CHECKS.md). The canonical native report is `verification_native_autoplay.json`; `verification_native_ux.json` is a byte-identical compatibility alias. Check the version and matching runtime hashes before interpreting a result.
 
-The historical 0.8.0 release passed 35 offline suites and 99 automated native checks, with [its own CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). Version 0.7.0 passed 51 automated native checks and five separately observed visual checks; its local gate passed 29/30 with a macOS UBSan loader block. Those totals do not cover changed 0.9.0 code. Retained screenshot manifests likewise identify their original versions and source hashes.
+Six independent mouse-state checks use a separate SHA-bound native capture. A fresh fixture validates its artifacts against the same 40 runtime files, checks stopped startup and runs 73 unattended cases: 18 representative engine/A-or-B/play-mode selections, eight Expanded subchoices in Drone, three engine changes, 30 factories and 14 behavior cases. It records zero explicit scripted PLAY/HIT calls and captures audio before selection. [NATIVE_CHECKS.md](NATIVE_CHECKS.md) preserves the original capture's protocol outcome, complete callback trace and all evidence boundaries.
+
+Retaining already-held MIDI/HOLD during selection, external-gate ownership, Undo and pending load/scene/material supersession are deterministic mock coverage; actual workspace recovery is outside this focused native run.
+
+Historical 0.9.0 passed 37 offline suites and 847 automated native checks, including 258 A/B/play-mode voice cases and all 30 factory sounds. Its [native record](verification_native_voices_v090.json) and [CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717) cover that version, not the changed 0.9.1 selection controller.
+
+The historical 0.8.0 release passed 35 offline suites and 99 automated native checks, with [its own CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46151264197). Version 0.7.0 passed 51 automated native checks and five separately observed visual checks; its local gate passed 29/30 with a macOS UBSan loader block. Those totals do not cover changed 0.9.1 code. Retained screenshot manifests likewise identify their original versions and source hashes.
 
 ## What the stress tests cover
 
@@ -30,6 +36,7 @@ The historical 0.8.0 release passed 35 offline suites and 99 automated native ch
 | Materials and recording | WAV sidecars, transaction failures, late decoder completion, timeout isolation, full and short recording, repeated stop/PANIC, and completed-task cleanup. |
 | Material UX | Draft retention by A/B frame/partial; selected Revert; 16-step material Undo/Redo; import policy identity; buffer-write rollback; fresh advancing audio for spectrum capture. |
 | Transport UX | Apply preserves prior state; Apply & Listen starts only after successful completion; Stop/PANIC and newer intents defeat stale resume callbacks. Initialization, host restore and recording never resume. |
+| Selection Auto Play | 28 deterministic mock groups: accepted GUI selections, active-engine scope, debounce/material settling, Keys HIT with retained pitch/MIDI/HOLD, external-gate ownership, cancellation by Stop/Panic/Off/loads/scene/Undo/newer material work, failures/timeouts/deletion and preference exclusion from saved sounds. |
 | Factory modes | All 30 recalls: 21 Drone and nine Pulse; original 18 indices/values retained, including Pulse for 05 at 2 Hz, 08 at 1.2 Hz, 10 at 2.2 Hz and 16 at 0.8 Hz; saved user Keys modes remain intact. |
 | Numeric sound history | 32-step history, 250 ms drag coalescing, selective field replay, factory/file/scene baselines, and exclusion of performed MIDI and material bookkeeping. |
 | Host and UI | Serialized signal/control routes, parameter contracts, source-specific captions, all 81 Expanded UI combinations, tuner/meter taps and presentation geometry. |
@@ -50,7 +57,7 @@ The original coupled core, CV/trigger conditioning, spectral/sample processing a
 
 ## Evidence boundaries
 
-For 0.9.0, voice controls, vocal routing, compatibility, recovery and modulation UX results must come from reports matching the current runtime hashes. Earlier 0.8.0 and prior totals are historical. Read the version, hashes, executed checks and actual status in each report; a previous native or CI run does not cover a changed controller.
+For 0.9.1, selection Auto Play and retained voice, vocal, compatibility, recovery and modulation checks must come from reports matching the current runtime hashes. The comprehensive native voice run belongs to 0.9.0; it is not a current full native rerun. Read the version, hashes, executed checks and actual status in each report; a previous native or CI run does not cover a changed controller.
 
 The numerical tests mechanically translate the delivered GenExpr into a restricted C++ reference. Controller tests run the delivered JavaScript with deterministic Max API mocks. Graph checks read the actual `.maxpat` JSON. None of these launches Max or its Gen compiler.
 
@@ -76,6 +83,14 @@ node source/verify_vocal_controls.cjs
 ```
 
 The vocal suite captures generation in memory. It checks the built routing rather than relying on control counts alone. Neither suite executes the bundled externals; native Speech, vocoder and imported-audio checks remain separate.
+
+The additional 0.9.1 suite can run directly:
+
+```bash
+node source/verify_auto_play.cjs
+```
+
+Its 28 groups use deterministic Max API mocks. They do not count as native audio execution. Current focused native selection checks are separate from this suite and the historical comprehensive 0.9.0 voice run; workspace recovery has its separate mocked suite.
 
 Filesystem tests use temporary isolated workspace roots and do not write the user's normal recovery directory. Mocked recovery/audition tests exercise lifecycle ordering and preservation; they do not establish audible native preview or a successful Max shutdown/relaunch. Native fixtures must isolate their namespace and workspace root too.
 
@@ -120,16 +135,18 @@ This verifies that the checked code has not changed, writes `package_manifest.js
 
 Packaging compares the entire current source-hash map with the verified map, including the dependency manifest, parsed build contract and CI workflow. It also rechecks the bundled third-party hashes. Adding, removing or changing a checked source file requires running the gate again.
 
-On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the other suites. This is an incomplete gate, not a passing stress result. The normal 0.9.0 release requires all 37 suites; native evidence cannot turn an unexecuted or failing offline suite into a pass. Any explicitly supported packaging exception must state the incomplete result and match that version’s source hashes.
+On a Mac where the system refuses to load `libclang_rt.ubsan_osx_dynamic.dylib` with `Sanitizer load violates platform policy`, the gate records DSP stress as environment-blocked and continues the other suites. This is an incomplete gate, not a passing stress result. The normal 0.9.1 release requires all 38 suites; native evidence cannot turn an unexecuted or failing offline suite into a pass. Any explicitly supported packaging exception must state the incomplete result and match that version’s source hashes.
 
-`verification_native_ux.json`, when supplied, binds the native fixture's tested runtime copies to delivered hashes. The manifest imports its precise scope and check count. The 0.9.0 fixture generator is `source/native_voice_fixture.py`; its suite enumerates A/B voices and play modes, reads native controls and captures guarded stereo before fixture-only zero-gain speaker routes. Captured output establishes only the cases actually recorded in the report. It does not establish perceptual quality, every parameter combination, hardware inputs or visual layout. Earlier fix4/Drone/0.8.0 reports remain historical evidence for their recorded hashes.
+`verification_native_autoplay.json` binds the current native fixture's tested runtime copies to delivered hashes; its `verification_native_ux.json` alias must match byte for byte. The packager requires the focused current report, one original selection screenshot and `manifest_v091.json`, including matching image/runtime/report hashes and separately counted visual observations. The five-image `manifest_v090.json` remains historical.
 
-Native Radial-ripples sound cases explicitly use the visible **OFFSET ORBIT** action before audition and verify that only selected X changes to 0.25 while playback intent is retained. The unchanged centered base orbit can produce only DC/silence. Spectral Hold/Stored cases first analyze/capture source audio; sample-based cases receive deterministic loaded material. A passing case with these preconditions is not a claim that every untouched setting is audible.
+The historical 0.9.0 fixture generator is `source/native_voice_fixture.py`; its suite enumerated A/B voices and play modes, read native controls and captured guarded stereo before fixture-only zero-gain speaker routes. Captured output establishes only the cases actually recorded in its report. It does not establish perceptual quality, every parameter combination, hardware inputs or visual layout. Earlier fix4/Drone/0.8.0 reports remain historical evidence for their recorded hashes.
+
+Historical 0.9.0 native Radial-ripples sound cases explicitly used the visible **OFFSET ORBIT** action before audition and verified that only selected X changes to 0.25 while playback intent is retained. The unchanged centered base orbit can produce only DC/silence. Spectral Hold/Stored cases first analyzed/captured source audio; sample-based cases received deterministic loaded material. A passing case with these preconditions is not a claim that every untouched setting is audible.
 
 ## First native checks
 
 1. Extract the full package and open `Complex_Dual_Oscillator.maxpat`. Check the Max Console for missing objects and compilation errors.
-2. Select your audio device. Startup is Expanded, the wavetable/sine sound, PLAY off and master at −18 dB. Wait for initialization, then press PLAY.
+2. Select your audio device. Startup is Expanded, the wavetable/sine sound, PLAY off, AUTO PLAY on and master at −18 dB. Wait for initialization. A changed engine/waveform/model or explicit factory selection should start after acceptance; Keys should get one short HIT without changing pitch/MIDI/HOLD. Turn AUTO PLAY off to test silent selections. Turning it on alone must not play, and Off must not stop current playback. Stop/Panic/Off during pending selection/material work must prevent a late start. Loading a saved sound must never start stopped playback; workspace recovery must stay stopped. Offline Expanded edits must not start another engine.
 3. Recall all 30 factory presets and compare with the [original factory-mode table](README.md#starting-sounds) and [new examples](README.md#new-factory-examples): 21 Drone and nine Pulse in total. Check that 04 Sync and pulse and 09 Speech + ring stay in Drone. Select Keys/MIDI manually, test notes and HOLD/HIT, save that user sound and reload it; its mode must remain Keys. Then try every source method, direct editor button and engine button, checking the visible captions and main tuner/meters.
 4. Choose Clean coupled pair, set NOTE to 69 and tuner Source A. At A4 reference 440 Hz, check the measured source near 440 Hz/A4 and zero cents.
 5. Make rapid A/B method changes and play MIDI through a preset transition. Confirm the most recent accepted edits and held pitch survive.
@@ -142,6 +159,6 @@ Native Radial-ripples sound cases explicitly use the visible **OFFSET ORBIT** ac
 12. Save a workspace containing several unapplied A/B wave and partial drafts plus captured scenes with different source audio. Close and reopen the isolated test instance; defaults must not overwrite the previous checkpoint. Recover manually and check applied sound, every draft, selection and stopped playback. Repeat with a pending close journal and with a failed current-workspace preservation save.
 13. Check CPU/audio stability at the buffer size and sample rate you intend to use. Test optional FLUX/ES-8 calibration only with the actual hardware available.
 14. On both Plaits sides, exercise Speech vowels/phonemes and triggered word banks in Drone, Keys and Pulse. Verify Word controls versus Legacy/scan, signed Speed/Prosody, retained Morph modulation, and LPG activity. In Warps, test each internal carrier in cross-modulation/vocoder, Freeze/Thaw and modulator B/file/live routes; test imported/recorded source playback after restore.
-15. In Expanded, retain Reverse Sync while B is Granular, then switch methods and compare its travel effect and enabled control. Check base-setting caps, short-grid/empty-spectrum feedback and Activate Expanded while preserving drafts/playback intent. For Radial ripples at X=Y=0,Y/X=1, compare the centered base with OFFSET ORBIT; only selected X should become 0.25, without starting playback or changing engine.
+15. In Expanded, retain Reverse Sync while B is Granular, then switch methods and compare its travel effect and enabled control. Check base-setting caps, short-grid/empty-spectrum feedback and Activate Expanded retaining drafts while following the AUTO PLAY preference. For Radial ripples at X=Y=0,Y/X=1, compare the centered base with OFFSET ORBIT; only selected X should become 0.25, without starting playback or changing engine.
 
 Report the operating system, Max version, sample rate, vector size, selected methods and a short repeatable sequence with any failure.

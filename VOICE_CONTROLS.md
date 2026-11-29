@@ -1,8 +1,10 @@
-# Voice controls — 0.9.0
+# Voice controls — 0.9.1
 
 Across the three engines there are **29 source choices per oscillator**: four Coupled waveforms, 16 Plaits models and nine Expanded methods. Choose an engine first; A and B independently choose its waveforms/models. Their controls share the scope described here unless stated otherwise. They form one played composite voice; partials, ensemble voices and grains are not separate MIDI voices.
 
 Choose **Drone** for a held gate, **Keys / MIDI** for notes/HOLD/HIT, or **Pulse** for automatic retriggering at **0.1–8 Hz**. The shared amplitude envelope offers Attack **1–2000 ms**, Decay **5–5000 ms**, Sustain **0–1** and Release **5–8000 ms**. Release is inactive in settled Drone. A disabled setting keeps its saved value; changing methods does not erase it.
+
+**AUTO PLAY** starts enabled for the session. Factory selections and changed engines/waveforms/models start after acceptance; Keys gets a short HIT while pitch/MIDI/HOLD are retained. Turn it off for silent selections. Startup and workspace recovery stay stopped. Loading a saved sound never starts stopped playback; offline Expanded edits stay offline. The preference is excluded from saved sounds.
 
 ## Coupled: four waveforms
 
@@ -90,7 +92,7 @@ Interaction offers B/A ratio **0.125–8**, FM directions **0–4**, PM directio
 
 Density is capped at `min(100,15.5/duration_seconds)` by the 16-grain pool. Spectral response is at least two analysis cycles: 20 Hz needs 100 ms. Resonance feedback uses base pitch and the observed rate; FM/global motion can change the live ceiling. Readouts qualify these limits rather than altering saved requests.
 
-Wave banks offer 1–32 frames; partial rows offer Ratio **0.0625–64**, Amplitude **0–1**, Phase **0–1 cycle**, Pan **−1–1**. Thumbnail selection edits without moving the audible scan. Apply retains playback state; Apply & Listen starts the mix. Audition Frame previews one cycle. Workspace saving keeps unfinished drafts; sound presets keep applied material. The engine banner and **ACTIVATE EXPANDED** distinguish offline editing from the engine being heard.
+Wave banks offer 1–32 frames; partial rows offer Ratio **0.0625–64**, Amplitude **0–1**, Phase **0–1 cycle**, Pan **−1–1**. Thumbnail selection edits without moving the audible scan. Apply retains playback state; Apply & Listen starts the mix. Audition Frame previews one cycle. Workspace saving keeps unfinished drafts; sound presets keep applied material. The engine banner identifies offline editing. **ACTIVATE EXPANDED** retains drafts and follows AUTO PLAY.
 
 ## Warps: processor roles
 

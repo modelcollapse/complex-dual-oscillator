@@ -1,4 +1,14 @@
-# Changes in v0.9.0
+# Changes in v0.9.1
+
+- Added **AUTO PLAY**, enabled at the beginning of a session, for explicit factory selections and changed engine/waveform/model choices. Expanded selections start only when Expanded is the selected engine; offline editing stays offline.
+- Corrected mouse toggling for AUTO PLAY, PLAY/STOP and HOLD/RELEASE. Native mouse-state verification uses actual callbacks separately from unattended selection cases; scripted values alone do not verify the click interaction.
+- Removed the missing `context_query` console error when opening Global Motion.
+- Debounced accepted selections and waited for pending material work. Keys receives a short HIT without editing note, MIDI or HOLD state; FLUX retains control of its own gates.
+- Stop, Panic, disabling AUTO PLAY, Undo, loads, scene operations and superseding material work cancel queued starts/HITs. Turning the preference on alone does not play, and turning it off leaves current playback running. Startup and workspace recovery stay stopped. Loading a saved sound never starts stopped playback.
+- Kept AUTO PLAY out of saved sound/scene parameters. Sound format `dual-oscillator/6`, its 260 fields and format 1–5 imports are unchanged.
+- Added the selection Auto Play suite, bringing the required offline gate to 38. Current native evidence focuses on this selection/transport behavior; the 847-check 0.9.0 voice audit and its five screenshots remain historical.
+
+# Changes in v0.9.0 — historical
 
 - Reviewed all Coupled waveforms, 16 Plaits models and nine Expanded methods on A/B. Added clearer source/AUX dependencies, inactive settings, excitation readiness and pitch scope.
 - Added opt-in Speech Word controls for Keys/HIT/Pulse, signed Speed and Prosody, and bank/articulation status. Preserved Morph modulation through the triggered-word routing and retained legacy mode-dependent trigger/Morph routing for older sounds.
