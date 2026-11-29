@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "version": "0.9.1",
+  "version": "0.11.0",
   "scope": "Exact delivered Gen arithmetic mechanically translated to C++; not native Max/Gen, host oversampling, Plaits/Warps or perceptual listening.",
   "checks": [
     {
@@ -32,6 +32,43 @@
       "passed": true
     },
     {
+      "name": "Every shared LFO has an independent rate and bounded value/phase outlet at all sample rates",
+      "passed": true,
+      "details": {
+        "sources": 4
+      }
+    },
+    {
+      "name": "Every LFO supports every synchronized division including triplets",
+      "passed": true,
+      "details": {
+        "sources": 4,
+        "divisions": 9
+      }
+    },
+    {
+      "name": "Every LFO waveform follows its phase equation with independent reproducible random seeds",
+      "passed": true,
+      "details": {
+        "sources": 4,
+        "waveforms": 7
+      }
+    },
+    {
+      "name": "Each LFO independently restarts on the shared rising edge without pinning a held trigger or resetting another source",
+      "passed": true,
+      "details": {
+        "sources": 4
+      }
+    },
+    {
+      "name": "Each LFO slew follows its own exact one-pole recurrence",
+      "passed": true,
+      "details": {
+        "sources": 4
+      }
+    },
+    {
       "name": "Coupled consumes the same two shared signals with summed independent signed route amounts and bounded linear/log scales",
       "passed": true,
       "details": {
@@ -50,8 +87,11 @@
       "passed": true
     },
     {
-      "name": "All eight route rows work together; large finite LFO inputs clamp before linear/log targets saturate at both safe endpoints",
-      "passed": true
+      "name": "All route rows work together; large finite LFO inputs clamp before linear/log targets saturate at both safe endpoints",
+      "passed": true,
+      "details": {
+        "routes": 16
+      }
     },
     {
       "name": "Off routes are bit-identically neutral and legacy six-input callers equal explicit zero-LFO inputs in both engines",
@@ -60,18 +100,29 @@
     {
       "name": "Both engines consume unipolar envelopes, retain signed route amounts through row/global bypass and restore the same effective controls",
       "passed": true
+    },
+    {
+      "name": "Appended LFO IDs remain bipolar through every new row in both engines; independent signed amounts add, nonfinite new inputs contain, and old ten-input callers remain exact",
+      "passed": true,
+      "details": {
+        "new_routes": 8,
+        "new_source_ids": [
+          5,
+          6
+        ]
+      }
     }
   ],
   "source_sha256": {
-    "global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",
-    "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
-    "coupled_core.genexpr": "dec3bbc4a95245944a1e815bccd870cea394a373e86e3d5482d996e939418f1e",
-    "expanded_core_v061.genexpr": "700b9b16a123b88b63567f6a5afcb2c34cf37362d9d6c8d12837fdc2553c2284",
-    "source/global_motion_spec.json": "ee4c1c3ce2f4e944a69421ff5ade3f3a49a8815772e83e68f6d2b871103dceea",
-    "source/global_motion_codegen.py": "13534c956e22aed313933349b9609271e3380cb60e10c60a4f5c6329aac783bd",
-    "source/build_global_lfo.py": "50434671cc9573a621587def5042499239adfd51555b562b9f472a179cb76275",
-    "source/dsp_reference.py": "150e4217a588d387f1d6752104d161011f0b44fcc2ab30857a0a3d54e1f6f365",
-    "source/verify_expanded_dsp.py": "70b263d6cca1acc54a62c391154b100f175df4ad3cbbeea587b9bb7a9b8d14b2",
-    "source/verify_global_motion.py": "d2d9a805f09931d9d1984fa7ced8a854b9b9e3a0268afb83763a255297d4ca58"
+    "global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
+    "global_lfo.gendsp": "209fa6175caef0761f74bf4dff5924d49e70bc552d1960d1496e39231d8480da",
+    "coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
+    "expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
+    "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75",
+    "source/global_motion_codegen.py": "8c458b0f6a2bde8cbf19a93086bccde8bdfbf8b3bdfc43ae0786f660130c9621",
+    "source/build_global_lfo.py": "41bc50bb794dd0418a4cd42a23159f8af05bcf824bed601ef9a9bf3b7f28aa47",
+    "source/dsp_reference.py": "0c24565b265da4a8c059ad992dea4959a9e1a61641c3db256e57ac2a0e6100c5",
+    "source/verify_expanded_dsp.py": "0364f410b0aaee4f496f333105fa633fbee82ac0797ee811e18bc67493cef61f",
+    "source/verify_global_motion.py": "5b26096cb6d5498a836dacab5a35822574b26319b10bc82a066426e635ab174e"
   }
 }

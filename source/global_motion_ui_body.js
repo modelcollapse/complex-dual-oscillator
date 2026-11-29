@@ -1,20 +1,40 @@
 /* UI-only proxies. Parent-owned base values and DSP remain authoritative. */
 var host=this,parentId=String(jsarguments[1]),state={},contexts={engine:2},meters={};
 var engines=['Coupled','Plaits / Warps','Expanded'];
-var sourceLabels=['LFO 1','LFO 2','Envelope 1','Envelope 2'];
+var sourceMenu=motionSpec.sources.slice().sort(function(a,b){return (a.kind!=='lfo')-(b.kind!=='lfo')||a.index-b.index;});
+var sourceMenuIds=sourceMenu.map(function(s){return s.id;});
+var lfoBank=0,routePage=0;
 var filterMode=1,searchQuery='',visibleTargets={},menuKeys={},focusedTarget='';
 function own(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
 function obj(name){try{return host.patcher.getnamed(name);}catch(ignored){return null;}}
 function set(name,value){var o=obj(name);if(o)o.message('set',value);}
 function hint(name,text){var o=obj(name);if(o)o.message('sendbox','hint',String(text));}
 function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+function sourceForId(id){for(var i=0;i<motionSpec.sources.length;i++)if(motionSpec.sources[i].id===id)return motionSpec.sources[i];return null;}
+function showPageGroups(kind,page){
+ var groups=motionPageGroups[kind];
+ for(var i=0;i<groups.length;i++)for(var j=0;j<groups[i].length;j++){var o=obj(groups[i][j]);if(o)o.hidden=i!==page;}
+}
+function pageButton(name,selected){
+ var o=obj(name);if(!o)return;
+ o.message('activebgcolor',selected ? .73 : .22,selected ? .90 : .26,selected ? .43 : .29,1);
+ o.message('activetextcolor',selected ? .055 : .93,selected ? .065 : .95,selected ? .080 : .95,1);
+}
+function refreshPages(){
+ showPageGroups('lfos',lfoBank);showPageGroups('routes',routePage);
+ for(var i=0;i<motionPageGroups.lfos.length;i++)pageButton('motion_lfo_bank_'+i,i===lfoBank);
+ for(var j=0;j<motionPageGroups.routes.length;j++)pageButton('motion_route_page_'+j,j===routePage);
+}
+function lfo_bank(page){page=Number(page);if(!isFinite(page)||page!==Math.round(page)||page<0||page>=motionPageGroups.lfos.length)return;lfoBank=page;refreshPages();}
+function lfo_page(page){lfo_bank(page);}
+function route_page(page){page=Number(page);if(!isFinite(page)||page!==Math.round(page)||page<0||page>=motionPageGroups.routes.length)return;routePage=page;refreshPages();}
 function active(name,on){
  var o=obj(name);if(!o)return;
  o.message('sendbox','ignoreclick',on?0:1);
  o.message('textcolor',on?0.93:0.45,on?0.95:0.50,on?0.95:0.53,1);
 }
 function displayValue(key,value){
- if(/_source$/.test(key))return value-1;
+ if(/_source$/.test(key))return sourceMenuIds.indexOf(value);
  return /_amount$/.test(key)?value*100:value;
 }
 function targetForId(id){return motionSpec.targets[Math.round(Number(id)||0)]||motionSpec.targets[0];}
@@ -57,6 +77,9 @@ function clear_search(){searchQuery='';focusedTarget='';set('motion_search','');
 function focus_target(key){
  var t=targetForKey(String(key));if(!t||!t.id)return;
  focusedTarget=t.key;filterMode=0;searchQuery=t.label;
+ var found=0;
+ for(var i=1;i<=motionSpec.route_count;i++)if(Math.round(Number(state['gm_route'+i+'_target'])||0)===t.id){if(!found)found=i;if(routeContext(i).active){found=i;break;}}
+ if(found){route_page(Math.floor((found-1)/8));var source=sourceForId(Math.round(state['gm_route'+found+'_source']||1));if(source&&source.kind==='lfo')lfo_bank(Math.floor((source.index-1)/2));}
  set('motion_filter',0);set('motion_search',searchQuery);rebuildMenus(true);refreshRoutes();
 }
 function init(){
@@ -64,13 +87,13 @@ function init(){
   if(!own(state,key))state[key]=motionSpec.defaults[key];
   if(!/_target$/.test(key))set('ui_'+key,displayValue(key,state[key]));
  }
- set('motion_filter',filterMode);rebuildMenus(true);refresh();
+ set('motion_filter',filterMode);rebuildMenus(true);refreshPages();refresh();
  messnamed(parentId+'-global-motion-edit','query');
 }
 function param(key,value){
  key=String(key);value=Number(value);
  if(!own(motionSpec.schema,key)||!isFinite(value))return;
- if(/_source$/.test(key))value+=1;
+ if(/_source$/.test(key)){if(value!==Math.round(value)||value<0||value>=sourceMenuIds.length)return;value=sourceMenuIds[value];}
  if(/_amount$/.test(key))value/=100;
  var match=/^gm_route(\d+)_target$/.exec(key);
  if(match){
@@ -111,7 +134,8 @@ function routeContext(index){
  if(own(state,prefix+'enabled')&&Number(state[prefix+'enabled'])===0){route.text='Bypassed · settings retained';return route;}
  var contextState=motionTargetState(target);if(contextState.inactive){route.text=contextState.inactive;return route;}
  if(!amount){route.text='Amount 0% · no modulation';return route;}
- route.active=true;route.text='Active · '+(sourceLabels[source-1]||'Source '+source)+' · '+(amount>0?'+':'')+(amount*100).toFixed(1)+'%';
+ var metadata=sourceForId(source);
+ route.active=true;route.text='Active · '+(metadata?metadata.label:'Source '+source)+' · '+(amount>0?'+':'')+(amount*100).toFixed(1)+'%';
  if(contextState.note)route.text+=' · '+contextState.note;
  return route;
 }
@@ -125,6 +149,22 @@ function refreshRoutes(){
   hint('ui_gm_route'+i+'_target',route.text+'. '+explanation);
   hint('ui_gm_route'+i+'_enabled','Temporarily bypass this route without changing its destination or amount.');
  }
+ refreshSummary();
+}
+function refreshSummary(){
+ var banks=[],pages=[],i,j;
+ for(i=0;i<motionPageGroups.lfos.length;i++)banks.push(0);
+ for(i=0;i<motionPageGroups.routes.length;i++)pages.push({active:0,assigned:0});
+ for(i=1;i<=motionSpec.route_count;i++){
+  var route=routeContext(i),page=Math.floor((i-1)/8),source=sourceForId(route.source);
+  if(route.target.id)pages[page].assigned++;
+  if(route.active){pages[page].active++;if(source&&source.kind==='lfo')banks[Math.floor((source.index-1)/2)]++;}
+ }
+ var bankText=[],pageText=[];
+ for(j=0;j<banks.length;j++)bankText.push('LFO '+(j*2+1)+'–'+Math.min(j*2+2,motionSpec.lfo_count)+': '+banks[j]+' active');
+ for(j=0;j<pages.length;j++)pageText.push((j*8+1)+'–'+Math.min(j*8+8,motionSpec.route_count)+': '+pages[j].active+' active / '+pages[j].assigned+' assigned');
+ set('motion_lfo_bank_status',bankText.join(' · ')+' · hidden pages keep their routing');
+ set('motion_route_page_status',pageText.join(' · '));
 }
 function refreshEnvelopeContext(){
  var drone=own(contexts,'mode')&&Math.round(contexts.mode)===0;
@@ -134,24 +174,28 @@ function refreshEnvelopeContext(){
  }
 }
 function refresh(){
- for(var i=1;i<=2;i++){
+ var tempoActive=false;
+ for(var i=1;i<=motionSpec.lfo_count;i++){
   var p='gm_lfo'+i+'_',synced=Math.round(state[p+'sync']||0)===1;
+  if(synced)tempoActive=true;
   active('ui_'+p+'rate',!synced);active('ui_'+p+'division',synced);
   hint('ui_'+p+'rate',synced?'Inactive during Tempo sync; the saved free rate is retained.':'Free-running frequency in cycles per second.');
   hint('ui_'+p+'division',synced?'One LFO cycle at this musical division, using Tempo BPM.':'Inactive in Free Hz; the saved division is retained.');
   var hz=synced?Number(state.gm_tempo||120)/(60*motionSpec.divisions[Math.round(state[p+'division']||0)].beats):Number(state[p+'rate']||0);
   set('lfo_status_'+i,(synced?'Tempo sync':'Free Hz')+' · '+hz.toFixed(3)+' Hz\n'+(Math.round(state[p+'retrigger']||0)?'restarts on note / HIT / Pulse':'free-running phase'));
  }
- active('ui_gm_tempo',Math.round(state.gm_lfo1_sync||0)===1||Math.round(state.gm_lfo2_sync||0)===1);
+ active('ui_gm_tempo',tempoActive);
  refreshEnvelopeContext();
  refreshRoutes();
 }
 function meter(index,value,phase){
  index=Number(index);value=Number(value);phase=Number(phase);
- if(index!==Math.round(index)||index<1||index>4||!isFinite(value)||!isFinite(phase))return;
- value=clamp(value,index>=3?0:-1,1);phase=clamp(phase,0,1);
+ var source=sourceForId(index);
+ if(index!==Math.round(index)||!source||!isFinite(value)||!isFinite(phase))return;
+ var envelope=source.kind==='envelope';
+ value=clamp(value,envelope?0:-1,1);phase=clamp(phase,0,1);
  meters[index]={value:value,phase:phase};
- var o=obj('motion_meter_'+index);if(o)o.message('meter',value,phase,index>=3?1:0);
+ var o=obj('motion_meter_'+index);if(o)o.message('meter',value,phase,envelope?1:0);
 }
 function command(action){
  action=String(action);

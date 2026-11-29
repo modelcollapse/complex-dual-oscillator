@@ -85,7 +85,7 @@
             650.0,
             20.0
           ],
-          "text": "Two LFOs + two envelopes \u00b7 eight independent routes \u00b7 v0.10.0",
+          "text": "4 LFOs + two envelopes \u00b7 16 independent routes \u00b7 v0.11.0",
           "presentation": 1,
           "presentation_rect": [
             24.0,
@@ -377,21 +377,212 @@
       {
         "box": {
           "id": "obj-11",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            24.0,
+            80.0,
+            138.0,
+            28.0
+          ],
+          "text": "LFO 1\u20132",
+          "outlettype": [
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            80.0,
+            138.0,
+            28.0
+          ],
+          "mode": 0,
+          "texton": "LFO 1\u20132",
+          "rounded": 6,
+          "fontsize": 12,
+          "activebgcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "activebgoncolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "activetextcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "activetextoncolor": [
+            0.055,
+            0.065,
+            0.08,
+            1.0
+          ],
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "varname": "motion_lfo_bank_0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-12",
+          "maxclass": "message",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            870.0,
+            165.0,
+            22.0
+          ],
+          "text": "lfo_bank 0",
+          "outlettype": [
+            ""
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-13",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            174.0,
+            80.0,
+            138.0,
+            28.0
+          ],
+          "text": "LFO 3\u20134",
+          "outlettype": [
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            174.0,
+            80.0,
+            138.0,
+            28.0
+          ],
+          "mode": 0,
+          "texton": "LFO 3\u20134",
+          "rounded": 6,
+          "fontsize": 12,
+          "activebgcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "activebgoncolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "activetextcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "activetextoncolor": [
+            0.055,
+            0.065,
+            0.08,
+            1.0
+          ],
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "varname": "motion_lfo_bank_1"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-14",
+          "maxclass": "message",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            870.0,
+            165.0,
+            22.0
+          ],
+          "text": "lfo_bank 1",
+          "outlettype": [
+            ""
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-15",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            330.0,
+            85.0,
+            762.0,
+            20.0
+          ],
+          "text": "",
+          "presentation": 1,
+          "presentation_rect": [
+            330.0,
+            85.0,
+            762.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_lfo_bank_status"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-16",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            90.0,
+            120.0,
             522.0,
-            210.0
+            190.0
           ],
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            90.0,
+            120.0,
             522.0,
-            210.0
+            190.0
           ],
           "bgcolor": [
             0.095,
@@ -408,18 +599,20 @@
           ],
           "rounded": 8,
           "background": 1,
-          "ignoreclick": 1
+          "ignoreclick": 1,
+          "varname": "motion_lfos_obj-16",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-12",
+          "id": "obj-17",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             40.0,
-            102.0,
+            130.0,
             80.0,
             24.0
           ],
@@ -427,7 +620,7 @@
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            102.0,
+            130.0,
             80.0,
             24.0
           ],
@@ -438,25 +631,27 @@
             0.9,
             0.43,
             1.0
-          ]
+          ],
+          "varname": "motion_lfos_obj-17",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-13",
+          "id": "obj-18",
           "maxclass": "jsui",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             134.0,
-            104.0,
+            132.0,
             260.0,
             24.0
           ],
           "presentation": 1,
           "presentation_rect": [
             134.0,
-            104.0,
+            132.0,
             260.0,
             24.0
           ],
@@ -465,18 +660,19 @@
           "jsarguments": [],
           "border": 0,
           "ignoreclick": 1,
-          "hint": "Actual source output from the audio engine. Static while DSP is off."
+          "hint": "Actual source output from the audio engine. Static while DSP is off.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-14",
+          "id": "obj-19",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             40.0,
-            138.0,
+            158.0,
             174.0,
             16.0
           ],
@@ -484,7 +680,7 @@
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            138.0,
+            158.0,
             174.0,
             16.0
           ],
@@ -496,18 +692,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo1_wave"
+          "varname": "label_gm_lfo1_wave",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-15",
+          "id": "obj-20",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             40.0,
-            158.0,
+            178.0,
             174.0,
             28.0
           ],
@@ -519,7 +716,7 @@
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            158.0,
+            178.0,
             174.0,
             28.0
           ],
@@ -571,17 +768,18 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-16",
+          "id": "obj-21",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
+            1100.0,
             870.0,
             165.0,
             22.0
@@ -591,13 +789,13 @@
       },
       {
         "box": {
-          "id": "obj-17",
+          "id": "obj-22",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             226.0,
-            138.0,
+            158.0,
             128.0,
             16.0
           ],
@@ -605,7 +803,7 @@
           "presentation": 1,
           "presentation_rect": [
             226.0,
-            138.0,
+            158.0,
             128.0,
             16.0
           ],
@@ -617,18 +815,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo1_sync"
+          "varname": "label_gm_lfo1_sync",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-18",
+          "id": "obj-23",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             226.0,
-            158.0,
+            178.0,
             128.0,
             28.0
           ],
@@ -640,7 +839,7 @@
           "presentation": 1,
           "presentation_rect": [
             226.0,
-            158.0,
+            178.0,
             128.0,
             28.0
           ],
@@ -682,18 +881,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-19",
+          "id": "obj-24",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            870.0,
+            20.0,
+            925.0,
             165.0,
             22.0
           ],
@@ -702,13 +902,13 @@
       },
       {
         "box": {
-          "id": "obj-20",
+          "id": "obj-25",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             366.0,
-            138.0,
+            158.0,
             164.0,
             16.0
           ],
@@ -716,7 +916,7 @@
           "presentation": 1,
           "presentation_rect": [
             366.0,
-            138.0,
+            158.0,
             164.0,
             16.0
           ],
@@ -728,18 +928,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo1_rate"
+          "varname": "label_gm_lfo1_rate",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-21",
+          "id": "obj-26",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             366.0,
-            158.0,
+            178.0,
             164.0,
             28.0
           ],
@@ -750,7 +951,7 @@
           "presentation": 1,
           "presentation_rect": [
             366.0,
-            158.0,
+            178.0,
             164.0,
             28.0
           ],
@@ -770,18 +971,19 @@
             0.95,
             1.0
           ],
-          "fontsize": 13
+          "fontsize": 13,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-22",
+          "id": "obj-27",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            870.0,
+            200.0,
+            925.0,
             165.0,
             22.0
           ],
@@ -790,13 +992,13 @@
       },
       {
         "box": {
-          "id": "obj-23",
+          "id": "obj-28",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             40.0,
-            196.0,
+            214.0,
             174.0,
             16.0
           ],
@@ -804,7 +1006,7 @@
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            196.0,
+            214.0,
             174.0,
             16.0
           ],
@@ -816,18 +1018,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo1_division"
+          "varname": "label_gm_lfo1_division",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-24",
+          "id": "obj-29",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             40.0,
-            216.0,
+            234.0,
             174.0,
             28.0
           ],
@@ -839,7 +1042,7 @@
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            216.0,
+            234.0,
             174.0,
             28.0
           ],
@@ -895,17 +1098,18 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-25",
+          "id": "obj-30",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
+            380.0,
             925.0,
             165.0,
             22.0
@@ -915,13 +1119,13 @@
       },
       {
         "box": {
-          "id": "obj-26",
+          "id": "obj-31",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             226.0,
-            196.0,
+            214.0,
             174.0,
             16.0
           ],
@@ -929,7 +1133,7 @@
           "presentation": 1,
           "presentation_rect": [
             226.0,
-            196.0,
+            214.0,
             174.0,
             16.0
           ],
@@ -941,18 +1145,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo1_retrigger"
+          "varname": "label_gm_lfo1_retrigger",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-27",
+          "id": "obj-32",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             226.0,
-            216.0,
+            234.0,
             174.0,
             28.0
           ],
@@ -964,7 +1169,7 @@
           "presentation": 1,
           "presentation_rect": [
             226.0,
-            216.0,
+            234.0,
             174.0,
             28.0
           ],
@@ -1006,17 +1211,18 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-28",
+          "id": "obj-33",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
+            560.0,
             925.0,
             165.0,
             22.0
@@ -1026,13 +1232,13 @@
       },
       {
         "box": {
-          "id": "obj-29",
+          "id": "obj-34",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             412.0,
-            196.0,
+            214.0,
             118.0,
             16.0
           ],
@@ -1040,7 +1246,7 @@
           "presentation": 1,
           "presentation_rect": [
             412.0,
-            196.0,
+            214.0,
             118.0,
             16.0
           ],
@@ -1052,18 +1258,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo1_slew"
+          "varname": "label_gm_lfo1_slew",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-30",
+          "id": "obj-35",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             412.0,
-            216.0,
+            234.0,
             118.0,
             28.0
           ],
@@ -1074,7 +1281,7 @@
           "presentation": 1,
           "presentation_rect": [
             412.0,
-            216.0,
+            234.0,
             118.0,
             28.0
           ],
@@ -1095,17 +1302,18 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Smooth changes in any LFO waveform. Zero preserves the original waveform."
+          "hint": "Smooth changes in any LFO waveform. Zero preserves the original waveform.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-31",
+          "id": "obj-36",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
+            740.0,
             925.0,
             165.0,
             22.0
@@ -1115,23 +1323,23 @@
       },
       {
         "box": {
-          "id": "obj-32",
+          "id": "obj-37",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             40.0,
-            254.0,
+            270.0,
             490.0,
-            36.0
+            32.0
           ],
           "text": "Waiting for audio engine",
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            254.0,
+            270.0,
             490.0,
-            36.0
+            32.0
           ],
           "fontsize": 10,
           "fontname": "Arial",
@@ -1141,27 +1349,28 @@
             0.7,
             1.0
           ],
-          "varname": "lfo_status_1"
+          "varname": "lfo_status_1",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-33",
+          "id": "obj-38",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             570.0,
-            90.0,
+            120.0,
             522.0,
-            210.0
+            190.0
           ],
           "presentation": 1,
           "presentation_rect": [
             570.0,
-            90.0,
+            120.0,
             522.0,
-            210.0
+            190.0
           ],
           "bgcolor": [
             0.095,
@@ -1178,18 +1387,20 @@
           ],
           "rounded": 8,
           "background": 1,
-          "ignoreclick": 1
+          "ignoreclick": 1,
+          "varname": "motion_lfos_obj-38",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-34",
+          "id": "obj-39",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             586.0,
-            102.0,
+            130.0,
             80.0,
             24.0
           ],
@@ -1197,7 +1408,7 @@
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            102.0,
+            130.0,
             80.0,
             24.0
           ],
@@ -1208,25 +1419,27 @@
             0.9,
             0.43,
             1.0
-          ]
+          ],
+          "varname": "motion_lfos_obj-39",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-35",
+          "id": "obj-40",
           "maxclass": "jsui",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             680.0,
-            104.0,
+            132.0,
             260.0,
             24.0
           ],
           "presentation": 1,
           "presentation_rect": [
             680.0,
-            104.0,
+            132.0,
             260.0,
             24.0
           ],
@@ -1235,18 +1448,19 @@
           "jsarguments": [],
           "border": 0,
           "ignoreclick": 1,
-          "hint": "Actual source output from the audio engine. Static while DSP is off."
+          "hint": "Actual source output from the audio engine. Static while DSP is off.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-36",
+          "id": "obj-41",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             586.0,
-            138.0,
+            158.0,
             174.0,
             16.0
           ],
@@ -1254,7 +1468,7 @@
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            138.0,
+            158.0,
             174.0,
             16.0
           ],
@@ -1266,18 +1480,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo2_wave"
+          "varname": "label_gm_lfo2_wave",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-37",
+          "id": "obj-42",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             586.0,
-            158.0,
+            178.0,
             174.0,
             28.0
           ],
@@ -1289,7 +1504,7 @@
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            158.0,
+            178.0,
             174.0,
             28.0
           ],
@@ -1341,17 +1556,18 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-38",
+          "id": "obj-43",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
+            920.0,
             925.0,
             165.0,
             22.0
@@ -1361,13 +1577,13 @@
       },
       {
         "box": {
-          "id": "obj-39",
+          "id": "obj-44",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             772.0,
-            138.0,
+            158.0,
             128.0,
             16.0
           ],
@@ -1375,7 +1591,7 @@
           "presentation": 1,
           "presentation_rect": [
             772.0,
-            138.0,
+            158.0,
             128.0,
             16.0
           ],
@@ -1387,18 +1603,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo2_sync"
+          "varname": "label_gm_lfo2_sync",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-40",
+          "id": "obj-45",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             772.0,
-            158.0,
+            178.0,
             128.0,
             28.0
           ],
@@ -1410,7 +1627,7 @@
           "presentation": 1,
           "presentation_rect": [
             772.0,
-            158.0,
+            178.0,
             128.0,
             28.0
           ],
@@ -1452,17 +1669,18 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-41",
+          "id": "obj-46",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
+            1100.0,
             925.0,
             165.0,
             22.0
@@ -1472,13 +1690,13 @@
       },
       {
         "box": {
-          "id": "obj-42",
+          "id": "obj-47",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             912.0,
-            138.0,
+            158.0,
             164.0,
             16.0
           ],
@@ -1486,7 +1704,7 @@
           "presentation": 1,
           "presentation_rect": [
             912.0,
-            138.0,
+            158.0,
             164.0,
             16.0
           ],
@@ -1498,18 +1716,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo2_rate"
+          "varname": "label_gm_lfo2_rate",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-43",
+          "id": "obj-48",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             912.0,
-            158.0,
+            178.0,
             164.0,
             28.0
           ],
@@ -1520,7 +1739,7 @@
           "presentation": 1,
           "presentation_rect": [
             912.0,
-            158.0,
+            178.0,
             164.0,
             28.0
           ],
@@ -1540,18 +1759,19 @@
             0.95,
             1.0
           ],
-          "fontsize": 13
+          "fontsize": 13,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-44",
+          "id": "obj-49",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            925.0,
+            20.0,
+            980.0,
             165.0,
             22.0
           ],
@@ -1560,13 +1780,13 @@
       },
       {
         "box": {
-          "id": "obj-45",
+          "id": "obj-50",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             586.0,
-            196.0,
+            214.0,
             174.0,
             16.0
           ],
@@ -1574,7 +1794,7 @@
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            196.0,
+            214.0,
             174.0,
             16.0
           ],
@@ -1586,18 +1806,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo2_division"
+          "varname": "label_gm_lfo2_division",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-46",
+          "id": "obj-51",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             586.0,
-            216.0,
+            234.0,
             174.0,
             28.0
           ],
@@ -1609,7 +1830,7 @@
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            216.0,
+            234.0,
             174.0,
             28.0
           ],
@@ -1665,18 +1886,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-47",
+          "id": "obj-52",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            925.0,
+            200.0,
+            980.0,
             165.0,
             22.0
           ],
@@ -1685,13 +1907,13 @@
       },
       {
         "box": {
-          "id": "obj-48",
+          "id": "obj-53",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             772.0,
-            196.0,
+            214.0,
             174.0,
             16.0
           ],
@@ -1699,7 +1921,7 @@
           "presentation": 1,
           "presentation_rect": [
             772.0,
-            196.0,
+            214.0,
             174.0,
             16.0
           ],
@@ -1711,18 +1933,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo2_retrigger"
+          "varname": "label_gm_lfo2_retrigger",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-49",
+          "id": "obj-54",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             772.0,
-            216.0,
+            234.0,
             174.0,
             28.0
           ],
@@ -1734,7 +1957,7 @@
           "presentation": 1,
           "presentation_rect": [
             772.0,
-            216.0,
+            234.0,
             174.0,
             28.0
           ],
@@ -1776,17 +1999,18 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-50",
+          "id": "obj-55",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
+            380.0,
             980.0,
             165.0,
             22.0
@@ -1796,13 +2020,13 @@
       },
       {
         "box": {
-          "id": "obj-51",
+          "id": "obj-56",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             958.0,
-            196.0,
+            214.0,
             118.0,
             16.0
           ],
@@ -1810,7 +2034,7 @@
           "presentation": 1,
           "presentation_rect": [
             958.0,
-            196.0,
+            214.0,
             118.0,
             16.0
           ],
@@ -1822,18 +2046,19 @@
             0.7,
             1.0
           ],
-          "varname": "label_gm_lfo2_slew"
+          "varname": "label_gm_lfo2_slew",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-52",
+          "id": "obj-57",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             958.0,
-            216.0,
+            234.0,
             118.0,
             28.0
           ],
@@ -1844,7 +2069,7 @@
           "presentation": 1,
           "presentation_rect": [
             958.0,
-            216.0,
+            234.0,
             118.0,
             28.0
           ],
@@ -1865,17 +2090,18 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Smooth changes in any LFO waveform. Zero preserves the original waveform."
+          "hint": "Smooth changes in any LFO waveform. Zero preserves the original waveform.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-53",
+          "id": "obj-58",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
+            560.0,
             980.0,
             165.0,
             22.0
@@ -1885,23 +2111,23 @@
       },
       {
         "box": {
-          "id": "obj-54",
+          "id": "obj-59",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             586.0,
-            254.0,
+            270.0,
             490.0,
-            36.0
+            32.0
           ],
           "text": "Waiting for audio engine",
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            254.0,
+            270.0,
             490.0,
-            36.0
+            32.0
           ],
           "fontsize": 10,
           "fontname": "Arial",
@@ -1911,27 +2137,1604 @@
             0.7,
             1.0
           ],
-          "varname": "lfo_status_2"
+          "varname": "lfo_status_2",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-55",
+          "id": "obj-60",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            310.0,
+            120.0,
             522.0,
-            112.0
+            190.0
           ],
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            310.0,
+            120.0,
             522.0,
-            112.0
+            190.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "border": 1,
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "rounded": 8,
+          "background": 1,
+          "ignoreclick": 1,
+          "varname": "motion_lfos_obj-60",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-61",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            40.0,
+            130.0,
+            80.0,
+            24.0
+          ],
+          "text": "LFO 3",
+          "presentation": 1,
+          "presentation_rect": [
+            40.0,
+            130.0,
+            80.0,
+            24.0
+          ],
+          "fontsize": 16,
+          "fontname": "Arial",
+          "textcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "varname": "motion_lfos_obj-61",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-62",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            134.0,
+            132.0,
+            260.0,
+            24.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            134.0,
+            132.0,
+            260.0,
+            24.0
+          ],
+          "varname": "motion_meter_5",
+          "filename": "global_motion_meter.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Actual source output from the audio engine. Static while DSP is off.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-63",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            40.0,
+            158.0,
+            174.0,
+            16.0
+          ],
+          "text": "Waveform",
+          "presentation": 1,
+          "presentation_rect": [
+            40.0,
+            158.0,
+            174.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo3_wave",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-64",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            40.0,
+            178.0,
+            174.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            40.0,
+            178.0,
+            174.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo3_wave",
+          "items": [
+            "Sine",
+            ",",
+            "Triangle",
+            ",",
+            "Ramp up",
+            ",",
+            "Ramp down",
+            ",",
+            "Square",
+            ",",
+            "Sample & hold",
+            ",",
+            "Smooth random"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-65",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            980.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo3_wave"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-66",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            226.0,
+            158.0,
+            128.0,
+            16.0
+          ],
+          "text": "Clock",
+          "presentation": 1,
+          "presentation_rect": [
+            226.0,
+            158.0,
+            128.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo3_sync",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-67",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            226.0,
+            178.0,
+            128.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            226.0,
+            178.0,
+            128.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo3_sync",
+          "items": [
+            "Free Hz",
+            ",",
+            "Tempo sync"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-68",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            980.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo3_sync"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-69",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            366.0,
+            158.0,
+            164.0,
+            16.0
+          ],
+          "text": "Rate Hz",
+          "presentation": 1,
+          "presentation_rect": [
+            366.0,
+            158.0,
+            164.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo3_rate",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-70",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            366.0,
+            178.0,
+            164.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            366.0,
+            178.0,
+            164.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo3_rate",
+          "minimum": 0.01,
+          "maximum": 40,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-71",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            980.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo3_rate"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-72",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            40.0,
+            214.0,
+            174.0,
+            16.0
+          ],
+          "text": "Division",
+          "presentation": 1,
+          "presentation_rect": [
+            40.0,
+            214.0,
+            174.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo3_division",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-73",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            40.0,
+            234.0,
+            174.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            40.0,
+            234.0,
+            174.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo3_division",
+          "items": [
+            "4 bars",
+            ",",
+            "2 bars",
+            ",",
+            "1 bar",
+            ",",
+            "1/2",
+            ",",
+            "1/4",
+            ",",
+            "1/8",
+            ",",
+            "1/16",
+            ",",
+            "1/8 triplet",
+            ",",
+            "1/16 triplet"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-74",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo3_division"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-75",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            226.0,
+            214.0,
+            174.0,
+            16.0
+          ],
+          "text": "Restart",
+          "presentation": 1,
+          "presentation_rect": [
+            226.0,
+            214.0,
+            174.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo3_retrigger",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-76",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            226.0,
+            234.0,
+            174.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            226.0,
+            234.0,
+            174.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo3_retrigger",
+          "items": [
+            "Free running",
+            ",",
+            "On note / HIT / Pulse"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-77",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo3_retrigger"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-78",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            412.0,
+            214.0,
+            118.0,
+            16.0
+          ],
+          "text": "Slew ms",
+          "presentation": 1,
+          "presentation_rect": [
+            412.0,
+            214.0,
+            118.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo3_slew",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-79",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            412.0,
+            234.0,
+            118.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            412.0,
+            234.0,
+            118.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo3_slew",
+          "minimum": 0,
+          "maximum": 2000,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Smooth changes in any LFO waveform. Zero preserves the original waveform.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-80",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo3_slew"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-81",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            40.0,
+            270.0,
+            490.0,
+            32.0
+          ],
+          "text": "Waiting for audio engine",
+          "presentation": 1,
+          "presentation_rect": [
+            40.0,
+            270.0,
+            490.0,
+            32.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "lfo_status_3",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-82",
+          "maxclass": "panel",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            570.0,
+            120.0,
+            522.0,
+            190.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            570.0,
+            120.0,
+            522.0,
+            190.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "border": 1,
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "rounded": 8,
+          "background": 1,
+          "ignoreclick": 1,
+          "varname": "motion_lfos_obj-82",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-83",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            586.0,
+            130.0,
+            80.0,
+            24.0
+          ],
+          "text": "LFO 4",
+          "presentation": 1,
+          "presentation_rect": [
+            586.0,
+            130.0,
+            80.0,
+            24.0
+          ],
+          "fontsize": 16,
+          "fontname": "Arial",
+          "textcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "varname": "motion_lfos_obj-83",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-84",
+          "maxclass": "jsui",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            680.0,
+            132.0,
+            260.0,
+            24.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            680.0,
+            132.0,
+            260.0,
+            24.0
+          ],
+          "varname": "motion_meter_6",
+          "filename": "global_motion_meter.js",
+          "jsarguments": [],
+          "border": 0,
+          "ignoreclick": 1,
+          "hint": "Actual source output from the audio engine. Static while DSP is off.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-85",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            586.0,
+            158.0,
+            174.0,
+            16.0
+          ],
+          "text": "Waveform",
+          "presentation": 1,
+          "presentation_rect": [
+            586.0,
+            158.0,
+            174.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo4_wave",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-86",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            586.0,
+            178.0,
+            174.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            586.0,
+            178.0,
+            174.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo4_wave",
+          "items": [
+            "Sine",
+            ",",
+            "Triangle",
+            ",",
+            "Ramp up",
+            ",",
+            "Ramp down",
+            ",",
+            "Square",
+            ",",
+            "Sample & hold",
+            ",",
+            "Smooth random"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-87",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo4_wave"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-88",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            772.0,
+            158.0,
+            128.0,
+            16.0
+          ],
+          "text": "Clock",
+          "presentation": 1,
+          "presentation_rect": [
+            772.0,
+            158.0,
+            128.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo4_sync",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-89",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            772.0,
+            178.0,
+            128.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            772.0,
+            178.0,
+            128.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo4_sync",
+          "items": [
+            "Free Hz",
+            ",",
+            "Tempo sync"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-90",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo4_sync"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-91",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            912.0,
+            158.0,
+            164.0,
+            16.0
+          ],
+          "text": "Rate Hz",
+          "presentation": 1,
+          "presentation_rect": [
+            912.0,
+            158.0,
+            164.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo4_rate",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-92",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            912.0,
+            178.0,
+            164.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            912.0,
+            178.0,
+            164.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo4_rate",
+          "minimum": 0.01,
+          "maximum": 40,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-93",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo4_rate"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-94",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            586.0,
+            214.0,
+            174.0,
+            16.0
+          ],
+          "text": "Division",
+          "presentation": 1,
+          "presentation_rect": [
+            586.0,
+            214.0,
+            174.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo4_division",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-95",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            586.0,
+            234.0,
+            174.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            586.0,
+            234.0,
+            174.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo4_division",
+          "items": [
+            "4 bars",
+            ",",
+            "2 bars",
+            ",",
+            "1 bar",
+            ",",
+            "1/2",
+            ",",
+            "1/4",
+            ",",
+            "1/8",
+            ",",
+            "1/16",
+            ",",
+            "1/8 triplet",
+            ",",
+            "1/16 triplet"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-96",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1035.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo4_division"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-97",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            772.0,
+            214.0,
+            174.0,
+            16.0
+          ],
+          "text": "Restart",
+          "presentation": 1,
+          "presentation_rect": [
+            772.0,
+            214.0,
+            174.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo4_retrigger",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-98",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            772.0,
+            234.0,
+            174.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            772.0,
+            234.0,
+            174.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo4_retrigger",
+          "items": [
+            "Free running",
+            ",",
+            "On note / HIT / Pulse"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-99",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1090.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo4_retrigger"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-100",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            958.0,
+            214.0,
+            118.0,
+            16.0
+          ],
+          "text": "Slew ms",
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            214.0,
+            118.0,
+            16.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "label_gm_lfo4_slew",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-101",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            958.0,
+            234.0,
+            118.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            958.0,
+            234.0,
+            118.0,
+            28.0
+          ],
+          "varname": "ui_gm_lfo4_slew",
+          "minimum": 0,
+          "maximum": 2000,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Smooth changes in any LFO waveform. Zero preserves the original waveform.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-102",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1090.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_lfo4_slew"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-103",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            586.0,
+            270.0,
+            490.0,
+            32.0
+          ],
+          "text": "Waiting for audio engine",
+          "presentation": 1,
+          "presentation_rect": [
+            586.0,
+            270.0,
+            490.0,
+            32.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "lfo_status_4",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-104",
+          "maxclass": "panel",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            318.0,
+            522.0,
+            108.0
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            318.0,
+            522.0,
+            108.0
           ],
           "bgcolor": [
             0.095,
@@ -1953,13 +3756,13 @@
       },
       {
         "box": {
-          "id": "obj-56",
+          "id": "obj-105",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             40.0,
-            320.0,
+            328.0,
             152.0,
             24.0
           ],
@@ -1967,7 +3770,7 @@
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            320.0,
+            328.0,
             152.0,
             24.0
           ],
@@ -1983,20 +3786,20 @@
       },
       {
         "box": {
-          "id": "obj-57",
+          "id": "obj-106",
           "maxclass": "jsui",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             202.0,
-            322.0,
+            330.0,
             160.0,
             24.0
           ],
           "presentation": 1,
           "presentation_rect": [
             202.0,
-            322.0,
+            330.0,
             160.0,
             24.0
           ],
@@ -2010,13 +3813,13 @@
       },
       {
         "box": {
-          "id": "obj-58",
+          "id": "obj-107",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             374.0,
-            324.0,
+            332.0,
             156.0,
             18.0
           ],
@@ -2024,7 +3827,7 @@
           "presentation": 1,
           "presentation_rect": [
             374.0,
-            324.0,
+            332.0,
             156.0,
             18.0
           ],
@@ -2040,13 +3843,13 @@
       },
       {
         "box": {
-          "id": "obj-59",
+          "id": "obj-108",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             40.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2054,7 +3857,7 @@
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2071,13 +3874,13 @@
       },
       {
         "box": {
-          "id": "obj-60",
+          "id": "obj-109",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             40.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2088,7 +3891,7 @@
           "presentation": 1,
           "presentation_rect": [
             40.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2113,13 +3916,13 @@
       },
       {
         "box": {
-          "id": "obj-61",
+          "id": "obj-110",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            980.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2128,13 +3931,13 @@
       },
       {
         "box": {
-          "id": "obj-62",
+          "id": "obj-111",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             166.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2142,7 +3945,7 @@
           "presentation": 1,
           "presentation_rect": [
             166.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2159,13 +3962,13 @@
       },
       {
         "box": {
-          "id": "obj-63",
+          "id": "obj-112",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             166.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2176,7 +3979,7 @@
           "presentation": 1,
           "presentation_rect": [
             166.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2201,13 +4004,13 @@
       },
       {
         "box": {
-          "id": "obj-64",
+          "id": "obj-113",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            980.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2216,13 +4019,13 @@
       },
       {
         "box": {
-          "id": "obj-65",
+          "id": "obj-114",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             292.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2230,7 +4033,7 @@
           "presentation": 1,
           "presentation_rect": [
             292.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2247,13 +4050,13 @@
       },
       {
         "box": {
-          "id": "obj-66",
+          "id": "obj-115",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             292.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2264,7 +4067,7 @@
           "presentation": 1,
           "presentation_rect": [
             292.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2289,13 +4092,13 @@
       },
       {
         "box": {
-          "id": "obj-67",
+          "id": "obj-116",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            980.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2304,13 +4107,13 @@
       },
       {
         "box": {
-          "id": "obj-68",
+          "id": "obj-117",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             418.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2318,7 +4121,7 @@
           "presentation": 1,
           "presentation_rect": [
             418.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2335,13 +4138,13 @@
       },
       {
         "box": {
-          "id": "obj-69",
+          "id": "obj-118",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             418.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2352,7 +4155,7 @@
           "presentation": 1,
           "presentation_rect": [
             418.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2377,13 +4180,13 @@
       },
       {
         "box": {
-          "id": "obj-70",
+          "id": "obj-119",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            980.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2392,22 +4195,22 @@
       },
       {
         "box": {
-          "id": "obj-71",
+          "id": "obj-120",
           "maxclass": "panel",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             570.0,
-            310.0,
+            318.0,
             522.0,
-            112.0
+            108.0
           ],
           "presentation": 1,
           "presentation_rect": [
             570.0,
-            310.0,
+            318.0,
             522.0,
-            112.0
+            108.0
           ],
           "bgcolor": [
             0.095,
@@ -2429,13 +4232,13 @@
       },
       {
         "box": {
-          "id": "obj-72",
+          "id": "obj-121",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             586.0,
-            320.0,
+            328.0,
             152.0,
             24.0
           ],
@@ -2443,7 +4246,7 @@
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            320.0,
+            328.0,
             152.0,
             24.0
           ],
@@ -2459,20 +4262,20 @@
       },
       {
         "box": {
-          "id": "obj-73",
+          "id": "obj-122",
           "maxclass": "jsui",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             748.0,
-            322.0,
+            330.0,
             160.0,
             24.0
           ],
           "presentation": 1,
           "presentation_rect": [
             748.0,
-            322.0,
+            330.0,
             160.0,
             24.0
           ],
@@ -2486,13 +4289,13 @@
       },
       {
         "box": {
-          "id": "obj-74",
+          "id": "obj-123",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             920.0,
-            324.0,
+            332.0,
             156.0,
             18.0
           ],
@@ -2500,7 +4303,7 @@
           "presentation": 1,
           "presentation_rect": [
             920.0,
-            324.0,
+            332.0,
             156.0,
             18.0
           ],
@@ -2516,13 +4319,13 @@
       },
       {
         "box": {
-          "id": "obj-75",
+          "id": "obj-124",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             586.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2530,7 +4333,7 @@
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2547,13 +4350,13 @@
       },
       {
         "box": {
-          "id": "obj-76",
+          "id": "obj-125",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             586.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2564,7 +4367,7 @@
           "presentation": 1,
           "presentation_rect": [
             586.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2589,13 +4392,13 @@
       },
       {
         "box": {
-          "id": "obj-77",
+          "id": "obj-126",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            980.0,
+            1090.0,
             165.0,
             22.0
           ],
@@ -2604,13 +4407,13 @@
       },
       {
         "box": {
-          "id": "obj-78",
+          "id": "obj-127",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             712.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2618,7 +4421,7 @@
           "presentation": 1,
           "presentation_rect": [
             712.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2635,13 +4438,13 @@
       },
       {
         "box": {
-          "id": "obj-79",
+          "id": "obj-128",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             712.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2652,7 +4455,7 @@
           "presentation": 1,
           "presentation_rect": [
             712.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2677,13 +4480,13 @@
       },
       {
         "box": {
-          "id": "obj-80",
+          "id": "obj-129",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            1035.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -2692,13 +4495,13 @@
       },
       {
         "box": {
-          "id": "obj-81",
+          "id": "obj-130",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             838.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2706,7 +4509,7 @@
           "presentation": 1,
           "presentation_rect": [
             838.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2723,13 +4526,13 @@
       },
       {
         "box": {
-          "id": "obj-82",
+          "id": "obj-131",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             838.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2740,7 +4543,7 @@
           "presentation": 1,
           "presentation_rect": [
             838.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2765,13 +4568,13 @@
       },
       {
         "box": {
-          "id": "obj-83",
+          "id": "obj-132",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            1035.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -2780,13 +4583,13 @@
       },
       {
         "box": {
-          "id": "obj-84",
+          "id": "obj-133",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             964.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2794,7 +4597,7 @@
           "presentation": 1,
           "presentation_rect": [
             964.0,
-            356.0,
+            364.0,
             112.0,
             16.0
           ],
@@ -2811,13 +4614,13 @@
       },
       {
         "box": {
-          "id": "obj-85",
+          "id": "obj-134",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             964.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2828,7 +4631,7 @@
           "presentation": 1,
           "presentation_rect": [
             964.0,
-            376.0,
+            384.0,
             112.0,
             28.0
           ],
@@ -2853,13 +4656,13 @@
       },
       {
         "box": {
-          "id": "obj-86",
+          "id": "obj-135",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            1035.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -2868,7 +4671,7 @@
       },
       {
         "box": {
-          "id": "obj-87",
+          "id": "obj-136",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -2899,7 +4702,7 @@
       },
       {
         "box": {
-          "id": "obj-88",
+          "id": "obj-137",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
@@ -2941,13 +4744,13 @@
       },
       {
         "box": {
-          "id": "obj-89",
+          "id": "obj-138",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             560.0,
-            1035.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -2956,7 +4759,7 @@
       },
       {
         "box": {
-          "id": "obj-90",
+          "id": "obj-139",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -2987,7 +4790,7 @@
       },
       {
         "box": {
-          "id": "obj-91",
+          "id": "obj-140",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -3052,13 +4855,13 @@
       },
       {
         "box": {
-          "id": "obj-92",
+          "id": "obj-141",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             740.0,
-            1035.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -3067,7 +4870,7 @@
       },
       {
         "box": {
-          "id": "obj-93",
+          "id": "obj-142",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -3097,7 +4900,7 @@
       },
       {
         "box": {
-          "id": "obj-94",
+          "id": "obj-143",
           "maxclass": "textedit",
           "numinlets": 1,
           "numoutlets": 3,
@@ -3151,13 +4954,13 @@
       },
       {
         "box": {
-          "id": "obj-95",
+          "id": "obj-144",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             920.0,
-            1035.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -3166,13 +4969,13 @@
       },
       {
         "box": {
-          "id": "obj-96",
+          "id": "obj-145",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             1100.0,
-            1035.0,
+            1145.0,
             165.0,
             22.0
           ],
@@ -3181,13 +4984,13 @@
       },
       {
         "box": {
-          "id": "obj-97",
+          "id": "obj-146",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             20.0,
-            1090.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -3196,7 +4999,7 @@
       },
       {
         "box": {
-          "id": "obj-98",
+          "id": "obj-147",
           "maxclass": "live.text",
           "numinlets": 1,
           "numoutlets": 2,
@@ -3258,13 +5061,13 @@
       },
       {
         "box": {
-          "id": "obj-99",
+          "id": "obj-148",
           "maxclass": "message",
           "numinlets": 2,
           "numoutlets": 1,
           "patching_rect": [
             200.0,
-            1090.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -3276,7 +5079,7 @@
       },
       {
         "box": {
-          "id": "obj-100",
+          "id": "obj-149",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
@@ -3341,13 +5144,13 @@
       },
       {
         "box": {
-          "id": "obj-101",
+          "id": "obj-150",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             380.0,
-            1090.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -3356,7 +5159,7 @@
       },
       {
         "box": {
-          "id": "obj-102",
+          "id": "obj-151",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -3387,7 +5190,7 @@
       },
       {
         "box": {
-          "id": "obj-103",
+          "id": "obj-152",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -3418,13 +5221,204 @@
       },
       {
         "box": {
-          "id": "obj-104",
+          "id": "obj-153",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            24.0,
+            514.0,
+            160.0,
+            28.0
+          ],
+          "text": "ROUTES 1\u20138",
+          "outlettype": [
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            514.0,
+            160.0,
+            28.0
+          ],
+          "mode": 0,
+          "texton": "ROUTES 1\u20138",
+          "rounded": 6,
+          "fontsize": 12,
+          "activebgcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "activebgoncolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "activetextcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "activetextoncolor": [
+            0.055,
+            0.065,
+            0.08,
+            1.0
+          ],
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "varname": "motion_route_page_0"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-154",
+          "maxclass": "message",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1200.0,
+            165.0,
+            22.0
+          ],
+          "text": "route_page 0",
+          "outlettype": [
+            ""
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-155",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            196.0,
+            514.0,
+            160.0,
+            28.0
+          ],
+          "text": "ROUTES 9\u201316",
+          "outlettype": [
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            196.0,
+            514.0,
+            160.0,
+            28.0
+          ],
+          "mode": 0,
+          "texton": "ROUTES 9\u201316",
+          "rounded": 6,
+          "fontsize": 12,
+          "activebgcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "activebgoncolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "activetextcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "activetextoncolor": [
+            0.055,
+            0.065,
+            0.08,
+            1.0
+          ],
+          "bordercolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "varname": "motion_route_page_1"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-156",
+          "maxclass": "message",
+          "numinlets": 2,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1200.0,
+            165.0,
+            22.0
+          ],
+          "text": "route_page 1",
+          "outlettype": [
+            ""
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-157",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            372.0,
+            519.0,
+            720.0,
+            20.0
+          ],
+          "text": "",
+          "presentation": 1,
+          "presentation_rect": [
+            372.0,
+            519.0,
+            720.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_route_page_status"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-158",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            526.0,
+            550.0,
             42.0,
             16.0
           ],
@@ -3432,7 +5426,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            526.0,
+            550.0,
             42.0,
             16.0
           ],
@@ -3448,13 +5442,13 @@
       },
       {
         "box": {
-          "id": "obj-105",
+          "id": "obj-159",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             66.0,
-            526.0,
+            550.0,
             24.0,
             16.0
           ],
@@ -3462,7 +5456,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            526.0,
+            550.0,
             24.0,
             16.0
           ],
@@ -3478,13 +5472,13 @@
       },
       {
         "box": {
-          "id": "obj-106",
+          "id": "obj-160",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             102.0,
-            526.0,
+            550.0,
             126.0,
             16.0
           ],
@@ -3492,7 +5486,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            526.0,
+            550.0,
             126.0,
             16.0
           ],
@@ -3508,13 +5502,13 @@
       },
       {
         "box": {
-          "id": "obj-107",
+          "id": "obj-161",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             242.0,
-            526.0,
+            550.0,
             420.0,
             16.0
           ],
@@ -3522,7 +5516,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            526.0,
+            550.0,
             420.0,
             16.0
           ],
@@ -3538,13 +5532,13 @@
       },
       {
         "box": {
-          "id": "obj-108",
+          "id": "obj-162",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             676.0,
-            526.0,
+            550.0,
             98.0,
             16.0
           ],
@@ -3552,7 +5546,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            526.0,
+            550.0,
             98.0,
             16.0
           ],
@@ -3568,13 +5562,13 @@
       },
       {
         "box": {
-          "id": "obj-109",
+          "id": "obj-163",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            526.0,
+            550.0,
             304.0,
             16.0
           ],
@@ -3582,7 +5576,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            526.0,
+            550.0,
             304.0,
             16.0
           ],
@@ -3598,13 +5592,13 @@
       },
       {
         "box": {
-          "id": "obj-110",
+          "id": "obj-164",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            556.0,
+            578.0,
             30.0,
             20.0
           ],
@@ -3612,7 +5606,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            556.0,
+            578.0,
             30.0,
             20.0
           ],
@@ -3623,18 +5617,20 @@
             0.67,
             0.7,
             1.0
-          ]
+          ],
+          "varname": "motion_routes_obj-164",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-111",
+          "id": "obj-165",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             66.0,
-            556.0,
+            578.0,
             22.0,
             22.0
           ],
@@ -3644,7 +5640,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            556.0,
+            578.0,
             22.0,
             22.0
           ],
@@ -3668,18 +5664,19 @@
             0.29,
             1.0
           ],
-          "fontsize": 11
+          "fontsize": 11,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-112",
+          "id": "obj-166",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             102.0,
-            552.0,
+            574.0,
             126.0,
             28.0
           ],
@@ -3691,7 +5688,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            552.0,
+            574.0,
             126.0,
             28.0
           ],
@@ -3700,6 +5697,10 @@
             "LFO 1",
             ",",
             "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
             ",",
             "Envelope 1",
             ",",
@@ -3737,18 +5738,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-113",
+          "id": "obj-167",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             242.0,
-            552.0,
+            574.0,
             420.0,
             28.0
           ],
@@ -3760,7 +5762,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            552.0,
+            574.0,
             420.0,
             28.0
           ],
@@ -4076,18 +6078,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-114",
+          "id": "obj-168",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             676.0,
-            552.0,
+            574.0,
             98.0,
             28.0
           ],
@@ -4098,7 +6101,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            552.0,
+            574.0,
             98.0,
             28.0
           ],
@@ -4119,18 +6122,19 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount."
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-115",
+          "id": "obj-169",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1090.0,
+            920.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -4139,13 +6143,13 @@
       },
       {
         "box": {
-          "id": "obj-116",
+          "id": "obj-170",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1090.0,
+            1100.0,
+            1200.0,
             165.0,
             22.0
           ],
@@ -4154,13 +6158,13 @@
       },
       {
         "box": {
-          "id": "obj-117",
+          "id": "obj-171",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1090.0,
+            20.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -4169,13 +6173,13 @@
       },
       {
         "box": {
-          "id": "obj-118",
+          "id": "obj-172",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1090.0,
+            200.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -4184,13 +6188,13 @@
       },
       {
         "box": {
-          "id": "obj-119",
+          "id": "obj-173",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            556.0,
+            578.0,
             304.0,
             20.0
           ],
@@ -4198,7 +6202,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            556.0,
+            578.0,
             304.0,
             20.0
           ],
@@ -4210,18 +6214,19 @@
             0.7,
             1.0
           ],
-          "varname": "route_status_1"
+          "varname": "route_status_1",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-120",
+          "id": "obj-174",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            590.0,
+            612.0,
             30.0,
             20.0
           ],
@@ -4229,7 +6234,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            590.0,
+            612.0,
             30.0,
             20.0
           ],
@@ -4240,18 +6245,20 @@
             0.67,
             0.7,
             1.0
-          ]
+          ],
+          "varname": "motion_routes_obj-174",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-121",
+          "id": "obj-175",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             66.0,
-            590.0,
+            612.0,
             22.0,
             22.0
           ],
@@ -4261,7 +6268,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            590.0,
+            612.0,
             22.0,
             22.0
           ],
@@ -4285,18 +6292,19 @@
             0.29,
             1.0
           ],
-          "fontsize": 11
+          "fontsize": 11,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-122",
+          "id": "obj-176",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             102.0,
-            586.0,
+            608.0,
             126.0,
             28.0
           ],
@@ -4308,7 +6316,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            586.0,
+            608.0,
             126.0,
             28.0
           ],
@@ -4317,6 +6325,10 @@
             "LFO 1",
             ",",
             "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
             ",",
             "Envelope 1",
             ",",
@@ -4354,18 +6366,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-123",
+          "id": "obj-177",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             242.0,
-            586.0,
+            608.0,
             420.0,
             28.0
           ],
@@ -4377,7 +6390,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            586.0,
+            608.0,
             420.0,
             28.0
           ],
@@ -4693,18 +6706,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-124",
+          "id": "obj-178",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             676.0,
-            586.0,
+            608.0,
             98.0,
             28.0
           ],
@@ -4715,7 +6729,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            586.0,
+            608.0,
             98.0,
             28.0
           ],
@@ -4736,18 +6750,19 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount."
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-125",
+          "id": "obj-179",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1145.0,
+            380.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -4756,13 +6771,13 @@
       },
       {
         "box": {
-          "id": "obj-126",
+          "id": "obj-180",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1145.0,
+            560.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -4771,13 +6786,13 @@
       },
       {
         "box": {
-          "id": "obj-127",
+          "id": "obj-181",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1145.0,
+            740.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -4786,13 +6801,13 @@
       },
       {
         "box": {
-          "id": "obj-128",
+          "id": "obj-182",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1145.0,
+            920.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -4801,13 +6816,13 @@
       },
       {
         "box": {
-          "id": "obj-129",
+          "id": "obj-183",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            590.0,
+            612.0,
             304.0,
             20.0
           ],
@@ -4815,7 +6830,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            590.0,
+            612.0,
             304.0,
             20.0
           ],
@@ -4827,18 +6842,19 @@
             0.7,
             1.0
           ],
-          "varname": "route_status_2"
+          "varname": "route_status_2",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-130",
+          "id": "obj-184",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            624.0,
+            646.0,
             30.0,
             20.0
           ],
@@ -4846,7 +6862,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            624.0,
+            646.0,
             30.0,
             20.0
           ],
@@ -4857,18 +6873,20 @@
             0.67,
             0.7,
             1.0
-          ]
+          ],
+          "varname": "motion_routes_obj-184",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-131",
+          "id": "obj-185",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             66.0,
-            624.0,
+            646.0,
             22.0,
             22.0
           ],
@@ -4878,7 +6896,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            624.0,
+            646.0,
             22.0,
             22.0
           ],
@@ -4902,18 +6920,19 @@
             0.29,
             1.0
           ],
-          "fontsize": 11
+          "fontsize": 11,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-132",
+          "id": "obj-186",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             102.0,
-            620.0,
+            642.0,
             126.0,
             28.0
           ],
@@ -4925,7 +6944,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            620.0,
+            642.0,
             126.0,
             28.0
           ],
@@ -4934,6 +6953,10 @@
             "LFO 1",
             ",",
             "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
             ",",
             "Envelope 1",
             ",",
@@ -4971,18 +6994,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-133",
+          "id": "obj-187",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             242.0,
-            620.0,
+            642.0,
             420.0,
             28.0
           ],
@@ -4994,7 +7018,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            620.0,
+            642.0,
             420.0,
             28.0
           ],
@@ -5310,18 +7334,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-134",
+          "id": "obj-188",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             676.0,
-            620.0,
+            642.0,
             98.0,
             28.0
           ],
@@ -5332,7 +7357,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            620.0,
+            642.0,
             98.0,
             28.0
           ],
@@ -5353,18 +7378,19 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount."
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-135",
+          "id": "obj-189",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1145.0,
+            1100.0,
+            1255.0,
             165.0,
             22.0
           ],
@@ -5373,13 +7399,13 @@
       },
       {
         "box": {
-          "id": "obj-136",
+          "id": "obj-190",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1145.0,
+            20.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -5388,13 +7414,13 @@
       },
       {
         "box": {
-          "id": "obj-137",
+          "id": "obj-191",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1145.0,
+            200.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -5403,13 +7429,13 @@
       },
       {
         "box": {
-          "id": "obj-138",
+          "id": "obj-192",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1200.0,
+            380.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -5418,13 +7444,13 @@
       },
       {
         "box": {
-          "id": "obj-139",
+          "id": "obj-193",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            624.0,
+            646.0,
             304.0,
             20.0
           ],
@@ -5432,7 +7458,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            624.0,
+            646.0,
             304.0,
             20.0
           ],
@@ -5444,18 +7470,19 @@
             0.7,
             1.0
           ],
-          "varname": "route_status_3"
+          "varname": "route_status_3",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-140",
+          "id": "obj-194",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            658.0,
+            680.0,
             30.0,
             20.0
           ],
@@ -5463,7 +7490,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            658.0,
+            680.0,
             30.0,
             20.0
           ],
@@ -5474,18 +7501,20 @@
             0.67,
             0.7,
             1.0
-          ]
+          ],
+          "varname": "motion_routes_obj-194",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-141",
+          "id": "obj-195",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             66.0,
-            658.0,
+            680.0,
             22.0,
             22.0
           ],
@@ -5495,7 +7524,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            658.0,
+            680.0,
             22.0,
             22.0
           ],
@@ -5519,18 +7548,19 @@
             0.29,
             1.0
           ],
-          "fontsize": 11
+          "fontsize": 11,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-142",
+          "id": "obj-196",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             102.0,
-            654.0,
+            676.0,
             126.0,
             28.0
           ],
@@ -5542,7 +7572,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            654.0,
+            676.0,
             126.0,
             28.0
           ],
@@ -5551,6 +7581,10 @@
             "LFO 1",
             ",",
             "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
             ",",
             "Envelope 1",
             ",",
@@ -5588,18 +7622,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-143",
+          "id": "obj-197",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             242.0,
-            654.0,
+            676.0,
             420.0,
             28.0
           ],
@@ -5611,7 +7646,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            654.0,
+            676.0,
             420.0,
             28.0
           ],
@@ -5927,18 +7962,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-144",
+          "id": "obj-198",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             676.0,
-            654.0,
+            676.0,
             98.0,
             28.0
           ],
@@ -5949,7 +7985,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            654.0,
+            676.0,
             98.0,
             28.0
           ],
@@ -5970,18 +8006,19 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount."
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-145",
+          "id": "obj-199",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1200.0,
+            560.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -5990,13 +8027,13 @@
       },
       {
         "box": {
-          "id": "obj-146",
+          "id": "obj-200",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1200.0,
+            740.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -6005,13 +8042,13 @@
       },
       {
         "box": {
-          "id": "obj-147",
+          "id": "obj-201",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1200.0,
+            920.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -6020,13 +8057,13 @@
       },
       {
         "box": {
-          "id": "obj-148",
+          "id": "obj-202",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1200.0,
+            1100.0,
+            1310.0,
             165.0,
             22.0
           ],
@@ -6035,13 +8072,13 @@
       },
       {
         "box": {
-          "id": "obj-149",
+          "id": "obj-203",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            658.0,
+            680.0,
             304.0,
             20.0
           ],
@@ -6049,7 +8086,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            658.0,
+            680.0,
             304.0,
             20.0
           ],
@@ -6061,18 +8098,19 @@
             0.7,
             1.0
           ],
-          "varname": "route_status_4"
+          "varname": "route_status_4",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-150",
+          "id": "obj-204",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            692.0,
+            714.0,
             30.0,
             20.0
           ],
@@ -6080,7 +8118,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            692.0,
+            714.0,
             30.0,
             20.0
           ],
@@ -6091,18 +8129,20 @@
             0.67,
             0.7,
             1.0
-          ]
+          ],
+          "varname": "motion_routes_obj-204",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-151",
+          "id": "obj-205",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             66.0,
-            692.0,
+            714.0,
             22.0,
             22.0
           ],
@@ -6112,7 +8152,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            692.0,
+            714.0,
             22.0,
             22.0
           ],
@@ -6136,18 +8176,19 @@
             0.29,
             1.0
           ],
-          "fontsize": 11
+          "fontsize": 11,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-152",
+          "id": "obj-206",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             102.0,
-            688.0,
+            710.0,
             126.0,
             28.0
           ],
@@ -6159,7 +8200,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            688.0,
+            710.0,
             126.0,
             28.0
           ],
@@ -6168,6 +8209,10 @@
             "LFO 1",
             ",",
             "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
             ",",
             "Envelope 1",
             ",",
@@ -6205,18 +8250,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-153",
+          "id": "obj-207",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             242.0,
-            688.0,
+            710.0,
             420.0,
             28.0
           ],
@@ -6228,7 +8274,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            688.0,
+            710.0,
             420.0,
             28.0
           ],
@@ -6544,18 +8590,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-154",
+          "id": "obj-208",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             676.0,
-            688.0,
+            710.0,
             98.0,
             28.0
           ],
@@ -6566,7 +8613,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            688.0,
+            710.0,
             98.0,
             28.0
           ],
@@ -6587,18 +8634,19 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount."
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-155",
+          "id": "obj-209",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1200.0,
+            20.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -6607,13 +8655,13 @@
       },
       {
         "box": {
-          "id": "obj-156",
+          "id": "obj-210",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1200.0,
+            200.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -6622,13 +8670,13 @@
       },
       {
         "box": {
-          "id": "obj-157",
+          "id": "obj-211",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1255.0,
+            380.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -6637,13 +8685,13 @@
       },
       {
         "box": {
-          "id": "obj-158",
+          "id": "obj-212",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1255.0,
+            560.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -6652,13 +8700,13 @@
       },
       {
         "box": {
-          "id": "obj-159",
+          "id": "obj-213",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            692.0,
+            714.0,
             304.0,
             20.0
           ],
@@ -6666,7 +8714,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            692.0,
+            714.0,
             304.0,
             20.0
           ],
@@ -6678,18 +8726,19 @@
             0.7,
             1.0
           ],
-          "varname": "route_status_5"
+          "varname": "route_status_5",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-160",
+          "id": "obj-214",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            726.0,
+            748.0,
             30.0,
             20.0
           ],
@@ -6697,7 +8746,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            726.0,
+            748.0,
             30.0,
             20.0
           ],
@@ -6708,18 +8757,20 @@
             0.67,
             0.7,
             1.0
-          ]
+          ],
+          "varname": "motion_routes_obj-214",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-161",
+          "id": "obj-215",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             66.0,
-            726.0,
+            748.0,
             22.0,
             22.0
           ],
@@ -6729,7 +8780,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            726.0,
+            748.0,
             22.0,
             22.0
           ],
@@ -6753,18 +8804,19 @@
             0.29,
             1.0
           ],
-          "fontsize": 11
+          "fontsize": 11,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-162",
+          "id": "obj-216",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             102.0,
-            722.0,
+            744.0,
             126.0,
             28.0
           ],
@@ -6776,7 +8828,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            722.0,
+            744.0,
             126.0,
             28.0
           ],
@@ -6785,6 +8837,10 @@
             "LFO 1",
             ",",
             "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
             ",",
             "Envelope 1",
             ",",
@@ -6822,18 +8878,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-163",
+          "id": "obj-217",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             242.0,
-            722.0,
+            744.0,
             420.0,
             28.0
           ],
@@ -6845,7 +8902,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            722.0,
+            744.0,
             420.0,
             28.0
           ],
@@ -7161,18 +9218,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-164",
+          "id": "obj-218",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             676.0,
-            722.0,
+            744.0,
             98.0,
             28.0
           ],
@@ -7183,7 +9241,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            722.0,
+            744.0,
             98.0,
             28.0
           ],
@@ -7204,18 +9262,19 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount."
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-165",
+          "id": "obj-219",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1255.0,
+            740.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -7224,13 +9283,13 @@
       },
       {
         "box": {
-          "id": "obj-166",
+          "id": "obj-220",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1255.0,
+            920.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -7239,13 +9298,13 @@
       },
       {
         "box": {
-          "id": "obj-167",
+          "id": "obj-221",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1255.0,
+            1100.0,
+            1365.0,
             165.0,
             22.0
           ],
@@ -7254,13 +9313,13 @@
       },
       {
         "box": {
-          "id": "obj-168",
+          "id": "obj-222",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1255.0,
+            20.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -7269,13 +9328,13 @@
       },
       {
         "box": {
-          "id": "obj-169",
+          "id": "obj-223",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            726.0,
+            748.0,
             304.0,
             20.0
           ],
@@ -7283,7 +9342,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            726.0,
+            748.0,
             304.0,
             20.0
           ],
@@ -7295,18 +9354,19 @@
             0.7,
             1.0
           ],
-          "varname": "route_status_6"
+          "varname": "route_status_6",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-170",
+          "id": "obj-224",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            760.0,
+            782.0,
             30.0,
             20.0
           ],
@@ -7314,7 +9374,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            760.0,
+            782.0,
             30.0,
             20.0
           ],
@@ -7325,18 +9385,20 @@
             0.67,
             0.7,
             1.0
-          ]
+          ],
+          "varname": "motion_routes_obj-224",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-171",
+          "id": "obj-225",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             66.0,
-            760.0,
+            782.0,
             22.0,
             22.0
           ],
@@ -7346,7 +9408,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            760.0,
+            782.0,
             22.0,
             22.0
           ],
@@ -7370,18 +9432,19 @@
             0.29,
             1.0
           ],
-          "fontsize": 11
+          "fontsize": 11,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-172",
+          "id": "obj-226",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             102.0,
-            756.0,
+            778.0,
             126.0,
             28.0
           ],
@@ -7393,7 +9456,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            756.0,
+            778.0,
             126.0,
             28.0
           ],
@@ -7402,6 +9465,10 @@
             "LFO 1",
             ",",
             "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
             ",",
             "Envelope 1",
             ",",
@@ -7439,18 +9506,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-173",
+          "id": "obj-227",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             242.0,
-            756.0,
+            778.0,
             420.0,
             28.0
           ],
@@ -7462,7 +9530,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            756.0,
+            778.0,
             420.0,
             28.0
           ],
@@ -7778,18 +9846,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-174",
+          "id": "obj-228",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             676.0,
-            756.0,
+            778.0,
             98.0,
             28.0
           ],
@@ -7800,7 +9869,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            756.0,
+            778.0,
             98.0,
             28.0
           ],
@@ -7821,18 +9890,19 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount."
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-175",
+          "id": "obj-229",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1255.0,
+            200.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -7841,13 +9911,13 @@
       },
       {
         "box": {
-          "id": "obj-176",
+          "id": "obj-230",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1310.0,
+            380.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -7856,13 +9926,13 @@
       },
       {
         "box": {
-          "id": "obj-177",
+          "id": "obj-231",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1310.0,
+            560.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -7871,13 +9941,13 @@
       },
       {
         "box": {
-          "id": "obj-178",
+          "id": "obj-232",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1310.0,
+            740.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -7886,13 +9956,13 @@
       },
       {
         "box": {
-          "id": "obj-179",
+          "id": "obj-233",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            760.0,
+            782.0,
             304.0,
             20.0
           ],
@@ -7900,7 +9970,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            760.0,
+            782.0,
             304.0,
             20.0
           ],
@@ -7912,18 +9982,19 @@
             0.7,
             1.0
           ],
-          "varname": "route_status_7"
+          "varname": "route_status_7",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-180",
+          "id": "obj-234",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             24.0,
-            794.0,
+            816.0,
             30.0,
             20.0
           ],
@@ -7931,7 +10002,7 @@
           "presentation": 1,
           "presentation_rect": [
             24.0,
-            794.0,
+            816.0,
             30.0,
             20.0
           ],
@@ -7942,18 +10013,20 @@
             0.67,
             0.7,
             1.0
-          ]
+          ],
+          "varname": "motion_routes_obj-234",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-181",
+          "id": "obj-235",
           "maxclass": "toggle",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
             66.0,
-            794.0,
+            816.0,
             22.0,
             22.0
           ],
@@ -7963,7 +10036,7 @@
           "presentation": 1,
           "presentation_rect": [
             66.0,
-            794.0,
+            816.0,
             22.0,
             22.0
           ],
@@ -7987,18 +10060,19 @@
             0.29,
             1.0
           ],
-          "fontsize": 11
+          "fontsize": 11,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-182",
+          "id": "obj-236",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             102.0,
-            790.0,
+            812.0,
             126.0,
             28.0
           ],
@@ -8010,7 +10084,7 @@
           "presentation": 1,
           "presentation_rect": [
             102.0,
-            790.0,
+            812.0,
             126.0,
             28.0
           ],
@@ -8019,6 +10093,10 @@
             "LFO 1",
             ",",
             "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
             ",",
             "Envelope 1",
             ",",
@@ -8056,18 +10134,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-183",
+          "id": "obj-237",
           "maxclass": "umenu",
           "numinlets": 1,
           "numoutlets": 3,
           "patching_rect": [
             242.0,
-            790.0,
+            812.0,
             420.0,
             28.0
           ],
@@ -8079,7 +10158,7 @@
           "presentation": 1,
           "presentation_rect": [
             242.0,
-            790.0,
+            812.0,
             420.0,
             28.0
           ],
@@ -8395,18 +10474,19 @@
             1.0
           ],
           "parameter_enable": 0,
-          "allowdrag": 0
+          "allowdrag": 0,
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-184",
+          "id": "obj-238",
           "maxclass": "flonum",
           "numinlets": 1,
           "numoutlets": 2,
           "patching_rect": [
             676.0,
-            790.0,
+            812.0,
             98.0,
             28.0
           ],
@@ -8417,7 +10497,7 @@
           "presentation": 1,
           "presentation_rect": [
             676.0,
-            790.0,
+            812.0,
             98.0,
             28.0
           ],
@@ -8438,18 +10518,19 @@
             1.0
           ],
           "fontsize": 13,
-          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount."
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-185",
+          "id": "obj-239",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1310.0,
+            920.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -8458,13 +10539,13 @@
       },
       {
         "box": {
-          "id": "obj-186",
+          "id": "obj-240",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            740.0,
-            1310.0,
+            1100.0,
+            1420.0,
             165.0,
             22.0
           ],
@@ -8473,13 +10554,13 @@
       },
       {
         "box": {
-          "id": "obj-187",
+          "id": "obj-241",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            920.0,
-            1310.0,
+            20.0,
+            1475.0,
             165.0,
             22.0
           ],
@@ -8488,13 +10569,13 @@
       },
       {
         "box": {
-          "id": "obj-188",
+          "id": "obj-242",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            1100.0,
-            1310.0,
+            200.0,
+            1475.0,
             165.0,
             22.0
           ],
@@ -8503,13 +10584,13 @@
       },
       {
         "box": {
-          "id": "obj-189",
+          "id": "obj-243",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
           "patching_rect": [
             788.0,
-            794.0,
+            816.0,
             304.0,
             20.0
           ],
@@ -8517,7 +10598,7 @@
           "presentation": 1,
           "presentation_rect": [
             788.0,
-            794.0,
+            816.0,
             304.0,
             20.0
           ],
@@ -8529,12 +10610,5037 @@
             0.7,
             1.0
           ],
-          "varname": "route_status_8"
+          "varname": "route_status_8",
+          "hidden": 0
         }
       },
       {
         "box": {
-          "id": "obj-190",
+          "id": "obj-244",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            578.0,
+            30.0,
+            20.0
+          ],
+          "text": "09",
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            578.0,
+            30.0,
+            20.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_routes_obj-244",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-245",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            66.0,
+            578.0,
+            22.0,
+            22.0
+          ],
+          "outlettype": [
+            "int"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            66.0,
+            578.0,
+            22.0,
+            22.0
+          ],
+          "varname": "ui_gm_route9_enabled",
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "checkedcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "uncheckedcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "fontsize": 11,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-246",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            102.0,
+            574.0,
+            126.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            102.0,
+            574.0,
+            126.0,
+            28.0
+          ],
+          "varname": "ui_gm_route9_source",
+          "items": [
+            "LFO 1",
+            ",",
+            "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
+            ",",
+            "Envelope 1",
+            ",",
+            "Envelope 2"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-247",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            242.0,
+            574.0,
+            420.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            242.0,
+            574.0,
+            420.0,
+            28.0
+          ],
+          "varname": "ui_gm_route9_target",
+          "items": [
+            "Off",
+            ",",
+            "Shared \u00b7 Pitch (100% = 12 st)",
+            ",",
+            "Coupled \u00b7 A pulse width",
+            ",",
+            "Coupled \u00b7 B pulse width",
+            ",",
+            "Coupled \u00b7 A fold",
+            ",",
+            "Coupled \u00b7 B fold",
+            ",",
+            "Coupled \u00b7 A bias",
+            ",",
+            "Coupled \u00b7 B bias",
+            ",",
+            "Coupled \u00b7 A sub mix",
+            ",",
+            "Coupled \u00b7 B sub mix",
+            ",",
+            "Coupled \u00b7 A level",
+            ",",
+            "Coupled \u00b7 B level",
+            ",",
+            "Coupled \u00b7 B/A ratio",
+            ",",
+            "Coupled \u00b7 B detune",
+            ",",
+            "Coupled \u00b7 FM A \u2192 B",
+            ",",
+            "Coupled \u00b7 FM B \u2192 A",
+            ",",
+            "Coupled \u00b7 PM A \u2192 B",
+            ",",
+            "Coupled \u00b7 PM B \u2192 A",
+            ",",
+            "Coupled \u00b7 self PM",
+            ",",
+            "Coupled \u00b7 FM/PM index",
+            ",",
+            "Coupled \u00b7 stereo fold",
+            ",",
+            "Shared amp \u00b7 attack",
+            ",",
+            "Shared amp \u00b7 decay",
+            ",",
+            "Shared amp \u00b7 sustain",
+            ",",
+            "Shared amp \u00b7 release",
+            ",",
+            "Coupled \u00b7 timbre attack",
+            ",",
+            "Coupled \u00b7 timbre decay",
+            ",",
+            "Coupled \u00b7 timbre sustain",
+            ",",
+            "Coupled \u00b7 timbre release",
+            ",",
+            "Coupled \u00b7 envelope \u2192 index",
+            ",",
+            "Coupled \u00b7 envelope \u2192 fold",
+            ",",
+            "Plaits / Warps \u00b7 A Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 A Timbre",
+            ",",
+            "Plaits / Warps \u00b7 A Morph",
+            ",",
+            "Plaits / Warps \u00b7 B Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 B Timbre",
+            ",",
+            "Plaits / Warps \u00b7 B Morph",
+            ",",
+            "Plaits / Warps \u00b7 A OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B interval",
+            ",",
+            "Plaits / Warps \u00b7 B cents",
+            ",",
+            "Plaits / Warps \u00b7 Warps algorithm",
+            ",",
+            "Plaits / Warps \u00b7 Warps shape",
+            ",",
+            "Plaits / Warps \u00b7 Dry A/B balance",
+            ",",
+            "Plaits / Warps \u00b7 Dry width",
+            ",",
+            "Plaits / Warps \u00b7 Processed mix",
+            ",",
+            "Expanded \u00b7 A Semitones",
+            ",",
+            "Expanded \u00b7 A Cents",
+            ",",
+            "Expanded \u00b7 A Level",
+            ",",
+            "Expanded \u00b7 A Pan",
+            ",",
+            "Expanded \u00b7 A Fold",
+            ",",
+            "Expanded \u00b7 A Bias",
+            ",",
+            "Expanded \u00b7 A Pulse width",
+            ",",
+            "Expanded \u00b7 A Position",
+            ",",
+            "Expanded \u00b7 A Row",
+            ",",
+            "Expanded \u00b7 A Column",
+            ",",
+            "Expanded \u00b7 A Ratio stretch",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Odd / even",
+            ",",
+            "Expanded \u00b7 A Detune cents",
+            ",",
+            "Expanded \u00b7 A Stereo spread",
+            ",",
+            "Expanded \u00b7 A Phase bend",
+            ",",
+            "Expanded \u00b7 A Resonance ratio",
+            ",",
+            "Expanded \u00b7 A X offset",
+            ",",
+            "Expanded \u00b7 A Y offset",
+            ",",
+            "Expanded \u00b7 A Orbit radius",
+            ",",
+            "Expanded \u00b7 A Y / X ratio",
+            ",",
+            "Expanded \u00b7 A Surface detail",
+            ",",
+            "Expanded \u00b7 A Motion speed",
+            ",",
+            "Expanded \u00b7 A Spring tension",
+            ",",
+            "Expanded \u00b7 A Damping",
+            ",",
+            "Expanded \u00b7 A Strike position",
+            ",",
+            "Expanded \u00b7 A Strike energy",
+            ",",
+            "Expanded \u00b7 A Audio excitation",
+            ",",
+            "Expanded \u00b7 B Semitones",
+            ",",
+            "Expanded \u00b7 B Cents",
+            ",",
+            "Expanded \u00b7 B Level",
+            ",",
+            "Expanded \u00b7 B Pan",
+            ",",
+            "Expanded \u00b7 B Fold",
+            ",",
+            "Expanded \u00b7 B Bias",
+            ",",
+            "Expanded \u00b7 B Pulse width",
+            ",",
+            "Expanded \u00b7 B Position",
+            ",",
+            "Expanded \u00b7 B Row",
+            ",",
+            "Expanded \u00b7 B Column",
+            ",",
+            "Expanded \u00b7 B Ratio stretch",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Odd / even",
+            ",",
+            "Expanded \u00b7 B Detune cents",
+            ",",
+            "Expanded \u00b7 B Stereo spread",
+            ",",
+            "Expanded \u00b7 B Phase bend",
+            ",",
+            "Expanded \u00b7 B Resonance ratio",
+            ",",
+            "Expanded \u00b7 B X offset",
+            ",",
+            "Expanded \u00b7 B Y offset",
+            ",",
+            "Expanded \u00b7 B Orbit radius",
+            ",",
+            "Expanded \u00b7 B Y / X ratio",
+            ",",
+            "Expanded \u00b7 B Surface detail",
+            ",",
+            "Expanded \u00b7 B Motion speed",
+            ",",
+            "Expanded \u00b7 B Spring tension",
+            ",",
+            "Expanded \u00b7 B Damping",
+            ",",
+            "Expanded \u00b7 B Strike position",
+            ",",
+            "Expanded \u00b7 B Strike energy",
+            ",",
+            "Expanded \u00b7 B Audio excitation",
+            ",",
+            "Expanded \u00b7 B / A ratio",
+            ",",
+            "Expanded \u00b7 FM A \u2192 B",
+            ",",
+            "Expanded \u00b7 FM B \u2192 A",
+            ",",
+            "Expanded \u00b7 PM A \u2192 B",
+            ",",
+            "Expanded \u00b7 PM B \u2192 A",
+            ",",
+            "Expanded \u00b7 Self PM",
+            ",",
+            "Expanded \u00b7 FM / PM index",
+            ",",
+            "Expanded \u00b7 A Analysis Hz",
+            ",",
+            "Expanded \u00b7 A Response ms",
+            ",",
+            "Expanded \u00b7 A Spectrum frame",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Spectral blur",
+            ",",
+            "Expanded \u00b7 A Source position",
+            ",",
+            "Expanded \u00b7 A Grain ms",
+            ",",
+            "Expanded \u00b7 A Density / s",
+            ",",
+            "Expanded \u00b7 A Transpose st",
+            ",",
+            "Expanded \u00b7 A Position scatter",
+            ",",
+            "Expanded \u00b7 A Pitch scatter st",
+            ",",
+            "Expanded \u00b7 A Grain stereo",
+            ",",
+            "Expanded \u00b7 B Analysis Hz",
+            ",",
+            "Expanded \u00b7 B Response ms",
+            ",",
+            "Expanded \u00b7 B Spectrum frame",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Spectral blur",
+            ",",
+            "Expanded \u00b7 B Source position",
+            ",",
+            "Expanded \u00b7 B Grain ms",
+            ",",
+            "Expanded \u00b7 B Density / s",
+            ",",
+            "Expanded \u00b7 B Transpose st",
+            ",",
+            "Expanded \u00b7 B Position scatter",
+            ",",
+            "Expanded \u00b7 B Pitch scatter st",
+            ",",
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-248",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            676.0,
+            574.0,
+            98.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            676.0,
+            574.0,
+            98.0,
+            28.0
+          ],
+          "varname": "ui_gm_route9_amount",
+          "minimum": -100,
+          "maximum": 100,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-249",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1475.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route9_enabled"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-250",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1475.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route9_source"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-251",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1475.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route9_target"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-252",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1475.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route9_amount"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-253",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            788.0,
+            578.0,
+            304.0,
+            20.0
+          ],
+          "text": "Off",
+          "presentation": 1,
+          "presentation_rect": [
+            788.0,
+            578.0,
+            304.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "route_status_9",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-254",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            612.0,
+            30.0,
+            20.0
+          ],
+          "text": "10",
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            612.0,
+            30.0,
+            20.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_routes_obj-254",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-255",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            66.0,
+            612.0,
+            22.0,
+            22.0
+          ],
+          "outlettype": [
+            "int"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            66.0,
+            612.0,
+            22.0,
+            22.0
+          ],
+          "varname": "ui_gm_route10_enabled",
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "checkedcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "uncheckedcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "fontsize": 11,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-256",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            102.0,
+            608.0,
+            126.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            102.0,
+            608.0,
+            126.0,
+            28.0
+          ],
+          "varname": "ui_gm_route10_source",
+          "items": [
+            "LFO 1",
+            ",",
+            "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
+            ",",
+            "Envelope 1",
+            ",",
+            "Envelope 2"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-257",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            242.0,
+            608.0,
+            420.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            242.0,
+            608.0,
+            420.0,
+            28.0
+          ],
+          "varname": "ui_gm_route10_target",
+          "items": [
+            "Off",
+            ",",
+            "Shared \u00b7 Pitch (100% = 12 st)",
+            ",",
+            "Coupled \u00b7 A pulse width",
+            ",",
+            "Coupled \u00b7 B pulse width",
+            ",",
+            "Coupled \u00b7 A fold",
+            ",",
+            "Coupled \u00b7 B fold",
+            ",",
+            "Coupled \u00b7 A bias",
+            ",",
+            "Coupled \u00b7 B bias",
+            ",",
+            "Coupled \u00b7 A sub mix",
+            ",",
+            "Coupled \u00b7 B sub mix",
+            ",",
+            "Coupled \u00b7 A level",
+            ",",
+            "Coupled \u00b7 B level",
+            ",",
+            "Coupled \u00b7 B/A ratio",
+            ",",
+            "Coupled \u00b7 B detune",
+            ",",
+            "Coupled \u00b7 FM A \u2192 B",
+            ",",
+            "Coupled \u00b7 FM B \u2192 A",
+            ",",
+            "Coupled \u00b7 PM A \u2192 B",
+            ",",
+            "Coupled \u00b7 PM B \u2192 A",
+            ",",
+            "Coupled \u00b7 self PM",
+            ",",
+            "Coupled \u00b7 FM/PM index",
+            ",",
+            "Coupled \u00b7 stereo fold",
+            ",",
+            "Shared amp \u00b7 attack",
+            ",",
+            "Shared amp \u00b7 decay",
+            ",",
+            "Shared amp \u00b7 sustain",
+            ",",
+            "Shared amp \u00b7 release",
+            ",",
+            "Coupled \u00b7 timbre attack",
+            ",",
+            "Coupled \u00b7 timbre decay",
+            ",",
+            "Coupled \u00b7 timbre sustain",
+            ",",
+            "Coupled \u00b7 timbre release",
+            ",",
+            "Coupled \u00b7 envelope \u2192 index",
+            ",",
+            "Coupled \u00b7 envelope \u2192 fold",
+            ",",
+            "Plaits / Warps \u00b7 A Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 A Timbre",
+            ",",
+            "Plaits / Warps \u00b7 A Morph",
+            ",",
+            "Plaits / Warps \u00b7 B Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 B Timbre",
+            ",",
+            "Plaits / Warps \u00b7 B Morph",
+            ",",
+            "Plaits / Warps \u00b7 A OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B interval",
+            ",",
+            "Plaits / Warps \u00b7 B cents",
+            ",",
+            "Plaits / Warps \u00b7 Warps algorithm",
+            ",",
+            "Plaits / Warps \u00b7 Warps shape",
+            ",",
+            "Plaits / Warps \u00b7 Dry A/B balance",
+            ",",
+            "Plaits / Warps \u00b7 Dry width",
+            ",",
+            "Plaits / Warps \u00b7 Processed mix",
+            ",",
+            "Expanded \u00b7 A Semitones",
+            ",",
+            "Expanded \u00b7 A Cents",
+            ",",
+            "Expanded \u00b7 A Level",
+            ",",
+            "Expanded \u00b7 A Pan",
+            ",",
+            "Expanded \u00b7 A Fold",
+            ",",
+            "Expanded \u00b7 A Bias",
+            ",",
+            "Expanded \u00b7 A Pulse width",
+            ",",
+            "Expanded \u00b7 A Position",
+            ",",
+            "Expanded \u00b7 A Row",
+            ",",
+            "Expanded \u00b7 A Column",
+            ",",
+            "Expanded \u00b7 A Ratio stretch",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Odd / even",
+            ",",
+            "Expanded \u00b7 A Detune cents",
+            ",",
+            "Expanded \u00b7 A Stereo spread",
+            ",",
+            "Expanded \u00b7 A Phase bend",
+            ",",
+            "Expanded \u00b7 A Resonance ratio",
+            ",",
+            "Expanded \u00b7 A X offset",
+            ",",
+            "Expanded \u00b7 A Y offset",
+            ",",
+            "Expanded \u00b7 A Orbit radius",
+            ",",
+            "Expanded \u00b7 A Y / X ratio",
+            ",",
+            "Expanded \u00b7 A Surface detail",
+            ",",
+            "Expanded \u00b7 A Motion speed",
+            ",",
+            "Expanded \u00b7 A Spring tension",
+            ",",
+            "Expanded \u00b7 A Damping",
+            ",",
+            "Expanded \u00b7 A Strike position",
+            ",",
+            "Expanded \u00b7 A Strike energy",
+            ",",
+            "Expanded \u00b7 A Audio excitation",
+            ",",
+            "Expanded \u00b7 B Semitones",
+            ",",
+            "Expanded \u00b7 B Cents",
+            ",",
+            "Expanded \u00b7 B Level",
+            ",",
+            "Expanded \u00b7 B Pan",
+            ",",
+            "Expanded \u00b7 B Fold",
+            ",",
+            "Expanded \u00b7 B Bias",
+            ",",
+            "Expanded \u00b7 B Pulse width",
+            ",",
+            "Expanded \u00b7 B Position",
+            ",",
+            "Expanded \u00b7 B Row",
+            ",",
+            "Expanded \u00b7 B Column",
+            ",",
+            "Expanded \u00b7 B Ratio stretch",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Odd / even",
+            ",",
+            "Expanded \u00b7 B Detune cents",
+            ",",
+            "Expanded \u00b7 B Stereo spread",
+            ",",
+            "Expanded \u00b7 B Phase bend",
+            ",",
+            "Expanded \u00b7 B Resonance ratio",
+            ",",
+            "Expanded \u00b7 B X offset",
+            ",",
+            "Expanded \u00b7 B Y offset",
+            ",",
+            "Expanded \u00b7 B Orbit radius",
+            ",",
+            "Expanded \u00b7 B Y / X ratio",
+            ",",
+            "Expanded \u00b7 B Surface detail",
+            ",",
+            "Expanded \u00b7 B Motion speed",
+            ",",
+            "Expanded \u00b7 B Spring tension",
+            ",",
+            "Expanded \u00b7 B Damping",
+            ",",
+            "Expanded \u00b7 B Strike position",
+            ",",
+            "Expanded \u00b7 B Strike energy",
+            ",",
+            "Expanded \u00b7 B Audio excitation",
+            ",",
+            "Expanded \u00b7 B / A ratio",
+            ",",
+            "Expanded \u00b7 FM A \u2192 B",
+            ",",
+            "Expanded \u00b7 FM B \u2192 A",
+            ",",
+            "Expanded \u00b7 PM A \u2192 B",
+            ",",
+            "Expanded \u00b7 PM B \u2192 A",
+            ",",
+            "Expanded \u00b7 Self PM",
+            ",",
+            "Expanded \u00b7 FM / PM index",
+            ",",
+            "Expanded \u00b7 A Analysis Hz",
+            ",",
+            "Expanded \u00b7 A Response ms",
+            ",",
+            "Expanded \u00b7 A Spectrum frame",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Spectral blur",
+            ",",
+            "Expanded \u00b7 A Source position",
+            ",",
+            "Expanded \u00b7 A Grain ms",
+            ",",
+            "Expanded \u00b7 A Density / s",
+            ",",
+            "Expanded \u00b7 A Transpose st",
+            ",",
+            "Expanded \u00b7 A Position scatter",
+            ",",
+            "Expanded \u00b7 A Pitch scatter st",
+            ",",
+            "Expanded \u00b7 A Grain stereo",
+            ",",
+            "Expanded \u00b7 B Analysis Hz",
+            ",",
+            "Expanded \u00b7 B Response ms",
+            ",",
+            "Expanded \u00b7 B Spectrum frame",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Spectral blur",
+            ",",
+            "Expanded \u00b7 B Source position",
+            ",",
+            "Expanded \u00b7 B Grain ms",
+            ",",
+            "Expanded \u00b7 B Density / s",
+            ",",
+            "Expanded \u00b7 B Transpose st",
+            ",",
+            "Expanded \u00b7 B Position scatter",
+            ",",
+            "Expanded \u00b7 B Pitch scatter st",
+            ",",
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-258",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            676.0,
+            608.0,
+            98.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            676.0,
+            608.0,
+            98.0,
+            28.0
+          ],
+          "varname": "ui_gm_route10_amount",
+          "minimum": -100,
+          "maximum": 100,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-259",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1475.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route10_enabled"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-260",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route10_source"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-261",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route10_target"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-262",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route10_amount"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-263",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            788.0,
+            612.0,
+            304.0,
+            20.0
+          ],
+          "text": "Off",
+          "presentation": 1,
+          "presentation_rect": [
+            788.0,
+            612.0,
+            304.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "route_status_10",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-264",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            646.0,
+            30.0,
+            20.0
+          ],
+          "text": "11",
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            646.0,
+            30.0,
+            20.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_routes_obj-264",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-265",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            66.0,
+            646.0,
+            22.0,
+            22.0
+          ],
+          "outlettype": [
+            "int"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            66.0,
+            646.0,
+            22.0,
+            22.0
+          ],
+          "varname": "ui_gm_route11_enabled",
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "checkedcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "uncheckedcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "fontsize": 11,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-266",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            102.0,
+            642.0,
+            126.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            102.0,
+            642.0,
+            126.0,
+            28.0
+          ],
+          "varname": "ui_gm_route11_source",
+          "items": [
+            "LFO 1",
+            ",",
+            "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
+            ",",
+            "Envelope 1",
+            ",",
+            "Envelope 2"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-267",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            242.0,
+            642.0,
+            420.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            242.0,
+            642.0,
+            420.0,
+            28.0
+          ],
+          "varname": "ui_gm_route11_target",
+          "items": [
+            "Off",
+            ",",
+            "Shared \u00b7 Pitch (100% = 12 st)",
+            ",",
+            "Coupled \u00b7 A pulse width",
+            ",",
+            "Coupled \u00b7 B pulse width",
+            ",",
+            "Coupled \u00b7 A fold",
+            ",",
+            "Coupled \u00b7 B fold",
+            ",",
+            "Coupled \u00b7 A bias",
+            ",",
+            "Coupled \u00b7 B bias",
+            ",",
+            "Coupled \u00b7 A sub mix",
+            ",",
+            "Coupled \u00b7 B sub mix",
+            ",",
+            "Coupled \u00b7 A level",
+            ",",
+            "Coupled \u00b7 B level",
+            ",",
+            "Coupled \u00b7 B/A ratio",
+            ",",
+            "Coupled \u00b7 B detune",
+            ",",
+            "Coupled \u00b7 FM A \u2192 B",
+            ",",
+            "Coupled \u00b7 FM B \u2192 A",
+            ",",
+            "Coupled \u00b7 PM A \u2192 B",
+            ",",
+            "Coupled \u00b7 PM B \u2192 A",
+            ",",
+            "Coupled \u00b7 self PM",
+            ",",
+            "Coupled \u00b7 FM/PM index",
+            ",",
+            "Coupled \u00b7 stereo fold",
+            ",",
+            "Shared amp \u00b7 attack",
+            ",",
+            "Shared amp \u00b7 decay",
+            ",",
+            "Shared amp \u00b7 sustain",
+            ",",
+            "Shared amp \u00b7 release",
+            ",",
+            "Coupled \u00b7 timbre attack",
+            ",",
+            "Coupled \u00b7 timbre decay",
+            ",",
+            "Coupled \u00b7 timbre sustain",
+            ",",
+            "Coupled \u00b7 timbre release",
+            ",",
+            "Coupled \u00b7 envelope \u2192 index",
+            ",",
+            "Coupled \u00b7 envelope \u2192 fold",
+            ",",
+            "Plaits / Warps \u00b7 A Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 A Timbre",
+            ",",
+            "Plaits / Warps \u00b7 A Morph",
+            ",",
+            "Plaits / Warps \u00b7 B Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 B Timbre",
+            ",",
+            "Plaits / Warps \u00b7 B Morph",
+            ",",
+            "Plaits / Warps \u00b7 A OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B interval",
+            ",",
+            "Plaits / Warps \u00b7 B cents",
+            ",",
+            "Plaits / Warps \u00b7 Warps algorithm",
+            ",",
+            "Plaits / Warps \u00b7 Warps shape",
+            ",",
+            "Plaits / Warps \u00b7 Dry A/B balance",
+            ",",
+            "Plaits / Warps \u00b7 Dry width",
+            ",",
+            "Plaits / Warps \u00b7 Processed mix",
+            ",",
+            "Expanded \u00b7 A Semitones",
+            ",",
+            "Expanded \u00b7 A Cents",
+            ",",
+            "Expanded \u00b7 A Level",
+            ",",
+            "Expanded \u00b7 A Pan",
+            ",",
+            "Expanded \u00b7 A Fold",
+            ",",
+            "Expanded \u00b7 A Bias",
+            ",",
+            "Expanded \u00b7 A Pulse width",
+            ",",
+            "Expanded \u00b7 A Position",
+            ",",
+            "Expanded \u00b7 A Row",
+            ",",
+            "Expanded \u00b7 A Column",
+            ",",
+            "Expanded \u00b7 A Ratio stretch",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Odd / even",
+            ",",
+            "Expanded \u00b7 A Detune cents",
+            ",",
+            "Expanded \u00b7 A Stereo spread",
+            ",",
+            "Expanded \u00b7 A Phase bend",
+            ",",
+            "Expanded \u00b7 A Resonance ratio",
+            ",",
+            "Expanded \u00b7 A X offset",
+            ",",
+            "Expanded \u00b7 A Y offset",
+            ",",
+            "Expanded \u00b7 A Orbit radius",
+            ",",
+            "Expanded \u00b7 A Y / X ratio",
+            ",",
+            "Expanded \u00b7 A Surface detail",
+            ",",
+            "Expanded \u00b7 A Motion speed",
+            ",",
+            "Expanded \u00b7 A Spring tension",
+            ",",
+            "Expanded \u00b7 A Damping",
+            ",",
+            "Expanded \u00b7 A Strike position",
+            ",",
+            "Expanded \u00b7 A Strike energy",
+            ",",
+            "Expanded \u00b7 A Audio excitation",
+            ",",
+            "Expanded \u00b7 B Semitones",
+            ",",
+            "Expanded \u00b7 B Cents",
+            ",",
+            "Expanded \u00b7 B Level",
+            ",",
+            "Expanded \u00b7 B Pan",
+            ",",
+            "Expanded \u00b7 B Fold",
+            ",",
+            "Expanded \u00b7 B Bias",
+            ",",
+            "Expanded \u00b7 B Pulse width",
+            ",",
+            "Expanded \u00b7 B Position",
+            ",",
+            "Expanded \u00b7 B Row",
+            ",",
+            "Expanded \u00b7 B Column",
+            ",",
+            "Expanded \u00b7 B Ratio stretch",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Odd / even",
+            ",",
+            "Expanded \u00b7 B Detune cents",
+            ",",
+            "Expanded \u00b7 B Stereo spread",
+            ",",
+            "Expanded \u00b7 B Phase bend",
+            ",",
+            "Expanded \u00b7 B Resonance ratio",
+            ",",
+            "Expanded \u00b7 B X offset",
+            ",",
+            "Expanded \u00b7 B Y offset",
+            ",",
+            "Expanded \u00b7 B Orbit radius",
+            ",",
+            "Expanded \u00b7 B Y / X ratio",
+            ",",
+            "Expanded \u00b7 B Surface detail",
+            ",",
+            "Expanded \u00b7 B Motion speed",
+            ",",
+            "Expanded \u00b7 B Spring tension",
+            ",",
+            "Expanded \u00b7 B Damping",
+            ",",
+            "Expanded \u00b7 B Strike position",
+            ",",
+            "Expanded \u00b7 B Strike energy",
+            ",",
+            "Expanded \u00b7 B Audio excitation",
+            ",",
+            "Expanded \u00b7 B / A ratio",
+            ",",
+            "Expanded \u00b7 FM A \u2192 B",
+            ",",
+            "Expanded \u00b7 FM B \u2192 A",
+            ",",
+            "Expanded \u00b7 PM A \u2192 B",
+            ",",
+            "Expanded \u00b7 PM B \u2192 A",
+            ",",
+            "Expanded \u00b7 Self PM",
+            ",",
+            "Expanded \u00b7 FM / PM index",
+            ",",
+            "Expanded \u00b7 A Analysis Hz",
+            ",",
+            "Expanded \u00b7 A Response ms",
+            ",",
+            "Expanded \u00b7 A Spectrum frame",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Spectral blur",
+            ",",
+            "Expanded \u00b7 A Source position",
+            ",",
+            "Expanded \u00b7 A Grain ms",
+            ",",
+            "Expanded \u00b7 A Density / s",
+            ",",
+            "Expanded \u00b7 A Transpose st",
+            ",",
+            "Expanded \u00b7 A Position scatter",
+            ",",
+            "Expanded \u00b7 A Pitch scatter st",
+            ",",
+            "Expanded \u00b7 A Grain stereo",
+            ",",
+            "Expanded \u00b7 B Analysis Hz",
+            ",",
+            "Expanded \u00b7 B Response ms",
+            ",",
+            "Expanded \u00b7 B Spectrum frame",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Spectral blur",
+            ",",
+            "Expanded \u00b7 B Source position",
+            ",",
+            "Expanded \u00b7 B Grain ms",
+            ",",
+            "Expanded \u00b7 B Density / s",
+            ",",
+            "Expanded \u00b7 B Transpose st",
+            ",",
+            "Expanded \u00b7 B Position scatter",
+            ",",
+            "Expanded \u00b7 B Pitch scatter st",
+            ",",
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-268",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            676.0,
+            642.0,
+            98.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            676.0,
+            642.0,
+            98.0,
+            28.0
+          ],
+          "varname": "ui_gm_route11_amount",
+          "minimum": -100,
+          "maximum": 100,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-269",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route11_enabled"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-270",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route11_source"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-271",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route11_target"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-272",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1530.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route11_amount"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-273",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            788.0,
+            646.0,
+            304.0,
+            20.0
+          ],
+          "text": "Off",
+          "presentation": 1,
+          "presentation_rect": [
+            788.0,
+            646.0,
+            304.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "route_status_11",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-274",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            680.0,
+            30.0,
+            20.0
+          ],
+          "text": "12",
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            680.0,
+            30.0,
+            20.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_routes_obj-274",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-275",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            66.0,
+            680.0,
+            22.0,
+            22.0
+          ],
+          "outlettype": [
+            "int"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            66.0,
+            680.0,
+            22.0,
+            22.0
+          ],
+          "varname": "ui_gm_route12_enabled",
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "checkedcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "uncheckedcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "fontsize": 11,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-276",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            102.0,
+            676.0,
+            126.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            102.0,
+            676.0,
+            126.0,
+            28.0
+          ],
+          "varname": "ui_gm_route12_source",
+          "items": [
+            "LFO 1",
+            ",",
+            "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
+            ",",
+            "Envelope 1",
+            ",",
+            "Envelope 2"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-277",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            242.0,
+            676.0,
+            420.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            242.0,
+            676.0,
+            420.0,
+            28.0
+          ],
+          "varname": "ui_gm_route12_target",
+          "items": [
+            "Off",
+            ",",
+            "Shared \u00b7 Pitch (100% = 12 st)",
+            ",",
+            "Coupled \u00b7 A pulse width",
+            ",",
+            "Coupled \u00b7 B pulse width",
+            ",",
+            "Coupled \u00b7 A fold",
+            ",",
+            "Coupled \u00b7 B fold",
+            ",",
+            "Coupled \u00b7 A bias",
+            ",",
+            "Coupled \u00b7 B bias",
+            ",",
+            "Coupled \u00b7 A sub mix",
+            ",",
+            "Coupled \u00b7 B sub mix",
+            ",",
+            "Coupled \u00b7 A level",
+            ",",
+            "Coupled \u00b7 B level",
+            ",",
+            "Coupled \u00b7 B/A ratio",
+            ",",
+            "Coupled \u00b7 B detune",
+            ",",
+            "Coupled \u00b7 FM A \u2192 B",
+            ",",
+            "Coupled \u00b7 FM B \u2192 A",
+            ",",
+            "Coupled \u00b7 PM A \u2192 B",
+            ",",
+            "Coupled \u00b7 PM B \u2192 A",
+            ",",
+            "Coupled \u00b7 self PM",
+            ",",
+            "Coupled \u00b7 FM/PM index",
+            ",",
+            "Coupled \u00b7 stereo fold",
+            ",",
+            "Shared amp \u00b7 attack",
+            ",",
+            "Shared amp \u00b7 decay",
+            ",",
+            "Shared amp \u00b7 sustain",
+            ",",
+            "Shared amp \u00b7 release",
+            ",",
+            "Coupled \u00b7 timbre attack",
+            ",",
+            "Coupled \u00b7 timbre decay",
+            ",",
+            "Coupled \u00b7 timbre sustain",
+            ",",
+            "Coupled \u00b7 timbre release",
+            ",",
+            "Coupled \u00b7 envelope \u2192 index",
+            ",",
+            "Coupled \u00b7 envelope \u2192 fold",
+            ",",
+            "Plaits / Warps \u00b7 A Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 A Timbre",
+            ",",
+            "Plaits / Warps \u00b7 A Morph",
+            ",",
+            "Plaits / Warps \u00b7 B Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 B Timbre",
+            ",",
+            "Plaits / Warps \u00b7 B Morph",
+            ",",
+            "Plaits / Warps \u00b7 A OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B interval",
+            ",",
+            "Plaits / Warps \u00b7 B cents",
+            ",",
+            "Plaits / Warps \u00b7 Warps algorithm",
+            ",",
+            "Plaits / Warps \u00b7 Warps shape",
+            ",",
+            "Plaits / Warps \u00b7 Dry A/B balance",
+            ",",
+            "Plaits / Warps \u00b7 Dry width",
+            ",",
+            "Plaits / Warps \u00b7 Processed mix",
+            ",",
+            "Expanded \u00b7 A Semitones",
+            ",",
+            "Expanded \u00b7 A Cents",
+            ",",
+            "Expanded \u00b7 A Level",
+            ",",
+            "Expanded \u00b7 A Pan",
+            ",",
+            "Expanded \u00b7 A Fold",
+            ",",
+            "Expanded \u00b7 A Bias",
+            ",",
+            "Expanded \u00b7 A Pulse width",
+            ",",
+            "Expanded \u00b7 A Position",
+            ",",
+            "Expanded \u00b7 A Row",
+            ",",
+            "Expanded \u00b7 A Column",
+            ",",
+            "Expanded \u00b7 A Ratio stretch",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Odd / even",
+            ",",
+            "Expanded \u00b7 A Detune cents",
+            ",",
+            "Expanded \u00b7 A Stereo spread",
+            ",",
+            "Expanded \u00b7 A Phase bend",
+            ",",
+            "Expanded \u00b7 A Resonance ratio",
+            ",",
+            "Expanded \u00b7 A X offset",
+            ",",
+            "Expanded \u00b7 A Y offset",
+            ",",
+            "Expanded \u00b7 A Orbit radius",
+            ",",
+            "Expanded \u00b7 A Y / X ratio",
+            ",",
+            "Expanded \u00b7 A Surface detail",
+            ",",
+            "Expanded \u00b7 A Motion speed",
+            ",",
+            "Expanded \u00b7 A Spring tension",
+            ",",
+            "Expanded \u00b7 A Damping",
+            ",",
+            "Expanded \u00b7 A Strike position",
+            ",",
+            "Expanded \u00b7 A Strike energy",
+            ",",
+            "Expanded \u00b7 A Audio excitation",
+            ",",
+            "Expanded \u00b7 B Semitones",
+            ",",
+            "Expanded \u00b7 B Cents",
+            ",",
+            "Expanded \u00b7 B Level",
+            ",",
+            "Expanded \u00b7 B Pan",
+            ",",
+            "Expanded \u00b7 B Fold",
+            ",",
+            "Expanded \u00b7 B Bias",
+            ",",
+            "Expanded \u00b7 B Pulse width",
+            ",",
+            "Expanded \u00b7 B Position",
+            ",",
+            "Expanded \u00b7 B Row",
+            ",",
+            "Expanded \u00b7 B Column",
+            ",",
+            "Expanded \u00b7 B Ratio stretch",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Odd / even",
+            ",",
+            "Expanded \u00b7 B Detune cents",
+            ",",
+            "Expanded \u00b7 B Stereo spread",
+            ",",
+            "Expanded \u00b7 B Phase bend",
+            ",",
+            "Expanded \u00b7 B Resonance ratio",
+            ",",
+            "Expanded \u00b7 B X offset",
+            ",",
+            "Expanded \u00b7 B Y offset",
+            ",",
+            "Expanded \u00b7 B Orbit radius",
+            ",",
+            "Expanded \u00b7 B Y / X ratio",
+            ",",
+            "Expanded \u00b7 B Surface detail",
+            ",",
+            "Expanded \u00b7 B Motion speed",
+            ",",
+            "Expanded \u00b7 B Spring tension",
+            ",",
+            "Expanded \u00b7 B Damping",
+            ",",
+            "Expanded \u00b7 B Strike position",
+            ",",
+            "Expanded \u00b7 B Strike energy",
+            ",",
+            "Expanded \u00b7 B Audio excitation",
+            ",",
+            "Expanded \u00b7 B / A ratio",
+            ",",
+            "Expanded \u00b7 FM A \u2192 B",
+            ",",
+            "Expanded \u00b7 FM B \u2192 A",
+            ",",
+            "Expanded \u00b7 PM A \u2192 B",
+            ",",
+            "Expanded \u00b7 PM B \u2192 A",
+            ",",
+            "Expanded \u00b7 Self PM",
+            ",",
+            "Expanded \u00b7 FM / PM index",
+            ",",
+            "Expanded \u00b7 A Analysis Hz",
+            ",",
+            "Expanded \u00b7 A Response ms",
+            ",",
+            "Expanded \u00b7 A Spectrum frame",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Spectral blur",
+            ",",
+            "Expanded \u00b7 A Source position",
+            ",",
+            "Expanded \u00b7 A Grain ms",
+            ",",
+            "Expanded \u00b7 A Density / s",
+            ",",
+            "Expanded \u00b7 A Transpose st",
+            ",",
+            "Expanded \u00b7 A Position scatter",
+            ",",
+            "Expanded \u00b7 A Pitch scatter st",
+            ",",
+            "Expanded \u00b7 A Grain stereo",
+            ",",
+            "Expanded \u00b7 B Analysis Hz",
+            ",",
+            "Expanded \u00b7 B Response ms",
+            ",",
+            "Expanded \u00b7 B Spectrum frame",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Spectral blur",
+            ",",
+            "Expanded \u00b7 B Source position",
+            ",",
+            "Expanded \u00b7 B Grain ms",
+            ",",
+            "Expanded \u00b7 B Density / s",
+            ",",
+            "Expanded \u00b7 B Transpose st",
+            ",",
+            "Expanded \u00b7 B Position scatter",
+            ",",
+            "Expanded \u00b7 B Pitch scatter st",
+            ",",
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-278",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            676.0,
+            676.0,
+            98.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            676.0,
+            676.0,
+            98.0,
+            28.0
+          ],
+          "varname": "ui_gm_route12_amount",
+          "minimum": -100,
+          "maximum": 100,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-279",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route12_enabled"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-280",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route12_source"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-281",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route12_target"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-282",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route12_amount"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-283",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            788.0,
+            680.0,
+            304.0,
+            20.0
+          ],
+          "text": "Off",
+          "presentation": 1,
+          "presentation_rect": [
+            788.0,
+            680.0,
+            304.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "route_status_12",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-284",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            714.0,
+            30.0,
+            20.0
+          ],
+          "text": "13",
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            714.0,
+            30.0,
+            20.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_routes_obj-284",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-285",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            66.0,
+            714.0,
+            22.0,
+            22.0
+          ],
+          "outlettype": [
+            "int"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            66.0,
+            714.0,
+            22.0,
+            22.0
+          ],
+          "varname": "ui_gm_route13_enabled",
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "checkedcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "uncheckedcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "fontsize": 11,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-286",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            102.0,
+            710.0,
+            126.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            102.0,
+            710.0,
+            126.0,
+            28.0
+          ],
+          "varname": "ui_gm_route13_source",
+          "items": [
+            "LFO 1",
+            ",",
+            "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
+            ",",
+            "Envelope 1",
+            ",",
+            "Envelope 2"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-287",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            242.0,
+            710.0,
+            420.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            242.0,
+            710.0,
+            420.0,
+            28.0
+          ],
+          "varname": "ui_gm_route13_target",
+          "items": [
+            "Off",
+            ",",
+            "Shared \u00b7 Pitch (100% = 12 st)",
+            ",",
+            "Coupled \u00b7 A pulse width",
+            ",",
+            "Coupled \u00b7 B pulse width",
+            ",",
+            "Coupled \u00b7 A fold",
+            ",",
+            "Coupled \u00b7 B fold",
+            ",",
+            "Coupled \u00b7 A bias",
+            ",",
+            "Coupled \u00b7 B bias",
+            ",",
+            "Coupled \u00b7 A sub mix",
+            ",",
+            "Coupled \u00b7 B sub mix",
+            ",",
+            "Coupled \u00b7 A level",
+            ",",
+            "Coupled \u00b7 B level",
+            ",",
+            "Coupled \u00b7 B/A ratio",
+            ",",
+            "Coupled \u00b7 B detune",
+            ",",
+            "Coupled \u00b7 FM A \u2192 B",
+            ",",
+            "Coupled \u00b7 FM B \u2192 A",
+            ",",
+            "Coupled \u00b7 PM A \u2192 B",
+            ",",
+            "Coupled \u00b7 PM B \u2192 A",
+            ",",
+            "Coupled \u00b7 self PM",
+            ",",
+            "Coupled \u00b7 FM/PM index",
+            ",",
+            "Coupled \u00b7 stereo fold",
+            ",",
+            "Shared amp \u00b7 attack",
+            ",",
+            "Shared amp \u00b7 decay",
+            ",",
+            "Shared amp \u00b7 sustain",
+            ",",
+            "Shared amp \u00b7 release",
+            ",",
+            "Coupled \u00b7 timbre attack",
+            ",",
+            "Coupled \u00b7 timbre decay",
+            ",",
+            "Coupled \u00b7 timbre sustain",
+            ",",
+            "Coupled \u00b7 timbre release",
+            ",",
+            "Coupled \u00b7 envelope \u2192 index",
+            ",",
+            "Coupled \u00b7 envelope \u2192 fold",
+            ",",
+            "Plaits / Warps \u00b7 A Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 A Timbre",
+            ",",
+            "Plaits / Warps \u00b7 A Morph",
+            ",",
+            "Plaits / Warps \u00b7 B Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 B Timbre",
+            ",",
+            "Plaits / Warps \u00b7 B Morph",
+            ",",
+            "Plaits / Warps \u00b7 A OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B interval",
+            ",",
+            "Plaits / Warps \u00b7 B cents",
+            ",",
+            "Plaits / Warps \u00b7 Warps algorithm",
+            ",",
+            "Plaits / Warps \u00b7 Warps shape",
+            ",",
+            "Plaits / Warps \u00b7 Dry A/B balance",
+            ",",
+            "Plaits / Warps \u00b7 Dry width",
+            ",",
+            "Plaits / Warps \u00b7 Processed mix",
+            ",",
+            "Expanded \u00b7 A Semitones",
+            ",",
+            "Expanded \u00b7 A Cents",
+            ",",
+            "Expanded \u00b7 A Level",
+            ",",
+            "Expanded \u00b7 A Pan",
+            ",",
+            "Expanded \u00b7 A Fold",
+            ",",
+            "Expanded \u00b7 A Bias",
+            ",",
+            "Expanded \u00b7 A Pulse width",
+            ",",
+            "Expanded \u00b7 A Position",
+            ",",
+            "Expanded \u00b7 A Row",
+            ",",
+            "Expanded \u00b7 A Column",
+            ",",
+            "Expanded \u00b7 A Ratio stretch",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Odd / even",
+            ",",
+            "Expanded \u00b7 A Detune cents",
+            ",",
+            "Expanded \u00b7 A Stereo spread",
+            ",",
+            "Expanded \u00b7 A Phase bend",
+            ",",
+            "Expanded \u00b7 A Resonance ratio",
+            ",",
+            "Expanded \u00b7 A X offset",
+            ",",
+            "Expanded \u00b7 A Y offset",
+            ",",
+            "Expanded \u00b7 A Orbit radius",
+            ",",
+            "Expanded \u00b7 A Y / X ratio",
+            ",",
+            "Expanded \u00b7 A Surface detail",
+            ",",
+            "Expanded \u00b7 A Motion speed",
+            ",",
+            "Expanded \u00b7 A Spring tension",
+            ",",
+            "Expanded \u00b7 A Damping",
+            ",",
+            "Expanded \u00b7 A Strike position",
+            ",",
+            "Expanded \u00b7 A Strike energy",
+            ",",
+            "Expanded \u00b7 A Audio excitation",
+            ",",
+            "Expanded \u00b7 B Semitones",
+            ",",
+            "Expanded \u00b7 B Cents",
+            ",",
+            "Expanded \u00b7 B Level",
+            ",",
+            "Expanded \u00b7 B Pan",
+            ",",
+            "Expanded \u00b7 B Fold",
+            ",",
+            "Expanded \u00b7 B Bias",
+            ",",
+            "Expanded \u00b7 B Pulse width",
+            ",",
+            "Expanded \u00b7 B Position",
+            ",",
+            "Expanded \u00b7 B Row",
+            ",",
+            "Expanded \u00b7 B Column",
+            ",",
+            "Expanded \u00b7 B Ratio stretch",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Odd / even",
+            ",",
+            "Expanded \u00b7 B Detune cents",
+            ",",
+            "Expanded \u00b7 B Stereo spread",
+            ",",
+            "Expanded \u00b7 B Phase bend",
+            ",",
+            "Expanded \u00b7 B Resonance ratio",
+            ",",
+            "Expanded \u00b7 B X offset",
+            ",",
+            "Expanded \u00b7 B Y offset",
+            ",",
+            "Expanded \u00b7 B Orbit radius",
+            ",",
+            "Expanded \u00b7 B Y / X ratio",
+            ",",
+            "Expanded \u00b7 B Surface detail",
+            ",",
+            "Expanded \u00b7 B Motion speed",
+            ",",
+            "Expanded \u00b7 B Spring tension",
+            ",",
+            "Expanded \u00b7 B Damping",
+            ",",
+            "Expanded \u00b7 B Strike position",
+            ",",
+            "Expanded \u00b7 B Strike energy",
+            ",",
+            "Expanded \u00b7 B Audio excitation",
+            ",",
+            "Expanded \u00b7 B / A ratio",
+            ",",
+            "Expanded \u00b7 FM A \u2192 B",
+            ",",
+            "Expanded \u00b7 FM B \u2192 A",
+            ",",
+            "Expanded \u00b7 PM A \u2192 B",
+            ",",
+            "Expanded \u00b7 PM B \u2192 A",
+            ",",
+            "Expanded \u00b7 Self PM",
+            ",",
+            "Expanded \u00b7 FM / PM index",
+            ",",
+            "Expanded \u00b7 A Analysis Hz",
+            ",",
+            "Expanded \u00b7 A Response ms",
+            ",",
+            "Expanded \u00b7 A Spectrum frame",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Spectral blur",
+            ",",
+            "Expanded \u00b7 A Source position",
+            ",",
+            "Expanded \u00b7 A Grain ms",
+            ",",
+            "Expanded \u00b7 A Density / s",
+            ",",
+            "Expanded \u00b7 A Transpose st",
+            ",",
+            "Expanded \u00b7 A Position scatter",
+            ",",
+            "Expanded \u00b7 A Pitch scatter st",
+            ",",
+            "Expanded \u00b7 A Grain stereo",
+            ",",
+            "Expanded \u00b7 B Analysis Hz",
+            ",",
+            "Expanded \u00b7 B Response ms",
+            ",",
+            "Expanded \u00b7 B Spectrum frame",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Spectral blur",
+            ",",
+            "Expanded \u00b7 B Source position",
+            ",",
+            "Expanded \u00b7 B Grain ms",
+            ",",
+            "Expanded \u00b7 B Density / s",
+            ",",
+            "Expanded \u00b7 B Transpose st",
+            ",",
+            "Expanded \u00b7 B Position scatter",
+            ",",
+            "Expanded \u00b7 B Pitch scatter st",
+            ",",
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-288",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            676.0,
+            710.0,
+            98.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            676.0,
+            710.0,
+            98.0,
+            28.0
+          ],
+          "varname": "ui_gm_route13_amount",
+          "minimum": -100,
+          "maximum": 100,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-289",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route13_enabled"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-290",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route13_source"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-291",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1585.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route13_target"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-292",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route13_amount"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-293",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            788.0,
+            714.0,
+            304.0,
+            20.0
+          ],
+          "text": "Off",
+          "presentation": 1,
+          "presentation_rect": [
+            788.0,
+            714.0,
+            304.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "route_status_13",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-294",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            748.0,
+            30.0,
+            20.0
+          ],
+          "text": "14",
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            748.0,
+            30.0,
+            20.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_routes_obj-294",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-295",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            66.0,
+            748.0,
+            22.0,
+            22.0
+          ],
+          "outlettype": [
+            "int"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            66.0,
+            748.0,
+            22.0,
+            22.0
+          ],
+          "varname": "ui_gm_route14_enabled",
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "checkedcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "uncheckedcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "fontsize": 11,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-296",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            102.0,
+            744.0,
+            126.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            102.0,
+            744.0,
+            126.0,
+            28.0
+          ],
+          "varname": "ui_gm_route14_source",
+          "items": [
+            "LFO 1",
+            ",",
+            "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
+            ",",
+            "Envelope 1",
+            ",",
+            "Envelope 2"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-297",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            242.0,
+            744.0,
+            420.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            242.0,
+            744.0,
+            420.0,
+            28.0
+          ],
+          "varname": "ui_gm_route14_target",
+          "items": [
+            "Off",
+            ",",
+            "Shared \u00b7 Pitch (100% = 12 st)",
+            ",",
+            "Coupled \u00b7 A pulse width",
+            ",",
+            "Coupled \u00b7 B pulse width",
+            ",",
+            "Coupled \u00b7 A fold",
+            ",",
+            "Coupled \u00b7 B fold",
+            ",",
+            "Coupled \u00b7 A bias",
+            ",",
+            "Coupled \u00b7 B bias",
+            ",",
+            "Coupled \u00b7 A sub mix",
+            ",",
+            "Coupled \u00b7 B sub mix",
+            ",",
+            "Coupled \u00b7 A level",
+            ",",
+            "Coupled \u00b7 B level",
+            ",",
+            "Coupled \u00b7 B/A ratio",
+            ",",
+            "Coupled \u00b7 B detune",
+            ",",
+            "Coupled \u00b7 FM A \u2192 B",
+            ",",
+            "Coupled \u00b7 FM B \u2192 A",
+            ",",
+            "Coupled \u00b7 PM A \u2192 B",
+            ",",
+            "Coupled \u00b7 PM B \u2192 A",
+            ",",
+            "Coupled \u00b7 self PM",
+            ",",
+            "Coupled \u00b7 FM/PM index",
+            ",",
+            "Coupled \u00b7 stereo fold",
+            ",",
+            "Shared amp \u00b7 attack",
+            ",",
+            "Shared amp \u00b7 decay",
+            ",",
+            "Shared amp \u00b7 sustain",
+            ",",
+            "Shared amp \u00b7 release",
+            ",",
+            "Coupled \u00b7 timbre attack",
+            ",",
+            "Coupled \u00b7 timbre decay",
+            ",",
+            "Coupled \u00b7 timbre sustain",
+            ",",
+            "Coupled \u00b7 timbre release",
+            ",",
+            "Coupled \u00b7 envelope \u2192 index",
+            ",",
+            "Coupled \u00b7 envelope \u2192 fold",
+            ",",
+            "Plaits / Warps \u00b7 A Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 A Timbre",
+            ",",
+            "Plaits / Warps \u00b7 A Morph",
+            ",",
+            "Plaits / Warps \u00b7 B Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 B Timbre",
+            ",",
+            "Plaits / Warps \u00b7 B Morph",
+            ",",
+            "Plaits / Warps \u00b7 A OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B interval",
+            ",",
+            "Plaits / Warps \u00b7 B cents",
+            ",",
+            "Plaits / Warps \u00b7 Warps algorithm",
+            ",",
+            "Plaits / Warps \u00b7 Warps shape",
+            ",",
+            "Plaits / Warps \u00b7 Dry A/B balance",
+            ",",
+            "Plaits / Warps \u00b7 Dry width",
+            ",",
+            "Plaits / Warps \u00b7 Processed mix",
+            ",",
+            "Expanded \u00b7 A Semitones",
+            ",",
+            "Expanded \u00b7 A Cents",
+            ",",
+            "Expanded \u00b7 A Level",
+            ",",
+            "Expanded \u00b7 A Pan",
+            ",",
+            "Expanded \u00b7 A Fold",
+            ",",
+            "Expanded \u00b7 A Bias",
+            ",",
+            "Expanded \u00b7 A Pulse width",
+            ",",
+            "Expanded \u00b7 A Position",
+            ",",
+            "Expanded \u00b7 A Row",
+            ",",
+            "Expanded \u00b7 A Column",
+            ",",
+            "Expanded \u00b7 A Ratio stretch",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Odd / even",
+            ",",
+            "Expanded \u00b7 A Detune cents",
+            ",",
+            "Expanded \u00b7 A Stereo spread",
+            ",",
+            "Expanded \u00b7 A Phase bend",
+            ",",
+            "Expanded \u00b7 A Resonance ratio",
+            ",",
+            "Expanded \u00b7 A X offset",
+            ",",
+            "Expanded \u00b7 A Y offset",
+            ",",
+            "Expanded \u00b7 A Orbit radius",
+            ",",
+            "Expanded \u00b7 A Y / X ratio",
+            ",",
+            "Expanded \u00b7 A Surface detail",
+            ",",
+            "Expanded \u00b7 A Motion speed",
+            ",",
+            "Expanded \u00b7 A Spring tension",
+            ",",
+            "Expanded \u00b7 A Damping",
+            ",",
+            "Expanded \u00b7 A Strike position",
+            ",",
+            "Expanded \u00b7 A Strike energy",
+            ",",
+            "Expanded \u00b7 A Audio excitation",
+            ",",
+            "Expanded \u00b7 B Semitones",
+            ",",
+            "Expanded \u00b7 B Cents",
+            ",",
+            "Expanded \u00b7 B Level",
+            ",",
+            "Expanded \u00b7 B Pan",
+            ",",
+            "Expanded \u00b7 B Fold",
+            ",",
+            "Expanded \u00b7 B Bias",
+            ",",
+            "Expanded \u00b7 B Pulse width",
+            ",",
+            "Expanded \u00b7 B Position",
+            ",",
+            "Expanded \u00b7 B Row",
+            ",",
+            "Expanded \u00b7 B Column",
+            ",",
+            "Expanded \u00b7 B Ratio stretch",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Odd / even",
+            ",",
+            "Expanded \u00b7 B Detune cents",
+            ",",
+            "Expanded \u00b7 B Stereo spread",
+            ",",
+            "Expanded \u00b7 B Phase bend",
+            ",",
+            "Expanded \u00b7 B Resonance ratio",
+            ",",
+            "Expanded \u00b7 B X offset",
+            ",",
+            "Expanded \u00b7 B Y offset",
+            ",",
+            "Expanded \u00b7 B Orbit radius",
+            ",",
+            "Expanded \u00b7 B Y / X ratio",
+            ",",
+            "Expanded \u00b7 B Surface detail",
+            ",",
+            "Expanded \u00b7 B Motion speed",
+            ",",
+            "Expanded \u00b7 B Spring tension",
+            ",",
+            "Expanded \u00b7 B Damping",
+            ",",
+            "Expanded \u00b7 B Strike position",
+            ",",
+            "Expanded \u00b7 B Strike energy",
+            ",",
+            "Expanded \u00b7 B Audio excitation",
+            ",",
+            "Expanded \u00b7 B / A ratio",
+            ",",
+            "Expanded \u00b7 FM A \u2192 B",
+            ",",
+            "Expanded \u00b7 FM B \u2192 A",
+            ",",
+            "Expanded \u00b7 PM A \u2192 B",
+            ",",
+            "Expanded \u00b7 PM B \u2192 A",
+            ",",
+            "Expanded \u00b7 Self PM",
+            ",",
+            "Expanded \u00b7 FM / PM index",
+            ",",
+            "Expanded \u00b7 A Analysis Hz",
+            ",",
+            "Expanded \u00b7 A Response ms",
+            ",",
+            "Expanded \u00b7 A Spectrum frame",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Spectral blur",
+            ",",
+            "Expanded \u00b7 A Source position",
+            ",",
+            "Expanded \u00b7 A Grain ms",
+            ",",
+            "Expanded \u00b7 A Density / s",
+            ",",
+            "Expanded \u00b7 A Transpose st",
+            ",",
+            "Expanded \u00b7 A Position scatter",
+            ",",
+            "Expanded \u00b7 A Pitch scatter st",
+            ",",
+            "Expanded \u00b7 A Grain stereo",
+            ",",
+            "Expanded \u00b7 B Analysis Hz",
+            ",",
+            "Expanded \u00b7 B Response ms",
+            ",",
+            "Expanded \u00b7 B Spectrum frame",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Spectral blur",
+            ",",
+            "Expanded \u00b7 B Source position",
+            ",",
+            "Expanded \u00b7 B Grain ms",
+            ",",
+            "Expanded \u00b7 B Density / s",
+            ",",
+            "Expanded \u00b7 B Transpose st",
+            ",",
+            "Expanded \u00b7 B Position scatter",
+            ",",
+            "Expanded \u00b7 B Pitch scatter st",
+            ",",
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-298",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            676.0,
+            744.0,
+            98.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            676.0,
+            744.0,
+            98.0,
+            28.0
+          ],
+          "varname": "ui_gm_route14_amount",
+          "minimum": -100,
+          "maximum": 100,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-299",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route14_enabled"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-300",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route14_source"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-301",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route14_target"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-302",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route14_amount"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-303",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            788.0,
+            748.0,
+            304.0,
+            20.0
+          ],
+          "text": "Off",
+          "presentation": 1,
+          "presentation_rect": [
+            788.0,
+            748.0,
+            304.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "route_status_14",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-304",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            782.0,
+            30.0,
+            20.0
+          ],
+          "text": "15",
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            782.0,
+            30.0,
+            20.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_routes_obj-304",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-305",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            66.0,
+            782.0,
+            22.0,
+            22.0
+          ],
+          "outlettype": [
+            "int"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            66.0,
+            782.0,
+            22.0,
+            22.0
+          ],
+          "varname": "ui_gm_route15_enabled",
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "checkedcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "uncheckedcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "fontsize": 11,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-306",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            102.0,
+            778.0,
+            126.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            102.0,
+            778.0,
+            126.0,
+            28.0
+          ],
+          "varname": "ui_gm_route15_source",
+          "items": [
+            "LFO 1",
+            ",",
+            "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
+            ",",
+            "Envelope 1",
+            ",",
+            "Envelope 2"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-307",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            242.0,
+            778.0,
+            420.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            242.0,
+            778.0,
+            420.0,
+            28.0
+          ],
+          "varname": "ui_gm_route15_target",
+          "items": [
+            "Off",
+            ",",
+            "Shared \u00b7 Pitch (100% = 12 st)",
+            ",",
+            "Coupled \u00b7 A pulse width",
+            ",",
+            "Coupled \u00b7 B pulse width",
+            ",",
+            "Coupled \u00b7 A fold",
+            ",",
+            "Coupled \u00b7 B fold",
+            ",",
+            "Coupled \u00b7 A bias",
+            ",",
+            "Coupled \u00b7 B bias",
+            ",",
+            "Coupled \u00b7 A sub mix",
+            ",",
+            "Coupled \u00b7 B sub mix",
+            ",",
+            "Coupled \u00b7 A level",
+            ",",
+            "Coupled \u00b7 B level",
+            ",",
+            "Coupled \u00b7 B/A ratio",
+            ",",
+            "Coupled \u00b7 B detune",
+            ",",
+            "Coupled \u00b7 FM A \u2192 B",
+            ",",
+            "Coupled \u00b7 FM B \u2192 A",
+            ",",
+            "Coupled \u00b7 PM A \u2192 B",
+            ",",
+            "Coupled \u00b7 PM B \u2192 A",
+            ",",
+            "Coupled \u00b7 self PM",
+            ",",
+            "Coupled \u00b7 FM/PM index",
+            ",",
+            "Coupled \u00b7 stereo fold",
+            ",",
+            "Shared amp \u00b7 attack",
+            ",",
+            "Shared amp \u00b7 decay",
+            ",",
+            "Shared amp \u00b7 sustain",
+            ",",
+            "Shared amp \u00b7 release",
+            ",",
+            "Coupled \u00b7 timbre attack",
+            ",",
+            "Coupled \u00b7 timbre decay",
+            ",",
+            "Coupled \u00b7 timbre sustain",
+            ",",
+            "Coupled \u00b7 timbre release",
+            ",",
+            "Coupled \u00b7 envelope \u2192 index",
+            ",",
+            "Coupled \u00b7 envelope \u2192 fold",
+            ",",
+            "Plaits / Warps \u00b7 A Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 A Timbre",
+            ",",
+            "Plaits / Warps \u00b7 A Morph",
+            ",",
+            "Plaits / Warps \u00b7 B Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 B Timbre",
+            ",",
+            "Plaits / Warps \u00b7 B Morph",
+            ",",
+            "Plaits / Warps \u00b7 A OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B interval",
+            ",",
+            "Plaits / Warps \u00b7 B cents",
+            ",",
+            "Plaits / Warps \u00b7 Warps algorithm",
+            ",",
+            "Plaits / Warps \u00b7 Warps shape",
+            ",",
+            "Plaits / Warps \u00b7 Dry A/B balance",
+            ",",
+            "Plaits / Warps \u00b7 Dry width",
+            ",",
+            "Plaits / Warps \u00b7 Processed mix",
+            ",",
+            "Expanded \u00b7 A Semitones",
+            ",",
+            "Expanded \u00b7 A Cents",
+            ",",
+            "Expanded \u00b7 A Level",
+            ",",
+            "Expanded \u00b7 A Pan",
+            ",",
+            "Expanded \u00b7 A Fold",
+            ",",
+            "Expanded \u00b7 A Bias",
+            ",",
+            "Expanded \u00b7 A Pulse width",
+            ",",
+            "Expanded \u00b7 A Position",
+            ",",
+            "Expanded \u00b7 A Row",
+            ",",
+            "Expanded \u00b7 A Column",
+            ",",
+            "Expanded \u00b7 A Ratio stretch",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Odd / even",
+            ",",
+            "Expanded \u00b7 A Detune cents",
+            ",",
+            "Expanded \u00b7 A Stereo spread",
+            ",",
+            "Expanded \u00b7 A Phase bend",
+            ",",
+            "Expanded \u00b7 A Resonance ratio",
+            ",",
+            "Expanded \u00b7 A X offset",
+            ",",
+            "Expanded \u00b7 A Y offset",
+            ",",
+            "Expanded \u00b7 A Orbit radius",
+            ",",
+            "Expanded \u00b7 A Y / X ratio",
+            ",",
+            "Expanded \u00b7 A Surface detail",
+            ",",
+            "Expanded \u00b7 A Motion speed",
+            ",",
+            "Expanded \u00b7 A Spring tension",
+            ",",
+            "Expanded \u00b7 A Damping",
+            ",",
+            "Expanded \u00b7 A Strike position",
+            ",",
+            "Expanded \u00b7 A Strike energy",
+            ",",
+            "Expanded \u00b7 A Audio excitation",
+            ",",
+            "Expanded \u00b7 B Semitones",
+            ",",
+            "Expanded \u00b7 B Cents",
+            ",",
+            "Expanded \u00b7 B Level",
+            ",",
+            "Expanded \u00b7 B Pan",
+            ",",
+            "Expanded \u00b7 B Fold",
+            ",",
+            "Expanded \u00b7 B Bias",
+            ",",
+            "Expanded \u00b7 B Pulse width",
+            ",",
+            "Expanded \u00b7 B Position",
+            ",",
+            "Expanded \u00b7 B Row",
+            ",",
+            "Expanded \u00b7 B Column",
+            ",",
+            "Expanded \u00b7 B Ratio stretch",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Odd / even",
+            ",",
+            "Expanded \u00b7 B Detune cents",
+            ",",
+            "Expanded \u00b7 B Stereo spread",
+            ",",
+            "Expanded \u00b7 B Phase bend",
+            ",",
+            "Expanded \u00b7 B Resonance ratio",
+            ",",
+            "Expanded \u00b7 B X offset",
+            ",",
+            "Expanded \u00b7 B Y offset",
+            ",",
+            "Expanded \u00b7 B Orbit radius",
+            ",",
+            "Expanded \u00b7 B Y / X ratio",
+            ",",
+            "Expanded \u00b7 B Surface detail",
+            ",",
+            "Expanded \u00b7 B Motion speed",
+            ",",
+            "Expanded \u00b7 B Spring tension",
+            ",",
+            "Expanded \u00b7 B Damping",
+            ",",
+            "Expanded \u00b7 B Strike position",
+            ",",
+            "Expanded \u00b7 B Strike energy",
+            ",",
+            "Expanded \u00b7 B Audio excitation",
+            ",",
+            "Expanded \u00b7 B / A ratio",
+            ",",
+            "Expanded \u00b7 FM A \u2192 B",
+            ",",
+            "Expanded \u00b7 FM B \u2192 A",
+            ",",
+            "Expanded \u00b7 PM A \u2192 B",
+            ",",
+            "Expanded \u00b7 PM B \u2192 A",
+            ",",
+            "Expanded \u00b7 Self PM",
+            ",",
+            "Expanded \u00b7 FM / PM index",
+            ",",
+            "Expanded \u00b7 A Analysis Hz",
+            ",",
+            "Expanded \u00b7 A Response ms",
+            ",",
+            "Expanded \u00b7 A Spectrum frame",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Spectral blur",
+            ",",
+            "Expanded \u00b7 A Source position",
+            ",",
+            "Expanded \u00b7 A Grain ms",
+            ",",
+            "Expanded \u00b7 A Density / s",
+            ",",
+            "Expanded \u00b7 A Transpose st",
+            ",",
+            "Expanded \u00b7 A Position scatter",
+            ",",
+            "Expanded \u00b7 A Pitch scatter st",
+            ",",
+            "Expanded \u00b7 A Grain stereo",
+            ",",
+            "Expanded \u00b7 B Analysis Hz",
+            ",",
+            "Expanded \u00b7 B Response ms",
+            ",",
+            "Expanded \u00b7 B Spectrum frame",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Spectral blur",
+            ",",
+            "Expanded \u00b7 B Source position",
+            ",",
+            "Expanded \u00b7 B Grain ms",
+            ",",
+            "Expanded \u00b7 B Density / s",
+            ",",
+            "Expanded \u00b7 B Transpose st",
+            ",",
+            "Expanded \u00b7 B Position scatter",
+            ",",
+            "Expanded \u00b7 B Pitch scatter st",
+            ",",
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-308",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            676.0,
+            778.0,
+            98.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            676.0,
+            778.0,
+            98.0,
+            28.0
+          ],
+          "varname": "ui_gm_route15_amount",
+          "minimum": -100,
+          "maximum": 100,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-309",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route15_enabled"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-310",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            1100.0,
+            1640.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route15_source"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-311",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            20.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route15_target"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-312",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            200.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route15_amount"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-313",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            788.0,
+            782.0,
+            304.0,
+            20.0
+          ],
+          "text": "Off",
+          "presentation": 1,
+          "presentation_rect": [
+            788.0,
+            782.0,
+            304.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "route_status_15",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-314",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            24.0,
+            816.0,
+            30.0,
+            20.0
+          ],
+          "text": "16",
+          "presentation": 1,
+          "presentation_rect": [
+            24.0,
+            816.0,
+            30.0,
+            20.0
+          ],
+          "fontsize": 11,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "motion_routes_obj-314",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-315",
+          "maxclass": "toggle",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            66.0,
+            816.0,
+            22.0,
+            22.0
+          ],
+          "outlettype": [
+            "int"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            66.0,
+            816.0,
+            22.0,
+            22.0
+          ],
+          "varname": "ui_gm_route16_enabled",
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "checkedcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "uncheckedcolor": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "fontsize": 11,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-316",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            102.0,
+            812.0,
+            126.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            102.0,
+            812.0,
+            126.0,
+            28.0
+          ],
+          "varname": "ui_gm_route16_source",
+          "items": [
+            "LFO 1",
+            ",",
+            "LFO 2",
+            ",",
+            "LFO 3",
+            ",",
+            "LFO 4",
+            ",",
+            "Envelope 1",
+            ",",
+            "Envelope 2"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-317",
+          "maxclass": "umenu",
+          "numinlets": 1,
+          "numoutlets": 3,
+          "patching_rect": [
+            242.0,
+            812.0,
+            420.0,
+            28.0
+          ],
+          "outlettype": [
+            "int",
+            "",
+            ""
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            242.0,
+            812.0,
+            420.0,
+            28.0
+          ],
+          "varname": "ui_gm_route16_target",
+          "items": [
+            "Off",
+            ",",
+            "Shared \u00b7 Pitch (100% = 12 st)",
+            ",",
+            "Coupled \u00b7 A pulse width",
+            ",",
+            "Coupled \u00b7 B pulse width",
+            ",",
+            "Coupled \u00b7 A fold",
+            ",",
+            "Coupled \u00b7 B fold",
+            ",",
+            "Coupled \u00b7 A bias",
+            ",",
+            "Coupled \u00b7 B bias",
+            ",",
+            "Coupled \u00b7 A sub mix",
+            ",",
+            "Coupled \u00b7 B sub mix",
+            ",",
+            "Coupled \u00b7 A level",
+            ",",
+            "Coupled \u00b7 B level",
+            ",",
+            "Coupled \u00b7 B/A ratio",
+            ",",
+            "Coupled \u00b7 B detune",
+            ",",
+            "Coupled \u00b7 FM A \u2192 B",
+            ",",
+            "Coupled \u00b7 FM B \u2192 A",
+            ",",
+            "Coupled \u00b7 PM A \u2192 B",
+            ",",
+            "Coupled \u00b7 PM B \u2192 A",
+            ",",
+            "Coupled \u00b7 self PM",
+            ",",
+            "Coupled \u00b7 FM/PM index",
+            ",",
+            "Coupled \u00b7 stereo fold",
+            ",",
+            "Shared amp \u00b7 attack",
+            ",",
+            "Shared amp \u00b7 decay",
+            ",",
+            "Shared amp \u00b7 sustain",
+            ",",
+            "Shared amp \u00b7 release",
+            ",",
+            "Coupled \u00b7 timbre attack",
+            ",",
+            "Coupled \u00b7 timbre decay",
+            ",",
+            "Coupled \u00b7 timbre sustain",
+            ",",
+            "Coupled \u00b7 timbre release",
+            ",",
+            "Coupled \u00b7 envelope \u2192 index",
+            ",",
+            "Coupled \u00b7 envelope \u2192 fold",
+            ",",
+            "Plaits / Warps \u00b7 A Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 A Timbre",
+            ",",
+            "Plaits / Warps \u00b7 A Morph",
+            ",",
+            "Plaits / Warps \u00b7 B Harmonics",
+            ",",
+            "Plaits / Warps \u00b7 B Timbre",
+            ",",
+            "Plaits / Warps \u00b7 B Morph",
+            ",",
+            "Plaits / Warps \u00b7 A OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B OUT/AUX",
+            ",",
+            "Plaits / Warps \u00b7 B interval",
+            ",",
+            "Plaits / Warps \u00b7 B cents",
+            ",",
+            "Plaits / Warps \u00b7 Warps algorithm",
+            ",",
+            "Plaits / Warps \u00b7 Warps shape",
+            ",",
+            "Plaits / Warps \u00b7 Dry A/B balance",
+            ",",
+            "Plaits / Warps \u00b7 Dry width",
+            ",",
+            "Plaits / Warps \u00b7 Processed mix",
+            ",",
+            "Expanded \u00b7 A Semitones",
+            ",",
+            "Expanded \u00b7 A Cents",
+            ",",
+            "Expanded \u00b7 A Level",
+            ",",
+            "Expanded \u00b7 A Pan",
+            ",",
+            "Expanded \u00b7 A Fold",
+            ",",
+            "Expanded \u00b7 A Bias",
+            ",",
+            "Expanded \u00b7 A Pulse width",
+            ",",
+            "Expanded \u00b7 A Position",
+            ",",
+            "Expanded \u00b7 A Row",
+            ",",
+            "Expanded \u00b7 A Column",
+            ",",
+            "Expanded \u00b7 A Ratio stretch",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Odd / even",
+            ",",
+            "Expanded \u00b7 A Detune cents",
+            ",",
+            "Expanded \u00b7 A Stereo spread",
+            ",",
+            "Expanded \u00b7 A Phase bend",
+            ",",
+            "Expanded \u00b7 A Resonance ratio",
+            ",",
+            "Expanded \u00b7 A X offset",
+            ",",
+            "Expanded \u00b7 A Y offset",
+            ",",
+            "Expanded \u00b7 A Orbit radius",
+            ",",
+            "Expanded \u00b7 A Y / X ratio",
+            ",",
+            "Expanded \u00b7 A Surface detail",
+            ",",
+            "Expanded \u00b7 A Motion speed",
+            ",",
+            "Expanded \u00b7 A Spring tension",
+            ",",
+            "Expanded \u00b7 A Damping",
+            ",",
+            "Expanded \u00b7 A Strike position",
+            ",",
+            "Expanded \u00b7 A Strike energy",
+            ",",
+            "Expanded \u00b7 A Audio excitation",
+            ",",
+            "Expanded \u00b7 B Semitones",
+            ",",
+            "Expanded \u00b7 B Cents",
+            ",",
+            "Expanded \u00b7 B Level",
+            ",",
+            "Expanded \u00b7 B Pan",
+            ",",
+            "Expanded \u00b7 B Fold",
+            ",",
+            "Expanded \u00b7 B Bias",
+            ",",
+            "Expanded \u00b7 B Pulse width",
+            ",",
+            "Expanded \u00b7 B Position",
+            ",",
+            "Expanded \u00b7 B Row",
+            ",",
+            "Expanded \u00b7 B Column",
+            ",",
+            "Expanded \u00b7 B Ratio stretch",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Odd / even",
+            ",",
+            "Expanded \u00b7 B Detune cents",
+            ",",
+            "Expanded \u00b7 B Stereo spread",
+            ",",
+            "Expanded \u00b7 B Phase bend",
+            ",",
+            "Expanded \u00b7 B Resonance ratio",
+            ",",
+            "Expanded \u00b7 B X offset",
+            ",",
+            "Expanded \u00b7 B Y offset",
+            ",",
+            "Expanded \u00b7 B Orbit radius",
+            ",",
+            "Expanded \u00b7 B Y / X ratio",
+            ",",
+            "Expanded \u00b7 B Surface detail",
+            ",",
+            "Expanded \u00b7 B Motion speed",
+            ",",
+            "Expanded \u00b7 B Spring tension",
+            ",",
+            "Expanded \u00b7 B Damping",
+            ",",
+            "Expanded \u00b7 B Strike position",
+            ",",
+            "Expanded \u00b7 B Strike energy",
+            ",",
+            "Expanded \u00b7 B Audio excitation",
+            ",",
+            "Expanded \u00b7 B / A ratio",
+            ",",
+            "Expanded \u00b7 FM A \u2192 B",
+            ",",
+            "Expanded \u00b7 FM B \u2192 A",
+            ",",
+            "Expanded \u00b7 PM A \u2192 B",
+            ",",
+            "Expanded \u00b7 PM B \u2192 A",
+            ",",
+            "Expanded \u00b7 Self PM",
+            ",",
+            "Expanded \u00b7 FM / PM index",
+            ",",
+            "Expanded \u00b7 A Analysis Hz",
+            ",",
+            "Expanded \u00b7 A Response ms",
+            ",",
+            "Expanded \u00b7 A Spectrum frame",
+            ",",
+            "Expanded \u00b7 A Spectral tilt",
+            ",",
+            "Expanded \u00b7 A Spectral blur",
+            ",",
+            "Expanded \u00b7 A Source position",
+            ",",
+            "Expanded \u00b7 A Grain ms",
+            ",",
+            "Expanded \u00b7 A Density / s",
+            ",",
+            "Expanded \u00b7 A Transpose st",
+            ",",
+            "Expanded \u00b7 A Position scatter",
+            ",",
+            "Expanded \u00b7 A Pitch scatter st",
+            ",",
+            "Expanded \u00b7 A Grain stereo",
+            ",",
+            "Expanded \u00b7 B Analysis Hz",
+            ",",
+            "Expanded \u00b7 B Response ms",
+            ",",
+            "Expanded \u00b7 B Spectrum frame",
+            ",",
+            "Expanded \u00b7 B Spectral tilt",
+            ",",
+            "Expanded \u00b7 B Spectral blur",
+            ",",
+            "Expanded \u00b7 B Source position",
+            ",",
+            "Expanded \u00b7 B Grain ms",
+            ",",
+            "Expanded \u00b7 B Density / s",
+            ",",
+            "Expanded \u00b7 B Transpose st",
+            ",",
+            "Expanded \u00b7 B Position scatter",
+            ",",
+            "Expanded \u00b7 B Pitch scatter st",
+            ",",
+            "Expanded \u00b7 B Grain stereo",
+            ",",
+            "Plaits / Warps \u00b7 A Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 A Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 B Speech speed",
+            ",",
+            "Plaits / Warps \u00b7 B Speech prosody",
+            ",",
+            "Plaits / Warps \u00b7 A LPG colour",
+            ",",
+            "Plaits / Warps \u00b7 B LPG colour"
+          ],
+          "fontsize": 11,
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "bgfillcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "color": [
+            0.22,
+            0.26,
+            0.29,
+            1.0
+          ],
+          "arrowcolor": [
+            0.73,
+            0.9,
+            0.43,
+            1.0
+          ],
+          "parameter_enable": 0,
+          "allowdrag": 0,
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-318",
+          "maxclass": "flonum",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "patching_rect": [
+            676.0,
+            812.0,
+            98.0,
+            28.0
+          ],
+          "outlettype": [
+            "float",
+            "bang"
+          ],
+          "presentation": 1,
+          "presentation_rect": [
+            676.0,
+            812.0,
+            98.0,
+            28.0
+          ],
+          "varname": "ui_gm_route16_amount",
+          "minimum": -100,
+          "maximum": 100,
+          "parameter_enable": 0,
+          "bgcolor": [
+            0.095,
+            0.11,
+            0.13,
+            1.0
+          ],
+          "textcolor": [
+            0.93,
+            0.95,
+            0.95,
+            1.0
+          ],
+          "fontsize": 13,
+          "hint": "Signed percentage of the destination range. Negative reverses motion. Bypass retains this amount.",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-319",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            380.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route16_enabled"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-320",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            560.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route16_source"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-321",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            740.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route16_target"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-322",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 1,
+          "patching_rect": [
+            920.0,
+            1695.0,
+            165.0,
+            22.0
+          ],
+          "text": "prepend param gm_route16_amount"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-323",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            788.0,
+            816.0,
+            304.0,
+            20.0
+          ],
+          "text": "Off",
+          "presentation": 1,
+          "presentation_rect": [
+            788.0,
+            816.0,
+            304.0,
+            20.0
+          ],
+          "fontsize": 10,
+          "fontname": "Arial",
+          "textcolor": [
+            0.61,
+            0.67,
+            0.7,
+            1.0
+          ],
+          "varname": "route_status_16",
+          "hidden": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-324",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -8564,7 +15670,7 @@
       },
       {
         "box": {
-          "id": "obj-191",
+          "id": "obj-325",
           "maxclass": "comment",
           "numinlets": 1,
           "numoutlets": 0,
@@ -8594,13 +15700,13 @@
       },
       {
         "box": {
-          "id": "obj-192",
+          "id": "obj-326",
           "maxclass": "newobj",
           "numinlets": 0,
           "numoutlets": 1,
           "patching_rect": [
-            20.0,
-            1365.0,
+            1100.0,
+            1695.0,
             165.0,
             22.0
           ],
@@ -8610,13 +15716,13 @@
       },
       {
         "box": {
-          "id": "obj-193",
+          "id": "obj-327",
           "maxclass": "newobj",
           "numinlets": 0,
           "numoutlets": 1,
           "patching_rect": [
-            200.0,
-            1365.0,
+            20.0,
+            1750.0,
             165.0,
             22.0
           ],
@@ -8626,13 +15732,13 @@
       },
       {
         "box": {
-          "id": "obj-194",
+          "id": "obj-328",
           "maxclass": "inlet",
           "numinlets": 0,
           "numoutlets": 1,
           "patching_rect": [
-            380.0,
-            1365.0,
+            200.0,
+            1750.0,
             165.0,
             22.0
           ],
@@ -8641,13 +15747,13 @@
       },
       {
         "box": {
-          "id": "obj-195",
+          "id": "obj-329",
           "maxclass": "newobj",
           "numinlets": 1,
           "numoutlets": 1,
           "patching_rect": [
-            560.0,
-            1365.0,
+            380.0,
+            1750.0,
             165.0,
             22.0
           ],
@@ -8731,11 +15837,11 @@
       {
         "patchline": {
           "source": [
-            "obj-15",
+            "obj-11",
             0
           ],
           "destination": [
-            "obj-16",
+            "obj-12",
             0
           ]
         }
@@ -8743,7 +15849,7 @@
       {
         "patchline": {
           "source": [
-            "obj-16",
+            "obj-12",
             0
           ],
           "destination": [
@@ -8755,11 +15861,11 @@
       {
         "patchline": {
           "source": [
-            "obj-18",
+            "obj-13",
             0
           ],
           "destination": [
-            "obj-19",
+            "obj-14",
             0
           ]
         }
@@ -8767,11 +15873,23 @@
       {
         "patchline": {
           "source": [
-            "obj-19",
+            "obj-14",
             0
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-20",
+            0
+          ],
+          "destination": [
+            "obj-21",
             0
           ]
         }
@@ -8783,7 +15901,7 @@
             0
           ],
           "destination": [
-            "obj-22",
+            "obj-1",
             0
           ]
         }
@@ -8791,11 +15909,11 @@
       {
         "patchline": {
           "source": [
-            "obj-22",
+            "obj-23",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-24",
             0
           ]
         }
@@ -8807,7 +15925,7 @@
             0
           ],
           "destination": [
-            "obj-25",
+            "obj-1",
             0
           ]
         }
@@ -8815,11 +15933,11 @@
       {
         "patchline": {
           "source": [
-            "obj-25",
+            "obj-26",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-27",
             0
           ]
         }
@@ -8831,7 +15949,7 @@
             0
           ],
           "destination": [
-            "obj-28",
+            "obj-1",
             0
           ]
         }
@@ -8839,11 +15957,11 @@
       {
         "patchline": {
           "source": [
-            "obj-28",
+            "obj-29",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-30",
             0
           ]
         }
@@ -8855,7 +15973,7 @@
             0
           ],
           "destination": [
-            "obj-31",
+            "obj-1",
             0
           ]
         }
@@ -8863,7 +15981,19 @@
       {
         "patchline": {
           "source": [
-            "obj-31",
+            "obj-32",
+            0
+          ],
+          "destination": [
+            "obj-33",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-33",
             0
           ],
           "destination": [
@@ -8875,11 +16005,11 @@
       {
         "patchline": {
           "source": [
-            "obj-37",
+            "obj-35",
             0
           ],
           "destination": [
-            "obj-38",
+            "obj-36",
             0
           ]
         }
@@ -8887,7 +16017,7 @@
       {
         "patchline": {
           "source": [
-            "obj-38",
+            "obj-36",
             0
           ],
           "destination": [
@@ -8899,23 +16029,11 @@
       {
         "patchline": {
           "source": [
-            "obj-40",
+            "obj-42",
             0
           ],
           "destination": [
-            "obj-41",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-41",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-43",
             0
           ]
         }
@@ -8927,7 +16045,7 @@
             0
           ],
           "destination": [
-            "obj-44",
+            "obj-1",
             0
           ]
         }
@@ -8935,11 +16053,11 @@
       {
         "patchline": {
           "source": [
-            "obj-44",
+            "obj-45",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-46",
             0
           ]
         }
@@ -8951,7 +16069,7 @@
             0
           ],
           "destination": [
-            "obj-47",
+            "obj-1",
             0
           ]
         }
@@ -8959,11 +16077,11 @@
       {
         "patchline": {
           "source": [
-            "obj-47",
+            "obj-48",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-49",
             0
           ]
         }
@@ -8975,7 +16093,7 @@
             0
           ],
           "destination": [
-            "obj-50",
+            "obj-1",
             0
           ]
         }
@@ -8983,11 +16101,11 @@
       {
         "patchline": {
           "source": [
-            "obj-50",
+            "obj-51",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-52",
             0
           ]
         }
@@ -8999,7 +16117,7 @@
             0
           ],
           "destination": [
-            "obj-53",
+            "obj-1",
             0
           ]
         }
@@ -9007,7 +16125,19 @@
       {
         "patchline": {
           "source": [
-            "obj-53",
+            "obj-54",
+            0
+          ],
+          "destination": [
+            "obj-55",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-55",
             0
           ],
           "destination": [
@@ -9019,11 +16149,11 @@
       {
         "patchline": {
           "source": [
-            "obj-60",
+            "obj-57",
             0
           ],
           "destination": [
-            "obj-61",
+            "obj-58",
             0
           ]
         }
@@ -9031,7 +16161,7 @@
       {
         "patchline": {
           "source": [
-            "obj-61",
+            "obj-58",
             0
           ],
           "destination": [
@@ -9043,19 +16173,19 @@
       {
         "patchline": {
           "source": [
-            "obj-63",
-            0
-          ],
-          "destination": [
             "obj-64",
             0
+          ],
+          "destination": [
+            "obj-65",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-64",
+            "obj-65",
             0
           ],
           "destination": [
@@ -9067,11 +16197,11 @@
       {
         "patchline": {
           "source": [
-            "obj-66",
+            "obj-67",
             0
           ],
           "destination": [
-            "obj-67",
+            "obj-68",
             0
           ]
         }
@@ -9079,7 +16209,7 @@
       {
         "patchline": {
           "source": [
-            "obj-67",
+            "obj-68",
             0
           ],
           "destination": [
@@ -9091,11 +16221,11 @@
       {
         "patchline": {
           "source": [
-            "obj-69",
+            "obj-70",
             0
           ],
           "destination": [
-            "obj-70",
+            "obj-71",
             0
           ]
         }
@@ -9103,7 +16233,31 @@
       {
         "patchline": {
           "source": [
-            "obj-70",
+            "obj-71",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-73",
+            0
+          ],
+          "destination": [
+            "obj-74",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-74",
             0
           ],
           "destination": [
@@ -9163,47 +16317,11 @@
       {
         "patchline": {
           "source": [
-            "obj-82",
-            0
-          ],
-          "destination": [
-            "obj-83",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-83",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-85",
-            0
-          ],
-          "destination": [
-            "obj-86",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-86",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-87",
             0
           ]
         }
@@ -9211,11 +16329,11 @@
       {
         "patchline": {
           "source": [
-            "obj-88",
+            "obj-87",
             0
           ],
           "destination": [
-            "obj-89",
+            "obj-1",
             0
           ]
         }
@@ -9227,6 +16345,18 @@
             0
           ],
           "destination": [
+            "obj-90",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-90",
+            0
+          ],
+          "destination": [
             "obj-1",
             0
           ]
@@ -9235,19 +16365,19 @@
       {
         "patchline": {
           "source": [
-            "obj-91",
-            0
-          ],
-          "destination": [
             "obj-92",
             0
+          ],
+          "destination": [
+            "obj-93",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-92",
+            "obj-93",
             0
           ],
           "destination": [
@@ -9259,32 +16389,8 @@
       {
         "patchline": {
           "source": [
-            "obj-94",
-            0
-          ],
-          "destination": [
             "obj-95",
             0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-95",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-94",
-            1
           ],
           "destination": [
             "obj-96",
@@ -9299,19 +16405,7 @@
             0
           ],
           "destination": [
-            "obj-97",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-97",
-            0
-          ],
-          "destination": [
-            "obj-94",
+            "obj-1",
             0
           ]
         }
@@ -9343,11 +16437,11 @@
       {
         "patchline": {
           "source": [
-            "obj-100",
+            "obj-101",
             0
           ],
           "destination": [
-            "obj-101",
+            "obj-102",
             0
           ]
         }
@@ -9355,7 +16449,7 @@
       {
         "patchline": {
           "source": [
-            "obj-101",
+            "obj-102",
             0
           ],
           "destination": [
@@ -9367,11 +16461,11 @@
       {
         "patchline": {
           "source": [
-            "obj-111",
+            "obj-109",
             0
           ],
           "destination": [
-            "obj-115",
+            "obj-110",
             0
           ]
         }
@@ -9379,7 +16473,7 @@
       {
         "patchline": {
           "source": [
-            "obj-115",
+            "obj-110",
             0
           ],
           "destination": [
@@ -9395,19 +16489,7 @@
             0
           ],
           "destination": [
-            "obj-116",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-116",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-113",
             0
           ]
         }
@@ -9419,7 +16501,7 @@
             0
           ],
           "destination": [
-            "obj-117",
+            "obj-1",
             0
           ]
         }
@@ -9427,7 +16509,19 @@
       {
         "patchline": {
           "source": [
-            "obj-117",
+            "obj-115",
+            0
+          ],
+          "destination": [
+            "obj-116",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-116",
             0
           ],
           "destination": [
@@ -9439,19 +16533,19 @@
       {
         "patchline": {
           "source": [
-            "obj-114",
-            0
-          ],
-          "destination": [
             "obj-118",
             0
+          ],
+          "destination": [
+            "obj-119",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-118",
+            "obj-119",
             0
           ],
           "destination": [
@@ -9463,31 +16557,7 @@
       {
         "patchline": {
           "source": [
-            "obj-121",
-            0
-          ],
-          "destination": [
             "obj-125",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-125",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-122",
             0
           ],
           "destination": [
@@ -9511,43 +16581,19 @@
       {
         "patchline": {
           "source": [
-            "obj-123",
-            0
-          ],
-          "destination": [
-            "obj-127",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-127",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-124",
-            0
-          ],
-          "destination": [
             "obj-128",
             0
+          ],
+          "destination": [
+            "obj-129",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-128",
+            "obj-129",
             0
           ],
           "destination": [
@@ -9563,19 +16609,7 @@
             0
           ],
           "destination": [
-            "obj-135",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-135",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-132",
             0
           ]
         }
@@ -9584,42 +16618,6 @@
         "patchline": {
           "source": [
             "obj-132",
-            0
-          ],
-          "destination": [
-            "obj-136",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-136",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-133",
-            0
-          ],
-          "destination": [
-            "obj-137",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-137",
             0
           ],
           "destination": [
@@ -9635,6 +16633,30 @@
             0
           ],
           "destination": [
+            "obj-135",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-135",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-137",
+            0
+          ],
+          "destination": [
             "obj-138",
             0
           ]
@@ -9648,6 +16670,18 @@
           ],
           "destination": [
             "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-140",
+            0
+          ],
+          "destination": [
+            "obj-141",
             0
           ]
         }
@@ -9656,42 +16690,6 @@
         "patchline": {
           "source": [
             "obj-141",
-            0
-          ],
-          "destination": [
-            "obj-145",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-145",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-142",
-            0
-          ],
-          "destination": [
-            "obj-146",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-146",
             0
           ],
           "destination": [
@@ -9707,19 +16705,7 @@
             0
           ],
           "destination": [
-            "obj-147",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-147",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-144",
             0
           ]
         }
@@ -9731,6 +16717,54 @@
             0
           ],
           "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-143",
+            1
+          ],
+          "destination": [
+            "obj-145",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-145",
+            0
+          ],
+          "destination": [
+            "obj-146",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-146",
+            0
+          ],
+          "destination": [
+            "obj-143",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-147",
+            0
+          ],
+          "destination": [
             "obj-148",
             0
           ]
@@ -9751,11 +16785,11 @@
       {
         "patchline": {
           "source": [
-            "obj-151",
+            "obj-149",
             0
           ],
           "destination": [
-            "obj-155",
+            "obj-150",
             0
           ]
         }
@@ -9763,31 +16797,7 @@
       {
         "patchline": {
           "source": [
-            "obj-155",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-152",
-            0
-          ],
-          "destination": [
-            "obj-156",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-156",
+            "obj-150",
             0
           ],
           "destination": [
@@ -9803,19 +16813,7 @@
             0
           ],
           "destination": [
-            "obj-157",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-157",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-154",
             0
           ]
         }
@@ -9827,7 +16825,7 @@
             0
           ],
           "destination": [
-            "obj-158",
+            "obj-1",
             0
           ]
         }
@@ -9835,7 +16833,19 @@
       {
         "patchline": {
           "source": [
-            "obj-158",
+            "obj-155",
+            0
+          ],
+          "destination": [
+            "obj-156",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-156",
             0
           ],
           "destination": [
@@ -9847,35 +16857,23 @@
       {
         "patchline": {
           "source": [
-            "obj-161",
-            0
-          ],
-          "destination": [
             "obj-165",
             0
+          ],
+          "destination": [
+            "obj-169",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-165",
+            "obj-169",
             0
           ],
           "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-162",
-            0
-          ],
-          "destination": [
-            "obj-166",
             0
           ]
         }
@@ -9887,6 +16885,18 @@
             0
           ],
           "destination": [
+            "obj-170",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-170",
+            0
+          ],
+          "destination": [
             "obj-1",
             0
           ]
@@ -9895,47 +16905,11 @@
       {
         "patchline": {
           "source": [
-            "obj-163",
-            0
-          ],
-          "destination": [
             "obj-167",
             0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-167",
-            0
           ],
           "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-164",
-            0
-          ],
-          "destination": [
-            "obj-168",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-168",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-171",
             0
           ]
         }
@@ -9947,7 +16921,7 @@
             0
           ],
           "destination": [
-            "obj-175",
+            "obj-1",
             0
           ]
         }
@@ -9955,11 +16929,11 @@
       {
         "patchline": {
           "source": [
-            "obj-175",
+            "obj-168",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-172",
             0
           ]
         }
@@ -9971,31 +16945,55 @@
             0
           ],
           "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-175",
+            0
+          ],
+          "destination": [
+            "obj-179",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-179",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
             "obj-176",
             0
+          ],
+          "destination": [
+            "obj-180",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-176",
+            "obj-180",
             0
           ],
           "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-173",
-            0
-          ],
-          "destination": [
-            "obj-177",
             0
           ]
         }
@@ -10007,31 +17005,7 @@
             0
           ],
           "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-174",
-            0
-          ],
-          "destination": [
-            "obj-178",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-178",
-            0
-          ],
-          "destination": [
-            "obj-1",
+            "obj-181",
             0
           ]
         }
@@ -10043,7 +17017,7 @@
             0
           ],
           "destination": [
-            "obj-185",
+            "obj-1",
             0
           ]
         }
@@ -10051,11 +17025,11 @@
       {
         "patchline": {
           "source": [
-            "obj-185",
+            "obj-178",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-182",
             0
           ]
         }
@@ -10067,31 +17041,55 @@
             0
           ],
           "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-185",
+            0
+          ],
+          "destination": [
+            "obj-189",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-189",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
             "obj-186",
             0
+          ],
+          "destination": [
+            "obj-190",
+            0
           ]
         }
       },
       {
         "patchline": {
           "source": [
-            "obj-186",
+            "obj-190",
             0
           ],
           "destination": [
             "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-183",
-            0
-          ],
-          "destination": [
-            "obj-187",
             0
           ]
         }
@@ -10103,6 +17101,18 @@
             0
           ],
           "destination": [
+            "obj-191",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-191",
+            0
+          ],
+          "destination": [
             "obj-1",
             0
           ]
@@ -10111,23 +17121,11 @@
       {
         "patchline": {
           "source": [
-            "obj-184",
-            0
-          ],
-          "destination": [
-            "obj-188",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-188",
             0
           ],
           "destination": [
-            "obj-1",
+            "obj-192",
             0
           ]
         }
@@ -10147,31 +17145,1291 @@
       {
         "patchline": {
           "source": [
-            "obj-193",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
-            "obj-194",
-            0
-          ],
-          "destination": [
-            "obj-1",
-            0
-          ]
-        }
-      },
-      {
-        "patchline": {
-          "source": [
             "obj-195",
+            0
+          ],
+          "destination": [
+            "obj-199",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-199",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-196",
+            0
+          ],
+          "destination": [
+            "obj-200",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-200",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-197",
+            0
+          ],
+          "destination": [
+            "obj-201",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-201",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-198",
+            0
+          ],
+          "destination": [
+            "obj-202",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-202",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-205",
+            0
+          ],
+          "destination": [
+            "obj-209",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-209",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-206",
+            0
+          ],
+          "destination": [
+            "obj-210",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-210",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-207",
+            0
+          ],
+          "destination": [
+            "obj-211",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-211",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-208",
+            0
+          ],
+          "destination": [
+            "obj-212",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-212",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-215",
+            0
+          ],
+          "destination": [
+            "obj-219",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-219",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-216",
+            0
+          ],
+          "destination": [
+            "obj-220",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-220",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-217",
+            0
+          ],
+          "destination": [
+            "obj-221",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-221",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-218",
+            0
+          ],
+          "destination": [
+            "obj-222",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-222",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-225",
+            0
+          ],
+          "destination": [
+            "obj-229",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-229",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-226",
+            0
+          ],
+          "destination": [
+            "obj-230",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-230",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-227",
+            0
+          ],
+          "destination": [
+            "obj-231",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-231",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-228",
+            0
+          ],
+          "destination": [
+            "obj-232",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-232",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-235",
+            0
+          ],
+          "destination": [
+            "obj-239",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-239",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-236",
+            0
+          ],
+          "destination": [
+            "obj-240",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-240",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-237",
+            0
+          ],
+          "destination": [
+            "obj-241",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-241",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-238",
+            0
+          ],
+          "destination": [
+            "obj-242",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-242",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-245",
+            0
+          ],
+          "destination": [
+            "obj-249",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-249",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-246",
+            0
+          ],
+          "destination": [
+            "obj-250",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-250",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-247",
+            0
+          ],
+          "destination": [
+            "obj-251",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-251",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-248",
+            0
+          ],
+          "destination": [
+            "obj-252",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-252",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-255",
+            0
+          ],
+          "destination": [
+            "obj-259",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-259",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-256",
+            0
+          ],
+          "destination": [
+            "obj-260",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-260",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-257",
+            0
+          ],
+          "destination": [
+            "obj-261",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-261",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-258",
+            0
+          ],
+          "destination": [
+            "obj-262",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-262",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-265",
+            0
+          ],
+          "destination": [
+            "obj-269",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-269",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-266",
+            0
+          ],
+          "destination": [
+            "obj-270",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-270",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-267",
+            0
+          ],
+          "destination": [
+            "obj-271",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-271",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-268",
+            0
+          ],
+          "destination": [
+            "obj-272",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-272",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-275",
+            0
+          ],
+          "destination": [
+            "obj-279",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-279",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-276",
+            0
+          ],
+          "destination": [
+            "obj-280",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-280",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-277",
+            0
+          ],
+          "destination": [
+            "obj-281",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-281",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-278",
+            0
+          ],
+          "destination": [
+            "obj-282",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-282",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-285",
+            0
+          ],
+          "destination": [
+            "obj-289",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-289",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-286",
+            0
+          ],
+          "destination": [
+            "obj-290",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-290",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-287",
+            0
+          ],
+          "destination": [
+            "obj-291",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-291",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-288",
+            0
+          ],
+          "destination": [
+            "obj-292",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-292",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-295",
+            0
+          ],
+          "destination": [
+            "obj-299",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-299",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-296",
+            0
+          ],
+          "destination": [
+            "obj-300",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-300",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-297",
+            0
+          ],
+          "destination": [
+            "obj-301",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-301",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-298",
+            0
+          ],
+          "destination": [
+            "obj-302",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-302",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-305",
+            0
+          ],
+          "destination": [
+            "obj-309",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-309",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-306",
+            0
+          ],
+          "destination": [
+            "obj-310",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-310",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-307",
+            0
+          ],
+          "destination": [
+            "obj-311",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-311",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-308",
+            0
+          ],
+          "destination": [
+            "obj-312",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-312",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-315",
+            0
+          ],
+          "destination": [
+            "obj-319",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-319",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-316",
+            0
+          ],
+          "destination": [
+            "obj-320",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-320",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-317",
+            0
+          ],
+          "destination": [
+            "obj-321",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-321",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-318",
+            0
+          ],
+          "destination": [
+            "obj-322",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-322",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-326",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-327",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-328",
+            0
+          ],
+          "destination": [
+            "obj-1",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-329",
             0
           ],
           "destination": [

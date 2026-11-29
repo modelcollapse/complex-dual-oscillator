@@ -1,8 +1,8 @@
 {
   "status": "passed",
   "scope": "Global Motion proxy routing, independent percent amounts, authoritative reflection, contextual availability, transport, actual-snapshot-only meters and serialized geometry; native Max rendering/DSP not executed.",
-  "parameters": 54,
-  "routes": 8,
+  "parameters": 98,
+  "routes": 16,
   "destinations": 138,
   "presentation_size": [
     1120,
@@ -10,15 +10,27 @@
   ],
   "checks": [
     {
-      "name": "All 54 saved controls proxy to parent without optimistic writes and reflect silently",
+      "name": "All 98 saved controls proxy to parent without optimistic writes and reflect silently",
       "passed": true
     },
     {
-      "name": "Percent amounts and source menu indices roundtrip independently on all eight routes",
+      "name": "Percent amounts and source menu indices roundtrip independently on all sixteen routes",
       "passed": true
     },
     {
       "name": "Already accepted values survive delayed initialization and trigger an authoritative query",
+      "passed": true
+    },
+    {
+      "name": "Natural source menus keep the frozen envelope IDs and expose all four LFOs on every route",
+      "passed": true
+    },
+    {
+      "name": "LFO and route pages only change visibility while hidden assignments retain live status",
+      "passed": true
+    },
+    {
+      "name": "Each hidden LFO independently enables tempo and reflects its own free rate and division",
       "passed": true
     },
     {
@@ -95,9 +107,9 @@
     }
   ],
   "source_sha256": {
-    "Global_Motion.maxpat": "22c169702359fb5844610da9a07b8078ad7bf1e176b152185905feedec60f710",
-    "global_motion_ui.js": "6273a2fc2edd1dcdb2916f19fddcf8eaeff4f98ae89ed28881788ccf69c2aa51",
+    "Global_Motion.maxpat": "b65107415731a35557d5bf507cfad9a12716693e44a7ba6fdaf765c9ad30475a",
+    "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
     "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
-    "source/global_motion_spec.json": "ee4c1c3ce2f4e944a69421ff5ade3f3a49a8815772e83e68f6d2b871103dceea"
+    "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75"
   }
 }

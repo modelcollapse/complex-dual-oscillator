@@ -12,6 +12,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 PATH=ROOT/'expanded_core_v061.genexpr'
 SPEC_PATH=ROOT/'source/expanded_schema.json'
+INPUT_COUNT=len(json.loads(SPEC_PATH.read_text())['inputs'])
 TRACE_NAMES=['hzA','hzB','phaseA','phaseB','pmA','pmB','modeA','modeB','fadeA','fadeB',
              'rawA','rawB','modA','modB','index','wtMipA','wtMipB']
 _LIB=None
@@ -51,13 +52,15 @@ def cpp(source, instrument_preview=False):
     fields=[f'double {k}={d};' for k,d,*_ in params+hist]
     fields += [f'Buf {k}{{{n},{c or 1}}};' for k,n,c in data]
     fields += [f'Buf {k}{{0,1}};' for k in bufs]
-    known={'samplerate'}|{f'in{i}' for i in range(1,11)}|{x[0] for x in params+hist+data}|set(bufs)
+    known={'samplerate'}|{f'in{i}' for i in range(1,INPUT_COUNT+1)}|{x[0] for x in params+hist+data}|set(bufs)
     locals_='\n'.join('double '+x+'=0;' for x in sorted(assigned(body)-known))
     setters='\n'.join(f'if(!strcmp(k,"{k}")){{{k}=rclamp(v,{lo},{hi});return 1;}}' for k,d,lo,hi in params)
     bufset='\n'.join(f'if(!strcmp(k,"{k}")){{{k}.assign(v,n,c);return 1;}}' for k in bufs)
     trace='\n'.join(f't[{i}]={k};' for i,k in enumerate(TRACE_NAMES))
     out='\n'.join(f'o[{i}]=out{i+1};' for i in range(6))
     digest=hashlib.sha256(source.encode()).hexdigest()
+    input_signature=','.join(f'double in{i+1}' for i in range(INPUT_COUNT))
+    input_arguments=','.join(f'x[{INPUT_COUNT}*i+{i}]' for i in range(INPUT_COUNT))
     translated=f'''#include <cmath>
 #include <cstring>
 #include <vector>
@@ -83,7 +86,7 @@ double samplerate;
 Engine(double sr):samplerate(sr){{}}
 int set(const char*k,double v){{{setters}return 0;}}
 int buffer(const char*k,const double*v,int n,int c){{{bufset}return 0;}}
-void step(double in1,double in2,double in3,double in4,double in5,double in6,double in7,double in8,double in9,double in10,double*o,double*t){{
+void step({input_signature},double*o,double*t){{
 {locals_}
 {rewrite(body)}
 {out}
@@ -98,7 +101,7 @@ int ex_buffer(void*p,const char*k,const double*v,int n,int c){{return static_cas
 const char* ex_hash(){{return "{digest}";}}
 void ex_render(void*p,const double*x,double*y,double*t,int n){{
 auto*e=static_cast<Engine*>(p);
-for(int i=0;i<n;++i)e->step(x[10*i],x[10*i+1],x[10*i+2],x[10*i+3],x[10*i+4],x[10*i+5],x[10*i+6],x[10*i+7],x[10*i+8],x[10*i+9],y+6*i,t?t+{len(TRACE_NAMES)}*i:nullptr);
+for(int i=0;i<n;++i)e->step({input_arguments},y+6*i,t?t+{len(TRACE_NAMES)}*i:nullptr);
 }}
 }}
 '''
@@ -144,8 +147,8 @@ class Expanded:
         if v.ndim==1:v=v[:,None]
         if not self.lib.ex_buffer(self.ptr,name.encode(),v.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),v.shape[0],v.shape[1]):raise KeyError(name)
     def render(self,inputs,traces=False):
-        x=np.ascontiguousarray(inputs,dtype=np.float64);assert x.ndim==2 and x.shape[1] in (6,8,10)
-        if x.shape[1]<10:x=np.pad(x,((0,0),(0,10-x.shape[1])))
+        x=np.ascontiguousarray(inputs,dtype=np.float64);assert x.ndim==2 and x.shape[1] in (6,8,10,INPUT_COUNT)
+        if x.shape[1]<INPUT_COUNT:x=np.pad(x,((0,0),(0,INPUT_COUNT-x.shape[1])))
         y=np.empty((len(x),6));t=np.empty((len(x),len(TRACE_NAMES))) if traces else None
         P=ctypes.POINTER(ctypes.c_double)
         self.lib.ex_render(self.ptr,x.ctypes.data_as(P),y.ctypes.data_as(P),t.ctypes.data_as(P) if traces else None,len(x))

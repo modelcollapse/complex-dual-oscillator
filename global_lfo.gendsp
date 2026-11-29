@@ -51,7 +51,7 @@
           "id": "obj-3",
           "maxclass": "codebox",
           "numinlets": 2,
-          "numoutlets": 6,
+          "numoutlets": 10,
           "patching_rect": [
             20.0,
             80.0,
@@ -64,9 +64,13 @@
             "",
             "",
             "",
+            "",
+            "",
+            "",
+            "",
             ""
           ],
-          "code": "// Original shared modulation. Trigger + gate; LFO values/phases + envelope values.\n\ngm_safe(value, limit) {\n    result = 0;\n    if (value == value && abs(value) < limit) { result = value; }\n    return result;\n}\n\ngm_phase(value) {\n    wrapped=value-floor(value);\n    return wrapped >= 1 ? 0 : wrapped;\n}\ngm_random(cycle, seed) {\n    raw=sin(cycle*12.9898+seed*78.233)*43758.5453;\n    return 2*(raw-floor(raw))-1;\n}\nParam gm_tempo(120, min=20, max=300);\nParam gm_lfo1_wave(0, min=0, max=6);\nParam gm_lfo1_rate(0.11, min=0.01, max=40);\nParam gm_lfo1_sync(0, min=0, max=1);\nParam gm_lfo1_division(4, min=0, max=8);\nParam gm_lfo1_retrigger(0, min=0, max=1);\nParam gm_lfo2_wave(0, min=0, max=6);\nParam gm_lfo2_rate(0.07, min=0.01, max=40);\nParam gm_lfo2_sync(0, min=0, max=1);\nParam gm_lfo2_division(4, min=0, max=8);\nParam gm_lfo2_retrigger(0, min=0, max=1);\nParam gm_lfo1_slew(0, min=0, max=2000);\nParam gm_lfo2_slew(0, min=0, max=2000);\nParam gm_env1_attack(10, min=1, max=20000);\nParam gm_env1_decay(400, min=1, max=20000);\nParam gm_env1_sustain(0, min=0, max=1);\nParam gm_env1_release(300, min=1, max=30000);\nParam gm_env2_attack(2000, min=1, max=20000);\nParam gm_env2_decay(4000, min=1, max=20000);\nParam gm_env2_sustain(0.3, min=0, max=1);\nParam gm_env2_release(3000, min=1, max=30000);\nHistory h_gm_trigger(0);\nHistory h_gm_gate(0);\nHistory h_gm_init(0);\nHistory h_gm_phase1(0);\nHistory h_gm_rate1(0.11);\nHistory h_gm_cycle1(0);\nHistory h_gm_hold1(0);\nHistory h_gm_slew1(0);\nHistory h_gm_env1_state(0);\nHistory h_gm_env1_level(0);\nHistory h_gm_env1_position(0);\nHistory h_gm_env1_start(0);\nHistory h_gm_phase2(0);\nHistory h_gm_rate2(0.07);\nHistory h_gm_cycle2(0);\nHistory h_gm_hold2(0);\nHistory h_gm_slew2(0);\nHistory h_gm_env2_state(0);\nHistory h_gm_env2_level(0);\nHistory h_gm_env2_position(0);\nHistory h_gm_env2_start(0);\n\ngm_trigger=gm_safe(in1,1000000)>.5;\ngm_rise=gm_trigger && !h_gm_trigger;\ngm_gate=gm_safe(in2,1000000)>.5;\ngm_gate_rise=gm_gate && !h_gm_gate;\ngm_tempo_value=clamp(gm_safe(gm_tempo,1000000),20,300);\ngm_alpha=1-exp(-1/(samplerate*.005));\n\ngm_wave1=floor(clamp(gm_safe(gm_lfo1_wave,1000000),0,6)+.5);\ngm_division1=floor(clamp(gm_safe(gm_lfo1_division,1000000),0,8)+.5);\ngm_beats1=(gm_division1==0 ? 16 : (gm_division1==1 ? 8 : (gm_division1==2 ? 4 : (gm_division1==3 ? 2 : (gm_division1==4 ? 1 : (gm_division1==5 ? 0.5 : (gm_division1==6 ? 0.25 : (gm_division1==7 ? 0.3333333333333333 : 0.16666666666666666))))))));\ngm_want_rate1=gm_lfo1_sync>=.5 ? gm_tempo_value/(60*gm_beats1) : clamp(gm_safe(gm_lfo1_rate,1000000),.01,40);\ngm_rate1=h_gm_rate1+gm_alpha*(gm_want_rate1-h_gm_rate1);\ngm_reset1=!h_gm_init || (gm_rise && gm_lfo1_retrigger>=.5);\ngm_phase1=gm_reset1 ? 0 : h_gm_phase1;\ngm_cycle1=gm_reset1 ? 0 : h_gm_cycle1;\ngm_hold1=gm_reset1 ? gm_random(0,1) : h_gm_hold1;\ngm_output1=sin(6.283185307179586*gm_phase1);\nif (gm_wave1==1) { gm_output1=1-4*abs(gm_phase1-.5); }\nelse if (gm_wave1==2) { gm_output1=2*gm_phase1-1; }\nelse if (gm_wave1==3) { gm_output1=1-2*gm_phase1; }\nelse if (gm_wave1==4) { gm_output1=gm_phase1<.5 ? 1 : -1; }\nelse if (gm_wave1==5) { gm_output1=gm_hold1; }\nelse if (gm_wave1==6) {\n    gm_blend1=gm_phase1*gm_phase1*(3-2*gm_phase1);\n    gm_future1=gm_random(gm_phase((gm_cycle1+1)/1048576)*1048576,1);\n    gm_output1=gm_hold1+(gm_future1-gm_hold1)*gm_blend1;\n}\ngm_slew_ms1=clamp(gm_safe(gm_lfo1_slew,1000000),0,2000);\ngm_slew_alpha1=gm_slew_ms1>0 ? 1-exp(-1000/(samplerate*max(gm_slew_ms1,.000001))) : 1;\ngm_smoothed1=!h_gm_init || gm_slew_ms1<=0 ? gm_output1 : h_gm_slew1+gm_slew_alpha1*(gm_output1-h_gm_slew1);\ngm_next_phase1=gm_phase(gm_phase1+gm_rate1/samplerate);\ngm_wrap1=gm_next_phase1 < gm_phase1;\ngm_next_cycle1=gm_wrap1 ? gm_phase((gm_cycle1+1)/1048576)*1048576 : gm_cycle1;\ngm_next_hold1=gm_wrap1 ? gm_random(gm_next_cycle1,1) : gm_hold1;\n\ngm_env1_state=h_gm_env1_state;\ngm_env1_level=h_gm_env1_level;\ngm_env1_position=h_gm_env1_position;\ngm_env1_start=h_gm_env1_start;\nif (gm_rise || gm_gate_rise) {\n    gm_env1_state=1;gm_env1_start=gm_env1_level;gm_env1_position=0;\n}\nif (!gm_gate && gm_env1_state!=0 && gm_env1_state!=4) {\n    gm_env1_state=4;gm_env1_start=gm_env1_level;gm_env1_position=0;\n}\nif (gm_env1_state==1) {\n    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_attack,1000000),1,20000)));\n    gm_env1_level=gm_env1_start+(1-gm_env1_start)*gm_env1_position;\n    if (gm_env1_position>=1) { gm_env1_state=2;gm_env1_start=1;gm_env1_position=0; }\n} else if (gm_env1_state==2) {\n    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_decay,1000000),1,20000)));\n    gm_env1_level=gm_env1_start+(clamp(gm_safe(gm_env1_sustain,1000000),0,1)-gm_env1_start)*gm_env1_position;\n    if (gm_env1_position>=1) { gm_env1_state=3;gm_env1_position=0; }\n} else if (gm_env1_state==3) {\n    gm_env1_level=clamp(gm_safe(gm_env1_sustain,1000000),0,1);\n} else if (gm_env1_state==4) {\n    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_release,1000000),1,30000)));\n    gm_env1_level=gm_env1_start*(1-gm_env1_position);\n    if (gm_env1_position>=1) { gm_env1_state=0;gm_env1_level=0;gm_env1_position=0; }\n} else { gm_env1_level=0; }\ngm_env1_level=clamp(gm_env1_level,0,1);\n\ngm_wave2=floor(clamp(gm_safe(gm_lfo2_wave,1000000),0,6)+.5);\ngm_division2=floor(clamp(gm_safe(gm_lfo2_division,1000000),0,8)+.5);\ngm_beats2=(gm_division2==0 ? 16 : (gm_division2==1 ? 8 : (gm_division2==2 ? 4 : (gm_division2==3 ? 2 : (gm_division2==4 ? 1 : (gm_division2==5 ? 0.5 : (gm_division2==6 ? 0.25 : (gm_division2==7 ? 0.3333333333333333 : 0.16666666666666666))))))));\ngm_want_rate2=gm_lfo2_sync>=.5 ? gm_tempo_value/(60*gm_beats2) : clamp(gm_safe(gm_lfo2_rate,1000000),.01,40);\ngm_rate2=h_gm_rate2+gm_alpha*(gm_want_rate2-h_gm_rate2);\ngm_reset2=!h_gm_init || (gm_rise && gm_lfo2_retrigger>=.5);\ngm_phase2=gm_reset2 ? 0 : h_gm_phase2;\ngm_cycle2=gm_reset2 ? 0 : h_gm_cycle2;\ngm_hold2=gm_reset2 ? gm_random(0,2) : h_gm_hold2;\ngm_output2=sin(6.283185307179586*gm_phase2);\nif (gm_wave2==1) { gm_output2=1-4*abs(gm_phase2-.5); }\nelse if (gm_wave2==2) { gm_output2=2*gm_phase2-1; }\nelse if (gm_wave2==3) { gm_output2=1-2*gm_phase2; }\nelse if (gm_wave2==4) { gm_output2=gm_phase2<.5 ? 1 : -1; }\nelse if (gm_wave2==5) { gm_output2=gm_hold2; }\nelse if (gm_wave2==6) {\n    gm_blend2=gm_phase2*gm_phase2*(3-2*gm_phase2);\n    gm_future2=gm_random(gm_phase((gm_cycle2+1)/1048576)*1048576,2);\n    gm_output2=gm_hold2+(gm_future2-gm_hold2)*gm_blend2;\n}\ngm_slew_ms2=clamp(gm_safe(gm_lfo2_slew,1000000),0,2000);\ngm_slew_alpha2=gm_slew_ms2>0 ? 1-exp(-1000/(samplerate*max(gm_slew_ms2,.000001))) : 1;\ngm_smoothed2=!h_gm_init || gm_slew_ms2<=0 ? gm_output2 : h_gm_slew2+gm_slew_alpha2*(gm_output2-h_gm_slew2);\ngm_next_phase2=gm_phase(gm_phase2+gm_rate2/samplerate);\ngm_wrap2=gm_next_phase2 < gm_phase2;\ngm_next_cycle2=gm_wrap2 ? gm_phase((gm_cycle2+1)/1048576)*1048576 : gm_cycle2;\ngm_next_hold2=gm_wrap2 ? gm_random(gm_next_cycle2,2) : gm_hold2;\n\ngm_env2_state=h_gm_env2_state;\ngm_env2_level=h_gm_env2_level;\ngm_env2_position=h_gm_env2_position;\ngm_env2_start=h_gm_env2_start;\nif (gm_rise || gm_gate_rise) {\n    gm_env2_state=1;gm_env2_start=gm_env2_level;gm_env2_position=0;\n}\nif (!gm_gate && gm_env2_state!=0 && gm_env2_state!=4) {\n    gm_env2_state=4;gm_env2_start=gm_env2_level;gm_env2_position=0;\n}\nif (gm_env2_state==1) {\n    gm_env2_position=min(1,gm_env2_position+1000/(samplerate*clamp(gm_safe(gm_env2_attack,1000000),1,20000)));\n    gm_env2_level=gm_env2_start+(1-gm_env2_start)*gm_env2_position;\n    if (gm_env2_position>=1) { gm_env2_state=2;gm_env2_start=1;gm_env2_position=0; }\n} else if (gm_env2_state==2) {\n    gm_env2_position=min(1,gm_env2_position+1000/(samplerate*clamp(gm_safe(gm_env2_decay,1000000),1,20000)));\n    gm_env2_level=gm_env2_start+(clamp(gm_safe(gm_env2_sustain,1000000),0,1)-gm_env2_start)*gm_env2_position;\n    if (gm_env2_position>=1) { gm_env2_state=3;gm_env2_position=0; }\n} else if (gm_env2_state==3) {\n    gm_env2_level=clamp(gm_safe(gm_env2_sustain,1000000),0,1);\n} else if (gm_env2_state==4) {\n    gm_env2_position=min(1,gm_env2_position+1000/(samplerate*clamp(gm_safe(gm_env2_release,1000000),1,30000)));\n    gm_env2_level=gm_env2_start*(1-gm_env2_position);\n    if (gm_env2_position>=1) { gm_env2_state=0;gm_env2_level=0;gm_env2_position=0; }\n} else { gm_env2_level=0; }\ngm_env2_level=clamp(gm_env2_level,0,1);\n\nout1=clamp(gm_smoothed1,-1,1);\nout2=clamp(gm_smoothed2,-1,1);\nout3=gm_phase1;\nout4=gm_phase2;\nout5=gm_env1_level;\nout6=gm_env2_level;\n// STATE COMMITS: all history reads precede these writes.\nh_gm_trigger=gm_trigger;h_gm_gate=gm_gate;h_gm_init=1;\nh_gm_phase1=gm_next_phase1;\nh_gm_rate1=gm_rate1;\nh_gm_cycle1=gm_next_cycle1;\nh_gm_hold1=gm_next_hold1;\nh_gm_slew1=gm_smoothed1;\nh_gm_env1_state=gm_env1_state;\nh_gm_env1_level=gm_env1_level;\nh_gm_env1_position=gm_env1_position;\nh_gm_env1_start=gm_env1_start;\nh_gm_phase2=gm_next_phase2;\nh_gm_rate2=gm_rate2;\nh_gm_cycle2=gm_next_cycle2;\nh_gm_hold2=gm_next_hold2;\nh_gm_slew2=gm_smoothed2;\nh_gm_env2_state=gm_env2_state;\nh_gm_env2_level=gm_env2_level;\nh_gm_env2_position=gm_env2_position;\nh_gm_env2_start=gm_env2_start;\n",
+          "code": "// Original shared modulation. Trigger + gate; LFO values/phases + envelope values.\n\ngm_safe(value, limit) {\n    result = 0;\n    if (value == value && abs(value) < limit) { result = value; }\n    return result;\n}\n\ngm_phase(value) {\n    wrapped=value-floor(value);\n    return wrapped >= 1 ? 0 : wrapped;\n}\ngm_random(cycle, seed) {\n    raw=sin(cycle*12.9898+seed*78.233)*43758.5453;\n    return 2*(raw-floor(raw))-1;\n}\nParam gm_tempo(120, min=20, max=300);\nParam gm_lfo1_wave(0, min=0, max=6);\nParam gm_lfo1_rate(0.11, min=0.01, max=40);\nParam gm_lfo1_sync(0, min=0, max=1);\nParam gm_lfo1_division(4, min=0, max=8);\nParam gm_lfo1_retrigger(0, min=0, max=1);\nParam gm_lfo2_wave(0, min=0, max=6);\nParam gm_lfo2_rate(0.07, min=0.01, max=40);\nParam gm_lfo2_sync(0, min=0, max=1);\nParam gm_lfo2_division(4, min=0, max=8);\nParam gm_lfo2_retrigger(0, min=0, max=1);\nParam gm_lfo1_slew(0, min=0, max=2000);\nParam gm_lfo2_slew(0, min=0, max=2000);\nParam gm_env1_attack(10, min=1, max=20000);\nParam gm_env1_decay(400, min=1, max=20000);\nParam gm_env1_sustain(0, min=0, max=1);\nParam gm_env1_release(300, min=1, max=30000);\nParam gm_env2_attack(2000, min=1, max=20000);\nParam gm_env2_decay(4000, min=1, max=20000);\nParam gm_env2_sustain(0.3, min=0, max=1);\nParam gm_env2_release(3000, min=1, max=30000);\nParam gm_lfo3_wave(0, min=0, max=6);\nParam gm_lfo3_rate(0.043, min=0.01, max=40);\nParam gm_lfo3_sync(0, min=0, max=1);\nParam gm_lfo3_division(4, min=0, max=8);\nParam gm_lfo3_retrigger(0, min=0, max=1);\nParam gm_lfo3_slew(0, min=0, max=2000);\nParam gm_lfo4_wave(0, min=0, max=6);\nParam gm_lfo4_rate(0.019, min=0.01, max=40);\nParam gm_lfo4_sync(0, min=0, max=1);\nParam gm_lfo4_division(4, min=0, max=8);\nParam gm_lfo4_retrigger(0, min=0, max=1);\nParam gm_lfo4_slew(0, min=0, max=2000);\nHistory h_gm_trigger(0);\nHistory h_gm_gate(0);\nHistory h_gm_init(0);\nHistory h_gm_phase1(0);\nHistory h_gm_rate1(0.11);\nHistory h_gm_cycle1(0);\nHistory h_gm_hold1(0);\nHistory h_gm_slew1(0);\nHistory h_gm_phase2(0);\nHistory h_gm_rate2(0.07);\nHistory h_gm_cycle2(0);\nHistory h_gm_hold2(0);\nHistory h_gm_slew2(0);\nHistory h_gm_phase3(0);\nHistory h_gm_rate3(0.043);\nHistory h_gm_cycle3(0);\nHistory h_gm_hold3(0);\nHistory h_gm_slew3(0);\nHistory h_gm_phase4(0);\nHistory h_gm_rate4(0.019);\nHistory h_gm_cycle4(0);\nHistory h_gm_hold4(0);\nHistory h_gm_slew4(0);\nHistory h_gm_env1_state(0);\nHistory h_gm_env1_level(0);\nHistory h_gm_env1_position(0);\nHistory h_gm_env1_start(0);\nHistory h_gm_env2_state(0);\nHistory h_gm_env2_level(0);\nHistory h_gm_env2_position(0);\nHistory h_gm_env2_start(0);\n\ngm_trigger=gm_safe(in1,1000000)>.5;\ngm_rise=gm_trigger && !h_gm_trigger;\ngm_gate=gm_safe(in2,1000000)>.5;\ngm_gate_rise=gm_gate && !h_gm_gate;\ngm_tempo_value=clamp(gm_safe(gm_tempo,1000000),20,300);\ngm_alpha=1-exp(-1/(samplerate*.005));\n\ngm_wave1=floor(clamp(gm_safe(gm_lfo1_wave,1000000),0,6)+.5);\ngm_division1=floor(clamp(gm_safe(gm_lfo1_division,1000000),0,8)+.5);\ngm_beats1=(gm_division1==0 ? 16 : (gm_division1==1 ? 8 : (gm_division1==2 ? 4 : (gm_division1==3 ? 2 : (gm_division1==4 ? 1 : (gm_division1==5 ? 0.5 : (gm_division1==6 ? 0.25 : (gm_division1==7 ? 0.3333333333333333 : 0.16666666666666666))))))));\ngm_want_rate1=gm_lfo1_sync>=.5 ? gm_tempo_value/(60*gm_beats1) : clamp(gm_safe(gm_lfo1_rate,1000000),.01,40);\ngm_rate1=h_gm_rate1+gm_alpha*(gm_want_rate1-h_gm_rate1);\ngm_reset1=!h_gm_init || (gm_rise && gm_lfo1_retrigger>=.5);\ngm_phase1=gm_reset1 ? 0 : h_gm_phase1;\ngm_cycle1=gm_reset1 ? 0 : h_gm_cycle1;\ngm_hold1=gm_reset1 ? gm_random(0,1) : h_gm_hold1;\ngm_output1=sin(6.283185307179586*gm_phase1);\nif (gm_wave1==1) { gm_output1=1-4*abs(gm_phase1-.5); }\nelse if (gm_wave1==2) { gm_output1=2*gm_phase1-1; }\nelse if (gm_wave1==3) { gm_output1=1-2*gm_phase1; }\nelse if (gm_wave1==4) { gm_output1=gm_phase1<.5 ? 1 : -1; }\nelse if (gm_wave1==5) { gm_output1=gm_hold1; }\nelse if (gm_wave1==6) {\n    gm_blend1=gm_phase1*gm_phase1*(3-2*gm_phase1);\n    gm_future1=gm_random(gm_phase((gm_cycle1+1)/1048576)*1048576,1);\n    gm_output1=gm_hold1+(gm_future1-gm_hold1)*gm_blend1;\n}\ngm_slew_ms1=clamp(gm_safe(gm_lfo1_slew,1000000),0,2000);\ngm_slew_alpha1=gm_slew_ms1>0 ? 1-exp(-1000/(samplerate*max(gm_slew_ms1,.000001))) : 1;\ngm_smoothed1=!h_gm_init || gm_slew_ms1<=0 ? gm_output1 : h_gm_slew1+gm_slew_alpha1*(gm_output1-h_gm_slew1);\ngm_next_phase1=gm_phase(gm_phase1+gm_rate1/samplerate);\ngm_wrap1=gm_next_phase1 < gm_phase1;\ngm_next_cycle1=gm_wrap1 ? gm_phase((gm_cycle1+1)/1048576)*1048576 : gm_cycle1;\ngm_next_hold1=gm_wrap1 ? gm_random(gm_next_cycle1,1) : gm_hold1;\n\ngm_wave2=floor(clamp(gm_safe(gm_lfo2_wave,1000000),0,6)+.5);\ngm_division2=floor(clamp(gm_safe(gm_lfo2_division,1000000),0,8)+.5);\ngm_beats2=(gm_division2==0 ? 16 : (gm_division2==1 ? 8 : (gm_division2==2 ? 4 : (gm_division2==3 ? 2 : (gm_division2==4 ? 1 : (gm_division2==5 ? 0.5 : (gm_division2==6 ? 0.25 : (gm_division2==7 ? 0.3333333333333333 : 0.16666666666666666))))))));\ngm_want_rate2=gm_lfo2_sync>=.5 ? gm_tempo_value/(60*gm_beats2) : clamp(gm_safe(gm_lfo2_rate,1000000),.01,40);\ngm_rate2=h_gm_rate2+gm_alpha*(gm_want_rate2-h_gm_rate2);\ngm_reset2=!h_gm_init || (gm_rise && gm_lfo2_retrigger>=.5);\ngm_phase2=gm_reset2 ? 0 : h_gm_phase2;\ngm_cycle2=gm_reset2 ? 0 : h_gm_cycle2;\ngm_hold2=gm_reset2 ? gm_random(0,2) : h_gm_hold2;\ngm_output2=sin(6.283185307179586*gm_phase2);\nif (gm_wave2==1) { gm_output2=1-4*abs(gm_phase2-.5); }\nelse if (gm_wave2==2) { gm_output2=2*gm_phase2-1; }\nelse if (gm_wave2==3) { gm_output2=1-2*gm_phase2; }\nelse if (gm_wave2==4) { gm_output2=gm_phase2<.5 ? 1 : -1; }\nelse if (gm_wave2==5) { gm_output2=gm_hold2; }\nelse if (gm_wave2==6) {\n    gm_blend2=gm_phase2*gm_phase2*(3-2*gm_phase2);\n    gm_future2=gm_random(gm_phase((gm_cycle2+1)/1048576)*1048576,2);\n    gm_output2=gm_hold2+(gm_future2-gm_hold2)*gm_blend2;\n}\ngm_slew_ms2=clamp(gm_safe(gm_lfo2_slew,1000000),0,2000);\ngm_slew_alpha2=gm_slew_ms2>0 ? 1-exp(-1000/(samplerate*max(gm_slew_ms2,.000001))) : 1;\ngm_smoothed2=!h_gm_init || gm_slew_ms2<=0 ? gm_output2 : h_gm_slew2+gm_slew_alpha2*(gm_output2-h_gm_slew2);\ngm_next_phase2=gm_phase(gm_phase2+gm_rate2/samplerate);\ngm_wrap2=gm_next_phase2 < gm_phase2;\ngm_next_cycle2=gm_wrap2 ? gm_phase((gm_cycle2+1)/1048576)*1048576 : gm_cycle2;\ngm_next_hold2=gm_wrap2 ? gm_random(gm_next_cycle2,2) : gm_hold2;\n\ngm_wave3=floor(clamp(gm_safe(gm_lfo3_wave,1000000),0,6)+.5);\ngm_division3=floor(clamp(gm_safe(gm_lfo3_division,1000000),0,8)+.5);\ngm_beats3=(gm_division3==0 ? 16 : (gm_division3==1 ? 8 : (gm_division3==2 ? 4 : (gm_division3==3 ? 2 : (gm_division3==4 ? 1 : (gm_division3==5 ? 0.5 : (gm_division3==6 ? 0.25 : (gm_division3==7 ? 0.3333333333333333 : 0.16666666666666666))))))));\ngm_want_rate3=gm_lfo3_sync>=.5 ? gm_tempo_value/(60*gm_beats3) : clamp(gm_safe(gm_lfo3_rate,1000000),.01,40);\ngm_rate3=h_gm_rate3+gm_alpha*(gm_want_rate3-h_gm_rate3);\ngm_reset3=!h_gm_init || (gm_rise && gm_lfo3_retrigger>=.5);\ngm_phase3=gm_reset3 ? 0 : h_gm_phase3;\ngm_cycle3=gm_reset3 ? 0 : h_gm_cycle3;\ngm_hold3=gm_reset3 ? gm_random(0,3) : h_gm_hold3;\ngm_output3=sin(6.283185307179586*gm_phase3);\nif (gm_wave3==1) { gm_output3=1-4*abs(gm_phase3-.5); }\nelse if (gm_wave3==2) { gm_output3=2*gm_phase3-1; }\nelse if (gm_wave3==3) { gm_output3=1-2*gm_phase3; }\nelse if (gm_wave3==4) { gm_output3=gm_phase3<.5 ? 1 : -1; }\nelse if (gm_wave3==5) { gm_output3=gm_hold3; }\nelse if (gm_wave3==6) {\n    gm_blend3=gm_phase3*gm_phase3*(3-2*gm_phase3);\n    gm_future3=gm_random(gm_phase((gm_cycle3+1)/1048576)*1048576,3);\n    gm_output3=gm_hold3+(gm_future3-gm_hold3)*gm_blend3;\n}\ngm_slew_ms3=clamp(gm_safe(gm_lfo3_slew,1000000),0,2000);\ngm_slew_alpha3=gm_slew_ms3>0 ? 1-exp(-1000/(samplerate*max(gm_slew_ms3,.000001))) : 1;\ngm_smoothed3=!h_gm_init || gm_slew_ms3<=0 ? gm_output3 : h_gm_slew3+gm_slew_alpha3*(gm_output3-h_gm_slew3);\ngm_next_phase3=gm_phase(gm_phase3+gm_rate3/samplerate);\ngm_wrap3=gm_next_phase3 < gm_phase3;\ngm_next_cycle3=gm_wrap3 ? gm_phase((gm_cycle3+1)/1048576)*1048576 : gm_cycle3;\ngm_next_hold3=gm_wrap3 ? gm_random(gm_next_cycle3,3) : gm_hold3;\n\ngm_wave4=floor(clamp(gm_safe(gm_lfo4_wave,1000000),0,6)+.5);\ngm_division4=floor(clamp(gm_safe(gm_lfo4_division,1000000),0,8)+.5);\ngm_beats4=(gm_division4==0 ? 16 : (gm_division4==1 ? 8 : (gm_division4==2 ? 4 : (gm_division4==3 ? 2 : (gm_division4==4 ? 1 : (gm_division4==5 ? 0.5 : (gm_division4==6 ? 0.25 : (gm_division4==7 ? 0.3333333333333333 : 0.16666666666666666))))))));\ngm_want_rate4=gm_lfo4_sync>=.5 ? gm_tempo_value/(60*gm_beats4) : clamp(gm_safe(gm_lfo4_rate,1000000),.01,40);\ngm_rate4=h_gm_rate4+gm_alpha*(gm_want_rate4-h_gm_rate4);\ngm_reset4=!h_gm_init || (gm_rise && gm_lfo4_retrigger>=.5);\ngm_phase4=gm_reset4 ? 0 : h_gm_phase4;\ngm_cycle4=gm_reset4 ? 0 : h_gm_cycle4;\ngm_hold4=gm_reset4 ? gm_random(0,4) : h_gm_hold4;\ngm_output4=sin(6.283185307179586*gm_phase4);\nif (gm_wave4==1) { gm_output4=1-4*abs(gm_phase4-.5); }\nelse if (gm_wave4==2) { gm_output4=2*gm_phase4-1; }\nelse if (gm_wave4==3) { gm_output4=1-2*gm_phase4; }\nelse if (gm_wave4==4) { gm_output4=gm_phase4<.5 ? 1 : -1; }\nelse if (gm_wave4==5) { gm_output4=gm_hold4; }\nelse if (gm_wave4==6) {\n    gm_blend4=gm_phase4*gm_phase4*(3-2*gm_phase4);\n    gm_future4=gm_random(gm_phase((gm_cycle4+1)/1048576)*1048576,4);\n    gm_output4=gm_hold4+(gm_future4-gm_hold4)*gm_blend4;\n}\ngm_slew_ms4=clamp(gm_safe(gm_lfo4_slew,1000000),0,2000);\ngm_slew_alpha4=gm_slew_ms4>0 ? 1-exp(-1000/(samplerate*max(gm_slew_ms4,.000001))) : 1;\ngm_smoothed4=!h_gm_init || gm_slew_ms4<=0 ? gm_output4 : h_gm_slew4+gm_slew_alpha4*(gm_output4-h_gm_slew4);\ngm_next_phase4=gm_phase(gm_phase4+gm_rate4/samplerate);\ngm_wrap4=gm_next_phase4 < gm_phase4;\ngm_next_cycle4=gm_wrap4 ? gm_phase((gm_cycle4+1)/1048576)*1048576 : gm_cycle4;\ngm_next_hold4=gm_wrap4 ? gm_random(gm_next_cycle4,4) : gm_hold4;\n\ngm_env1_state=h_gm_env1_state;\ngm_env1_level=h_gm_env1_level;\ngm_env1_position=h_gm_env1_position;\ngm_env1_start=h_gm_env1_start;\nif (gm_rise || gm_gate_rise) {\n    gm_env1_state=1;gm_env1_start=gm_env1_level;gm_env1_position=0;\n}\nif (!gm_gate && gm_env1_state!=0 && gm_env1_state!=4) {\n    gm_env1_state=4;gm_env1_start=gm_env1_level;gm_env1_position=0;\n}\nif (gm_env1_state==1) {\n    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_attack,1000000),1,20000)));\n    gm_env1_level=gm_env1_start+(1-gm_env1_start)*gm_env1_position;\n    if (gm_env1_position>=1) { gm_env1_state=2;gm_env1_start=1;gm_env1_position=0; }\n} else if (gm_env1_state==2) {\n    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_decay,1000000),1,20000)));\n    gm_env1_level=gm_env1_start+(clamp(gm_safe(gm_env1_sustain,1000000),0,1)-gm_env1_start)*gm_env1_position;\n    if (gm_env1_position>=1) { gm_env1_state=3;gm_env1_position=0; }\n} else if (gm_env1_state==3) {\n    gm_env1_level=clamp(gm_safe(gm_env1_sustain,1000000),0,1);\n} else if (gm_env1_state==4) {\n    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_release,1000000),1,30000)));\n    gm_env1_level=gm_env1_start*(1-gm_env1_position);\n    if (gm_env1_position>=1) { gm_env1_state=0;gm_env1_level=0;gm_env1_position=0; }\n} else { gm_env1_level=0; }\ngm_env1_level=clamp(gm_env1_level,0,1);\n\ngm_env2_state=h_gm_env2_state;\ngm_env2_level=h_gm_env2_level;\ngm_env2_position=h_gm_env2_position;\ngm_env2_start=h_gm_env2_start;\nif (gm_rise || gm_gate_rise) {\n    gm_env2_state=1;gm_env2_start=gm_env2_level;gm_env2_position=0;\n}\nif (!gm_gate && gm_env2_state!=0 && gm_env2_state!=4) {\n    gm_env2_state=4;gm_env2_start=gm_env2_level;gm_env2_position=0;\n}\nif (gm_env2_state==1) {\n    gm_env2_position=min(1,gm_env2_position+1000/(samplerate*clamp(gm_safe(gm_env2_attack,1000000),1,20000)));\n    gm_env2_level=gm_env2_start+(1-gm_env2_start)*gm_env2_position;\n    if (gm_env2_position>=1) { gm_env2_state=2;gm_env2_start=1;gm_env2_position=0; }\n} else if (gm_env2_state==2) {\n    gm_env2_position=min(1,gm_env2_position+1000/(samplerate*clamp(gm_safe(gm_env2_decay,1000000),1,20000)));\n    gm_env2_level=gm_env2_start+(clamp(gm_safe(gm_env2_sustain,1000000),0,1)-gm_env2_start)*gm_env2_position;\n    if (gm_env2_position>=1) { gm_env2_state=3;gm_env2_position=0; }\n} else if (gm_env2_state==3) {\n    gm_env2_level=clamp(gm_safe(gm_env2_sustain,1000000),0,1);\n} else if (gm_env2_state==4) {\n    gm_env2_position=min(1,gm_env2_position+1000/(samplerate*clamp(gm_safe(gm_env2_release,1000000),1,30000)));\n    gm_env2_level=gm_env2_start*(1-gm_env2_position);\n    if (gm_env2_position>=1) { gm_env2_state=0;gm_env2_level=0;gm_env2_position=0; }\n} else { gm_env2_level=0; }\ngm_env2_level=clamp(gm_env2_level,0,1);\nout1=clamp(gm_smoothed1,-1,1);\nout2=clamp(gm_smoothed2,-1,1);\nout3=gm_phase1;\nout4=gm_phase2;\nout5=gm_env1_level;\nout6=gm_env2_level;\nout7=clamp(gm_smoothed3,-1,1);\nout8=gm_phase3;\nout9=clamp(gm_smoothed4,-1,1);\nout10=gm_phase4;\n\n// STATE COMMITS: all history reads precede these writes.\nh_gm_trigger=gm_trigger;h_gm_gate=gm_gate;h_gm_init=1;\nh_gm_phase1=gm_next_phase1;\nh_gm_rate1=gm_rate1;\nh_gm_cycle1=gm_next_cycle1;\nh_gm_hold1=gm_next_hold1;\nh_gm_slew1=gm_smoothed1;\nh_gm_phase2=gm_next_phase2;\nh_gm_rate2=gm_rate2;\nh_gm_cycle2=gm_next_cycle2;\nh_gm_hold2=gm_next_hold2;\nh_gm_slew2=gm_smoothed2;\nh_gm_phase3=gm_next_phase3;\nh_gm_rate3=gm_rate3;\nh_gm_cycle3=gm_next_cycle3;\nh_gm_hold3=gm_next_hold3;\nh_gm_slew3=gm_smoothed3;\nh_gm_phase4=gm_next_phase4;\nh_gm_rate4=gm_rate4;\nh_gm_cycle4=gm_next_cycle4;\nh_gm_hold4=gm_next_hold4;\nh_gm_slew4=gm_smoothed4;\nh_gm_env1_state=gm_env1_state;\nh_gm_env1_level=gm_env1_level;\nh_gm_env1_position=gm_env1_position;\nh_gm_env1_start=gm_env1_start;\nh_gm_env2_state=gm_env2_state;\nh_gm_env2_level=gm_env2_level;\nh_gm_env2_position=gm_env2_position;\nh_gm_env2_start=gm_env2_start;\n",
           "fontname": "Menlo",
           "fontsize": 11
         }
@@ -159,6 +163,66 @@
             22.0
           ],
           "text": "out 6"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-10",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            950.0,
+            720.0,
+            70.0,
+            22.0
+          ],
+          "text": "out 7"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-11",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1105.0,
+            720.0,
+            70.0,
+            22.0
+          ],
+          "text": "out 8"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-12",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1260.0,
+            720.0,
+            70.0,
+            22.0
+          ],
+          "text": "out 9"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-13",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1415.0,
+            720.0,
+            70.0,
+            22.0
+          ],
+          "text": "out 10"
         }
       }
     ],
@@ -255,6 +319,54 @@
           ],
           "destination": [
             "obj-9",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-3",
+            6
+          ],
+          "destination": [
+            "obj-10",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-3",
+            7
+          ],
+          "destination": [
+            "obj-11",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-3",
+            8
+          ],
+          "destination": [
+            "obj-12",
+            0
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "obj-3",
+            9
+          ],
+          "destination": [
+            "obj-13",
             0
           ]
         }

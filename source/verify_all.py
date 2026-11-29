@@ -70,6 +70,7 @@ def main():
         ('selection auto-play', ['node', 'source/verify_auto_play.cjs'], None),
         ('compiled speech catalog', [py, 'source/verify_speech_catalog.py'], None),
         ('native speech fixture contract', ['node', 'source/verify_native_speech_browser.cjs'], None),
+        ('native LFO fixture contract', ['node', 'source/verify_native_lfo_expansion.cjs'], None),
         ('speech browser controls', ['node', 'source/verify_speech_browser.cjs'], None),
         ('speech phrase reader', ['node', 'source/verify_speech_phrases.cjs'], None),
         ('Global Motion controller', ['node', 'source/verify_global_motion_controller.cjs'], None),
@@ -96,7 +97,7 @@ def main():
         ('material and recording stress', ['node', 'source/stress_materials.cjs'], None),
     ]
     start = time.perf_counter()
-    report = {'status': 'running', 'version': '0.10.0',
+    report = {'status': 'running', 'version': '0.11.0',
               'scope': 'Offline numerical references, deterministic Max API mocks and serialized graph audits.',
               'native_max_executed': False, 'native_externals_executed': False,
               'hardware_tested': False, 'realtime_cpu_tested': False,

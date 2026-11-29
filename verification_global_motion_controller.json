@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "scope": "Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/5 migration, strict frozen /5 and current /7 validation, vocal compatibility, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.",
-  "parameters": 282,
-  "global_parameters": 54,
+  "scope": "Deterministic Max API mocks for global modulation intent, independent route amounts, /1–/7 migration, frozen /5 and /7 contracts, current /8 validation, vocal compatibility, scene morphing, Undo/Redo, pending edits and silent authoritative queries; native Max and DSP not executed.",
+  "parameters": 326,
+  "global_parameters": 98,
   "legacy_v3_parameters": 196,
   "formats_tested": [
     1,
@@ -10,7 +10,8 @@
     3,
     4,
     5,
-    7
+    7,
+    8
   ],
   "checks": [
     {
@@ -18,7 +19,7 @@
       "passed": true
     },
     {
-      "name": "Eight routes, independent amounts and both LFO configurations roundtrip through saved sounds and scenes",
+      "name": "Sixteen routes, independent amounts and LFO configurations roundtrip through saved sounds and scenes",
       "passed": true
     },
     {
@@ -54,7 +55,7 @@
       "passed": true
     },
     {
-      "name": "Current format 7 rejects incomplete or nonnumeric global fields and scenes without partial mutation",
+      "name": "Current format 8 rejects incomplete or nonnumeric global fields and scenes without partial mutation",
       "passed": true
     },
     {
@@ -88,14 +89,31 @@
     {
       "name": "Panel edits cannot mutate non-global fields or accept non-finite saved values",
       "passed": true
+    },
+    {
+      "name": "Format 7 preserves every frozen current and scene field, all 138 targets and legacy source IDs",
+      "passed": true
+    },
+    {
+      "name": "Frozen format 7 is strict in every section and clamps corrupt sources to its own historical range",
+      "passed": true
+    },
+    {
+      "name": "New LFO settings and sixteen routes save, scene morph, and validate as current format 8",
+      "passed": true
+    },
+    {
+      "name": "Speech identity protection and Prepare cover routes nine through sixteen",
+      "passed": true
     }
   ],
   "source_sha256": {
-    "oscillator_presets.js": "632cbf8c668652e795c8e304196614c7b5975f142a71c8d3a08b632fd2fc0932",
-    "instrument_spec.json": "57ae1095fc32a3030d31f80aade7ae12b4ef56c6f5ee8f5de1d5695d27f5a4fe",
-    "source/global_motion_spec.json": "ee4c1c3ce2f4e944a69421ff5ade3f3a49a8815772e83e68f6d2b871103dceea",
-    "source/controller_body.js": "3b1eccd17d28174f8ebbdd2001a132b17b9c0476914c79c3c6a44734cd91327f",
-    "source/validate_controller.cjs": "30ccab61affa5f38fbb6fce862777691e9254ac254b8511f3eca4c3d95526edb",
-    "source/verify_global_motion_controller.cjs": "fafd9bf3dfd7327535a1ff1faf17db32c59cb4b561f388b1047469e620afa76f"
+    "oscillator_presets.js": "c0cf74aae28665f5f20c88a9a086517ba2aa15fd685c9c63a2ff1edebb92dc67",
+    "instrument_spec.json": "f363300daa02ed249c7f47c5692169e164346e8cde0d02488e2c8b62e7000ca7",
+    "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75",
+    "source/format7_contract.json": "e10ea54ef8bca9e1c85a4fdfc885ff686e957a4f6c26b545813ff1b83a96c8bc",
+    "source/controller_body.js": "99661ef989ee6ca4387ea16eab04dc6105a9263540361b61245b10ada9caf219",
+    "source/validate_controller.cjs": "be8ce68df18f80e3117bf3068a4fe0e2b0fa05e0a7ea9ba1eb90ae9881768a0b",
+    "source/verify_global_motion_controller.cjs": "35365d887a3c6f14c419c52c329d588424adef7f681eb179c1cb6774f79203cf"
   }
 }

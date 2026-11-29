@@ -89,7 +89,7 @@
             720.0,
             20.0
           ],
-          "text": "Build phrases from the 92 Plaits words \u00b7 up to 16 words \u00b7 v0.10.0",
+          "text": "Build phrases from the 92 Plaits words \u00b7 up to 16 words \u00b7 v0.11.0",
           "presentation": 1,
           "presentation_rect": [
             24.0,

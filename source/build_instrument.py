@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from patch_build import Patch, BG, PANEL, FG, MUTED, ACCENT, EDGE
-from global_motion_host import GlobalMotion
+from global_motion_host import GlobalMotion, SOURCES as MOTION_SOURCES, SPEC as MOTION_SPEC
 from global_motion_indicators import add_motion_indicator, build_indicator_script
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -403,14 +403,14 @@ flux_stop=p.msg('0'); p.wire(flux_mute,flux_stop); p.wire(flux_stop,play)
 flux_targets=p.obj('r #0-flux-targets',ins=0)
 flux_target_route=p.obj('route cv_target1 cv_target2',outs=3,types=['','',''])
 p.wire(flux_targets,flux_target_route)
-core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=10,outs=7,types=['signal']*7,varname='coupled_engine')
+core=p.obj('poly~ complex_voice 1 up 4 @resampling 1 @args #0',ins=6+len(MOTION_SOURCES),outs=7,types=['signal']*7,varname='coupled_engine')
 core_out=[signal_out(core,i) for i in range(7)]
 core_send=p.obj('s #0-core-params',outs=0)
 for key in SPEC['core_parameters']+['mode','pulse_rate']:
     send_to(controls[key],key,core_send)
 for key in SPEC['global_parameters']:
     if key.startswith('gm_route') or key=='gm_bypass':send_to(controls[key],key,core_send)
-for i,output in enumerate([0,1,4,5]):p.wire(gm.outputs[output],core,di=6+i)
+for i,source in enumerate(MOTION_SOURCES):p.wire(gm.outputs[source['value_output']],core,di=6+i)
 freq=p.obj('mtof')
 p.wire(controls['note'],freq)
 freq_sig=p.smooth(freq,130.81278265,5)
@@ -537,7 +537,7 @@ for name in ['a','b']:
     target_ids={target['key']:target['id'] for target in gm.targets.values()}
     vocal_ids=[target_ids[name+'_'+suffix] for suffix in ['speech_speed','speech_prosody','lpg_colour']]
     route_flags=[]
-    for route in range(1,9):
+    for route in range(1,MOTION_SPEC['route_count']+1):
         route_state=p.obj('pak 0 0. 0 0',ins=4)
         for inlet,key in enumerate([f'gm_route{route}_target',f'gm_route{route}_amount',f'gm_route{route}_enabled','gm_bypass']):
             p.wire(controls[key],route_state,di=inlet)
@@ -546,11 +546,18 @@ for name in ['a','b']:
         flag=p.obj(vocal_route_expression,ins=4)
         for inlet in range(4):p.wire(route_values,flag,so=inlet,di=inlet)
         route_flags.append(flag)
-    flags=p.obj('pak '+' '.join(['0']*8),ins=8)
-    for inlet,flag in enumerate(route_flags):p.wire(flag,flags,di=inlet)
-    flag_values=p.obj('unpack '+' '.join(['i']*8),outs=8,types=['int']*8);p.wire(flags,flag_values)
-    any_route=p.obj('expr '+' || '.join('$i'+str(index) for index in range(1,9)),ins=8)
-    for inlet in range(8):p.wire(flag_values,any_route,so=inlet,di=inlet)
+    # Max expr accepts at most nine input variables. Reduce bounded groups
+    # instead of creating an invalid sixteen-inlet expression.
+    def any_flags(items):
+        if len(items)>8:return any_flags([any_flags(items[start:start+8]) for start in range(0,len(items),8)])
+        count=len(items)
+        flags=p.obj('pak '+' '.join(['0']*count),ins=count)
+        for inlet,flag in enumerate(items):p.wire(flag,flags,di=inlet)
+        values=p.obj('unpack '+' '.join(['i']*count),outs=count,types=['int']*count);p.wire(flags,values)
+        result=p.obj('expr '+' || '.join('$i'+str(index) for index in range(1,count+1)),ins=count)
+        for inlet in range(count):p.wire(values,result,so=inlet,di=inlet)
+        return result
+    any_route=any_flags(route_flags)
     active_state=p.obj('pak 0 0',ins=2);p.wire(controls['engine'],active_state);p.wire(any_route,active_state,di=1)
     active_values=p.obj('unpack i i',outs=2,types=['int','int']);p.wire(active_state,active_values)
     mod_active=p.obj('expr ($i1 == 1) && $i2',ins=2)
@@ -704,10 +711,10 @@ mix_r=xfade(core_out[1],legacy_r,engine_mix)
 audition_runtime=p.obj('r #0-frame-audition-runtime',ins=0,varname='frame_audition_runtime')
 audition_signal=p.smooth(audition_runtime,0.,8)
 expanded_hz=xfade(selected_hz,base_selected_hz,audition_signal)
-expanded=p.obj('Expanded_Oscillators_v061 #0',ins=8,outs=6,types=['signal']*6,varname='expanded_engine')
+expanded=p.obj('Expanded_Oscillators_v061 #0',ins=4+len(MOTION_SOURCES),outs=6,types=['signal']*6,varname='expanded_engine')
 expanded_out=[signal_out(expanded,i) for i in range(6)]
 for i,source in enumerate([expanded_hz,trigger,flux_out[4],flux_out[5]]): p.wire(source,expanded,di=i)
-for i,output in enumerate([0,1,4,5]):p.wire(gm.outputs[output],expanded,di=4+i)
+for i,source in enumerate(MOTION_SOURCES):p.wire(gm.outputs[source['value_output']],expanded,di=4+i)
 expanded_send=p.obj('s #0-expanded-params',outs=0)
 for key in SPEC['expanded_parameters']: send_to(controls[key],key,expanded_send)
 for key in SPEC['global_parameters']:
@@ -851,7 +858,7 @@ build_indicator_script()
 (ROOT/'parameter_schema.json').write_text(json.dumps(dict(schema=SPEC['format'],model_count=16,
     controls=list(controls),excluded_from_presets=SPEC['excluded_from_presets'],
     hardware_settings='dual-oscillator-flux/1',
-    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':10,'FLUX_ES8':1,'Global_Motion':1},
+    external_inputs={'vb.mi.plts~':8,'vb.mi.wrps~':6,'poly~ complex_voice':6+len(MOTION_SOURCES),'FLUX_ES8':1,'Global_Motion':1},
     external_outputs={'vb.mi.plts~':3,'vb.mi.wrps~':2,'poly~ complex_voice':7},
     pages=pages,initial_page=3,startup_factory=SPEC['startup_factory'],
     common_amplitude_controls=['c_attack','c_decay','c_sustain','c_release']),indent=2)+'\n')

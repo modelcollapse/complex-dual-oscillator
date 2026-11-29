@@ -51,7 +51,7 @@ def _rewrite_builtins(code):
     return code
 
 
-def translate_source(source: str) -> str:
+def translate_source(source: str, output_count=None) -> str:
     """Translate shared function bodies, declarations and scalar sample body.
 
     History writes must occur in the final STATE COMMITS block and must not
@@ -84,6 +84,10 @@ def translate_source(source: str) -> str:
         functions.append(f'inline double {name}({signature}) {{\n{declarations}\n{_rewrite_builtins(body)}\n}}\n')
         cursor = end
     main = clean[cursor:]
+    output_count = len(OUTPUT_NAMES) if output_count is None else int(output_count)
+    actual_outputs = set(map(int, re.findall(r'\bout([0-9]+)\s*=', main)))
+    if output_count < 1 or actual_outputs != set(range(1, output_count + 1)):
+        raise ValueError(f'Output ABI does not match source: {output_count} slots, source {sorted(actual_outputs)}')
     parameters = []
     histories = []
     param_re = re.compile(r'^\s*Param\s+(\w+)\(([-+.0-9eE]+),\s*min=([-+.0-9eE]+),\s*max=([-+.0-9eE]+)\);', re.M)
@@ -105,7 +109,7 @@ def translate_source(source: str) -> str:
     fields = '\n'.join(f'    double {name} = {default};' for name, default, *_ in parameters + histories)
     locals_text = '\n'.join(f'        double {name} = 0.0;' for name in variables)
     setters = '\n'.join(f'        if (std::strcmp(name, "{name}") == 0) {{ {name} = ref_clamp(value, {lo}, {hi}); return 1; }}' for name, default, lo, hi in parameters)
-    outputs = '\n'.join(f'        outputs[{i}] = out{i + 1};' for i in range(7))
+    outputs = '\n'.join(f'        outputs[{i}] = out{i + 1};' for i in range(output_count))
     traces = '\n'.join(f'            traces[{i}] = {name};' for i, name in enumerate(TRACE_NAMES))
     input_signature = ', '.join(f'double in{i+1}' for i in range(len(INPUT_NAMES)))
     input_arguments = ', '.join(f'inputs[{len(INPUT_NAMES)}*i+{j}]' for j in range(len(INPUT_NAMES)))
@@ -146,7 +150,7 @@ extern "C" {{
     void core_render(void* p, const double* inputs, double* outputs, double* traces, std::size_t n) {{
         RefCore* core = static_cast<RefCore*>(p);
         for (std::size_t i = 0; i < n; i++) {{
-            core->step({input_arguments}, outputs+7*i, traces ? traces+{len(TRACE_NAMES)}*i : nullptr);
+            core->step({input_arguments}, outputs+{output_count}*i, traces ? traces+{len(TRACE_NAMES)}*i : nullptr);
         }}
     }}
 }}
@@ -230,8 +234,8 @@ class Core:
         if not self.handle:
             raise RuntimeError('Core has been closed')
         data = np.ascontiguousarray(inputs, dtype=np.float64)
-        if data.ndim != 2 or data.shape[1] not in (4, 6, 8, len(INPUT_NAMES)):
-            raise ValueError('Inputs must be N x 10 internal-rate samples, or legacy N x 4/N x 6/N x 8')
+        if data.ndim != 2 or data.shape[1] not in (4, 6, 8, 10, len(INPUT_NAMES)):
+            raise ValueError(f'Inputs must be N x {len(INPUT_NAMES)} internal-rate samples, or legacy N x 4/N x 6/N x 8/N x 10')
         if data.shape[1] < len(INPUT_NAMES):
             data = np.pad(data, ((0, 0), (0, len(INPUT_NAMES) - data.shape[1])))
         if not np.isfinite(data).all():

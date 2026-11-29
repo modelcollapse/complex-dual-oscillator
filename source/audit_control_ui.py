@@ -42,8 +42,8 @@ def audit(root: Path):
     pages = json.loads((root/'parameter_schema.json').read_text())['pages']
     controller = named['controller']
     motion=json.loads((root/'source/global_motion_spec.json').read_text())
-    assert spec['version']=='0.10.0' and spec['format']=='dual-oscillator/7'
-    assert len(spec['schema'])==282 and len(motion['schema'])==54
+    assert spec['version']=='0.11.0' and spec['format']=='dual-oscillator/8'
+    assert len(spec['schema'])==326 and len(motion['schema'])==98
     original=set(spec['v2_parameters'])|set(spec['expanded_parameters'])
     vocal = set(spec['vocal_parameters'])
     assert len(vocal) == 10 and original.isdisjoint(vocal) and vocal.isdisjoint(motion['schema'])
@@ -56,8 +56,8 @@ def audit(root: Path):
     for key,bounds in motion['schema'].items():
         assert spec['schema'][key]==bounds and spec['defaults'][key]==motion['defaults'][key]
         assert key in named and not named[key].get('presentation'), f'Global base value belongs to its own visible proxy: {key}'
-    assert motion['route_count']==8
-    for index in range(1,9):
+    assert motion['route_count']==16
+    for index in range(1,motion['route_count']+1):
         assert spec['defaults'][f'gm_route{index}_target']==0
         assert spec['defaults'][f'gm_route{index}_amount']==0
     button=named['global_motion_button']

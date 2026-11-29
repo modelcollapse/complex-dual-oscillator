@@ -21,6 +21,17 @@ check('Envelope range is unipolar, actual source snapshots move only the read-on
  c.register('x_b_position','x_b_position',0,1);assert(boxes.mod_badge_x_b_position.messages.some(a=>a[0]==='sendbox'&&a[1]==='ignoreclick'&&a[2]===1));
  c.meter(3,-4,0);near(c.samples[3],0);c.meter(4,8,1);near(c.samples[4],1);
 });
+check('All six stable source IDs contribute with correct polarity across sixteen routes',()=>{
+ const {c,calls}=harness();c.context('engine',2);c.context('x_a_model',1);c.context('x_a_position',.4);
+ const rows=[1,2,9,10,15,16],amounts=[.02,-.03,.04,-.05,.06,-.07],samples=[.5,-.4,.25,.75,-.5,.8];let t;
+ for(let n=0;n<6;n++){t=route(c,rows[n],'x_a_position',n+1,amounts[n]);c.meter(n+1,samples[n],.5);}
+ const before=JSON.stringify(c.state),r=c.rangeFor(t);assert.equal(r.assigned,6);assert.equal(r.mask,63);assert.equal(r.activeMask,63);
+ near(r.low,.17);near(r.high,.62);near(r.current,.3085);
+ for(const id of [5,6]){c.meter(id,-8,0);near(c.samples[id],-1);c.meter(id,8,0);near(c.samples[id],1);}
+ for(const id of [3,4]){c.meter(id,-8,0);near(c.samples[id],0);}
+ c.meter(7,.4,0);assert.equal(c.samples[7],undefined);assert.equal(JSON.stringify(c.state),before);assert.equal(calls.length,0);
+ route(c,14,t.key,6,.07);const cancelled=c.rangeFor(t);assert.equal(cancelled.mask,63);assert.equal(cancelled.activeMask,31);near(cancelled.low,.24);near(cancelled.high,.55);
+});
 check('Logarithmic modulation retains its law while ranges align to the native dial coordinates',()=>{
  const {c}=harness();c.context('mode',1);
  for(const t of spec.targets.filter(t=>t.scale==='log')){
@@ -70,6 +81,15 @@ check('Graphics clear to transparent, have no timers, and badges only reveal ass
   else{c.range(1,3,3,.2,.7,.4,.5);c.paint();assert(!s.includes('messnamed'));}
  }
  assert(!/messnamed|outlet\(|new Task|setTimeout|setInterval/.test(script));
+});
+check('All six source colors draw within the existing ring and tiny assignment badge',()=>{
+ for(const [name,size] of [['global_motion_range.js',[69,54]],['global_motion_badge.js',[9,9]]]){
+  const arcs=[],rects=[],g={init(){},redraw(){},clear_surface(){},set_source_rgba(){},rectangle(...a){rects.push(a);},fill(){},set_line_width(){},move_to(){},line_to(){},stroke(){},arc(...a){arcs.push(a);}};
+  const c={mgraphics:g,box:{rect:[0,0,...size]},jsarguments:[name,'test','pitch'],Number,String,Math,isFinite,messnamed(){}};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,name),'utf8'),c);
+  assert.equal(c.colors.length,6);
+  if(c.assignment){c.assignment(6,63,63);c.paint();assert.equal(rects.length,6);for(const [x,y,w,h] of rects)assert(x>=0&&y>=0&&x+w<=9&&y+h<=9);}
+  else{c.range(6,63,63,.2,.8,.5,.5);c.paint();assert.equal(arcs.length,6);for(const [x,y,r] of arcs)assert(x-r>=0&&y-r>=0&&x+r<=69&&y+r<=54);}
+ }
 });
 check('Every performance overlay is contained in its native dial and method visibility follows that dial',()=>{
  const patch=JSON.parse(fs.readFileSync(path.join(root,'Expanded_Performance.maxpat'),'utf8')).patcher,boxes=patch.boxes.map(e=>e.box),named=Object.fromEntries(boxes.filter(b=>b.varname).map(b=>[b.varname,b]));

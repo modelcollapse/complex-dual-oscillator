@@ -6,39 +6,41 @@
   "patches": [
     {
       "file": "Global_Motion.maxpat",
-      "boxes": 195,
-      "connections": 127,
-      "named_objects": 103
+      "boxes": 329,
+      "connections": 223,
+      "named_objects": 201
     },
     {
       "file": "global_lfo.gendsp",
-      "boxes": 9,
-      "connections": 8,
+      "boxes": 13,
+      "connections": 12,
       "named_objects": 0
     }
   ],
-  "saved_global_parameters": 54,
-  "independent_routes": 8,
+  "saved_global_parameters": 98,
+  "independent_routes": 16,
   "continuous_destinations": 138,
-  "shared_audio_lfo_inputs_checked": 2,
+  "shared_audio_lfo_inputs_checked": 4,
   "shared_audio_envelope_inputs_checked": 2,
-  "four_source_selector_branches_checked": 32,
+  "source_selector_branches_checked": 96,
   "envelope_gate_control_boundary_checked": true,
   "rising_edge_control_boundary_checked": true,
   "signal_only_msp_graph_acyclic": true,
   "direct_trigger_cycle_regression_rejected": true,
-  "actual_dsp_value_and_phase_meters_checked": 4,
+  "actual_dsp_value_and_phase_meters_checked": 6,
   "ui_dsp_objects": 0,
+  "appended_source_ports_checked_through_both_engine_wrappers": true,
+  "max_expr_nine_inlet_limit_checked": true,
   "no_signal_feedback_into_stored_base_controls": true,
   "all_ui_parameters_reach_parent": true,
   "all_visible_foreground_rectangles_nonoverlapping": true,
   "source_sha256": {
-    "Complex_Dual_Oscillator.maxpat": "afa5706d385780bf5c534a6ce4aa4cd45f4cf9add6e7f1535ceec97667ea06f0",
-    "Global_Motion.maxpat": "22c169702359fb5844610da9a07b8078ad7bf1e176b152185905feedec60f710",
-    "global_lfo.gendsp": "c39999945f8444c6cbf6df6582662607fe7ec1d542340c8e77b92c49b3ae3966",
-    "global_lfo.genexpr": "9104ee6ef3834a41a0396b528bd65da7c22829e72c1f784d6e43d0ef12fe3b10",
-    "global_motion_ui.js": "6273a2fc2edd1dcdb2916f19fddcf8eaeff4f98ae89ed28881788ccf69c2aa51",
+    "Complex_Dual_Oscillator.maxpat": "b45baba0081f622507ee6b4bb5f108154152850ab5b8aca275917a67ea36e23a",
+    "Global_Motion.maxpat": "b65107415731a35557d5bf507cfad9a12716693e44a7ba6fdaf765c9ad30475a",
+    "global_lfo.gendsp": "209fa6175caef0761f74bf4dff5924d49e70bc552d1960d1496e39231d8480da",
+    "global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
+    "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
     "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
-    "source/global_motion_spec.json": "ee4c1c3ce2f4e944a69421ff5ade3f3a49a8815772e83e68f6d2b871103dceea"
+    "source/global_motion_spec.json": "a041045ca40e7d5707b8ff57442dc65f20ed7e5503e833a7c31e2fba45aa6f75"
   }
 }

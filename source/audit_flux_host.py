@@ -58,7 +58,7 @@ def packed_expression(graph, expression, text, sources, label):
         assert [(box['id'], output) for box, output in incoming(graph, state['id'], index)] == [source]
 
 
-def global_delta(graph, signal, target, controls):
+def global_delta(graph, signal, target, controls, route_count):
     """Verify the added shared-motion branch without hiding hardware routes."""
     box = graph.boxes[signal[0]]
     assert signal[1] == 0 and box.get('text', '').startswith('*~ ')
@@ -79,18 +79,19 @@ def global_delta(graph, signal, target, controls):
         selected, output = only(incoming(graph, matcher['id']), 'shared route destination')
         assert output == 0
         name = selected.get('varname', '')
-        assert re.fullmatch(r'gm_route[1-8]_target', name) and selected['id'] == controls[name]['id']
+        match = re.fullmatch(r'gm_route([0-9]+)_target', name)
+        assert match and 1 <= int(match[1]) <= route_count and selected['id'] == controls[name]['id']
         routes.append(name)
-    assert len(routes) == 8 and set(routes) == {f'gm_route{i}_target' for i in range(1, 9)}
+    assert len(routes) == route_count and set(routes) == {f'gm_route{i}_target' for i in range(1, route_count+1)}
 
 
-def global_base(graph, signal, target, controls):
+def global_base(graph, signal, target, controls, route_count):
     """Return the original base ramp after checking bounded additive motion."""
     box = graph.boxes[signal[0]]
     assert signal[1] == 0 and box.get('text', '').startswith('clip~ ')
     assert list(map(float, box['text'].split()[1:])) == [target['low'], target['high']]
     base, delta = sum_inputs(graph, graph.signal_input(box['id']))
-    global_delta(graph, delta, target, controls)
+    global_delta(graph, delta, target, controls, route_count)
     return base
 
 
@@ -355,16 +356,16 @@ def audit(root: Path):
     selected_note = mg.signal_input(a['id'], 1)
     original_selected_note, pitch_motion = sum_inputs(mg, selected_note)
     assert mg.boxes[pitch_motion[0]].get('text') == 'clip~ -48. 48.'
-    global_delta(mg, mg.signal_input(pitch_motion[0]), motion_targets['pitch'], mn)
+    global_delta(mg, mg.signal_input(pitch_motion[0]), motion_targets['pitch'], mn, motion_spec['route_count'])
     manual_note = only(mg.chain(mn['note']['id'], ['pack 0. 5', 'line~ 48.0']), 'manual semitone ramp')
     mg.assert_xfade(original_selected_note, manual_note, cv[0], active)
     b_note, b_offsets = sum_inputs(mg, mg.signal_input(b['id'], 1))
     assert b_note == selected_note
     semitones, cents = sum_inputs(mg, b_offsets)
-    source, outlet = smooth_source(mg, global_base(mg, semitones, motion_targets['interval'], mn), 5)
+    source, outlet = smooth_source(mg, global_base(mg, semitones, motion_targets['interval'], mn, motion_spec['route_count']), 5)
     assert source['id'] == mn['interval']['id'] and outlet == 0
     assert mg.boxes[cents[0]].get('text') == '*~ 0.01'
-    source, outlet = smooth_source(mg, global_base(mg, mg.signal_input(cents[0]), motion_targets['detune'], mn), 5)
+    source, outlet = smooth_source(mg, global_base(mg, mg.signal_input(cents[0]), motion_targets['detune'], mn, motion_spec['route_count']), 5)
     assert source['id'] == mn['detune']['id'] and outlet == 0
 
     # Both independent gesture selectors must reach all six H/T/M inputs, and
@@ -374,7 +375,7 @@ def audit(root: Path):
         for target, inlet in enumerate((3, 4, 5)):
             input_signal = plaits_morph_cv[engine['id']] if inlet == 5 else mg.signal_input(engine['id'], inlet)
             original_combined, shared_motion = sum_inputs(mg, input_signal)
-            global_delta(mg, shared_motion, motion_targets[name+'_'+('harmonics', 'timbre', 'morph')[target]], mn)
+            global_delta(mg, shared_motion, motion_targets[name+'_'+('harmonics', 'timbre', 'morph')[target]], mn, motion_spec['route_count'])
             left_sum, contribution2 = sum_inputs(mg, original_combined)
             lfo, contribution1 = sum_inputs(mg, left_sum)
             motion, lfo_weight = product_inputs(mg, lfo)
@@ -491,7 +492,7 @@ def audit(root: Path):
         'plaits_baseline_note_zero_and_semitone_signal_checked': True,
         'plaits_b_interval_and_cents_signal_addition_checked': True,
         'shared_motion_preserves_original_manual_flux_pitch_and_all_six_gesture_lfo_branches': True,
-        'eight_shared_route_destination_branches_checked_for_each_added_plaits_offset': True,
+        'shared_route_destination_branches_checked_for_each_added_plaits_offset': motion_spec['route_count'],
         'plaits_level_input_disabled_and_timbre_unity_checked': True,
         'plaits_legacy_morph_patched_and_opt_in_speech_words_bridge_checked': True,
         'speech_snapshot_clocks_disabled_outside_selected_speech_and_morph_words': True,

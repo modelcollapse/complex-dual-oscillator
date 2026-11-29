@@ -9,6 +9,9 @@ def rectangle_overlap(a,b):
     x,y,w,h=a;u,v,k,l=b
     return min(x+w,u+k)>max(x,u) and min(y+h,v+l)>max(y,v)
 def run():
+    motion=json.loads((ROOT/'source/global_motion_spec.json').read_text())
+    sources=sorted(motion['sources'],key=lambda source:source['id'])
+    output_count=1+max(max(source['value_output'],source['phase_output']) for source in sources)
     files=['Complex_Dual_Oscillator.maxpat','Expanded_Oscillators_v061.maxpat','expanded_core_v061.gendsp','Monitor.maxpat','monitor_core.gendsp','recording_counter.gendsp','Expanded_Performance.maxpat','Monitor_Strip.maxpat']
     patches=[audit_patch(ROOT/f) for f in files]
     main=read(files[0]);expanded=read(files[1]);mn=named(main);en=named(expanded)
@@ -31,8 +34,8 @@ def run():
     assert len(opening)==1 and mg.direct(opening[0],mn['expanded_engine']['id'])
     editor_receive=next(b for b in eg.boxes.values() if b.get('text')=='r #1-expanded-editor-command')
     assert eg.direct(editor_receive['id'],en['expanded_ui']['id'])
-    assert mn['expanded_engine']['numinlets']==8 and mn['expanded_engine']['numoutlets']==6
-    assert en['expanded_gen']['numinlets']==10 and en['expanded_gen']['numoutlets']==6
+    assert mn['expanded_engine']['numinlets']==4+len(sources) and mn['expanded_engine']['numoutlets']==6
+    assert en['expanded_gen']['numinlets']==6+len(sources) and en['expanded_gen']['numoutlets']==6
     ex=mn['expanded_engine']['id'];ge=en['expanded_gen']['id']
     core=mn['coupled_engine']['id'];flux=mg.bridge_outputs(mn['flux_bridge']['id'],7)
     audition=mg.chain(mn['frame_audition_runtime']['id'],['pack 0. 8','line~ 0.0'])
@@ -42,8 +45,9 @@ def run():
     assert mg.signal_input(ex,1)==(mn['legacy_trigger']['id'],0)
     assert mg.signal_input(ex,2)==flux[4] and mg.signal_input(ex,3)==flux[5]
     for side,inlet in [('a',4),('b',5)]:assert eg.signal_input(ge,inlet)==(en['analysis_selector_'+side]['id'],0)
-    shared_motion=mg.bridge_outputs(mn['global_lfo']['id'],6)
-    for index,output in enumerate([0,1,4,5]):
+    shared_motion=mg.bridge_outputs(mn['global_lfo']['id'],output_count)
+    for index,source in enumerate(sources):
+        output=source['value_output']
         assert mg.signal_input(ex,4+index)==shared_motion[output]
         inlet=next(b for b in eg.boxes.values() if b['maxclass']=='inlet' and b.get('index')==5+index)
         assert eg.signal_input(ge,6+index)==(inlet['id'],0)
@@ -68,14 +72,14 @@ def run():
         assert en['buffer_'+name]['text'].startswith('buffer~ #1-'+name+' ')
         bindings=[b for b in eg.boxes.values() if b.get('text')=='loadmess '+name+' #1-'+name]
         assert len(bindings)==1 and eg.direct(bindings[0]['id'],ge)
-    motion=json.loads((ROOT/'source/global_motion_spec.json').read_text())
     route_keys={key for key in motion['schema'] if key.startswith('gm_route') or key=='gm_bypass'}
-    assert len(route_keys)==33
+    assert len(route_keys)==1+4*motion['route_count']
     assert set(spec['runtime_parameters'])&set(sound['schema'])==route_keys
     material_runtime=set(spec['runtime_parameters'])-route_keys
     assert material_runtime.isdisjoint(sound['schema'])
     assert all(spec['runtime_parameters'][key][:2]==motion['schema'][key][:2] for key in route_keys)
-    assert spec['inputs']==['frequency_hz','trigger','gesture1','gesture2','audioA','audioB','global_lfo1','global_lfo2','global_env1','global_env2']
+    assert spec['inputs']==['frequency_hz','trigger','gesture1','gesture2','audioA','audioB']+[
+        'global_'+('env' if source['kind']=='envelope' else 'lfo')+str(source['index']) for source in sources]
     assert mn['monitor']['text']=='Monitor #0'
     assert len([b for b in mg.boxes.values() if b.get('text')=='Monitor #0'])==1
     assert mg.signal_input(mn['monitor']['id'],0)==mg.signal_input(mn['audio_out']['id'],0)
@@ -121,7 +125,7 @@ def run():
         'all_visible_foreground_rectangles_nonoverlapping':True,'monitor_uses_actual_output_and_pre_guard_taps':True,
         'numeric_host_state_matches_expanded_ui':True,'runtime_buffer_sizes_excluded_from_sound_knobs':True,
         'main_expanded_ui_only':True,'main_monitor_passive':True,'editor_side_selected_before_open':True,
-        'shared_lfo_inputs_checked':2,'shared_envelope_inputs_checked':2,'saved_global_route_parameters':len(route_keys),'material_runtime_values_excluded_from_presets':len(material_runtime),
+        'shared_lfo_inputs_checked':motion['lfo_count'],'shared_envelope_inputs_checked':motion['envelope_count'],'saved_global_route_parameters':len(route_keys),'material_runtime_values_excluded_from_presets':len(material_runtime),
         'thumbnail_dependency_and_navigation_checked':True,
         'source_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files+['expanded_ui.js','wave_bank_thumbnails.js','oscillator_presets.js','performance_ui.js','monitor_strip.js','monitor.js']}}
 if __name__=='__main__':

@@ -91,14 +91,14 @@
       "max_retained_task_references": 0
     }
   ],
-  "elapsed_seconds": 11.953,
+  "elapsed_seconds": 12.239,
   "source_sha256": {
     "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
-    "expanded_ui.js": "b363c226fe95d4a82ffe108cc231afb851cca27cf9bb046ac12bcf06c8edfff5",
+    "expanded_ui.js": "11bd5167aab209a9d8d2cdeabe3473a66640b3dea931e5ac39c291ddbb2eca09",
     "source/materials_body.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
     "source/expanded_ui_body.js": "31eead124b1fe7f25304e48589e3708d08052ac8a7fc1a77fc87e9c7b9e54414",
     "source/verify_materials.cjs": "493da05dde62c0d191598fce32ab009d5be51358500499c33830a2d45752ac3d",
-    "source/verify_expanded_ui.cjs": "aadd0214246dd27e3e6826ff517a51db46ff2a7ae2e1886a970c8f6d052b4802",
+    "source/verify_expanded_ui.cjs": "841198d471e3c9d3b80ee1c64bc85838b9ae90e6bcc0558f5d01683fdebfa8e1",
     "source/stress_materials.cjs": "642577e42818aaa984106daa890e5aee1d40fbf18e43e26fd150bb5dcdcac5ed",
     "source/material_bundle_fixture.cjs": "4c667db2c75f46dca6976d1705a20f4ef1e461591280188fbe0c4250415ddd5e"
   },

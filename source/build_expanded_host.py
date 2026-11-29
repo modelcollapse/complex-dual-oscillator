@@ -199,8 +199,8 @@ button('RECOVER WORKSPACE',204,908,184,'recover_workspace',name='workspace_recov
 p.label('Preparing workspace recovery…',402,912,842,22,11,MUTED,varname='workspace_status')
 
 # DSP, parameter reflection and instance-scoped buffers.
-gen=p.obj('gen~ expanded_core_v061',ins=10,outs=6,types=['signal']*6,varname='expanded_gen')
-for i in range(8):
+gen=p.obj('gen~ expanded_core_v061',ins=6+len(MOTION['sources']),outs=6,types=['signal']*6,varname='expanded_gen')
+for i in range(4+len(MOTION['sources'])):
     inlet=p.box('inlet',[20+i*80,920,30,30],ins=0,outs=1,types=['signal'],index=i+1)
     if i==0: frequency_input=inlet
     p.wire(inlet,gen,di=i if i<4 else i+2)

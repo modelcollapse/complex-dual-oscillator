@@ -133,7 +133,7 @@ function speech_phrase_prepare() {
     next.engine=1;next.mode=1;next[side+'_model']=7;next[side+'_speech_words']=1;
     next.c_attack=5;next.c_decay=100;next.c_sustain=1;next.c_release=100;
     if(Math.round(next[side+'_target'])===0||Math.round(next[side+'_target'])===2)next[side+'_depth']=0;
-    for(var route=1;route<=8;route++){
+    for(var route=1;route<=globalRouteCount;route++){
         var stem='gm_route'+route+'_',target=globalTargets[Math.round(next[stem+'target'])];
         if(target&&(target.key===side+'_harmonics'||target.key===side+'_morph'))next[stem+'enabled']=0;
     }

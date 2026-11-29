@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'source/global_motion_spec.json').read_text())
 TARGETS = {entry['key']: entry for entry in SPEC['targets'] if entry['key']}
 ROUTE_KEYS = ['gm_bypass'] + [key for key in SPEC['schema'] if key.startswith('gm_route')]
+SOURCES = sorted(SPEC['sources'], key=lambda source: source['id'])
+assert [source['id'] for source in SOURCES] == list(range(1, len(SOURCES) + 1))
 
 FUNCTIONS = '''
 gm_safe(value, limit) {
@@ -37,17 +39,23 @@ def route_histories():
                    for index in range(1, SPEC['route_count'] + 1))
 
 
-def route_body(alpha, input1='in7', input2='in8', input3='in9', input4='in10'):
-    chunks = [f'gm_signal1=clamp(gm_safe({input1},1000000),-1,1);\n',
-              f'gm_signal2=clamp(gm_safe({input2},1000000),-1,1);\n',
-              f'gm_signal3=clamp(gm_safe({input3},1000000),0,1);\n',
-              f'gm_signal4=clamp(gm_safe({input4},1000000),0,1);\n']
+def route_body(alpha):
+    # IDs 1..4 retain the original LFO1/LFO2/Env1/Env2 signal ports.
+    # Added LFOs append ports, so old callers can append zeros unchanged.
+    chunks = []
+    for source in SOURCES:
+        index = source['id']
+        low = 0 if source['kind'] == 'envelope' else -1
+        chunks.append(f'gm_signal{index}=clamp(gm_safe(in{index+6},1000000),{low},1);\n')
+    selection = f'gm_signal{SOURCES[-1]["id"]}'
+    for source in reversed(SOURCES[:-1]):
+        selection = f'(gm_source{{index}}=={source["id"]} ? gm_signal{source["id"]} : {selection})'
     for index in range(1, SPEC['route_count'] + 1):
-        chunks.append(f'''gm_source{index}=floor(clamp(gm_safe(gm_route{index}_source,1000000),1,4)+.5);
+        chunks.append(f'''gm_source{index}=floor(clamp(gm_safe(gm_route{index}_source,1000000),1,{len(SOURCES)})+.5);
 gm_target{index}=floor(clamp(gm_safe(gm_route{index}_target,1000000),0,{len(SPEC['targets'])-1})+.5);
 gm_want_amount{index}=gm_bypass<.5 && gm_route{index}_enabled>=.5 ? clamp(gm_safe(gm_route{index}_amount,1000000),-1,1) : 0;
 gm_amount{index}=h_gm_amount{index}+{alpha}*(gm_want_amount{index}-h_gm_amount{index});
-gm_value{index}=(gm_source{index}==1 ? gm_signal1 : gm_source{index}==2 ? gm_signal2 : gm_source{index}==3 ? gm_signal3 : gm_signal4)*gm_amount{index};
+gm_value{index}={selection.format(index=index)}*gm_amount{index};
 ''')
     return ''.join(chunks)
 
@@ -65,7 +73,10 @@ def apply_target(key, base, effective):
         return f'{effective}={base};\n'
     sum_name = f'gm_sum{target["id"]}'
     if target['scale'] == 'log':
-        value = f'{base}*exp({math.log(target["high"] / target["low"]):.17g}*{sum_name})'
+        # For a base inside [low, high], totals outside [-1,1] already
+        # saturate at an endpoint. Bound before exp to avoid float overflow
+        # when many same-target rows add together.
+        value = f'{base}*exp({math.log(target["high"] / target["low"]):.17g}*clamp({sum_name},-1,1))'
     else:
         value = f'{base}+{target["span"]:.17g}*{sum_name}'
     return (f'{sum_name}={target_sum(key)};\n{effective}={base};\n'

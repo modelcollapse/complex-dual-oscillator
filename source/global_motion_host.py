@@ -3,14 +3,16 @@ import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=json.loads((ROOT/'source/global_motion_spec.json').read_text())
+SOURCES=sorted(SPEC['sources'], key=lambda source: source['id'])
+OUTPUT_COUNT=1+max(max(source['value_output'], source['phase_output']) for source in SOURCES)
 
 class GlobalMotion:
     def __init__(self,patch,controls):
         self.p=patch;self.controls=controls;self.cache={};self.targets={t['key']:t for t in SPEC['targets'] if t['id']}
         p=patch
-        self.gen=p.obj('gen~ global_lfo',ins=2,outs=6,types=['signal']*6,varname='global_lfo')
+        self.gen=p.obj('gen~ global_lfo',ins=2,outs=OUTPUT_COUNT,types=['signal']*OUTPUT_COUNT,varname='global_lfo')
         self.outputs=[]
-        for n in range(6):
+        for n in range(OUTPUT_COUNT):
             q=p.obj('*~ 1.',ins=2,types=['signal']);p.wire(self.gen,q,so=n);self.outputs.append(q)
         for key in SPEC['schema']:
             if key.startswith('gm_route') or key=='gm_bypass':continue
@@ -18,8 +20,8 @@ class GlobalMotion:
         self.rows=[]
         bypass=p.obj('< 1',ins=2);p.wire(controls['gm_bypass'],bypass)
         master=p.smooth(bypass,1.,10)
-        source_outputs=[self.outputs[i] for i in (0,1,4,5)]
-        for n in range(1,9):
+        source_outputs=[self.outputs[source['value_output']] for source in SOURCES]
+        for n in range(1,SPEC['route_count']+1):
             sources=[]
             for source,output in enumerate(source_outputs,1):
                 choose=p.obj('== '+str(source),ins=2);p.wire(controls[f'gm_route{n}_source'],choose)
@@ -47,7 +49,7 @@ class GlobalMotion:
         p=self.p;t=self.targets[key]
         if t['scale']=='log':
             ratio=p.obj('pow~ '+str(t['high']/t['low']),ins=2,types=['signal'])
-            p.wire(self.normalized(key),ratio)
+            p.wire(p.unary('clip~ -1. 1.',self.normalized(key)),ratio)
             value=p.binary('*~',base,ratio)
         else:value=p.binary('+~',base,self.delta(key))
         return p.unary('clip~ '+str(t['low'])+' '+str(t['high']),value)
@@ -56,11 +58,12 @@ class GlobalMotion:
     def meters(self,destination):
         p=self.p
         clock=p.obj('qmetro 50');p.wire(p.obj('loadmess 1'),clock)
-        for n in (1,2,3,4):
+        for source_spec in SOURCES:
+            n=source_spec['id']
             order=p.obj('t b b',outs=2,types=['bang','bang']);p.wire(clock,order)
             value=p.obj('snapshot~',ins=2,types=['float']);phase=p.obj('snapshot~',ins=2,types=['float'])
-            source=n-1 if n<=2 else n+1
-            cycle=n+1 if n<=2 else source
+            source=source_spec['value_output']
+            cycle=source_spec['phase_output']
             p.wire(self.outputs[source],value);p.wire(self.outputs[cycle],phase)
             p.wire(order,phase,so=1);p.wire(order,value)
             pair=p.obj('pack 0. 0.',ins=2);p.wire(value,pair);p.wire(phase,pair,di=1)

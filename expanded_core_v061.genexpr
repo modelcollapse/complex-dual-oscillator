@@ -183,28 +183,28 @@ Param source_frames_b(0,min=0,max=28800000);
 Param source_sr_b(48000,min=8000,max=384000);
 Param sp_capture_b(0,min=0,max=1000000);
 Param gm_bypass(0,min=0,max=1);
-Param gm_route1_source(1,min=1,max=4);
+Param gm_route1_source(1,min=1,max=6);
 Param gm_route1_target(0,min=0,max=138);
 Param gm_route1_amount(0,min=-1,max=1);
-Param gm_route2_source(1,min=1,max=4);
+Param gm_route2_source(1,min=1,max=6);
 Param gm_route2_target(0,min=0,max=138);
 Param gm_route2_amount(0,min=-1,max=1);
-Param gm_route3_source(1,min=1,max=4);
+Param gm_route3_source(1,min=1,max=6);
 Param gm_route3_target(0,min=0,max=138);
 Param gm_route3_amount(0,min=-1,max=1);
-Param gm_route4_source(1,min=1,max=4);
+Param gm_route4_source(1,min=1,max=6);
 Param gm_route4_target(0,min=0,max=138);
 Param gm_route4_amount(0,min=-1,max=1);
-Param gm_route5_source(2,min=1,max=4);
+Param gm_route5_source(2,min=1,max=6);
 Param gm_route5_target(0,min=0,max=138);
 Param gm_route5_amount(0,min=-1,max=1);
-Param gm_route6_source(2,min=1,max=4);
+Param gm_route6_source(2,min=1,max=6);
 Param gm_route6_target(0,min=0,max=138);
 Param gm_route6_amount(0,min=-1,max=1);
-Param gm_route7_source(2,min=1,max=4);
+Param gm_route7_source(2,min=1,max=6);
 Param gm_route7_target(0,min=0,max=138);
 Param gm_route7_amount(0,min=-1,max=1);
-Param gm_route8_source(2,min=1,max=4);
+Param gm_route8_source(2,min=1,max=6);
 Param gm_route8_target(0,min=0,max=138);
 Param gm_route8_amount(0,min=-1,max=1);
 Param gm_route1_enabled(1,min=0,max=1);
@@ -215,6 +215,38 @@ Param gm_route5_enabled(1,min=0,max=1);
 Param gm_route6_enabled(1,min=0,max=1);
 Param gm_route7_enabled(1,min=0,max=1);
 Param gm_route8_enabled(1,min=0,max=1);
+Param gm_route9_source(5,min=1,max=6);
+Param gm_route9_target(0,min=0,max=138);
+Param gm_route9_amount(0,min=-1,max=1);
+Param gm_route9_enabled(1,min=0,max=1);
+Param gm_route10_source(5,min=1,max=6);
+Param gm_route10_target(0,min=0,max=138);
+Param gm_route10_amount(0,min=-1,max=1);
+Param gm_route10_enabled(1,min=0,max=1);
+Param gm_route11_source(5,min=1,max=6);
+Param gm_route11_target(0,min=0,max=138);
+Param gm_route11_amount(0,min=-1,max=1);
+Param gm_route11_enabled(1,min=0,max=1);
+Param gm_route12_source(5,min=1,max=6);
+Param gm_route12_target(0,min=0,max=138);
+Param gm_route12_amount(0,min=-1,max=1);
+Param gm_route12_enabled(1,min=0,max=1);
+Param gm_route13_source(6,min=1,max=6);
+Param gm_route13_target(0,min=0,max=138);
+Param gm_route13_amount(0,min=-1,max=1);
+Param gm_route13_enabled(1,min=0,max=1);
+Param gm_route14_source(6,min=1,max=6);
+Param gm_route14_target(0,min=0,max=138);
+Param gm_route14_amount(0,min=-1,max=1);
+Param gm_route14_enabled(1,min=0,max=1);
+Param gm_route15_source(6,min=1,max=6);
+Param gm_route15_target(0,min=0,max=138);
+Param gm_route15_amount(0,min=-1,max=1);
+Param gm_route15_enabled(1,min=0,max=1);
+Param gm_route16_source(6,min=1,max=6);
+Param gm_route16_target(0,min=0,max=138);
+Param gm_route16_amount(0,min=-1,max=1);
+Param gm_route16_enabled(1,min=0,max=1);
 Buffer wtA("wtA");
 Buffer wtB("wtB");
 Buffer auditionWT("auditionWT");
@@ -358,6 +390,14 @@ History h_gm_amount5(0);
 History h_gm_amount6(0);
 History h_gm_amount7(0);
 History h_gm_amount8(0);
+History h_gm_amount9(0);
+History h_gm_amount10(0);
+History h_gm_amount11(0);
+History h_gm_amount12(0);
+History h_gm_amount13(0);
+History h_gm_amount14(0);
+History h_gm_amount15(0);
+History h_gm_amount16(0);
 Data spIA(32);
 Data spQA(32);
 Data spI2A(32);
@@ -402,156 +442,198 @@ gm_signal1=clamp(gm_safe(in7,1000000),-1,1);
 gm_signal2=clamp(gm_safe(in8,1000000),-1,1);
 gm_signal3=clamp(gm_safe(in9,1000000),0,1);
 gm_signal4=clamp(gm_safe(in10,1000000),0,1);
-gm_source1=floor(clamp(gm_safe(gm_route1_source,1000000),1,4)+.5);
+gm_signal5=clamp(gm_safe(in11,1000000),-1,1);
+gm_signal6=clamp(gm_safe(in12,1000000),-1,1);
+gm_source1=floor(clamp(gm_safe(gm_route1_source,1000000),1,6)+.5);
 gm_target1=floor(clamp(gm_safe(gm_route1_target,1000000),0,138)+.5);
 gm_want_amount1=gm_bypass<.5 && gm_route1_enabled>=.5 ? clamp(gm_safe(gm_route1_amount,1000000),-1,1) : 0;
 gm_amount1=h_gm_amount1+controlAlpha*(gm_want_amount1-h_gm_amount1);
-gm_value1=(gm_source1==1 ? gm_signal1 : gm_source1==2 ? gm_signal2 : gm_source1==3 ? gm_signal3 : gm_signal4)*gm_amount1;
-gm_source2=floor(clamp(gm_safe(gm_route2_source,1000000),1,4)+.5);
+gm_value1=(gm_source1==1 ? gm_signal1 : (gm_source1==2 ? gm_signal2 : (gm_source1==3 ? gm_signal3 : (gm_source1==4 ? gm_signal4 : (gm_source1==5 ? gm_signal5 : gm_signal6)))))*gm_amount1;
+gm_source2=floor(clamp(gm_safe(gm_route2_source,1000000),1,6)+.5);
 gm_target2=floor(clamp(gm_safe(gm_route2_target,1000000),0,138)+.5);
 gm_want_amount2=gm_bypass<.5 && gm_route2_enabled>=.5 ? clamp(gm_safe(gm_route2_amount,1000000),-1,1) : 0;
 gm_amount2=h_gm_amount2+controlAlpha*(gm_want_amount2-h_gm_amount2);
-gm_value2=(gm_source2==1 ? gm_signal1 : gm_source2==2 ? gm_signal2 : gm_source2==3 ? gm_signal3 : gm_signal4)*gm_amount2;
-gm_source3=floor(clamp(gm_safe(gm_route3_source,1000000),1,4)+.5);
+gm_value2=(gm_source2==1 ? gm_signal1 : (gm_source2==2 ? gm_signal2 : (gm_source2==3 ? gm_signal3 : (gm_source2==4 ? gm_signal4 : (gm_source2==5 ? gm_signal5 : gm_signal6)))))*gm_amount2;
+gm_source3=floor(clamp(gm_safe(gm_route3_source,1000000),1,6)+.5);
 gm_target3=floor(clamp(gm_safe(gm_route3_target,1000000),0,138)+.5);
 gm_want_amount3=gm_bypass<.5 && gm_route3_enabled>=.5 ? clamp(gm_safe(gm_route3_amount,1000000),-1,1) : 0;
 gm_amount3=h_gm_amount3+controlAlpha*(gm_want_amount3-h_gm_amount3);
-gm_value3=(gm_source3==1 ? gm_signal1 : gm_source3==2 ? gm_signal2 : gm_source3==3 ? gm_signal3 : gm_signal4)*gm_amount3;
-gm_source4=floor(clamp(gm_safe(gm_route4_source,1000000),1,4)+.5);
+gm_value3=(gm_source3==1 ? gm_signal1 : (gm_source3==2 ? gm_signal2 : (gm_source3==3 ? gm_signal3 : (gm_source3==4 ? gm_signal4 : (gm_source3==5 ? gm_signal5 : gm_signal6)))))*gm_amount3;
+gm_source4=floor(clamp(gm_safe(gm_route4_source,1000000),1,6)+.5);
 gm_target4=floor(clamp(gm_safe(gm_route4_target,1000000),0,138)+.5);
 gm_want_amount4=gm_bypass<.5 && gm_route4_enabled>=.5 ? clamp(gm_safe(gm_route4_amount,1000000),-1,1) : 0;
 gm_amount4=h_gm_amount4+controlAlpha*(gm_want_amount4-h_gm_amount4);
-gm_value4=(gm_source4==1 ? gm_signal1 : gm_source4==2 ? gm_signal2 : gm_source4==3 ? gm_signal3 : gm_signal4)*gm_amount4;
-gm_source5=floor(clamp(gm_safe(gm_route5_source,1000000),1,4)+.5);
+gm_value4=(gm_source4==1 ? gm_signal1 : (gm_source4==2 ? gm_signal2 : (gm_source4==3 ? gm_signal3 : (gm_source4==4 ? gm_signal4 : (gm_source4==5 ? gm_signal5 : gm_signal6)))))*gm_amount4;
+gm_source5=floor(clamp(gm_safe(gm_route5_source,1000000),1,6)+.5);
 gm_target5=floor(clamp(gm_safe(gm_route5_target,1000000),0,138)+.5);
 gm_want_amount5=gm_bypass<.5 && gm_route5_enabled>=.5 ? clamp(gm_safe(gm_route5_amount,1000000),-1,1) : 0;
 gm_amount5=h_gm_amount5+controlAlpha*(gm_want_amount5-h_gm_amount5);
-gm_value5=(gm_source5==1 ? gm_signal1 : gm_source5==2 ? gm_signal2 : gm_source5==3 ? gm_signal3 : gm_signal4)*gm_amount5;
-gm_source6=floor(clamp(gm_safe(gm_route6_source,1000000),1,4)+.5);
+gm_value5=(gm_source5==1 ? gm_signal1 : (gm_source5==2 ? gm_signal2 : (gm_source5==3 ? gm_signal3 : (gm_source5==4 ? gm_signal4 : (gm_source5==5 ? gm_signal5 : gm_signal6)))))*gm_amount5;
+gm_source6=floor(clamp(gm_safe(gm_route6_source,1000000),1,6)+.5);
 gm_target6=floor(clamp(gm_safe(gm_route6_target,1000000),0,138)+.5);
 gm_want_amount6=gm_bypass<.5 && gm_route6_enabled>=.5 ? clamp(gm_safe(gm_route6_amount,1000000),-1,1) : 0;
 gm_amount6=h_gm_amount6+controlAlpha*(gm_want_amount6-h_gm_amount6);
-gm_value6=(gm_source6==1 ? gm_signal1 : gm_source6==2 ? gm_signal2 : gm_source6==3 ? gm_signal3 : gm_signal4)*gm_amount6;
-gm_source7=floor(clamp(gm_safe(gm_route7_source,1000000),1,4)+.5);
+gm_value6=(gm_source6==1 ? gm_signal1 : (gm_source6==2 ? gm_signal2 : (gm_source6==3 ? gm_signal3 : (gm_source6==4 ? gm_signal4 : (gm_source6==5 ? gm_signal5 : gm_signal6)))))*gm_amount6;
+gm_source7=floor(clamp(gm_safe(gm_route7_source,1000000),1,6)+.5);
 gm_target7=floor(clamp(gm_safe(gm_route7_target,1000000),0,138)+.5);
 gm_want_amount7=gm_bypass<.5 && gm_route7_enabled>=.5 ? clamp(gm_safe(gm_route7_amount,1000000),-1,1) : 0;
 gm_amount7=h_gm_amount7+controlAlpha*(gm_want_amount7-h_gm_amount7);
-gm_value7=(gm_source7==1 ? gm_signal1 : gm_source7==2 ? gm_signal2 : gm_source7==3 ? gm_signal3 : gm_signal4)*gm_amount7;
-gm_source8=floor(clamp(gm_safe(gm_route8_source,1000000),1,4)+.5);
+gm_value7=(gm_source7==1 ? gm_signal1 : (gm_source7==2 ? gm_signal2 : (gm_source7==3 ? gm_signal3 : (gm_source7==4 ? gm_signal4 : (gm_source7==5 ? gm_signal5 : gm_signal6)))))*gm_amount7;
+gm_source8=floor(clamp(gm_safe(gm_route8_source,1000000),1,6)+.5);
 gm_target8=floor(clamp(gm_safe(gm_route8_target,1000000),0,138)+.5);
 gm_want_amount8=gm_bypass<.5 && gm_route8_enabled>=.5 ? clamp(gm_safe(gm_route8_amount,1000000),-1,1) : 0;
 gm_amount8=h_gm_amount8+controlAlpha*(gm_want_amount8-h_gm_amount8);
-gm_value8=(gm_source8==1 ? gm_signal1 : gm_source8==2 ? gm_signal2 : gm_source8==3 ? gm_signal3 : gm_signal4)*gm_amount8;
+gm_value8=(gm_source8==1 ? gm_signal1 : (gm_source8==2 ? gm_signal2 : (gm_source8==3 ? gm_signal3 : (gm_source8==4 ? gm_signal4 : (gm_source8==5 ? gm_signal5 : gm_signal6)))))*gm_amount8;
+gm_source9=floor(clamp(gm_safe(gm_route9_source,1000000),1,6)+.5);
+gm_target9=floor(clamp(gm_safe(gm_route9_target,1000000),0,138)+.5);
+gm_want_amount9=gm_bypass<.5 && gm_route9_enabled>=.5 ? clamp(gm_safe(gm_route9_amount,1000000),-1,1) : 0;
+gm_amount9=h_gm_amount9+controlAlpha*(gm_want_amount9-h_gm_amount9);
+gm_value9=(gm_source9==1 ? gm_signal1 : (gm_source9==2 ? gm_signal2 : (gm_source9==3 ? gm_signal3 : (gm_source9==4 ? gm_signal4 : (gm_source9==5 ? gm_signal5 : gm_signal6)))))*gm_amount9;
+gm_source10=floor(clamp(gm_safe(gm_route10_source,1000000),1,6)+.5);
+gm_target10=floor(clamp(gm_safe(gm_route10_target,1000000),0,138)+.5);
+gm_want_amount10=gm_bypass<.5 && gm_route10_enabled>=.5 ? clamp(gm_safe(gm_route10_amount,1000000),-1,1) : 0;
+gm_amount10=h_gm_amount10+controlAlpha*(gm_want_amount10-h_gm_amount10);
+gm_value10=(gm_source10==1 ? gm_signal1 : (gm_source10==2 ? gm_signal2 : (gm_source10==3 ? gm_signal3 : (gm_source10==4 ? gm_signal4 : (gm_source10==5 ? gm_signal5 : gm_signal6)))))*gm_amount10;
+gm_source11=floor(clamp(gm_safe(gm_route11_source,1000000),1,6)+.5);
+gm_target11=floor(clamp(gm_safe(gm_route11_target,1000000),0,138)+.5);
+gm_want_amount11=gm_bypass<.5 && gm_route11_enabled>=.5 ? clamp(gm_safe(gm_route11_amount,1000000),-1,1) : 0;
+gm_amount11=h_gm_amount11+controlAlpha*(gm_want_amount11-h_gm_amount11);
+gm_value11=(gm_source11==1 ? gm_signal1 : (gm_source11==2 ? gm_signal2 : (gm_source11==3 ? gm_signal3 : (gm_source11==4 ? gm_signal4 : (gm_source11==5 ? gm_signal5 : gm_signal6)))))*gm_amount11;
+gm_source12=floor(clamp(gm_safe(gm_route12_source,1000000),1,6)+.5);
+gm_target12=floor(clamp(gm_safe(gm_route12_target,1000000),0,138)+.5);
+gm_want_amount12=gm_bypass<.5 && gm_route12_enabled>=.5 ? clamp(gm_safe(gm_route12_amount,1000000),-1,1) : 0;
+gm_amount12=h_gm_amount12+controlAlpha*(gm_want_amount12-h_gm_amount12);
+gm_value12=(gm_source12==1 ? gm_signal1 : (gm_source12==2 ? gm_signal2 : (gm_source12==3 ? gm_signal3 : (gm_source12==4 ? gm_signal4 : (gm_source12==5 ? gm_signal5 : gm_signal6)))))*gm_amount12;
+gm_source13=floor(clamp(gm_safe(gm_route13_source,1000000),1,6)+.5);
+gm_target13=floor(clamp(gm_safe(gm_route13_target,1000000),0,138)+.5);
+gm_want_amount13=gm_bypass<.5 && gm_route13_enabled>=.5 ? clamp(gm_safe(gm_route13_amount,1000000),-1,1) : 0;
+gm_amount13=h_gm_amount13+controlAlpha*(gm_want_amount13-h_gm_amount13);
+gm_value13=(gm_source13==1 ? gm_signal1 : (gm_source13==2 ? gm_signal2 : (gm_source13==3 ? gm_signal3 : (gm_source13==4 ? gm_signal4 : (gm_source13==5 ? gm_signal5 : gm_signal6)))))*gm_amount13;
+gm_source14=floor(clamp(gm_safe(gm_route14_source,1000000),1,6)+.5);
+gm_target14=floor(clamp(gm_safe(gm_route14_target,1000000),0,138)+.5);
+gm_want_amount14=gm_bypass<.5 && gm_route14_enabled>=.5 ? clamp(gm_safe(gm_route14_amount,1000000),-1,1) : 0;
+gm_amount14=h_gm_amount14+controlAlpha*(gm_want_amount14-h_gm_amount14);
+gm_value14=(gm_source14==1 ? gm_signal1 : (gm_source14==2 ? gm_signal2 : (gm_source14==3 ? gm_signal3 : (gm_source14==4 ? gm_signal4 : (gm_source14==5 ? gm_signal5 : gm_signal6)))))*gm_amount14;
+gm_source15=floor(clamp(gm_safe(gm_route15_source,1000000),1,6)+.5);
+gm_target15=floor(clamp(gm_safe(gm_route15_target,1000000),0,138)+.5);
+gm_want_amount15=gm_bypass<.5 && gm_route15_enabled>=.5 ? clamp(gm_safe(gm_route15_amount,1000000),-1,1) : 0;
+gm_amount15=h_gm_amount15+controlAlpha*(gm_want_amount15-h_gm_amount15);
+gm_value15=(gm_source15==1 ? gm_signal1 : (gm_source15==2 ? gm_signal2 : (gm_source15==3 ? gm_signal3 : (gm_source15==4 ? gm_signal4 : (gm_source15==5 ? gm_signal5 : gm_signal6)))))*gm_amount15;
+gm_source16=floor(clamp(gm_safe(gm_route16_source,1000000),1,6)+.5);
+gm_target16=floor(clamp(gm_safe(gm_route16_target,1000000),0,138)+.5);
+gm_want_amount16=gm_bypass<.5 && gm_route16_enabled>=.5 ? clamp(gm_safe(gm_route16_amount,1000000),-1,1) : 0;
+gm_amount16=h_gm_amount16+controlAlpha*(gm_want_amount16-h_gm_amount16);
+gm_value16=(gm_source16==1 ? gm_signal1 : (gm_source16==2 ? gm_signal2 : (gm_source16==3 ? gm_signal3 : (gm_source16==4 ? gm_signal4 : (gm_source16==5 ? gm_signal5 : gm_signal6)))))*gm_amount16;
 bx_a_semitones=h_sx_a_semitones+controlAlpha*(clamp(ec_safe(x_a_semitones,100000000),-48,48)-h_sx_a_semitones);
-gm_sum46=(gm_target1==46 ? gm_value1 : 0)+(gm_target2==46 ? gm_value2 : 0)+(gm_target3==46 ? gm_value3 : 0)+(gm_target4==46 ? gm_value4 : 0)+(gm_target5==46 ? gm_value5 : 0)+(gm_target6==46 ? gm_value6 : 0)+(gm_target7==46 ? gm_value7 : 0)+(gm_target8==46 ? gm_value8 : 0);
+gm_sum46=(gm_target1==46 ? gm_value1 : 0)+(gm_target2==46 ? gm_value2 : 0)+(gm_target3==46 ? gm_value3 : 0)+(gm_target4==46 ? gm_value4 : 0)+(gm_target5==46 ? gm_value5 : 0)+(gm_target6==46 ? gm_value6 : 0)+(gm_target7==46 ? gm_value7 : 0)+(gm_target8==46 ? gm_value8 : 0)+(gm_target9==46 ? gm_value9 : 0)+(gm_target10==46 ? gm_value10 : 0)+(gm_target11==46 ? gm_value11 : 0)+(gm_target12==46 ? gm_value12 : 0)+(gm_target13==46 ? gm_value13 : 0)+(gm_target14==46 ? gm_value14 : 0)+(gm_target15==46 ? gm_value15 : 0)+(gm_target16==46 ? gm_value16 : 0);
 sx_a_semitones=bx_a_semitones;
 if (gm_sum46!=0) { sx_a_semitones=clamp(bx_a_semitones+96*gm_sum46,-48,48); }
 bx_a_cents=h_sx_a_cents+controlAlpha*(clamp(ec_safe(x_a_cents,100000000),-100,100)-h_sx_a_cents);
-gm_sum47=(gm_target1==47 ? gm_value1 : 0)+(gm_target2==47 ? gm_value2 : 0)+(gm_target3==47 ? gm_value3 : 0)+(gm_target4==47 ? gm_value4 : 0)+(gm_target5==47 ? gm_value5 : 0)+(gm_target6==47 ? gm_value6 : 0)+(gm_target7==47 ? gm_value7 : 0)+(gm_target8==47 ? gm_value8 : 0);
+gm_sum47=(gm_target1==47 ? gm_value1 : 0)+(gm_target2==47 ? gm_value2 : 0)+(gm_target3==47 ? gm_value3 : 0)+(gm_target4==47 ? gm_value4 : 0)+(gm_target5==47 ? gm_value5 : 0)+(gm_target6==47 ? gm_value6 : 0)+(gm_target7==47 ? gm_value7 : 0)+(gm_target8==47 ? gm_value8 : 0)+(gm_target9==47 ? gm_value9 : 0)+(gm_target10==47 ? gm_value10 : 0)+(gm_target11==47 ? gm_value11 : 0)+(gm_target12==47 ? gm_value12 : 0)+(gm_target13==47 ? gm_value13 : 0)+(gm_target14==47 ? gm_value14 : 0)+(gm_target15==47 ? gm_value15 : 0)+(gm_target16==47 ? gm_value16 : 0);
 sx_a_cents=bx_a_cents;
 if (gm_sum47!=0) { sx_a_cents=clamp(bx_a_cents+200*gm_sum47,-100,100); }
 bx_a_level=h_sx_a_level+controlAlpha*(clamp(ec_safe(x_a_level,100000000),0,1)-h_sx_a_level);
-gm_sum48=(gm_target1==48 ? gm_value1 : 0)+(gm_target2==48 ? gm_value2 : 0)+(gm_target3==48 ? gm_value3 : 0)+(gm_target4==48 ? gm_value4 : 0)+(gm_target5==48 ? gm_value5 : 0)+(gm_target6==48 ? gm_value6 : 0)+(gm_target7==48 ? gm_value7 : 0)+(gm_target8==48 ? gm_value8 : 0);
+gm_sum48=(gm_target1==48 ? gm_value1 : 0)+(gm_target2==48 ? gm_value2 : 0)+(gm_target3==48 ? gm_value3 : 0)+(gm_target4==48 ? gm_value4 : 0)+(gm_target5==48 ? gm_value5 : 0)+(gm_target6==48 ? gm_value6 : 0)+(gm_target7==48 ? gm_value7 : 0)+(gm_target8==48 ? gm_value8 : 0)+(gm_target9==48 ? gm_value9 : 0)+(gm_target10==48 ? gm_value10 : 0)+(gm_target11==48 ? gm_value11 : 0)+(gm_target12==48 ? gm_value12 : 0)+(gm_target13==48 ? gm_value13 : 0)+(gm_target14==48 ? gm_value14 : 0)+(gm_target15==48 ? gm_value15 : 0)+(gm_target16==48 ? gm_value16 : 0);
 sx_a_level=bx_a_level;
 if (gm_sum48!=0) { sx_a_level=clamp(bx_a_level+1*gm_sum48,0,1); }
 bx_a_pan=h_sx_a_pan+controlAlpha*(clamp(ec_safe(x_a_pan,100000000),-1,1)-h_sx_a_pan);
-gm_sum49=(gm_target1==49 ? gm_value1 : 0)+(gm_target2==49 ? gm_value2 : 0)+(gm_target3==49 ? gm_value3 : 0)+(gm_target4==49 ? gm_value4 : 0)+(gm_target5==49 ? gm_value5 : 0)+(gm_target6==49 ? gm_value6 : 0)+(gm_target7==49 ? gm_value7 : 0)+(gm_target8==49 ? gm_value8 : 0);
+gm_sum49=(gm_target1==49 ? gm_value1 : 0)+(gm_target2==49 ? gm_value2 : 0)+(gm_target3==49 ? gm_value3 : 0)+(gm_target4==49 ? gm_value4 : 0)+(gm_target5==49 ? gm_value5 : 0)+(gm_target6==49 ? gm_value6 : 0)+(gm_target7==49 ? gm_value7 : 0)+(gm_target8==49 ? gm_value8 : 0)+(gm_target9==49 ? gm_value9 : 0)+(gm_target10==49 ? gm_value10 : 0)+(gm_target11==49 ? gm_value11 : 0)+(gm_target12==49 ? gm_value12 : 0)+(gm_target13==49 ? gm_value13 : 0)+(gm_target14==49 ? gm_value14 : 0)+(gm_target15==49 ? gm_value15 : 0)+(gm_target16==49 ? gm_value16 : 0);
 sx_a_pan=bx_a_pan;
 if (gm_sum49!=0) { sx_a_pan=clamp(bx_a_pan+2*gm_sum49,-1,1); }
 bx_a_fold=h_sx_a_fold+controlAlpha*(clamp(ec_safe(x_a_fold,100000000),0,4)-h_sx_a_fold);
-gm_sum50=(gm_target1==50 ? gm_value1 : 0)+(gm_target2==50 ? gm_value2 : 0)+(gm_target3==50 ? gm_value3 : 0)+(gm_target4==50 ? gm_value4 : 0)+(gm_target5==50 ? gm_value5 : 0)+(gm_target6==50 ? gm_value6 : 0)+(gm_target7==50 ? gm_value7 : 0)+(gm_target8==50 ? gm_value8 : 0);
+gm_sum50=(gm_target1==50 ? gm_value1 : 0)+(gm_target2==50 ? gm_value2 : 0)+(gm_target3==50 ? gm_value3 : 0)+(gm_target4==50 ? gm_value4 : 0)+(gm_target5==50 ? gm_value5 : 0)+(gm_target6==50 ? gm_value6 : 0)+(gm_target7==50 ? gm_value7 : 0)+(gm_target8==50 ? gm_value8 : 0)+(gm_target9==50 ? gm_value9 : 0)+(gm_target10==50 ? gm_value10 : 0)+(gm_target11==50 ? gm_value11 : 0)+(gm_target12==50 ? gm_value12 : 0)+(gm_target13==50 ? gm_value13 : 0)+(gm_target14==50 ? gm_value14 : 0)+(gm_target15==50 ? gm_value15 : 0)+(gm_target16==50 ? gm_value16 : 0);
 sx_a_fold=bx_a_fold;
 if (gm_sum50!=0) { sx_a_fold=clamp(bx_a_fold+4*gm_sum50,0,4); }
 bx_a_bias=h_sx_a_bias+controlAlpha*(clamp(ec_safe(x_a_bias,100000000),-0.8,0.8)-h_sx_a_bias);
-gm_sum51=(gm_target1==51 ? gm_value1 : 0)+(gm_target2==51 ? gm_value2 : 0)+(gm_target3==51 ? gm_value3 : 0)+(gm_target4==51 ? gm_value4 : 0)+(gm_target5==51 ? gm_value5 : 0)+(gm_target6==51 ? gm_value6 : 0)+(gm_target7==51 ? gm_value7 : 0)+(gm_target8==51 ? gm_value8 : 0);
+gm_sum51=(gm_target1==51 ? gm_value1 : 0)+(gm_target2==51 ? gm_value2 : 0)+(gm_target3==51 ? gm_value3 : 0)+(gm_target4==51 ? gm_value4 : 0)+(gm_target5==51 ? gm_value5 : 0)+(gm_target6==51 ? gm_value6 : 0)+(gm_target7==51 ? gm_value7 : 0)+(gm_target8==51 ? gm_value8 : 0)+(gm_target9==51 ? gm_value9 : 0)+(gm_target10==51 ? gm_value10 : 0)+(gm_target11==51 ? gm_value11 : 0)+(gm_target12==51 ? gm_value12 : 0)+(gm_target13==51 ? gm_value13 : 0)+(gm_target14==51 ? gm_value14 : 0)+(gm_target15==51 ? gm_value15 : 0)+(gm_target16==51 ? gm_value16 : 0);
 sx_a_bias=bx_a_bias;
 if (gm_sum51!=0) { sx_a_bias=clamp(bx_a_bias+1.6000000000000001*gm_sum51,-0.8,0.8); }
 bx_a_pw=h_sx_a_pw+controlAlpha*(clamp(ec_safe(x_a_pw,100000000),0.02,0.98)-h_sx_a_pw);
-gm_sum52=(gm_target1==52 ? gm_value1 : 0)+(gm_target2==52 ? gm_value2 : 0)+(gm_target3==52 ? gm_value3 : 0)+(gm_target4==52 ? gm_value4 : 0)+(gm_target5==52 ? gm_value5 : 0)+(gm_target6==52 ? gm_value6 : 0)+(gm_target7==52 ? gm_value7 : 0)+(gm_target8==52 ? gm_value8 : 0);
+gm_sum52=(gm_target1==52 ? gm_value1 : 0)+(gm_target2==52 ? gm_value2 : 0)+(gm_target3==52 ? gm_value3 : 0)+(gm_target4==52 ? gm_value4 : 0)+(gm_target5==52 ? gm_value5 : 0)+(gm_target6==52 ? gm_value6 : 0)+(gm_target7==52 ? gm_value7 : 0)+(gm_target8==52 ? gm_value8 : 0)+(gm_target9==52 ? gm_value9 : 0)+(gm_target10==52 ? gm_value10 : 0)+(gm_target11==52 ? gm_value11 : 0)+(gm_target12==52 ? gm_value12 : 0)+(gm_target13==52 ? gm_value13 : 0)+(gm_target14==52 ? gm_value14 : 0)+(gm_target15==52 ? gm_value15 : 0)+(gm_target16==52 ? gm_value16 : 0);
 sx_a_pw=bx_a_pw;
 if (gm_sum52!=0) { sx_a_pw=clamp(bx_a_pw+0.95999999999999996*gm_sum52,0.02,0.98); }
 bx_a_position=h_sx_a_position+controlAlpha*(clamp(ec_safe(x_a_position,100000000),0,1)-h_sx_a_position);
-gm_sum53=(gm_target1==53 ? gm_value1 : 0)+(gm_target2==53 ? gm_value2 : 0)+(gm_target3==53 ? gm_value3 : 0)+(gm_target4==53 ? gm_value4 : 0)+(gm_target5==53 ? gm_value5 : 0)+(gm_target6==53 ? gm_value6 : 0)+(gm_target7==53 ? gm_value7 : 0)+(gm_target8==53 ? gm_value8 : 0);
+gm_sum53=(gm_target1==53 ? gm_value1 : 0)+(gm_target2==53 ? gm_value2 : 0)+(gm_target3==53 ? gm_value3 : 0)+(gm_target4==53 ? gm_value4 : 0)+(gm_target5==53 ? gm_value5 : 0)+(gm_target6==53 ? gm_value6 : 0)+(gm_target7==53 ? gm_value7 : 0)+(gm_target8==53 ? gm_value8 : 0)+(gm_target9==53 ? gm_value9 : 0)+(gm_target10==53 ? gm_value10 : 0)+(gm_target11==53 ? gm_value11 : 0)+(gm_target12==53 ? gm_value12 : 0)+(gm_target13==53 ? gm_value13 : 0)+(gm_target14==53 ? gm_value14 : 0)+(gm_target15==53 ? gm_value15 : 0)+(gm_target16==53 ? gm_value16 : 0);
 sx_a_position=bx_a_position;
 if (gm_sum53!=0) { sx_a_position=clamp(bx_a_position+1*gm_sum53,0,1); }
 bx_a_row=h_sx_a_row+controlAlpha*(clamp(ec_safe(x_a_row,100000000),0,1)-h_sx_a_row);
-gm_sum54=(gm_target1==54 ? gm_value1 : 0)+(gm_target2==54 ? gm_value2 : 0)+(gm_target3==54 ? gm_value3 : 0)+(gm_target4==54 ? gm_value4 : 0)+(gm_target5==54 ? gm_value5 : 0)+(gm_target6==54 ? gm_value6 : 0)+(gm_target7==54 ? gm_value7 : 0)+(gm_target8==54 ? gm_value8 : 0);
+gm_sum54=(gm_target1==54 ? gm_value1 : 0)+(gm_target2==54 ? gm_value2 : 0)+(gm_target3==54 ? gm_value3 : 0)+(gm_target4==54 ? gm_value4 : 0)+(gm_target5==54 ? gm_value5 : 0)+(gm_target6==54 ? gm_value6 : 0)+(gm_target7==54 ? gm_value7 : 0)+(gm_target8==54 ? gm_value8 : 0)+(gm_target9==54 ? gm_value9 : 0)+(gm_target10==54 ? gm_value10 : 0)+(gm_target11==54 ? gm_value11 : 0)+(gm_target12==54 ? gm_value12 : 0)+(gm_target13==54 ? gm_value13 : 0)+(gm_target14==54 ? gm_value14 : 0)+(gm_target15==54 ? gm_value15 : 0)+(gm_target16==54 ? gm_value16 : 0);
 sx_a_row=bx_a_row;
 if (gm_sum54!=0) { sx_a_row=clamp(bx_a_row+1*gm_sum54,0,1); }
 bx_a_column=h_sx_a_column+controlAlpha*(clamp(ec_safe(x_a_column,100000000),0,1)-h_sx_a_column);
-gm_sum55=(gm_target1==55 ? gm_value1 : 0)+(gm_target2==55 ? gm_value2 : 0)+(gm_target3==55 ? gm_value3 : 0)+(gm_target4==55 ? gm_value4 : 0)+(gm_target5==55 ? gm_value5 : 0)+(gm_target6==55 ? gm_value6 : 0)+(gm_target7==55 ? gm_value7 : 0)+(gm_target8==55 ? gm_value8 : 0);
+gm_sum55=(gm_target1==55 ? gm_value1 : 0)+(gm_target2==55 ? gm_value2 : 0)+(gm_target3==55 ? gm_value3 : 0)+(gm_target4==55 ? gm_value4 : 0)+(gm_target5==55 ? gm_value5 : 0)+(gm_target6==55 ? gm_value6 : 0)+(gm_target7==55 ? gm_value7 : 0)+(gm_target8==55 ? gm_value8 : 0)+(gm_target9==55 ? gm_value9 : 0)+(gm_target10==55 ? gm_value10 : 0)+(gm_target11==55 ? gm_value11 : 0)+(gm_target12==55 ? gm_value12 : 0)+(gm_target13==55 ? gm_value13 : 0)+(gm_target14==55 ? gm_value14 : 0)+(gm_target15==55 ? gm_value15 : 0)+(gm_target16==55 ? gm_value16 : 0);
 sx_a_column=bx_a_column;
 if (gm_sum55!=0) { sx_a_column=clamp(bx_a_column+1*gm_sum55,0,1); }
 bx_a_stretch=h_sx_a_stretch+controlAlpha*(clamp(ec_safe(x_a_stretch,100000000),0.25,3)-h_sx_a_stretch);
-gm_sum56=(gm_target1==56 ? gm_value1 : 0)+(gm_target2==56 ? gm_value2 : 0)+(gm_target3==56 ? gm_value3 : 0)+(gm_target4==56 ? gm_value4 : 0)+(gm_target5==56 ? gm_value5 : 0)+(gm_target6==56 ? gm_value6 : 0)+(gm_target7==56 ? gm_value7 : 0)+(gm_target8==56 ? gm_value8 : 0);
+gm_sum56=(gm_target1==56 ? gm_value1 : 0)+(gm_target2==56 ? gm_value2 : 0)+(gm_target3==56 ? gm_value3 : 0)+(gm_target4==56 ? gm_value4 : 0)+(gm_target5==56 ? gm_value5 : 0)+(gm_target6==56 ? gm_value6 : 0)+(gm_target7==56 ? gm_value7 : 0)+(gm_target8==56 ? gm_value8 : 0)+(gm_target9==56 ? gm_value9 : 0)+(gm_target10==56 ? gm_value10 : 0)+(gm_target11==56 ? gm_value11 : 0)+(gm_target12==56 ? gm_value12 : 0)+(gm_target13==56 ? gm_value13 : 0)+(gm_target14==56 ? gm_value14 : 0)+(gm_target15==56 ? gm_value15 : 0)+(gm_target16==56 ? gm_value16 : 0);
 sx_a_stretch=bx_a_stretch;
 if (gm_sum56!=0) { sx_a_stretch=clamp(bx_a_stretch+2.75*gm_sum56,0.25,3); }
 bx_a_tilt=h_sx_a_tilt+controlAlpha*(clamp(ec_safe(x_a_tilt,100000000),-2,2)-h_sx_a_tilt);
-gm_sum57=(gm_target1==57 ? gm_value1 : 0)+(gm_target2==57 ? gm_value2 : 0)+(gm_target3==57 ? gm_value3 : 0)+(gm_target4==57 ? gm_value4 : 0)+(gm_target5==57 ? gm_value5 : 0)+(gm_target6==57 ? gm_value6 : 0)+(gm_target7==57 ? gm_value7 : 0)+(gm_target8==57 ? gm_value8 : 0);
+gm_sum57=(gm_target1==57 ? gm_value1 : 0)+(gm_target2==57 ? gm_value2 : 0)+(gm_target3==57 ? gm_value3 : 0)+(gm_target4==57 ? gm_value4 : 0)+(gm_target5==57 ? gm_value5 : 0)+(gm_target6==57 ? gm_value6 : 0)+(gm_target7==57 ? gm_value7 : 0)+(gm_target8==57 ? gm_value8 : 0)+(gm_target9==57 ? gm_value9 : 0)+(gm_target10==57 ? gm_value10 : 0)+(gm_target11==57 ? gm_value11 : 0)+(gm_target12==57 ? gm_value12 : 0)+(gm_target13==57 ? gm_value13 : 0)+(gm_target14==57 ? gm_value14 : 0)+(gm_target15==57 ? gm_value15 : 0)+(gm_target16==57 ? gm_value16 : 0);
 sx_a_tilt=bx_a_tilt;
 if (gm_sum57!=0) { sx_a_tilt=clamp(bx_a_tilt+4*gm_sum57,-2,2); }
 bx_a_odd_even=h_sx_a_odd_even+controlAlpha*(clamp(ec_safe(x_a_odd_even,100000000),-1,1)-h_sx_a_odd_even);
-gm_sum58=(gm_target1==58 ? gm_value1 : 0)+(gm_target2==58 ? gm_value2 : 0)+(gm_target3==58 ? gm_value3 : 0)+(gm_target4==58 ? gm_value4 : 0)+(gm_target5==58 ? gm_value5 : 0)+(gm_target6==58 ? gm_value6 : 0)+(gm_target7==58 ? gm_value7 : 0)+(gm_target8==58 ? gm_value8 : 0);
+gm_sum58=(gm_target1==58 ? gm_value1 : 0)+(gm_target2==58 ? gm_value2 : 0)+(gm_target3==58 ? gm_value3 : 0)+(gm_target4==58 ? gm_value4 : 0)+(gm_target5==58 ? gm_value5 : 0)+(gm_target6==58 ? gm_value6 : 0)+(gm_target7==58 ? gm_value7 : 0)+(gm_target8==58 ? gm_value8 : 0)+(gm_target9==58 ? gm_value9 : 0)+(gm_target10==58 ? gm_value10 : 0)+(gm_target11==58 ? gm_value11 : 0)+(gm_target12==58 ? gm_value12 : 0)+(gm_target13==58 ? gm_value13 : 0)+(gm_target14==58 ? gm_value14 : 0)+(gm_target15==58 ? gm_value15 : 0)+(gm_target16==58 ? gm_value16 : 0);
 sx_a_odd_even=bx_a_odd_even;
 if (gm_sum58!=0) { sx_a_odd_even=clamp(bx_a_odd_even+2*gm_sum58,-1,1); }
 bx_a_ensemble_detune=h_sx_a_ensemble_detune+controlAlpha*(clamp(ec_safe(x_a_ensemble_detune,100000000),0,100)-h_sx_a_ensemble_detune);
-gm_sum59=(gm_target1==59 ? gm_value1 : 0)+(gm_target2==59 ? gm_value2 : 0)+(gm_target3==59 ? gm_value3 : 0)+(gm_target4==59 ? gm_value4 : 0)+(gm_target5==59 ? gm_value5 : 0)+(gm_target6==59 ? gm_value6 : 0)+(gm_target7==59 ? gm_value7 : 0)+(gm_target8==59 ? gm_value8 : 0);
+gm_sum59=(gm_target1==59 ? gm_value1 : 0)+(gm_target2==59 ? gm_value2 : 0)+(gm_target3==59 ? gm_value3 : 0)+(gm_target4==59 ? gm_value4 : 0)+(gm_target5==59 ? gm_value5 : 0)+(gm_target6==59 ? gm_value6 : 0)+(gm_target7==59 ? gm_value7 : 0)+(gm_target8==59 ? gm_value8 : 0)+(gm_target9==59 ? gm_value9 : 0)+(gm_target10==59 ? gm_value10 : 0)+(gm_target11==59 ? gm_value11 : 0)+(gm_target12==59 ? gm_value12 : 0)+(gm_target13==59 ? gm_value13 : 0)+(gm_target14==59 ? gm_value14 : 0)+(gm_target15==59 ? gm_value15 : 0)+(gm_target16==59 ? gm_value16 : 0);
 sx_a_ensemble_detune=bx_a_ensemble_detune;
 if (gm_sum59!=0) { sx_a_ensemble_detune=clamp(bx_a_ensemble_detune+100*gm_sum59,0,100); }
 bx_a_ensemble_spread=h_sx_a_ensemble_spread+controlAlpha*(clamp(ec_safe(x_a_ensemble_spread,100000000),0,1)-h_sx_a_ensemble_spread);
-gm_sum60=(gm_target1==60 ? gm_value1 : 0)+(gm_target2==60 ? gm_value2 : 0)+(gm_target3==60 ? gm_value3 : 0)+(gm_target4==60 ? gm_value4 : 0)+(gm_target5==60 ? gm_value5 : 0)+(gm_target6==60 ? gm_value6 : 0)+(gm_target7==60 ? gm_value7 : 0)+(gm_target8==60 ? gm_value8 : 0);
+gm_sum60=(gm_target1==60 ? gm_value1 : 0)+(gm_target2==60 ? gm_value2 : 0)+(gm_target3==60 ? gm_value3 : 0)+(gm_target4==60 ? gm_value4 : 0)+(gm_target5==60 ? gm_value5 : 0)+(gm_target6==60 ? gm_value6 : 0)+(gm_target7==60 ? gm_value7 : 0)+(gm_target8==60 ? gm_value8 : 0)+(gm_target9==60 ? gm_value9 : 0)+(gm_target10==60 ? gm_value10 : 0)+(gm_target11==60 ? gm_value11 : 0)+(gm_target12==60 ? gm_value12 : 0)+(gm_target13==60 ? gm_value13 : 0)+(gm_target14==60 ? gm_value14 : 0)+(gm_target15==60 ? gm_value15 : 0)+(gm_target16==60 ? gm_value16 : 0);
 sx_a_ensemble_spread=bx_a_ensemble_spread;
 if (gm_sum60!=0) { sx_a_ensemble_spread=clamp(bx_a_ensemble_spread+1*gm_sum60,0,1); }
 bx_a_pd_bend=h_sx_a_pd_bend+controlAlpha*(clamp(ec_safe(x_a_pd_bend,100000000),-0.95,0.95)-h_sx_a_pd_bend);
-gm_sum61=(gm_target1==61 ? gm_value1 : 0)+(gm_target2==61 ? gm_value2 : 0)+(gm_target3==61 ? gm_value3 : 0)+(gm_target4==61 ? gm_value4 : 0)+(gm_target5==61 ? gm_value5 : 0)+(gm_target6==61 ? gm_value6 : 0)+(gm_target7==61 ? gm_value7 : 0)+(gm_target8==61 ? gm_value8 : 0);
+gm_sum61=(gm_target1==61 ? gm_value1 : 0)+(gm_target2==61 ? gm_value2 : 0)+(gm_target3==61 ? gm_value3 : 0)+(gm_target4==61 ? gm_value4 : 0)+(gm_target5==61 ? gm_value5 : 0)+(gm_target6==61 ? gm_value6 : 0)+(gm_target7==61 ? gm_value7 : 0)+(gm_target8==61 ? gm_value8 : 0)+(gm_target9==61 ? gm_value9 : 0)+(gm_target10==61 ? gm_value10 : 0)+(gm_target11==61 ? gm_value11 : 0)+(gm_target12==61 ? gm_value12 : 0)+(gm_target13==61 ? gm_value13 : 0)+(gm_target14==61 ? gm_value14 : 0)+(gm_target15==61 ? gm_value15 : 0)+(gm_target16==61 ? gm_value16 : 0);
 sx_a_pd_bend=bx_a_pd_bend;
 if (gm_sum61!=0) { sx_a_pd_bend=clamp(bx_a_pd_bend+1.8999999999999999*gm_sum61,-0.95,0.95); }
 bx_a_pd_resonance=h_sx_a_pd_resonance+controlAlpha*(clamp(ec_safe(x_a_pd_resonance,100000000),1,16)-h_sx_a_pd_resonance);
-gm_sum62=(gm_target1==62 ? gm_value1 : 0)+(gm_target2==62 ? gm_value2 : 0)+(gm_target3==62 ? gm_value3 : 0)+(gm_target4==62 ? gm_value4 : 0)+(gm_target5==62 ? gm_value5 : 0)+(gm_target6==62 ? gm_value6 : 0)+(gm_target7==62 ? gm_value7 : 0)+(gm_target8==62 ? gm_value8 : 0);
+gm_sum62=(gm_target1==62 ? gm_value1 : 0)+(gm_target2==62 ? gm_value2 : 0)+(gm_target3==62 ? gm_value3 : 0)+(gm_target4==62 ? gm_value4 : 0)+(gm_target5==62 ? gm_value5 : 0)+(gm_target6==62 ? gm_value6 : 0)+(gm_target7==62 ? gm_value7 : 0)+(gm_target8==62 ? gm_value8 : 0)+(gm_target9==62 ? gm_value9 : 0)+(gm_target10==62 ? gm_value10 : 0)+(gm_target11==62 ? gm_value11 : 0)+(gm_target12==62 ? gm_value12 : 0)+(gm_target13==62 ? gm_value13 : 0)+(gm_target14==62 ? gm_value14 : 0)+(gm_target15==62 ? gm_value15 : 0)+(gm_target16==62 ? gm_value16 : 0);
 sx_a_pd_resonance=bx_a_pd_resonance;
 if (gm_sum62!=0) { sx_a_pd_resonance=clamp(bx_a_pd_resonance+15*gm_sum62,1,16); }
 bx_a_terrain_x=h_sx_a_terrain_x+controlAlpha*(clamp(ec_safe(x_a_terrain_x,100000000),-1,1)-h_sx_a_terrain_x);
-gm_sum63=(gm_target1==63 ? gm_value1 : 0)+(gm_target2==63 ? gm_value2 : 0)+(gm_target3==63 ? gm_value3 : 0)+(gm_target4==63 ? gm_value4 : 0)+(gm_target5==63 ? gm_value5 : 0)+(gm_target6==63 ? gm_value6 : 0)+(gm_target7==63 ? gm_value7 : 0)+(gm_target8==63 ? gm_value8 : 0);
+gm_sum63=(gm_target1==63 ? gm_value1 : 0)+(gm_target2==63 ? gm_value2 : 0)+(gm_target3==63 ? gm_value3 : 0)+(gm_target4==63 ? gm_value4 : 0)+(gm_target5==63 ? gm_value5 : 0)+(gm_target6==63 ? gm_value6 : 0)+(gm_target7==63 ? gm_value7 : 0)+(gm_target8==63 ? gm_value8 : 0)+(gm_target9==63 ? gm_value9 : 0)+(gm_target10==63 ? gm_value10 : 0)+(gm_target11==63 ? gm_value11 : 0)+(gm_target12==63 ? gm_value12 : 0)+(gm_target13==63 ? gm_value13 : 0)+(gm_target14==63 ? gm_value14 : 0)+(gm_target15==63 ? gm_value15 : 0)+(gm_target16==63 ? gm_value16 : 0);
 sx_a_terrain_x=bx_a_terrain_x;
 if (gm_sum63!=0) { sx_a_terrain_x=clamp(bx_a_terrain_x+2*gm_sum63,-1,1); }
 bx_a_terrain_y=h_sx_a_terrain_y+controlAlpha*(clamp(ec_safe(x_a_terrain_y,100000000),-1,1)-h_sx_a_terrain_y);
-gm_sum64=(gm_target1==64 ? gm_value1 : 0)+(gm_target2==64 ? gm_value2 : 0)+(gm_target3==64 ? gm_value3 : 0)+(gm_target4==64 ? gm_value4 : 0)+(gm_target5==64 ? gm_value5 : 0)+(gm_target6==64 ? gm_value6 : 0)+(gm_target7==64 ? gm_value7 : 0)+(gm_target8==64 ? gm_value8 : 0);
+gm_sum64=(gm_target1==64 ? gm_value1 : 0)+(gm_target2==64 ? gm_value2 : 0)+(gm_target3==64 ? gm_value3 : 0)+(gm_target4==64 ? gm_value4 : 0)+(gm_target5==64 ? gm_value5 : 0)+(gm_target6==64 ? gm_value6 : 0)+(gm_target7==64 ? gm_value7 : 0)+(gm_target8==64 ? gm_value8 : 0)+(gm_target9==64 ? gm_value9 : 0)+(gm_target10==64 ? gm_value10 : 0)+(gm_target11==64 ? gm_value11 : 0)+(gm_target12==64 ? gm_value12 : 0)+(gm_target13==64 ? gm_value13 : 0)+(gm_target14==64 ? gm_value14 : 0)+(gm_target15==64 ? gm_value15 : 0)+(gm_target16==64 ? gm_value16 : 0);
 sx_a_terrain_y=bx_a_terrain_y;
 if (gm_sum64!=0) { sx_a_terrain_y=clamp(bx_a_terrain_y+2*gm_sum64,-1,1); }
 bx_a_terrain_radius=h_sx_a_terrain_radius+controlAlpha*(clamp(ec_safe(x_a_terrain_radius,100000000),0.01,2)-h_sx_a_terrain_radius);
-gm_sum65=(gm_target1==65 ? gm_value1 : 0)+(gm_target2==65 ? gm_value2 : 0)+(gm_target3==65 ? gm_value3 : 0)+(gm_target4==65 ? gm_value4 : 0)+(gm_target5==65 ? gm_value5 : 0)+(gm_target6==65 ? gm_value6 : 0)+(gm_target7==65 ? gm_value7 : 0)+(gm_target8==65 ? gm_value8 : 0);
+gm_sum65=(gm_target1==65 ? gm_value1 : 0)+(gm_target2==65 ? gm_value2 : 0)+(gm_target3==65 ? gm_value3 : 0)+(gm_target4==65 ? gm_value4 : 0)+(gm_target5==65 ? gm_value5 : 0)+(gm_target6==65 ? gm_value6 : 0)+(gm_target7==65 ? gm_value7 : 0)+(gm_target8==65 ? gm_value8 : 0)+(gm_target9==65 ? gm_value9 : 0)+(gm_target10==65 ? gm_value10 : 0)+(gm_target11==65 ? gm_value11 : 0)+(gm_target12==65 ? gm_value12 : 0)+(gm_target13==65 ? gm_value13 : 0)+(gm_target14==65 ? gm_value14 : 0)+(gm_target15==65 ? gm_value15 : 0)+(gm_target16==65 ? gm_value16 : 0);
 sx_a_terrain_radius=bx_a_terrain_radius;
 if (gm_sum65!=0) { sx_a_terrain_radius=clamp(bx_a_terrain_radius+1.99*gm_sum65,0.01,2); }
 bx_a_terrain_ratio=h_sx_a_terrain_ratio+controlAlpha*(clamp(ec_safe(x_a_terrain_ratio,100000000),0.125,8)-h_sx_a_terrain_ratio);
-gm_sum66=(gm_target1==66 ? gm_value1 : 0)+(gm_target2==66 ? gm_value2 : 0)+(gm_target3==66 ? gm_value3 : 0)+(gm_target4==66 ? gm_value4 : 0)+(gm_target5==66 ? gm_value5 : 0)+(gm_target6==66 ? gm_value6 : 0)+(gm_target7==66 ? gm_value7 : 0)+(gm_target8==66 ? gm_value8 : 0);
+gm_sum66=(gm_target1==66 ? gm_value1 : 0)+(gm_target2==66 ? gm_value2 : 0)+(gm_target3==66 ? gm_value3 : 0)+(gm_target4==66 ? gm_value4 : 0)+(gm_target5==66 ? gm_value5 : 0)+(gm_target6==66 ? gm_value6 : 0)+(gm_target7==66 ? gm_value7 : 0)+(gm_target8==66 ? gm_value8 : 0)+(gm_target9==66 ? gm_value9 : 0)+(gm_target10==66 ? gm_value10 : 0)+(gm_target11==66 ? gm_value11 : 0)+(gm_target12==66 ? gm_value12 : 0)+(gm_target13==66 ? gm_value13 : 0)+(gm_target14==66 ? gm_value14 : 0)+(gm_target15==66 ? gm_value15 : 0)+(gm_target16==66 ? gm_value16 : 0);
 sx_a_terrain_ratio=bx_a_terrain_ratio;
-if (gm_sum66!=0) { sx_a_terrain_ratio=clamp(bx_a_terrain_ratio*exp(4.1588830833596715*gm_sum66),0.125,8); }
+if (gm_sum66!=0) { sx_a_terrain_ratio=clamp(bx_a_terrain_ratio*exp(4.1588830833596715*clamp(gm_sum66,-1,1)),0.125,8); }
 bx_a_terrain_warp=h_sx_a_terrain_warp+controlAlpha*(clamp(ec_safe(x_a_terrain_warp,100000000),0,1)-h_sx_a_terrain_warp);
-gm_sum67=(gm_target1==67 ? gm_value1 : 0)+(gm_target2==67 ? gm_value2 : 0)+(gm_target3==67 ? gm_value3 : 0)+(gm_target4==67 ? gm_value4 : 0)+(gm_target5==67 ? gm_value5 : 0)+(gm_target6==67 ? gm_value6 : 0)+(gm_target7==67 ? gm_value7 : 0)+(gm_target8==67 ? gm_value8 : 0);
+gm_sum67=(gm_target1==67 ? gm_value1 : 0)+(gm_target2==67 ? gm_value2 : 0)+(gm_target3==67 ? gm_value3 : 0)+(gm_target4==67 ? gm_value4 : 0)+(gm_target5==67 ? gm_value5 : 0)+(gm_target6==67 ? gm_value6 : 0)+(gm_target7==67 ? gm_value7 : 0)+(gm_target8==67 ? gm_value8 : 0)+(gm_target9==67 ? gm_value9 : 0)+(gm_target10==67 ? gm_value10 : 0)+(gm_target11==67 ? gm_value11 : 0)+(gm_target12==67 ? gm_value12 : 0)+(gm_target13==67 ? gm_value13 : 0)+(gm_target14==67 ? gm_value14 : 0)+(gm_target15==67 ? gm_value15 : 0)+(gm_target16==67 ? gm_value16 : 0);
 sx_a_terrain_warp=bx_a_terrain_warp;
 if (gm_sum67!=0) { sx_a_terrain_warp=clamp(bx_a_terrain_warp+1*gm_sum67,0,1); }
 bx_a_scan_speed=h_sx_a_scan_speed+controlAlpha*(clamp(ec_safe(x_a_scan_speed,100000000),0.1,8)-h_sx_a_scan_speed);
-gm_sum68=(gm_target1==68 ? gm_value1 : 0)+(gm_target2==68 ? gm_value2 : 0)+(gm_target3==68 ? gm_value3 : 0)+(gm_target4==68 ? gm_value4 : 0)+(gm_target5==68 ? gm_value5 : 0)+(gm_target6==68 ? gm_value6 : 0)+(gm_target7==68 ? gm_value7 : 0)+(gm_target8==68 ? gm_value8 : 0);
+gm_sum68=(gm_target1==68 ? gm_value1 : 0)+(gm_target2==68 ? gm_value2 : 0)+(gm_target3==68 ? gm_value3 : 0)+(gm_target4==68 ? gm_value4 : 0)+(gm_target5==68 ? gm_value5 : 0)+(gm_target6==68 ? gm_value6 : 0)+(gm_target7==68 ? gm_value7 : 0)+(gm_target8==68 ? gm_value8 : 0)+(gm_target9==68 ? gm_value9 : 0)+(gm_target10==68 ? gm_value10 : 0)+(gm_target11==68 ? gm_value11 : 0)+(gm_target12==68 ? gm_value12 : 0)+(gm_target13==68 ? gm_value13 : 0)+(gm_target14==68 ? gm_value14 : 0)+(gm_target15==68 ? gm_value15 : 0)+(gm_target16==68 ? gm_value16 : 0);
 sx_a_scan_speed=bx_a_scan_speed;
-if (gm_sum68!=0) { sx_a_scan_speed=clamp(bx_a_scan_speed*exp(4.3820266346738812*gm_sum68),0.1,8); }
+if (gm_sum68!=0) { sx_a_scan_speed=clamp(bx_a_scan_speed*exp(4.3820266346738812*clamp(gm_sum68,-1,1)),0.1,8); }
 bx_a_scan_tension=h_sx_a_scan_tension+controlAlpha*(clamp(ec_safe(x_a_scan_tension,100000000),0,1)-h_sx_a_scan_tension);
-gm_sum69=(gm_target1==69 ? gm_value1 : 0)+(gm_target2==69 ? gm_value2 : 0)+(gm_target3==69 ? gm_value3 : 0)+(gm_target4==69 ? gm_value4 : 0)+(gm_target5==69 ? gm_value5 : 0)+(gm_target6==69 ? gm_value6 : 0)+(gm_target7==69 ? gm_value7 : 0)+(gm_target8==69 ? gm_value8 : 0);
+gm_sum69=(gm_target1==69 ? gm_value1 : 0)+(gm_target2==69 ? gm_value2 : 0)+(gm_target3==69 ? gm_value3 : 0)+(gm_target4==69 ? gm_value4 : 0)+(gm_target5==69 ? gm_value5 : 0)+(gm_target6==69 ? gm_value6 : 0)+(gm_target7==69 ? gm_value7 : 0)+(gm_target8==69 ? gm_value8 : 0)+(gm_target9==69 ? gm_value9 : 0)+(gm_target10==69 ? gm_value10 : 0)+(gm_target11==69 ? gm_value11 : 0)+(gm_target12==69 ? gm_value12 : 0)+(gm_target13==69 ? gm_value13 : 0)+(gm_target14==69 ? gm_value14 : 0)+(gm_target15==69 ? gm_value15 : 0)+(gm_target16==69 ? gm_value16 : 0);
 sx_a_scan_tension=bx_a_scan_tension;
 if (gm_sum69!=0) { sx_a_scan_tension=clamp(bx_a_scan_tension+1*gm_sum69,0,1); }
 bx_a_scan_damping=h_sx_a_scan_damping+controlAlpha*(clamp(ec_safe(x_a_scan_damping,100000000),0,1)-h_sx_a_scan_damping);
-gm_sum70=(gm_target1==70 ? gm_value1 : 0)+(gm_target2==70 ? gm_value2 : 0)+(gm_target3==70 ? gm_value3 : 0)+(gm_target4==70 ? gm_value4 : 0)+(gm_target5==70 ? gm_value5 : 0)+(gm_target6==70 ? gm_value6 : 0)+(gm_target7==70 ? gm_value7 : 0)+(gm_target8==70 ? gm_value8 : 0);
+gm_sum70=(gm_target1==70 ? gm_value1 : 0)+(gm_target2==70 ? gm_value2 : 0)+(gm_target3==70 ? gm_value3 : 0)+(gm_target4==70 ? gm_value4 : 0)+(gm_target5==70 ? gm_value5 : 0)+(gm_target6==70 ? gm_value6 : 0)+(gm_target7==70 ? gm_value7 : 0)+(gm_target8==70 ? gm_value8 : 0)+(gm_target9==70 ? gm_value9 : 0)+(gm_target10==70 ? gm_value10 : 0)+(gm_target11==70 ? gm_value11 : 0)+(gm_target12==70 ? gm_value12 : 0)+(gm_target13==70 ? gm_value13 : 0)+(gm_target14==70 ? gm_value14 : 0)+(gm_target15==70 ? gm_value15 : 0)+(gm_target16==70 ? gm_value16 : 0);
 sx_a_scan_damping=bx_a_scan_damping;
 if (gm_sum70!=0) { sx_a_scan_damping=clamp(bx_a_scan_damping+1*gm_sum70,0,1); }
 bx_a_scan_strike=h_sx_a_scan_strike+controlAlpha*(clamp(ec_safe(x_a_scan_strike,100000000),0,1)-h_sx_a_scan_strike);
-gm_sum71=(gm_target1==71 ? gm_value1 : 0)+(gm_target2==71 ? gm_value2 : 0)+(gm_target3==71 ? gm_value3 : 0)+(gm_target4==71 ? gm_value4 : 0)+(gm_target5==71 ? gm_value5 : 0)+(gm_target6==71 ? gm_value6 : 0)+(gm_target7==71 ? gm_value7 : 0)+(gm_target8==71 ? gm_value8 : 0);
+gm_sum71=(gm_target1==71 ? gm_value1 : 0)+(gm_target2==71 ? gm_value2 : 0)+(gm_target3==71 ? gm_value3 : 0)+(gm_target4==71 ? gm_value4 : 0)+(gm_target5==71 ? gm_value5 : 0)+(gm_target6==71 ? gm_value6 : 0)+(gm_target7==71 ? gm_value7 : 0)+(gm_target8==71 ? gm_value8 : 0)+(gm_target9==71 ? gm_value9 : 0)+(gm_target10==71 ? gm_value10 : 0)+(gm_target11==71 ? gm_value11 : 0)+(gm_target12==71 ? gm_value12 : 0)+(gm_target13==71 ? gm_value13 : 0)+(gm_target14==71 ? gm_value14 : 0)+(gm_target15==71 ? gm_value15 : 0)+(gm_target16==71 ? gm_value16 : 0);
 sx_a_scan_strike=bx_a_scan_strike;
 if (gm_sum71!=0) { sx_a_scan_strike=clamp(bx_a_scan_strike+1*gm_sum71,0,1); }
 bx_a_scan_excite=h_sx_a_scan_excite+controlAlpha*(clamp(ec_safe(x_a_scan_excite,100000000),0,1)-h_sx_a_scan_excite);
-gm_sum72=(gm_target1==72 ? gm_value1 : 0)+(gm_target2==72 ? gm_value2 : 0)+(gm_target3==72 ? gm_value3 : 0)+(gm_target4==72 ? gm_value4 : 0)+(gm_target5==72 ? gm_value5 : 0)+(gm_target6==72 ? gm_value6 : 0)+(gm_target7==72 ? gm_value7 : 0)+(gm_target8==72 ? gm_value8 : 0);
+gm_sum72=(gm_target1==72 ? gm_value1 : 0)+(gm_target2==72 ? gm_value2 : 0)+(gm_target3==72 ? gm_value3 : 0)+(gm_target4==72 ? gm_value4 : 0)+(gm_target5==72 ? gm_value5 : 0)+(gm_target6==72 ? gm_value6 : 0)+(gm_target7==72 ? gm_value7 : 0)+(gm_target8==72 ? gm_value8 : 0)+(gm_target9==72 ? gm_value9 : 0)+(gm_target10==72 ? gm_value10 : 0)+(gm_target11==72 ? gm_value11 : 0)+(gm_target12==72 ? gm_value12 : 0)+(gm_target13==72 ? gm_value13 : 0)+(gm_target14==72 ? gm_value14 : 0)+(gm_target15==72 ? gm_value15 : 0)+(gm_target16==72 ? gm_value16 : 0);
 sx_a_scan_excite=bx_a_scan_excite;
 if (gm_sum72!=0) { sx_a_scan_excite=clamp(bx_a_scan_excite+1*gm_sum72,0,1); }
 bx_a_scan_input=h_sx_a_scan_input+controlAlpha*(clamp(ec_safe(x_a_scan_input,100000000),0,1)-h_sx_a_scan_input);
-gm_sum73=(gm_target1==73 ? gm_value1 : 0)+(gm_target2==73 ? gm_value2 : 0)+(gm_target3==73 ? gm_value3 : 0)+(gm_target4==73 ? gm_value4 : 0)+(gm_target5==73 ? gm_value5 : 0)+(gm_target6==73 ? gm_value6 : 0)+(gm_target7==73 ? gm_value7 : 0)+(gm_target8==73 ? gm_value8 : 0);
+gm_sum73=(gm_target1==73 ? gm_value1 : 0)+(gm_target2==73 ? gm_value2 : 0)+(gm_target3==73 ? gm_value3 : 0)+(gm_target4==73 ? gm_value4 : 0)+(gm_target5==73 ? gm_value5 : 0)+(gm_target6==73 ? gm_value6 : 0)+(gm_target7==73 ? gm_value7 : 0)+(gm_target8==73 ? gm_value8 : 0)+(gm_target9==73 ? gm_value9 : 0)+(gm_target10==73 ? gm_value10 : 0)+(gm_target11==73 ? gm_value11 : 0)+(gm_target12==73 ? gm_value12 : 0)+(gm_target13==73 ? gm_value13 : 0)+(gm_target14==73 ? gm_value14 : 0)+(gm_target15==73 ? gm_value15 : 0)+(gm_target16==73 ? gm_value16 : 0);
 sx_a_scan_input=bx_a_scan_input;
 if (gm_sum73!=0) { sx_a_scan_input=clamp(bx_a_scan_input+1*gm_sum73,0,1); }
 bx_a_lfo_rate=h_sx_a_lfo_rate+controlAlpha*(clamp(ec_safe(x_a_lfo_rate,100000000),0.01,40)-h_sx_a_lfo_rate);
@@ -559,115 +641,115 @@ sx_a_lfo_rate=bx_a_lfo_rate;
 bx_a_lfo_depth=h_sx_a_lfo_depth+controlAlpha*(clamp(ec_safe(x_a_lfo_depth,100000000),-1,1)-h_sx_a_lfo_depth);
 sx_a_lfo_depth=bx_a_lfo_depth;
 bx_b_semitones=h_sx_b_semitones+controlAlpha*(clamp(ec_safe(x_b_semitones,100000000),-48,48)-h_sx_b_semitones);
-gm_sum74=(gm_target1==74 ? gm_value1 : 0)+(gm_target2==74 ? gm_value2 : 0)+(gm_target3==74 ? gm_value3 : 0)+(gm_target4==74 ? gm_value4 : 0)+(gm_target5==74 ? gm_value5 : 0)+(gm_target6==74 ? gm_value6 : 0)+(gm_target7==74 ? gm_value7 : 0)+(gm_target8==74 ? gm_value8 : 0);
+gm_sum74=(gm_target1==74 ? gm_value1 : 0)+(gm_target2==74 ? gm_value2 : 0)+(gm_target3==74 ? gm_value3 : 0)+(gm_target4==74 ? gm_value4 : 0)+(gm_target5==74 ? gm_value5 : 0)+(gm_target6==74 ? gm_value6 : 0)+(gm_target7==74 ? gm_value7 : 0)+(gm_target8==74 ? gm_value8 : 0)+(gm_target9==74 ? gm_value9 : 0)+(gm_target10==74 ? gm_value10 : 0)+(gm_target11==74 ? gm_value11 : 0)+(gm_target12==74 ? gm_value12 : 0)+(gm_target13==74 ? gm_value13 : 0)+(gm_target14==74 ? gm_value14 : 0)+(gm_target15==74 ? gm_value15 : 0)+(gm_target16==74 ? gm_value16 : 0);
 sx_b_semitones=bx_b_semitones;
 if (gm_sum74!=0) { sx_b_semitones=clamp(bx_b_semitones+96*gm_sum74,-48,48); }
 bx_b_cents=h_sx_b_cents+controlAlpha*(clamp(ec_safe(x_b_cents,100000000),-100,100)-h_sx_b_cents);
-gm_sum75=(gm_target1==75 ? gm_value1 : 0)+(gm_target2==75 ? gm_value2 : 0)+(gm_target3==75 ? gm_value3 : 0)+(gm_target4==75 ? gm_value4 : 0)+(gm_target5==75 ? gm_value5 : 0)+(gm_target6==75 ? gm_value6 : 0)+(gm_target7==75 ? gm_value7 : 0)+(gm_target8==75 ? gm_value8 : 0);
+gm_sum75=(gm_target1==75 ? gm_value1 : 0)+(gm_target2==75 ? gm_value2 : 0)+(gm_target3==75 ? gm_value3 : 0)+(gm_target4==75 ? gm_value4 : 0)+(gm_target5==75 ? gm_value5 : 0)+(gm_target6==75 ? gm_value6 : 0)+(gm_target7==75 ? gm_value7 : 0)+(gm_target8==75 ? gm_value8 : 0)+(gm_target9==75 ? gm_value9 : 0)+(gm_target10==75 ? gm_value10 : 0)+(gm_target11==75 ? gm_value11 : 0)+(gm_target12==75 ? gm_value12 : 0)+(gm_target13==75 ? gm_value13 : 0)+(gm_target14==75 ? gm_value14 : 0)+(gm_target15==75 ? gm_value15 : 0)+(gm_target16==75 ? gm_value16 : 0);
 sx_b_cents=bx_b_cents;
 if (gm_sum75!=0) { sx_b_cents=clamp(bx_b_cents+200*gm_sum75,-100,100); }
 bx_b_level=h_sx_b_level+controlAlpha*(clamp(ec_safe(x_b_level,100000000),0,1)-h_sx_b_level);
-gm_sum76=(gm_target1==76 ? gm_value1 : 0)+(gm_target2==76 ? gm_value2 : 0)+(gm_target3==76 ? gm_value3 : 0)+(gm_target4==76 ? gm_value4 : 0)+(gm_target5==76 ? gm_value5 : 0)+(gm_target6==76 ? gm_value6 : 0)+(gm_target7==76 ? gm_value7 : 0)+(gm_target8==76 ? gm_value8 : 0);
+gm_sum76=(gm_target1==76 ? gm_value1 : 0)+(gm_target2==76 ? gm_value2 : 0)+(gm_target3==76 ? gm_value3 : 0)+(gm_target4==76 ? gm_value4 : 0)+(gm_target5==76 ? gm_value5 : 0)+(gm_target6==76 ? gm_value6 : 0)+(gm_target7==76 ? gm_value7 : 0)+(gm_target8==76 ? gm_value8 : 0)+(gm_target9==76 ? gm_value9 : 0)+(gm_target10==76 ? gm_value10 : 0)+(gm_target11==76 ? gm_value11 : 0)+(gm_target12==76 ? gm_value12 : 0)+(gm_target13==76 ? gm_value13 : 0)+(gm_target14==76 ? gm_value14 : 0)+(gm_target15==76 ? gm_value15 : 0)+(gm_target16==76 ? gm_value16 : 0);
 sx_b_level=bx_b_level;
 if (gm_sum76!=0) { sx_b_level=clamp(bx_b_level+1*gm_sum76,0,1); }
 bx_b_pan=h_sx_b_pan+controlAlpha*(clamp(ec_safe(x_b_pan,100000000),-1,1)-h_sx_b_pan);
-gm_sum77=(gm_target1==77 ? gm_value1 : 0)+(gm_target2==77 ? gm_value2 : 0)+(gm_target3==77 ? gm_value3 : 0)+(gm_target4==77 ? gm_value4 : 0)+(gm_target5==77 ? gm_value5 : 0)+(gm_target6==77 ? gm_value6 : 0)+(gm_target7==77 ? gm_value7 : 0)+(gm_target8==77 ? gm_value8 : 0);
+gm_sum77=(gm_target1==77 ? gm_value1 : 0)+(gm_target2==77 ? gm_value2 : 0)+(gm_target3==77 ? gm_value3 : 0)+(gm_target4==77 ? gm_value4 : 0)+(gm_target5==77 ? gm_value5 : 0)+(gm_target6==77 ? gm_value6 : 0)+(gm_target7==77 ? gm_value7 : 0)+(gm_target8==77 ? gm_value8 : 0)+(gm_target9==77 ? gm_value9 : 0)+(gm_target10==77 ? gm_value10 : 0)+(gm_target11==77 ? gm_value11 : 0)+(gm_target12==77 ? gm_value12 : 0)+(gm_target13==77 ? gm_value13 : 0)+(gm_target14==77 ? gm_value14 : 0)+(gm_target15==77 ? gm_value15 : 0)+(gm_target16==77 ? gm_value16 : 0);
 sx_b_pan=bx_b_pan;
 if (gm_sum77!=0) { sx_b_pan=clamp(bx_b_pan+2*gm_sum77,-1,1); }
 bx_b_fold=h_sx_b_fold+controlAlpha*(clamp(ec_safe(x_b_fold,100000000),0,4)-h_sx_b_fold);
-gm_sum78=(gm_target1==78 ? gm_value1 : 0)+(gm_target2==78 ? gm_value2 : 0)+(gm_target3==78 ? gm_value3 : 0)+(gm_target4==78 ? gm_value4 : 0)+(gm_target5==78 ? gm_value5 : 0)+(gm_target6==78 ? gm_value6 : 0)+(gm_target7==78 ? gm_value7 : 0)+(gm_target8==78 ? gm_value8 : 0);
+gm_sum78=(gm_target1==78 ? gm_value1 : 0)+(gm_target2==78 ? gm_value2 : 0)+(gm_target3==78 ? gm_value3 : 0)+(gm_target4==78 ? gm_value4 : 0)+(gm_target5==78 ? gm_value5 : 0)+(gm_target6==78 ? gm_value6 : 0)+(gm_target7==78 ? gm_value7 : 0)+(gm_target8==78 ? gm_value8 : 0)+(gm_target9==78 ? gm_value9 : 0)+(gm_target10==78 ? gm_value10 : 0)+(gm_target11==78 ? gm_value11 : 0)+(gm_target12==78 ? gm_value12 : 0)+(gm_target13==78 ? gm_value13 : 0)+(gm_target14==78 ? gm_value14 : 0)+(gm_target15==78 ? gm_value15 : 0)+(gm_target16==78 ? gm_value16 : 0);
 sx_b_fold=bx_b_fold;
 if (gm_sum78!=0) { sx_b_fold=clamp(bx_b_fold+4*gm_sum78,0,4); }
 bx_b_bias=h_sx_b_bias+controlAlpha*(clamp(ec_safe(x_b_bias,100000000),-0.8,0.8)-h_sx_b_bias);
-gm_sum79=(gm_target1==79 ? gm_value1 : 0)+(gm_target2==79 ? gm_value2 : 0)+(gm_target3==79 ? gm_value3 : 0)+(gm_target4==79 ? gm_value4 : 0)+(gm_target5==79 ? gm_value5 : 0)+(gm_target6==79 ? gm_value6 : 0)+(gm_target7==79 ? gm_value7 : 0)+(gm_target8==79 ? gm_value8 : 0);
+gm_sum79=(gm_target1==79 ? gm_value1 : 0)+(gm_target2==79 ? gm_value2 : 0)+(gm_target3==79 ? gm_value3 : 0)+(gm_target4==79 ? gm_value4 : 0)+(gm_target5==79 ? gm_value5 : 0)+(gm_target6==79 ? gm_value6 : 0)+(gm_target7==79 ? gm_value7 : 0)+(gm_target8==79 ? gm_value8 : 0)+(gm_target9==79 ? gm_value9 : 0)+(gm_target10==79 ? gm_value10 : 0)+(gm_target11==79 ? gm_value11 : 0)+(gm_target12==79 ? gm_value12 : 0)+(gm_target13==79 ? gm_value13 : 0)+(gm_target14==79 ? gm_value14 : 0)+(gm_target15==79 ? gm_value15 : 0)+(gm_target16==79 ? gm_value16 : 0);
 sx_b_bias=bx_b_bias;
 if (gm_sum79!=0) { sx_b_bias=clamp(bx_b_bias+1.6000000000000001*gm_sum79,-0.8,0.8); }
 bx_b_pw=h_sx_b_pw+controlAlpha*(clamp(ec_safe(x_b_pw,100000000),0.02,0.98)-h_sx_b_pw);
-gm_sum80=(gm_target1==80 ? gm_value1 : 0)+(gm_target2==80 ? gm_value2 : 0)+(gm_target3==80 ? gm_value3 : 0)+(gm_target4==80 ? gm_value4 : 0)+(gm_target5==80 ? gm_value5 : 0)+(gm_target6==80 ? gm_value6 : 0)+(gm_target7==80 ? gm_value7 : 0)+(gm_target8==80 ? gm_value8 : 0);
+gm_sum80=(gm_target1==80 ? gm_value1 : 0)+(gm_target2==80 ? gm_value2 : 0)+(gm_target3==80 ? gm_value3 : 0)+(gm_target4==80 ? gm_value4 : 0)+(gm_target5==80 ? gm_value5 : 0)+(gm_target6==80 ? gm_value6 : 0)+(gm_target7==80 ? gm_value7 : 0)+(gm_target8==80 ? gm_value8 : 0)+(gm_target9==80 ? gm_value9 : 0)+(gm_target10==80 ? gm_value10 : 0)+(gm_target11==80 ? gm_value11 : 0)+(gm_target12==80 ? gm_value12 : 0)+(gm_target13==80 ? gm_value13 : 0)+(gm_target14==80 ? gm_value14 : 0)+(gm_target15==80 ? gm_value15 : 0)+(gm_target16==80 ? gm_value16 : 0);
 sx_b_pw=bx_b_pw;
 if (gm_sum80!=0) { sx_b_pw=clamp(bx_b_pw+0.95999999999999996*gm_sum80,0.02,0.98); }
 bx_b_position=h_sx_b_position+controlAlpha*(clamp(ec_safe(x_b_position,100000000),0,1)-h_sx_b_position);
-gm_sum81=(gm_target1==81 ? gm_value1 : 0)+(gm_target2==81 ? gm_value2 : 0)+(gm_target3==81 ? gm_value3 : 0)+(gm_target4==81 ? gm_value4 : 0)+(gm_target5==81 ? gm_value5 : 0)+(gm_target6==81 ? gm_value6 : 0)+(gm_target7==81 ? gm_value7 : 0)+(gm_target8==81 ? gm_value8 : 0);
+gm_sum81=(gm_target1==81 ? gm_value1 : 0)+(gm_target2==81 ? gm_value2 : 0)+(gm_target3==81 ? gm_value3 : 0)+(gm_target4==81 ? gm_value4 : 0)+(gm_target5==81 ? gm_value5 : 0)+(gm_target6==81 ? gm_value6 : 0)+(gm_target7==81 ? gm_value7 : 0)+(gm_target8==81 ? gm_value8 : 0)+(gm_target9==81 ? gm_value9 : 0)+(gm_target10==81 ? gm_value10 : 0)+(gm_target11==81 ? gm_value11 : 0)+(gm_target12==81 ? gm_value12 : 0)+(gm_target13==81 ? gm_value13 : 0)+(gm_target14==81 ? gm_value14 : 0)+(gm_target15==81 ? gm_value15 : 0)+(gm_target16==81 ? gm_value16 : 0);
 sx_b_position=bx_b_position;
 if (gm_sum81!=0) { sx_b_position=clamp(bx_b_position+1*gm_sum81,0,1); }
 bx_b_row=h_sx_b_row+controlAlpha*(clamp(ec_safe(x_b_row,100000000),0,1)-h_sx_b_row);
-gm_sum82=(gm_target1==82 ? gm_value1 : 0)+(gm_target2==82 ? gm_value2 : 0)+(gm_target3==82 ? gm_value3 : 0)+(gm_target4==82 ? gm_value4 : 0)+(gm_target5==82 ? gm_value5 : 0)+(gm_target6==82 ? gm_value6 : 0)+(gm_target7==82 ? gm_value7 : 0)+(gm_target8==82 ? gm_value8 : 0);
+gm_sum82=(gm_target1==82 ? gm_value1 : 0)+(gm_target2==82 ? gm_value2 : 0)+(gm_target3==82 ? gm_value3 : 0)+(gm_target4==82 ? gm_value4 : 0)+(gm_target5==82 ? gm_value5 : 0)+(gm_target6==82 ? gm_value6 : 0)+(gm_target7==82 ? gm_value7 : 0)+(gm_target8==82 ? gm_value8 : 0)+(gm_target9==82 ? gm_value9 : 0)+(gm_target10==82 ? gm_value10 : 0)+(gm_target11==82 ? gm_value11 : 0)+(gm_target12==82 ? gm_value12 : 0)+(gm_target13==82 ? gm_value13 : 0)+(gm_target14==82 ? gm_value14 : 0)+(gm_target15==82 ? gm_value15 : 0)+(gm_target16==82 ? gm_value16 : 0);
 sx_b_row=bx_b_row;
 if (gm_sum82!=0) { sx_b_row=clamp(bx_b_row+1*gm_sum82,0,1); }
 bx_b_column=h_sx_b_column+controlAlpha*(clamp(ec_safe(x_b_column,100000000),0,1)-h_sx_b_column);
-gm_sum83=(gm_target1==83 ? gm_value1 : 0)+(gm_target2==83 ? gm_value2 : 0)+(gm_target3==83 ? gm_value3 : 0)+(gm_target4==83 ? gm_value4 : 0)+(gm_target5==83 ? gm_value5 : 0)+(gm_target6==83 ? gm_value6 : 0)+(gm_target7==83 ? gm_value7 : 0)+(gm_target8==83 ? gm_value8 : 0);
+gm_sum83=(gm_target1==83 ? gm_value1 : 0)+(gm_target2==83 ? gm_value2 : 0)+(gm_target3==83 ? gm_value3 : 0)+(gm_target4==83 ? gm_value4 : 0)+(gm_target5==83 ? gm_value5 : 0)+(gm_target6==83 ? gm_value6 : 0)+(gm_target7==83 ? gm_value7 : 0)+(gm_target8==83 ? gm_value8 : 0)+(gm_target9==83 ? gm_value9 : 0)+(gm_target10==83 ? gm_value10 : 0)+(gm_target11==83 ? gm_value11 : 0)+(gm_target12==83 ? gm_value12 : 0)+(gm_target13==83 ? gm_value13 : 0)+(gm_target14==83 ? gm_value14 : 0)+(gm_target15==83 ? gm_value15 : 0)+(gm_target16==83 ? gm_value16 : 0);
 sx_b_column=bx_b_column;
 if (gm_sum83!=0) { sx_b_column=clamp(bx_b_column+1*gm_sum83,0,1); }
 bx_b_stretch=h_sx_b_stretch+controlAlpha*(clamp(ec_safe(x_b_stretch,100000000),0.25,3)-h_sx_b_stretch);
-gm_sum84=(gm_target1==84 ? gm_value1 : 0)+(gm_target2==84 ? gm_value2 : 0)+(gm_target3==84 ? gm_value3 : 0)+(gm_target4==84 ? gm_value4 : 0)+(gm_target5==84 ? gm_value5 : 0)+(gm_target6==84 ? gm_value6 : 0)+(gm_target7==84 ? gm_value7 : 0)+(gm_target8==84 ? gm_value8 : 0);
+gm_sum84=(gm_target1==84 ? gm_value1 : 0)+(gm_target2==84 ? gm_value2 : 0)+(gm_target3==84 ? gm_value3 : 0)+(gm_target4==84 ? gm_value4 : 0)+(gm_target5==84 ? gm_value5 : 0)+(gm_target6==84 ? gm_value6 : 0)+(gm_target7==84 ? gm_value7 : 0)+(gm_target8==84 ? gm_value8 : 0)+(gm_target9==84 ? gm_value9 : 0)+(gm_target10==84 ? gm_value10 : 0)+(gm_target11==84 ? gm_value11 : 0)+(gm_target12==84 ? gm_value12 : 0)+(gm_target13==84 ? gm_value13 : 0)+(gm_target14==84 ? gm_value14 : 0)+(gm_target15==84 ? gm_value15 : 0)+(gm_target16==84 ? gm_value16 : 0);
 sx_b_stretch=bx_b_stretch;
 if (gm_sum84!=0) { sx_b_stretch=clamp(bx_b_stretch+2.75*gm_sum84,0.25,3); }
 bx_b_tilt=h_sx_b_tilt+controlAlpha*(clamp(ec_safe(x_b_tilt,100000000),-2,2)-h_sx_b_tilt);
-gm_sum85=(gm_target1==85 ? gm_value1 : 0)+(gm_target2==85 ? gm_value2 : 0)+(gm_target3==85 ? gm_value3 : 0)+(gm_target4==85 ? gm_value4 : 0)+(gm_target5==85 ? gm_value5 : 0)+(gm_target6==85 ? gm_value6 : 0)+(gm_target7==85 ? gm_value7 : 0)+(gm_target8==85 ? gm_value8 : 0);
+gm_sum85=(gm_target1==85 ? gm_value1 : 0)+(gm_target2==85 ? gm_value2 : 0)+(gm_target3==85 ? gm_value3 : 0)+(gm_target4==85 ? gm_value4 : 0)+(gm_target5==85 ? gm_value5 : 0)+(gm_target6==85 ? gm_value6 : 0)+(gm_target7==85 ? gm_value7 : 0)+(gm_target8==85 ? gm_value8 : 0)+(gm_target9==85 ? gm_value9 : 0)+(gm_target10==85 ? gm_value10 : 0)+(gm_target11==85 ? gm_value11 : 0)+(gm_target12==85 ? gm_value12 : 0)+(gm_target13==85 ? gm_value13 : 0)+(gm_target14==85 ? gm_value14 : 0)+(gm_target15==85 ? gm_value15 : 0)+(gm_target16==85 ? gm_value16 : 0);
 sx_b_tilt=bx_b_tilt;
 if (gm_sum85!=0) { sx_b_tilt=clamp(bx_b_tilt+4*gm_sum85,-2,2); }
 bx_b_odd_even=h_sx_b_odd_even+controlAlpha*(clamp(ec_safe(x_b_odd_even,100000000),-1,1)-h_sx_b_odd_even);
-gm_sum86=(gm_target1==86 ? gm_value1 : 0)+(gm_target2==86 ? gm_value2 : 0)+(gm_target3==86 ? gm_value3 : 0)+(gm_target4==86 ? gm_value4 : 0)+(gm_target5==86 ? gm_value5 : 0)+(gm_target6==86 ? gm_value6 : 0)+(gm_target7==86 ? gm_value7 : 0)+(gm_target8==86 ? gm_value8 : 0);
+gm_sum86=(gm_target1==86 ? gm_value1 : 0)+(gm_target2==86 ? gm_value2 : 0)+(gm_target3==86 ? gm_value3 : 0)+(gm_target4==86 ? gm_value4 : 0)+(gm_target5==86 ? gm_value5 : 0)+(gm_target6==86 ? gm_value6 : 0)+(gm_target7==86 ? gm_value7 : 0)+(gm_target8==86 ? gm_value8 : 0)+(gm_target9==86 ? gm_value9 : 0)+(gm_target10==86 ? gm_value10 : 0)+(gm_target11==86 ? gm_value11 : 0)+(gm_target12==86 ? gm_value12 : 0)+(gm_target13==86 ? gm_value13 : 0)+(gm_target14==86 ? gm_value14 : 0)+(gm_target15==86 ? gm_value15 : 0)+(gm_target16==86 ? gm_value16 : 0);
 sx_b_odd_even=bx_b_odd_even;
 if (gm_sum86!=0) { sx_b_odd_even=clamp(bx_b_odd_even+2*gm_sum86,-1,1); }
 bx_b_ensemble_detune=h_sx_b_ensemble_detune+controlAlpha*(clamp(ec_safe(x_b_ensemble_detune,100000000),0,100)-h_sx_b_ensemble_detune);
-gm_sum87=(gm_target1==87 ? gm_value1 : 0)+(gm_target2==87 ? gm_value2 : 0)+(gm_target3==87 ? gm_value3 : 0)+(gm_target4==87 ? gm_value4 : 0)+(gm_target5==87 ? gm_value5 : 0)+(gm_target6==87 ? gm_value6 : 0)+(gm_target7==87 ? gm_value7 : 0)+(gm_target8==87 ? gm_value8 : 0);
+gm_sum87=(gm_target1==87 ? gm_value1 : 0)+(gm_target2==87 ? gm_value2 : 0)+(gm_target3==87 ? gm_value3 : 0)+(gm_target4==87 ? gm_value4 : 0)+(gm_target5==87 ? gm_value5 : 0)+(gm_target6==87 ? gm_value6 : 0)+(gm_target7==87 ? gm_value7 : 0)+(gm_target8==87 ? gm_value8 : 0)+(gm_target9==87 ? gm_value9 : 0)+(gm_target10==87 ? gm_value10 : 0)+(gm_target11==87 ? gm_value11 : 0)+(gm_target12==87 ? gm_value12 : 0)+(gm_target13==87 ? gm_value13 : 0)+(gm_target14==87 ? gm_value14 : 0)+(gm_target15==87 ? gm_value15 : 0)+(gm_target16==87 ? gm_value16 : 0);
 sx_b_ensemble_detune=bx_b_ensemble_detune;
 if (gm_sum87!=0) { sx_b_ensemble_detune=clamp(bx_b_ensemble_detune+100*gm_sum87,0,100); }
 bx_b_ensemble_spread=h_sx_b_ensemble_spread+controlAlpha*(clamp(ec_safe(x_b_ensemble_spread,100000000),0,1)-h_sx_b_ensemble_spread);
-gm_sum88=(gm_target1==88 ? gm_value1 : 0)+(gm_target2==88 ? gm_value2 : 0)+(gm_target3==88 ? gm_value3 : 0)+(gm_target4==88 ? gm_value4 : 0)+(gm_target5==88 ? gm_value5 : 0)+(gm_target6==88 ? gm_value6 : 0)+(gm_target7==88 ? gm_value7 : 0)+(gm_target8==88 ? gm_value8 : 0);
+gm_sum88=(gm_target1==88 ? gm_value1 : 0)+(gm_target2==88 ? gm_value2 : 0)+(gm_target3==88 ? gm_value3 : 0)+(gm_target4==88 ? gm_value4 : 0)+(gm_target5==88 ? gm_value5 : 0)+(gm_target6==88 ? gm_value6 : 0)+(gm_target7==88 ? gm_value7 : 0)+(gm_target8==88 ? gm_value8 : 0)+(gm_target9==88 ? gm_value9 : 0)+(gm_target10==88 ? gm_value10 : 0)+(gm_target11==88 ? gm_value11 : 0)+(gm_target12==88 ? gm_value12 : 0)+(gm_target13==88 ? gm_value13 : 0)+(gm_target14==88 ? gm_value14 : 0)+(gm_target15==88 ? gm_value15 : 0)+(gm_target16==88 ? gm_value16 : 0);
 sx_b_ensemble_spread=bx_b_ensemble_spread;
 if (gm_sum88!=0) { sx_b_ensemble_spread=clamp(bx_b_ensemble_spread+1*gm_sum88,0,1); }
 bx_b_pd_bend=h_sx_b_pd_bend+controlAlpha*(clamp(ec_safe(x_b_pd_bend,100000000),-0.95,0.95)-h_sx_b_pd_bend);
-gm_sum89=(gm_target1==89 ? gm_value1 : 0)+(gm_target2==89 ? gm_value2 : 0)+(gm_target3==89 ? gm_value3 : 0)+(gm_target4==89 ? gm_value4 : 0)+(gm_target5==89 ? gm_value5 : 0)+(gm_target6==89 ? gm_value6 : 0)+(gm_target7==89 ? gm_value7 : 0)+(gm_target8==89 ? gm_value8 : 0);
+gm_sum89=(gm_target1==89 ? gm_value1 : 0)+(gm_target2==89 ? gm_value2 : 0)+(gm_target3==89 ? gm_value3 : 0)+(gm_target4==89 ? gm_value4 : 0)+(gm_target5==89 ? gm_value5 : 0)+(gm_target6==89 ? gm_value6 : 0)+(gm_target7==89 ? gm_value7 : 0)+(gm_target8==89 ? gm_value8 : 0)+(gm_target9==89 ? gm_value9 : 0)+(gm_target10==89 ? gm_value10 : 0)+(gm_target11==89 ? gm_value11 : 0)+(gm_target12==89 ? gm_value12 : 0)+(gm_target13==89 ? gm_value13 : 0)+(gm_target14==89 ? gm_value14 : 0)+(gm_target15==89 ? gm_value15 : 0)+(gm_target16==89 ? gm_value16 : 0);
 sx_b_pd_bend=bx_b_pd_bend;
 if (gm_sum89!=0) { sx_b_pd_bend=clamp(bx_b_pd_bend+1.8999999999999999*gm_sum89,-0.95,0.95); }
 bx_b_pd_resonance=h_sx_b_pd_resonance+controlAlpha*(clamp(ec_safe(x_b_pd_resonance,100000000),1,16)-h_sx_b_pd_resonance);
-gm_sum90=(gm_target1==90 ? gm_value1 : 0)+(gm_target2==90 ? gm_value2 : 0)+(gm_target3==90 ? gm_value3 : 0)+(gm_target4==90 ? gm_value4 : 0)+(gm_target5==90 ? gm_value5 : 0)+(gm_target6==90 ? gm_value6 : 0)+(gm_target7==90 ? gm_value7 : 0)+(gm_target8==90 ? gm_value8 : 0);
+gm_sum90=(gm_target1==90 ? gm_value1 : 0)+(gm_target2==90 ? gm_value2 : 0)+(gm_target3==90 ? gm_value3 : 0)+(gm_target4==90 ? gm_value4 : 0)+(gm_target5==90 ? gm_value5 : 0)+(gm_target6==90 ? gm_value6 : 0)+(gm_target7==90 ? gm_value7 : 0)+(gm_target8==90 ? gm_value8 : 0)+(gm_target9==90 ? gm_value9 : 0)+(gm_target10==90 ? gm_value10 : 0)+(gm_target11==90 ? gm_value11 : 0)+(gm_target12==90 ? gm_value12 : 0)+(gm_target13==90 ? gm_value13 : 0)+(gm_target14==90 ? gm_value14 : 0)+(gm_target15==90 ? gm_value15 : 0)+(gm_target16==90 ? gm_value16 : 0);
 sx_b_pd_resonance=bx_b_pd_resonance;
 if (gm_sum90!=0) { sx_b_pd_resonance=clamp(bx_b_pd_resonance+15*gm_sum90,1,16); }
 bx_b_terrain_x=h_sx_b_terrain_x+controlAlpha*(clamp(ec_safe(x_b_terrain_x,100000000),-1,1)-h_sx_b_terrain_x);
-gm_sum91=(gm_target1==91 ? gm_value1 : 0)+(gm_target2==91 ? gm_value2 : 0)+(gm_target3==91 ? gm_value3 : 0)+(gm_target4==91 ? gm_value4 : 0)+(gm_target5==91 ? gm_value5 : 0)+(gm_target6==91 ? gm_value6 : 0)+(gm_target7==91 ? gm_value7 : 0)+(gm_target8==91 ? gm_value8 : 0);
+gm_sum91=(gm_target1==91 ? gm_value1 : 0)+(gm_target2==91 ? gm_value2 : 0)+(gm_target3==91 ? gm_value3 : 0)+(gm_target4==91 ? gm_value4 : 0)+(gm_target5==91 ? gm_value5 : 0)+(gm_target6==91 ? gm_value6 : 0)+(gm_target7==91 ? gm_value7 : 0)+(gm_target8==91 ? gm_value8 : 0)+(gm_target9==91 ? gm_value9 : 0)+(gm_target10==91 ? gm_value10 : 0)+(gm_target11==91 ? gm_value11 : 0)+(gm_target12==91 ? gm_value12 : 0)+(gm_target13==91 ? gm_value13 : 0)+(gm_target14==91 ? gm_value14 : 0)+(gm_target15==91 ? gm_value15 : 0)+(gm_target16==91 ? gm_value16 : 0);
 sx_b_terrain_x=bx_b_terrain_x;
 if (gm_sum91!=0) { sx_b_terrain_x=clamp(bx_b_terrain_x+2*gm_sum91,-1,1); }
 bx_b_terrain_y=h_sx_b_terrain_y+controlAlpha*(clamp(ec_safe(x_b_terrain_y,100000000),-1,1)-h_sx_b_terrain_y);
-gm_sum92=(gm_target1==92 ? gm_value1 : 0)+(gm_target2==92 ? gm_value2 : 0)+(gm_target3==92 ? gm_value3 : 0)+(gm_target4==92 ? gm_value4 : 0)+(gm_target5==92 ? gm_value5 : 0)+(gm_target6==92 ? gm_value6 : 0)+(gm_target7==92 ? gm_value7 : 0)+(gm_target8==92 ? gm_value8 : 0);
+gm_sum92=(gm_target1==92 ? gm_value1 : 0)+(gm_target2==92 ? gm_value2 : 0)+(gm_target3==92 ? gm_value3 : 0)+(gm_target4==92 ? gm_value4 : 0)+(gm_target5==92 ? gm_value5 : 0)+(gm_target6==92 ? gm_value6 : 0)+(gm_target7==92 ? gm_value7 : 0)+(gm_target8==92 ? gm_value8 : 0)+(gm_target9==92 ? gm_value9 : 0)+(gm_target10==92 ? gm_value10 : 0)+(gm_target11==92 ? gm_value11 : 0)+(gm_target12==92 ? gm_value12 : 0)+(gm_target13==92 ? gm_value13 : 0)+(gm_target14==92 ? gm_value14 : 0)+(gm_target15==92 ? gm_value15 : 0)+(gm_target16==92 ? gm_value16 : 0);
 sx_b_terrain_y=bx_b_terrain_y;
 if (gm_sum92!=0) { sx_b_terrain_y=clamp(bx_b_terrain_y+2*gm_sum92,-1,1); }
 bx_b_terrain_radius=h_sx_b_terrain_radius+controlAlpha*(clamp(ec_safe(x_b_terrain_radius,100000000),0.01,2)-h_sx_b_terrain_radius);
-gm_sum93=(gm_target1==93 ? gm_value1 : 0)+(gm_target2==93 ? gm_value2 : 0)+(gm_target3==93 ? gm_value3 : 0)+(gm_target4==93 ? gm_value4 : 0)+(gm_target5==93 ? gm_value5 : 0)+(gm_target6==93 ? gm_value6 : 0)+(gm_target7==93 ? gm_value7 : 0)+(gm_target8==93 ? gm_value8 : 0);
+gm_sum93=(gm_target1==93 ? gm_value1 : 0)+(gm_target2==93 ? gm_value2 : 0)+(gm_target3==93 ? gm_value3 : 0)+(gm_target4==93 ? gm_value4 : 0)+(gm_target5==93 ? gm_value5 : 0)+(gm_target6==93 ? gm_value6 : 0)+(gm_target7==93 ? gm_value7 : 0)+(gm_target8==93 ? gm_value8 : 0)+(gm_target9==93 ? gm_value9 : 0)+(gm_target10==93 ? gm_value10 : 0)+(gm_target11==93 ? gm_value11 : 0)+(gm_target12==93 ? gm_value12 : 0)+(gm_target13==93 ? gm_value13 : 0)+(gm_target14==93 ? gm_value14 : 0)+(gm_target15==93 ? gm_value15 : 0)+(gm_target16==93 ? gm_value16 : 0);
 sx_b_terrain_radius=bx_b_terrain_radius;
 if (gm_sum93!=0) { sx_b_terrain_radius=clamp(bx_b_terrain_radius+1.99*gm_sum93,0.01,2); }
 bx_b_terrain_ratio=h_sx_b_terrain_ratio+controlAlpha*(clamp(ec_safe(x_b_terrain_ratio,100000000),0.125,8)-h_sx_b_terrain_ratio);
-gm_sum94=(gm_target1==94 ? gm_value1 : 0)+(gm_target2==94 ? gm_value2 : 0)+(gm_target3==94 ? gm_value3 : 0)+(gm_target4==94 ? gm_value4 : 0)+(gm_target5==94 ? gm_value5 : 0)+(gm_target6==94 ? gm_value6 : 0)+(gm_target7==94 ? gm_value7 : 0)+(gm_target8==94 ? gm_value8 : 0);
+gm_sum94=(gm_target1==94 ? gm_value1 : 0)+(gm_target2==94 ? gm_value2 : 0)+(gm_target3==94 ? gm_value3 : 0)+(gm_target4==94 ? gm_value4 : 0)+(gm_target5==94 ? gm_value5 : 0)+(gm_target6==94 ? gm_value6 : 0)+(gm_target7==94 ? gm_value7 : 0)+(gm_target8==94 ? gm_value8 : 0)+(gm_target9==94 ? gm_value9 : 0)+(gm_target10==94 ? gm_value10 : 0)+(gm_target11==94 ? gm_value11 : 0)+(gm_target12==94 ? gm_value12 : 0)+(gm_target13==94 ? gm_value13 : 0)+(gm_target14==94 ? gm_value14 : 0)+(gm_target15==94 ? gm_value15 : 0)+(gm_target16==94 ? gm_value16 : 0);
 sx_b_terrain_ratio=bx_b_terrain_ratio;
-if (gm_sum94!=0) { sx_b_terrain_ratio=clamp(bx_b_terrain_ratio*exp(4.1588830833596715*gm_sum94),0.125,8); }
+if (gm_sum94!=0) { sx_b_terrain_ratio=clamp(bx_b_terrain_ratio*exp(4.1588830833596715*clamp(gm_sum94,-1,1)),0.125,8); }
 bx_b_terrain_warp=h_sx_b_terrain_warp+controlAlpha*(clamp(ec_safe(x_b_terrain_warp,100000000),0,1)-h_sx_b_terrain_warp);
-gm_sum95=(gm_target1==95 ? gm_value1 : 0)+(gm_target2==95 ? gm_value2 : 0)+(gm_target3==95 ? gm_value3 : 0)+(gm_target4==95 ? gm_value4 : 0)+(gm_target5==95 ? gm_value5 : 0)+(gm_target6==95 ? gm_value6 : 0)+(gm_target7==95 ? gm_value7 : 0)+(gm_target8==95 ? gm_value8 : 0);
+gm_sum95=(gm_target1==95 ? gm_value1 : 0)+(gm_target2==95 ? gm_value2 : 0)+(gm_target3==95 ? gm_value3 : 0)+(gm_target4==95 ? gm_value4 : 0)+(gm_target5==95 ? gm_value5 : 0)+(gm_target6==95 ? gm_value6 : 0)+(gm_target7==95 ? gm_value7 : 0)+(gm_target8==95 ? gm_value8 : 0)+(gm_target9==95 ? gm_value9 : 0)+(gm_target10==95 ? gm_value10 : 0)+(gm_target11==95 ? gm_value11 : 0)+(gm_target12==95 ? gm_value12 : 0)+(gm_target13==95 ? gm_value13 : 0)+(gm_target14==95 ? gm_value14 : 0)+(gm_target15==95 ? gm_value15 : 0)+(gm_target16==95 ? gm_value16 : 0);
 sx_b_terrain_warp=bx_b_terrain_warp;
 if (gm_sum95!=0) { sx_b_terrain_warp=clamp(bx_b_terrain_warp+1*gm_sum95,0,1); }
 bx_b_scan_speed=h_sx_b_scan_speed+controlAlpha*(clamp(ec_safe(x_b_scan_speed,100000000),0.1,8)-h_sx_b_scan_speed);
-gm_sum96=(gm_target1==96 ? gm_value1 : 0)+(gm_target2==96 ? gm_value2 : 0)+(gm_target3==96 ? gm_value3 : 0)+(gm_target4==96 ? gm_value4 : 0)+(gm_target5==96 ? gm_value5 : 0)+(gm_target6==96 ? gm_value6 : 0)+(gm_target7==96 ? gm_value7 : 0)+(gm_target8==96 ? gm_value8 : 0);
+gm_sum96=(gm_target1==96 ? gm_value1 : 0)+(gm_target2==96 ? gm_value2 : 0)+(gm_target3==96 ? gm_value3 : 0)+(gm_target4==96 ? gm_value4 : 0)+(gm_target5==96 ? gm_value5 : 0)+(gm_target6==96 ? gm_value6 : 0)+(gm_target7==96 ? gm_value7 : 0)+(gm_target8==96 ? gm_value8 : 0)+(gm_target9==96 ? gm_value9 : 0)+(gm_target10==96 ? gm_value10 : 0)+(gm_target11==96 ? gm_value11 : 0)+(gm_target12==96 ? gm_value12 : 0)+(gm_target13==96 ? gm_value13 : 0)+(gm_target14==96 ? gm_value14 : 0)+(gm_target15==96 ? gm_value15 : 0)+(gm_target16==96 ? gm_value16 : 0);
 sx_b_scan_speed=bx_b_scan_speed;
-if (gm_sum96!=0) { sx_b_scan_speed=clamp(bx_b_scan_speed*exp(4.3820266346738812*gm_sum96),0.1,8); }
+if (gm_sum96!=0) { sx_b_scan_speed=clamp(bx_b_scan_speed*exp(4.3820266346738812*clamp(gm_sum96,-1,1)),0.1,8); }
 bx_b_scan_tension=h_sx_b_scan_tension+controlAlpha*(clamp(ec_safe(x_b_scan_tension,100000000),0,1)-h_sx_b_scan_tension);
-gm_sum97=(gm_target1==97 ? gm_value1 : 0)+(gm_target2==97 ? gm_value2 : 0)+(gm_target3==97 ? gm_value3 : 0)+(gm_target4==97 ? gm_value4 : 0)+(gm_target5==97 ? gm_value5 : 0)+(gm_target6==97 ? gm_value6 : 0)+(gm_target7==97 ? gm_value7 : 0)+(gm_target8==97 ? gm_value8 : 0);
+gm_sum97=(gm_target1==97 ? gm_value1 : 0)+(gm_target2==97 ? gm_value2 : 0)+(gm_target3==97 ? gm_value3 : 0)+(gm_target4==97 ? gm_value4 : 0)+(gm_target5==97 ? gm_value5 : 0)+(gm_target6==97 ? gm_value6 : 0)+(gm_target7==97 ? gm_value7 : 0)+(gm_target8==97 ? gm_value8 : 0)+(gm_target9==97 ? gm_value9 : 0)+(gm_target10==97 ? gm_value10 : 0)+(gm_target11==97 ? gm_value11 : 0)+(gm_target12==97 ? gm_value12 : 0)+(gm_target13==97 ? gm_value13 : 0)+(gm_target14==97 ? gm_value14 : 0)+(gm_target15==97 ? gm_value15 : 0)+(gm_target16==97 ? gm_value16 : 0);
 sx_b_scan_tension=bx_b_scan_tension;
 if (gm_sum97!=0) { sx_b_scan_tension=clamp(bx_b_scan_tension+1*gm_sum97,0,1); }
 bx_b_scan_damping=h_sx_b_scan_damping+controlAlpha*(clamp(ec_safe(x_b_scan_damping,100000000),0,1)-h_sx_b_scan_damping);
-gm_sum98=(gm_target1==98 ? gm_value1 : 0)+(gm_target2==98 ? gm_value2 : 0)+(gm_target3==98 ? gm_value3 : 0)+(gm_target4==98 ? gm_value4 : 0)+(gm_target5==98 ? gm_value5 : 0)+(gm_target6==98 ? gm_value6 : 0)+(gm_target7==98 ? gm_value7 : 0)+(gm_target8==98 ? gm_value8 : 0);
+gm_sum98=(gm_target1==98 ? gm_value1 : 0)+(gm_target2==98 ? gm_value2 : 0)+(gm_target3==98 ? gm_value3 : 0)+(gm_target4==98 ? gm_value4 : 0)+(gm_target5==98 ? gm_value5 : 0)+(gm_target6==98 ? gm_value6 : 0)+(gm_target7==98 ? gm_value7 : 0)+(gm_target8==98 ? gm_value8 : 0)+(gm_target9==98 ? gm_value9 : 0)+(gm_target10==98 ? gm_value10 : 0)+(gm_target11==98 ? gm_value11 : 0)+(gm_target12==98 ? gm_value12 : 0)+(gm_target13==98 ? gm_value13 : 0)+(gm_target14==98 ? gm_value14 : 0)+(gm_target15==98 ? gm_value15 : 0)+(gm_target16==98 ? gm_value16 : 0);
 sx_b_scan_damping=bx_b_scan_damping;
 if (gm_sum98!=0) { sx_b_scan_damping=clamp(bx_b_scan_damping+1*gm_sum98,0,1); }
 bx_b_scan_strike=h_sx_b_scan_strike+controlAlpha*(clamp(ec_safe(x_b_scan_strike,100000000),0,1)-h_sx_b_scan_strike);
-gm_sum99=(gm_target1==99 ? gm_value1 : 0)+(gm_target2==99 ? gm_value2 : 0)+(gm_target3==99 ? gm_value3 : 0)+(gm_target4==99 ? gm_value4 : 0)+(gm_target5==99 ? gm_value5 : 0)+(gm_target6==99 ? gm_value6 : 0)+(gm_target7==99 ? gm_value7 : 0)+(gm_target8==99 ? gm_value8 : 0);
+gm_sum99=(gm_target1==99 ? gm_value1 : 0)+(gm_target2==99 ? gm_value2 : 0)+(gm_target3==99 ? gm_value3 : 0)+(gm_target4==99 ? gm_value4 : 0)+(gm_target5==99 ? gm_value5 : 0)+(gm_target6==99 ? gm_value6 : 0)+(gm_target7==99 ? gm_value7 : 0)+(gm_target8==99 ? gm_value8 : 0)+(gm_target9==99 ? gm_value9 : 0)+(gm_target10==99 ? gm_value10 : 0)+(gm_target11==99 ? gm_value11 : 0)+(gm_target12==99 ? gm_value12 : 0)+(gm_target13==99 ? gm_value13 : 0)+(gm_target14==99 ? gm_value14 : 0)+(gm_target15==99 ? gm_value15 : 0)+(gm_target16==99 ? gm_value16 : 0);
 sx_b_scan_strike=bx_b_scan_strike;
 if (gm_sum99!=0) { sx_b_scan_strike=clamp(bx_b_scan_strike+1*gm_sum99,0,1); }
 bx_b_scan_excite=h_sx_b_scan_excite+controlAlpha*(clamp(ec_safe(x_b_scan_excite,100000000),0,1)-h_sx_b_scan_excite);
-gm_sum100=(gm_target1==100 ? gm_value1 : 0)+(gm_target2==100 ? gm_value2 : 0)+(gm_target3==100 ? gm_value3 : 0)+(gm_target4==100 ? gm_value4 : 0)+(gm_target5==100 ? gm_value5 : 0)+(gm_target6==100 ? gm_value6 : 0)+(gm_target7==100 ? gm_value7 : 0)+(gm_target8==100 ? gm_value8 : 0);
+gm_sum100=(gm_target1==100 ? gm_value1 : 0)+(gm_target2==100 ? gm_value2 : 0)+(gm_target3==100 ? gm_value3 : 0)+(gm_target4==100 ? gm_value4 : 0)+(gm_target5==100 ? gm_value5 : 0)+(gm_target6==100 ? gm_value6 : 0)+(gm_target7==100 ? gm_value7 : 0)+(gm_target8==100 ? gm_value8 : 0)+(gm_target9==100 ? gm_value9 : 0)+(gm_target10==100 ? gm_value10 : 0)+(gm_target11==100 ? gm_value11 : 0)+(gm_target12==100 ? gm_value12 : 0)+(gm_target13==100 ? gm_value13 : 0)+(gm_target14==100 ? gm_value14 : 0)+(gm_target15==100 ? gm_value15 : 0)+(gm_target16==100 ? gm_value16 : 0);
 sx_b_scan_excite=bx_b_scan_excite;
 if (gm_sum100!=0) { sx_b_scan_excite=clamp(bx_b_scan_excite+1*gm_sum100,0,1); }
 bx_b_scan_input=h_sx_b_scan_input+controlAlpha*(clamp(ec_safe(x_b_scan_input,100000000),0,1)-h_sx_b_scan_input);
-gm_sum101=(gm_target1==101 ? gm_value1 : 0)+(gm_target2==101 ? gm_value2 : 0)+(gm_target3==101 ? gm_value3 : 0)+(gm_target4==101 ? gm_value4 : 0)+(gm_target5==101 ? gm_value5 : 0)+(gm_target6==101 ? gm_value6 : 0)+(gm_target7==101 ? gm_value7 : 0)+(gm_target8==101 ? gm_value8 : 0);
+gm_sum101=(gm_target1==101 ? gm_value1 : 0)+(gm_target2==101 ? gm_value2 : 0)+(gm_target3==101 ? gm_value3 : 0)+(gm_target4==101 ? gm_value4 : 0)+(gm_target5==101 ? gm_value5 : 0)+(gm_target6==101 ? gm_value6 : 0)+(gm_target7==101 ? gm_value7 : 0)+(gm_target8==101 ? gm_value8 : 0)+(gm_target9==101 ? gm_value9 : 0)+(gm_target10==101 ? gm_value10 : 0)+(gm_target11==101 ? gm_value11 : 0)+(gm_target12==101 ? gm_value12 : 0)+(gm_target13==101 ? gm_value13 : 0)+(gm_target14==101 ? gm_value14 : 0)+(gm_target15==101 ? gm_value15 : 0)+(gm_target16==101 ? gm_value16 : 0);
 sx_b_scan_input=bx_b_scan_input;
 if (gm_sum101!=0) { sx_b_scan_input=clamp(bx_b_scan_input+1*gm_sum101,0,1); }
 bx_b_lfo_rate=h_sx_b_lfo_rate+controlAlpha*(clamp(ec_safe(x_b_lfo_rate,100000000),0.01,40)-h_sx_b_lfo_rate);
@@ -675,127 +757,127 @@ sx_b_lfo_rate=bx_b_lfo_rate;
 bx_b_lfo_depth=h_sx_b_lfo_depth+controlAlpha*(clamp(ec_safe(x_b_lfo_depth,100000000),-1,1)-h_sx_b_lfo_depth);
 sx_b_lfo_depth=bx_b_lfo_depth;
 bx_ratio=h_sx_ratio+controlAlpha*(clamp(ec_safe(x_ratio,100000000),0.125,8)-h_sx_ratio);
-gm_sum102=(gm_target1==102 ? gm_value1 : 0)+(gm_target2==102 ? gm_value2 : 0)+(gm_target3==102 ? gm_value3 : 0)+(gm_target4==102 ? gm_value4 : 0)+(gm_target5==102 ? gm_value5 : 0)+(gm_target6==102 ? gm_value6 : 0)+(gm_target7==102 ? gm_value7 : 0)+(gm_target8==102 ? gm_value8 : 0);
+gm_sum102=(gm_target1==102 ? gm_value1 : 0)+(gm_target2==102 ? gm_value2 : 0)+(gm_target3==102 ? gm_value3 : 0)+(gm_target4==102 ? gm_value4 : 0)+(gm_target5==102 ? gm_value5 : 0)+(gm_target6==102 ? gm_value6 : 0)+(gm_target7==102 ? gm_value7 : 0)+(gm_target8==102 ? gm_value8 : 0)+(gm_target9==102 ? gm_value9 : 0)+(gm_target10==102 ? gm_value10 : 0)+(gm_target11==102 ? gm_value11 : 0)+(gm_target12==102 ? gm_value12 : 0)+(gm_target13==102 ? gm_value13 : 0)+(gm_target14==102 ? gm_value14 : 0)+(gm_target15==102 ? gm_value15 : 0)+(gm_target16==102 ? gm_value16 : 0);
 sx_ratio=bx_ratio;
-if (gm_sum102!=0) { sx_ratio=clamp(bx_ratio*exp(4.1588830833596715*gm_sum102),0.125,8); }
+if (gm_sum102!=0) { sx_ratio=clamp(bx_ratio*exp(4.1588830833596715*clamp(gm_sum102,-1,1)),0.125,8); }
 bx_fm_ab=h_sx_fm_ab+controlAlpha*(clamp(ec_safe(x_fm_ab,100000000),0,4)-h_sx_fm_ab);
-gm_sum103=(gm_target1==103 ? gm_value1 : 0)+(gm_target2==103 ? gm_value2 : 0)+(gm_target3==103 ? gm_value3 : 0)+(gm_target4==103 ? gm_value4 : 0)+(gm_target5==103 ? gm_value5 : 0)+(gm_target6==103 ? gm_value6 : 0)+(gm_target7==103 ? gm_value7 : 0)+(gm_target8==103 ? gm_value8 : 0);
+gm_sum103=(gm_target1==103 ? gm_value1 : 0)+(gm_target2==103 ? gm_value2 : 0)+(gm_target3==103 ? gm_value3 : 0)+(gm_target4==103 ? gm_value4 : 0)+(gm_target5==103 ? gm_value5 : 0)+(gm_target6==103 ? gm_value6 : 0)+(gm_target7==103 ? gm_value7 : 0)+(gm_target8==103 ? gm_value8 : 0)+(gm_target9==103 ? gm_value9 : 0)+(gm_target10==103 ? gm_value10 : 0)+(gm_target11==103 ? gm_value11 : 0)+(gm_target12==103 ? gm_value12 : 0)+(gm_target13==103 ? gm_value13 : 0)+(gm_target14==103 ? gm_value14 : 0)+(gm_target15==103 ? gm_value15 : 0)+(gm_target16==103 ? gm_value16 : 0);
 sx_fm_ab=bx_fm_ab;
 if (gm_sum103!=0) { sx_fm_ab=clamp(bx_fm_ab+4*gm_sum103,0,4); }
 bx_fm_ba=h_sx_fm_ba+controlAlpha*(clamp(ec_safe(x_fm_ba,100000000),0,4)-h_sx_fm_ba);
-gm_sum104=(gm_target1==104 ? gm_value1 : 0)+(gm_target2==104 ? gm_value2 : 0)+(gm_target3==104 ? gm_value3 : 0)+(gm_target4==104 ? gm_value4 : 0)+(gm_target5==104 ? gm_value5 : 0)+(gm_target6==104 ? gm_value6 : 0)+(gm_target7==104 ? gm_value7 : 0)+(gm_target8==104 ? gm_value8 : 0);
+gm_sum104=(gm_target1==104 ? gm_value1 : 0)+(gm_target2==104 ? gm_value2 : 0)+(gm_target3==104 ? gm_value3 : 0)+(gm_target4==104 ? gm_value4 : 0)+(gm_target5==104 ? gm_value5 : 0)+(gm_target6==104 ? gm_value6 : 0)+(gm_target7==104 ? gm_value7 : 0)+(gm_target8==104 ? gm_value8 : 0)+(gm_target9==104 ? gm_value9 : 0)+(gm_target10==104 ? gm_value10 : 0)+(gm_target11==104 ? gm_value11 : 0)+(gm_target12==104 ? gm_value12 : 0)+(gm_target13==104 ? gm_value13 : 0)+(gm_target14==104 ? gm_value14 : 0)+(gm_target15==104 ? gm_value15 : 0)+(gm_target16==104 ? gm_value16 : 0);
 sx_fm_ba=bx_fm_ba;
 if (gm_sum104!=0) { sx_fm_ba=clamp(bx_fm_ba+4*gm_sum104,0,4); }
 bx_pm_ab=h_sx_pm_ab+controlAlpha*(clamp(ec_safe(x_pm_ab,100000000),0,1)-h_sx_pm_ab);
-gm_sum105=(gm_target1==105 ? gm_value1 : 0)+(gm_target2==105 ? gm_value2 : 0)+(gm_target3==105 ? gm_value3 : 0)+(gm_target4==105 ? gm_value4 : 0)+(gm_target5==105 ? gm_value5 : 0)+(gm_target6==105 ? gm_value6 : 0)+(gm_target7==105 ? gm_value7 : 0)+(gm_target8==105 ? gm_value8 : 0);
+gm_sum105=(gm_target1==105 ? gm_value1 : 0)+(gm_target2==105 ? gm_value2 : 0)+(gm_target3==105 ? gm_value3 : 0)+(gm_target4==105 ? gm_value4 : 0)+(gm_target5==105 ? gm_value5 : 0)+(gm_target6==105 ? gm_value6 : 0)+(gm_target7==105 ? gm_value7 : 0)+(gm_target8==105 ? gm_value8 : 0)+(gm_target9==105 ? gm_value9 : 0)+(gm_target10==105 ? gm_value10 : 0)+(gm_target11==105 ? gm_value11 : 0)+(gm_target12==105 ? gm_value12 : 0)+(gm_target13==105 ? gm_value13 : 0)+(gm_target14==105 ? gm_value14 : 0)+(gm_target15==105 ? gm_value15 : 0)+(gm_target16==105 ? gm_value16 : 0);
 sx_pm_ab=bx_pm_ab;
 if (gm_sum105!=0) { sx_pm_ab=clamp(bx_pm_ab+1*gm_sum105,0,1); }
 bx_pm_ba=h_sx_pm_ba+controlAlpha*(clamp(ec_safe(x_pm_ba,100000000),0,1)-h_sx_pm_ba);
-gm_sum106=(gm_target1==106 ? gm_value1 : 0)+(gm_target2==106 ? gm_value2 : 0)+(gm_target3==106 ? gm_value3 : 0)+(gm_target4==106 ? gm_value4 : 0)+(gm_target5==106 ? gm_value5 : 0)+(gm_target6==106 ? gm_value6 : 0)+(gm_target7==106 ? gm_value7 : 0)+(gm_target8==106 ? gm_value8 : 0);
+gm_sum106=(gm_target1==106 ? gm_value1 : 0)+(gm_target2==106 ? gm_value2 : 0)+(gm_target3==106 ? gm_value3 : 0)+(gm_target4==106 ? gm_value4 : 0)+(gm_target5==106 ? gm_value5 : 0)+(gm_target6==106 ? gm_value6 : 0)+(gm_target7==106 ? gm_value7 : 0)+(gm_target8==106 ? gm_value8 : 0)+(gm_target9==106 ? gm_value9 : 0)+(gm_target10==106 ? gm_value10 : 0)+(gm_target11==106 ? gm_value11 : 0)+(gm_target12==106 ? gm_value12 : 0)+(gm_target13==106 ? gm_value13 : 0)+(gm_target14==106 ? gm_value14 : 0)+(gm_target15==106 ? gm_value15 : 0)+(gm_target16==106 ? gm_value16 : 0);
 sx_pm_ba=bx_pm_ba;
 if (gm_sum106!=0) { sx_pm_ba=clamp(bx_pm_ba+1*gm_sum106,0,1); }
 bx_feedback=h_sx_feedback+controlAlpha*(clamp(ec_safe(x_feedback,100000000),0,1)-h_sx_feedback);
-gm_sum107=(gm_target1==107 ? gm_value1 : 0)+(gm_target2==107 ? gm_value2 : 0)+(gm_target3==107 ? gm_value3 : 0)+(gm_target4==107 ? gm_value4 : 0)+(gm_target5==107 ? gm_value5 : 0)+(gm_target6==107 ? gm_value6 : 0)+(gm_target7==107 ? gm_value7 : 0)+(gm_target8==107 ? gm_value8 : 0);
+gm_sum107=(gm_target1==107 ? gm_value1 : 0)+(gm_target2==107 ? gm_value2 : 0)+(gm_target3==107 ? gm_value3 : 0)+(gm_target4==107 ? gm_value4 : 0)+(gm_target5==107 ? gm_value5 : 0)+(gm_target6==107 ? gm_value6 : 0)+(gm_target7==107 ? gm_value7 : 0)+(gm_target8==107 ? gm_value8 : 0)+(gm_target9==107 ? gm_value9 : 0)+(gm_target10==107 ? gm_value10 : 0)+(gm_target11==107 ? gm_value11 : 0)+(gm_target12==107 ? gm_value12 : 0)+(gm_target13==107 ? gm_value13 : 0)+(gm_target14==107 ? gm_value14 : 0)+(gm_target15==107 ? gm_value15 : 0)+(gm_target16==107 ? gm_value16 : 0);
 sx_feedback=bx_feedback;
 if (gm_sum107!=0) { sx_feedback=clamp(bx_feedback+1*gm_sum107,0,1); }
 bx_index=h_sx_index+controlAlpha*(clamp(ec_safe(x_index,100000000),0,1)-h_sx_index);
-gm_sum108=(gm_target1==108 ? gm_value1 : 0)+(gm_target2==108 ? gm_value2 : 0)+(gm_target3==108 ? gm_value3 : 0)+(gm_target4==108 ? gm_value4 : 0)+(gm_target5==108 ? gm_value5 : 0)+(gm_target6==108 ? gm_value6 : 0)+(gm_target7==108 ? gm_value7 : 0)+(gm_target8==108 ? gm_value8 : 0);
+gm_sum108=(gm_target1==108 ? gm_value1 : 0)+(gm_target2==108 ? gm_value2 : 0)+(gm_target3==108 ? gm_value3 : 0)+(gm_target4==108 ? gm_value4 : 0)+(gm_target5==108 ? gm_value5 : 0)+(gm_target6==108 ? gm_value6 : 0)+(gm_target7==108 ? gm_value7 : 0)+(gm_target8==108 ? gm_value8 : 0)+(gm_target9==108 ? gm_value9 : 0)+(gm_target10==108 ? gm_value10 : 0)+(gm_target11==108 ? gm_value11 : 0)+(gm_target12==108 ? gm_value12 : 0)+(gm_target13==108 ? gm_value13 : 0)+(gm_target14==108 ? gm_value14 : 0)+(gm_target15==108 ? gm_value15 : 0)+(gm_target16==108 ? gm_value16 : 0);
 sx_index=bx_index;
 if (gm_sum108!=0) { sx_index=clamp(bx_index+1*gm_sum108,0,1); }
 bx_a_analysis_hz=h_sx_a_analysis_hz+controlAlpha*(clamp(ec_safe(x_a_analysis_hz,100000000),20,2000)-h_sx_a_analysis_hz);
-gm_sum109=(gm_target1==109 ? gm_value1 : 0)+(gm_target2==109 ? gm_value2 : 0)+(gm_target3==109 ? gm_value3 : 0)+(gm_target4==109 ? gm_value4 : 0)+(gm_target5==109 ? gm_value5 : 0)+(gm_target6==109 ? gm_value6 : 0)+(gm_target7==109 ? gm_value7 : 0)+(gm_target8==109 ? gm_value8 : 0);
+gm_sum109=(gm_target1==109 ? gm_value1 : 0)+(gm_target2==109 ? gm_value2 : 0)+(gm_target3==109 ? gm_value3 : 0)+(gm_target4==109 ? gm_value4 : 0)+(gm_target5==109 ? gm_value5 : 0)+(gm_target6==109 ? gm_value6 : 0)+(gm_target7==109 ? gm_value7 : 0)+(gm_target8==109 ? gm_value8 : 0)+(gm_target9==109 ? gm_value9 : 0)+(gm_target10==109 ? gm_value10 : 0)+(gm_target11==109 ? gm_value11 : 0)+(gm_target12==109 ? gm_value12 : 0)+(gm_target13==109 ? gm_value13 : 0)+(gm_target14==109 ? gm_value14 : 0)+(gm_target15==109 ? gm_value15 : 0)+(gm_target16==109 ? gm_value16 : 0);
 sx_a_analysis_hz=bx_a_analysis_hz;
-if (gm_sum109!=0) { sx_a_analysis_hz=clamp(bx_a_analysis_hz*exp(4.6051701859880918*gm_sum109),20,2000); }
+if (gm_sum109!=0) { sx_a_analysis_hz=clamp(bx_a_analysis_hz*exp(4.6051701859880918*clamp(gm_sum109,-1,1)),20,2000); }
 bx_a_spectral_time=h_sx_a_spectral_time+controlAlpha*(clamp(ec_safe(x_a_spectral_time,100000000),5,2000)-h_sx_a_spectral_time);
-gm_sum110=(gm_target1==110 ? gm_value1 : 0)+(gm_target2==110 ? gm_value2 : 0)+(gm_target3==110 ? gm_value3 : 0)+(gm_target4==110 ? gm_value4 : 0)+(gm_target5==110 ? gm_value5 : 0)+(gm_target6==110 ? gm_value6 : 0)+(gm_target7==110 ? gm_value7 : 0)+(gm_target8==110 ? gm_value8 : 0);
+gm_sum110=(gm_target1==110 ? gm_value1 : 0)+(gm_target2==110 ? gm_value2 : 0)+(gm_target3==110 ? gm_value3 : 0)+(gm_target4==110 ? gm_value4 : 0)+(gm_target5==110 ? gm_value5 : 0)+(gm_target6==110 ? gm_value6 : 0)+(gm_target7==110 ? gm_value7 : 0)+(gm_target8==110 ? gm_value8 : 0)+(gm_target9==110 ? gm_value9 : 0)+(gm_target10==110 ? gm_value10 : 0)+(gm_target11==110 ? gm_value11 : 0)+(gm_target12==110 ? gm_value12 : 0)+(gm_target13==110 ? gm_value13 : 0)+(gm_target14==110 ? gm_value14 : 0)+(gm_target15==110 ? gm_value15 : 0)+(gm_target16==110 ? gm_value16 : 0);
 sx_a_spectral_time=bx_a_spectral_time;
-if (gm_sum110!=0) { sx_a_spectral_time=clamp(bx_a_spectral_time*exp(5.9914645471079817*gm_sum110),5,2000); }
+if (gm_sum110!=0) { sx_a_spectral_time=clamp(bx_a_spectral_time*exp(5.9914645471079817*clamp(gm_sum110,-1,1)),5,2000); }
 bx_a_spectral_scan=h_sx_a_spectral_scan+controlAlpha*(clamp(ec_safe(x_a_spectral_scan,100000000),0,15)-h_sx_a_spectral_scan);
-gm_sum111=(gm_target1==111 ? gm_value1 : 0)+(gm_target2==111 ? gm_value2 : 0)+(gm_target3==111 ? gm_value3 : 0)+(gm_target4==111 ? gm_value4 : 0)+(gm_target5==111 ? gm_value5 : 0)+(gm_target6==111 ? gm_value6 : 0)+(gm_target7==111 ? gm_value7 : 0)+(gm_target8==111 ? gm_value8 : 0);
+gm_sum111=(gm_target1==111 ? gm_value1 : 0)+(gm_target2==111 ? gm_value2 : 0)+(gm_target3==111 ? gm_value3 : 0)+(gm_target4==111 ? gm_value4 : 0)+(gm_target5==111 ? gm_value5 : 0)+(gm_target6==111 ? gm_value6 : 0)+(gm_target7==111 ? gm_value7 : 0)+(gm_target8==111 ? gm_value8 : 0)+(gm_target9==111 ? gm_value9 : 0)+(gm_target10==111 ? gm_value10 : 0)+(gm_target11==111 ? gm_value11 : 0)+(gm_target12==111 ? gm_value12 : 0)+(gm_target13==111 ? gm_value13 : 0)+(gm_target14==111 ? gm_value14 : 0)+(gm_target15==111 ? gm_value15 : 0)+(gm_target16==111 ? gm_value16 : 0);
 sx_a_spectral_scan=bx_a_spectral_scan;
 if (gm_sum111!=0) { sx_a_spectral_scan=clamp(bx_a_spectral_scan+15*gm_sum111,0,15); }
 bx_a_spectral_tilt=h_sx_a_spectral_tilt+controlAlpha*(clamp(ec_safe(x_a_spectral_tilt,100000000),-2,2)-h_sx_a_spectral_tilt);
-gm_sum112=(gm_target1==112 ? gm_value1 : 0)+(gm_target2==112 ? gm_value2 : 0)+(gm_target3==112 ? gm_value3 : 0)+(gm_target4==112 ? gm_value4 : 0)+(gm_target5==112 ? gm_value5 : 0)+(gm_target6==112 ? gm_value6 : 0)+(gm_target7==112 ? gm_value7 : 0)+(gm_target8==112 ? gm_value8 : 0);
+gm_sum112=(gm_target1==112 ? gm_value1 : 0)+(gm_target2==112 ? gm_value2 : 0)+(gm_target3==112 ? gm_value3 : 0)+(gm_target4==112 ? gm_value4 : 0)+(gm_target5==112 ? gm_value5 : 0)+(gm_target6==112 ? gm_value6 : 0)+(gm_target7==112 ? gm_value7 : 0)+(gm_target8==112 ? gm_value8 : 0)+(gm_target9==112 ? gm_value9 : 0)+(gm_target10==112 ? gm_value10 : 0)+(gm_target11==112 ? gm_value11 : 0)+(gm_target12==112 ? gm_value12 : 0)+(gm_target13==112 ? gm_value13 : 0)+(gm_target14==112 ? gm_value14 : 0)+(gm_target15==112 ? gm_value15 : 0)+(gm_target16==112 ? gm_value16 : 0);
 sx_a_spectral_tilt=bx_a_spectral_tilt;
 if (gm_sum112!=0) { sx_a_spectral_tilt=clamp(bx_a_spectral_tilt+4*gm_sum112,-2,2); }
 bx_a_spectral_blur=h_sx_a_spectral_blur+controlAlpha*(clamp(ec_safe(x_a_spectral_blur,100000000),0,1)-h_sx_a_spectral_blur);
-gm_sum113=(gm_target1==113 ? gm_value1 : 0)+(gm_target2==113 ? gm_value2 : 0)+(gm_target3==113 ? gm_value3 : 0)+(gm_target4==113 ? gm_value4 : 0)+(gm_target5==113 ? gm_value5 : 0)+(gm_target6==113 ? gm_value6 : 0)+(gm_target7==113 ? gm_value7 : 0)+(gm_target8==113 ? gm_value8 : 0);
+gm_sum113=(gm_target1==113 ? gm_value1 : 0)+(gm_target2==113 ? gm_value2 : 0)+(gm_target3==113 ? gm_value3 : 0)+(gm_target4==113 ? gm_value4 : 0)+(gm_target5==113 ? gm_value5 : 0)+(gm_target6==113 ? gm_value6 : 0)+(gm_target7==113 ? gm_value7 : 0)+(gm_target8==113 ? gm_value8 : 0)+(gm_target9==113 ? gm_value9 : 0)+(gm_target10==113 ? gm_value10 : 0)+(gm_target11==113 ? gm_value11 : 0)+(gm_target12==113 ? gm_value12 : 0)+(gm_target13==113 ? gm_value13 : 0)+(gm_target14==113 ? gm_value14 : 0)+(gm_target15==113 ? gm_value15 : 0)+(gm_target16==113 ? gm_value16 : 0);
 sx_a_spectral_blur=bx_a_spectral_blur;
 if (gm_sum113!=0) { sx_a_spectral_blur=clamp(bx_a_spectral_blur+1*gm_sum113,0,1); }
 bx_a_grain_position=h_sx_a_grain_position+controlAlpha*(clamp(ec_safe(x_a_grain_position,100000000),0,1)-h_sx_a_grain_position);
-gm_sum114=(gm_target1==114 ? gm_value1 : 0)+(gm_target2==114 ? gm_value2 : 0)+(gm_target3==114 ? gm_value3 : 0)+(gm_target4==114 ? gm_value4 : 0)+(gm_target5==114 ? gm_value5 : 0)+(gm_target6==114 ? gm_value6 : 0)+(gm_target7==114 ? gm_value7 : 0)+(gm_target8==114 ? gm_value8 : 0);
+gm_sum114=(gm_target1==114 ? gm_value1 : 0)+(gm_target2==114 ? gm_value2 : 0)+(gm_target3==114 ? gm_value3 : 0)+(gm_target4==114 ? gm_value4 : 0)+(gm_target5==114 ? gm_value5 : 0)+(gm_target6==114 ? gm_value6 : 0)+(gm_target7==114 ? gm_value7 : 0)+(gm_target8==114 ? gm_value8 : 0)+(gm_target9==114 ? gm_value9 : 0)+(gm_target10==114 ? gm_value10 : 0)+(gm_target11==114 ? gm_value11 : 0)+(gm_target12==114 ? gm_value12 : 0)+(gm_target13==114 ? gm_value13 : 0)+(gm_target14==114 ? gm_value14 : 0)+(gm_target15==114 ? gm_value15 : 0)+(gm_target16==114 ? gm_value16 : 0);
 sx_a_grain_position=bx_a_grain_position;
 if (gm_sum114!=0) { sx_a_grain_position=clamp(bx_a_grain_position+1*gm_sum114,0,1); }
 bx_a_grain_ms=h_sx_a_grain_ms+controlAlpha*(clamp(ec_safe(x_a_grain_ms,100000000),5,1000)-h_sx_a_grain_ms);
-gm_sum115=(gm_target1==115 ? gm_value1 : 0)+(gm_target2==115 ? gm_value2 : 0)+(gm_target3==115 ? gm_value3 : 0)+(gm_target4==115 ? gm_value4 : 0)+(gm_target5==115 ? gm_value5 : 0)+(gm_target6==115 ? gm_value6 : 0)+(gm_target7==115 ? gm_value7 : 0)+(gm_target8==115 ? gm_value8 : 0);
+gm_sum115=(gm_target1==115 ? gm_value1 : 0)+(gm_target2==115 ? gm_value2 : 0)+(gm_target3==115 ? gm_value3 : 0)+(gm_target4==115 ? gm_value4 : 0)+(gm_target5==115 ? gm_value5 : 0)+(gm_target6==115 ? gm_value6 : 0)+(gm_target7==115 ? gm_value7 : 0)+(gm_target8==115 ? gm_value8 : 0)+(gm_target9==115 ? gm_value9 : 0)+(gm_target10==115 ? gm_value10 : 0)+(gm_target11==115 ? gm_value11 : 0)+(gm_target12==115 ? gm_value12 : 0)+(gm_target13==115 ? gm_value13 : 0)+(gm_target14==115 ? gm_value14 : 0)+(gm_target15==115 ? gm_value15 : 0)+(gm_target16==115 ? gm_value16 : 0);
 sx_a_grain_ms=bx_a_grain_ms;
-if (gm_sum115!=0) { sx_a_grain_ms=clamp(bx_a_grain_ms*exp(5.2983173665480363*gm_sum115),5,1000); }
+if (gm_sum115!=0) { sx_a_grain_ms=clamp(bx_a_grain_ms*exp(5.2983173665480363*clamp(gm_sum115,-1,1)),5,1000); }
 bx_a_grain_density=h_sx_a_grain_density+controlAlpha*(clamp(ec_safe(x_a_grain_density,100000000),0.25,100)-h_sx_a_grain_density);
-gm_sum116=(gm_target1==116 ? gm_value1 : 0)+(gm_target2==116 ? gm_value2 : 0)+(gm_target3==116 ? gm_value3 : 0)+(gm_target4==116 ? gm_value4 : 0)+(gm_target5==116 ? gm_value5 : 0)+(gm_target6==116 ? gm_value6 : 0)+(gm_target7==116 ? gm_value7 : 0)+(gm_target8==116 ? gm_value8 : 0);
+gm_sum116=(gm_target1==116 ? gm_value1 : 0)+(gm_target2==116 ? gm_value2 : 0)+(gm_target3==116 ? gm_value3 : 0)+(gm_target4==116 ? gm_value4 : 0)+(gm_target5==116 ? gm_value5 : 0)+(gm_target6==116 ? gm_value6 : 0)+(gm_target7==116 ? gm_value7 : 0)+(gm_target8==116 ? gm_value8 : 0)+(gm_target9==116 ? gm_value9 : 0)+(gm_target10==116 ? gm_value10 : 0)+(gm_target11==116 ? gm_value11 : 0)+(gm_target12==116 ? gm_value12 : 0)+(gm_target13==116 ? gm_value13 : 0)+(gm_target14==116 ? gm_value14 : 0)+(gm_target15==116 ? gm_value15 : 0)+(gm_target16==116 ? gm_value16 : 0);
 sx_a_grain_density=bx_a_grain_density;
-if (gm_sum116!=0) { sx_a_grain_density=clamp(bx_a_grain_density*exp(5.9914645471079817*gm_sum116),0.25,100); }
+if (gm_sum116!=0) { sx_a_grain_density=clamp(bx_a_grain_density*exp(5.9914645471079817*clamp(gm_sum116,-1,1)),0.25,100); }
 bx_a_grain_pitch=h_sx_a_grain_pitch+controlAlpha*(clamp(ec_safe(x_a_grain_pitch,100000000),-36,36)-h_sx_a_grain_pitch);
-gm_sum117=(gm_target1==117 ? gm_value1 : 0)+(gm_target2==117 ? gm_value2 : 0)+(gm_target3==117 ? gm_value3 : 0)+(gm_target4==117 ? gm_value4 : 0)+(gm_target5==117 ? gm_value5 : 0)+(gm_target6==117 ? gm_value6 : 0)+(gm_target7==117 ? gm_value7 : 0)+(gm_target8==117 ? gm_value8 : 0);
+gm_sum117=(gm_target1==117 ? gm_value1 : 0)+(gm_target2==117 ? gm_value2 : 0)+(gm_target3==117 ? gm_value3 : 0)+(gm_target4==117 ? gm_value4 : 0)+(gm_target5==117 ? gm_value5 : 0)+(gm_target6==117 ? gm_value6 : 0)+(gm_target7==117 ? gm_value7 : 0)+(gm_target8==117 ? gm_value8 : 0)+(gm_target9==117 ? gm_value9 : 0)+(gm_target10==117 ? gm_value10 : 0)+(gm_target11==117 ? gm_value11 : 0)+(gm_target12==117 ? gm_value12 : 0)+(gm_target13==117 ? gm_value13 : 0)+(gm_target14==117 ? gm_value14 : 0)+(gm_target15==117 ? gm_value15 : 0)+(gm_target16==117 ? gm_value16 : 0);
 sx_a_grain_pitch=bx_a_grain_pitch;
 if (gm_sum117!=0) { sx_a_grain_pitch=clamp(bx_a_grain_pitch+72*gm_sum117,-36,36); }
 bx_a_grain_jitter=h_sx_a_grain_jitter+controlAlpha*(clamp(ec_safe(x_a_grain_jitter,100000000),0,1)-h_sx_a_grain_jitter);
-gm_sum118=(gm_target1==118 ? gm_value1 : 0)+(gm_target2==118 ? gm_value2 : 0)+(gm_target3==118 ? gm_value3 : 0)+(gm_target4==118 ? gm_value4 : 0)+(gm_target5==118 ? gm_value5 : 0)+(gm_target6==118 ? gm_value6 : 0)+(gm_target7==118 ? gm_value7 : 0)+(gm_target8==118 ? gm_value8 : 0);
+gm_sum118=(gm_target1==118 ? gm_value1 : 0)+(gm_target2==118 ? gm_value2 : 0)+(gm_target3==118 ? gm_value3 : 0)+(gm_target4==118 ? gm_value4 : 0)+(gm_target5==118 ? gm_value5 : 0)+(gm_target6==118 ? gm_value6 : 0)+(gm_target7==118 ? gm_value7 : 0)+(gm_target8==118 ? gm_value8 : 0)+(gm_target9==118 ? gm_value9 : 0)+(gm_target10==118 ? gm_value10 : 0)+(gm_target11==118 ? gm_value11 : 0)+(gm_target12==118 ? gm_value12 : 0)+(gm_target13==118 ? gm_value13 : 0)+(gm_target14==118 ? gm_value14 : 0)+(gm_target15==118 ? gm_value15 : 0)+(gm_target16==118 ? gm_value16 : 0);
 sx_a_grain_jitter=bx_a_grain_jitter;
 if (gm_sum118!=0) { sx_a_grain_jitter=clamp(bx_a_grain_jitter+1*gm_sum118,0,1); }
 bx_a_grain_pitchrand=h_sx_a_grain_pitchrand+controlAlpha*(clamp(ec_safe(x_a_grain_pitchrand,100000000),0,24)-h_sx_a_grain_pitchrand);
-gm_sum119=(gm_target1==119 ? gm_value1 : 0)+(gm_target2==119 ? gm_value2 : 0)+(gm_target3==119 ? gm_value3 : 0)+(gm_target4==119 ? gm_value4 : 0)+(gm_target5==119 ? gm_value5 : 0)+(gm_target6==119 ? gm_value6 : 0)+(gm_target7==119 ? gm_value7 : 0)+(gm_target8==119 ? gm_value8 : 0);
+gm_sum119=(gm_target1==119 ? gm_value1 : 0)+(gm_target2==119 ? gm_value2 : 0)+(gm_target3==119 ? gm_value3 : 0)+(gm_target4==119 ? gm_value4 : 0)+(gm_target5==119 ? gm_value5 : 0)+(gm_target6==119 ? gm_value6 : 0)+(gm_target7==119 ? gm_value7 : 0)+(gm_target8==119 ? gm_value8 : 0)+(gm_target9==119 ? gm_value9 : 0)+(gm_target10==119 ? gm_value10 : 0)+(gm_target11==119 ? gm_value11 : 0)+(gm_target12==119 ? gm_value12 : 0)+(gm_target13==119 ? gm_value13 : 0)+(gm_target14==119 ? gm_value14 : 0)+(gm_target15==119 ? gm_value15 : 0)+(gm_target16==119 ? gm_value16 : 0);
 sx_a_grain_pitchrand=bx_a_grain_pitchrand;
 if (gm_sum119!=0) { sx_a_grain_pitchrand=clamp(bx_a_grain_pitchrand+24*gm_sum119,0,24); }
 bx_a_grain_width=h_sx_a_grain_width+controlAlpha*(clamp(ec_safe(x_a_grain_width,100000000),0,1)-h_sx_a_grain_width);
-gm_sum120=(gm_target1==120 ? gm_value1 : 0)+(gm_target2==120 ? gm_value2 : 0)+(gm_target3==120 ? gm_value3 : 0)+(gm_target4==120 ? gm_value4 : 0)+(gm_target5==120 ? gm_value5 : 0)+(gm_target6==120 ? gm_value6 : 0)+(gm_target7==120 ? gm_value7 : 0)+(gm_target8==120 ? gm_value8 : 0);
+gm_sum120=(gm_target1==120 ? gm_value1 : 0)+(gm_target2==120 ? gm_value2 : 0)+(gm_target3==120 ? gm_value3 : 0)+(gm_target4==120 ? gm_value4 : 0)+(gm_target5==120 ? gm_value5 : 0)+(gm_target6==120 ? gm_value6 : 0)+(gm_target7==120 ? gm_value7 : 0)+(gm_target8==120 ? gm_value8 : 0)+(gm_target9==120 ? gm_value9 : 0)+(gm_target10==120 ? gm_value10 : 0)+(gm_target11==120 ? gm_value11 : 0)+(gm_target12==120 ? gm_value12 : 0)+(gm_target13==120 ? gm_value13 : 0)+(gm_target14==120 ? gm_value14 : 0)+(gm_target15==120 ? gm_value15 : 0)+(gm_target16==120 ? gm_value16 : 0);
 sx_a_grain_width=bx_a_grain_width;
 if (gm_sum120!=0) { sx_a_grain_width=clamp(bx_a_grain_width+1*gm_sum120,0,1); }
 bx_b_analysis_hz=h_sx_b_analysis_hz+controlAlpha*(clamp(ec_safe(x_b_analysis_hz,100000000),20,2000)-h_sx_b_analysis_hz);
-gm_sum121=(gm_target1==121 ? gm_value1 : 0)+(gm_target2==121 ? gm_value2 : 0)+(gm_target3==121 ? gm_value3 : 0)+(gm_target4==121 ? gm_value4 : 0)+(gm_target5==121 ? gm_value5 : 0)+(gm_target6==121 ? gm_value6 : 0)+(gm_target7==121 ? gm_value7 : 0)+(gm_target8==121 ? gm_value8 : 0);
+gm_sum121=(gm_target1==121 ? gm_value1 : 0)+(gm_target2==121 ? gm_value2 : 0)+(gm_target3==121 ? gm_value3 : 0)+(gm_target4==121 ? gm_value4 : 0)+(gm_target5==121 ? gm_value5 : 0)+(gm_target6==121 ? gm_value6 : 0)+(gm_target7==121 ? gm_value7 : 0)+(gm_target8==121 ? gm_value8 : 0)+(gm_target9==121 ? gm_value9 : 0)+(gm_target10==121 ? gm_value10 : 0)+(gm_target11==121 ? gm_value11 : 0)+(gm_target12==121 ? gm_value12 : 0)+(gm_target13==121 ? gm_value13 : 0)+(gm_target14==121 ? gm_value14 : 0)+(gm_target15==121 ? gm_value15 : 0)+(gm_target16==121 ? gm_value16 : 0);
 sx_b_analysis_hz=bx_b_analysis_hz;
-if (gm_sum121!=0) { sx_b_analysis_hz=clamp(bx_b_analysis_hz*exp(4.6051701859880918*gm_sum121),20,2000); }
+if (gm_sum121!=0) { sx_b_analysis_hz=clamp(bx_b_analysis_hz*exp(4.6051701859880918*clamp(gm_sum121,-1,1)),20,2000); }
 bx_b_spectral_time=h_sx_b_spectral_time+controlAlpha*(clamp(ec_safe(x_b_spectral_time,100000000),5,2000)-h_sx_b_spectral_time);
-gm_sum122=(gm_target1==122 ? gm_value1 : 0)+(gm_target2==122 ? gm_value2 : 0)+(gm_target3==122 ? gm_value3 : 0)+(gm_target4==122 ? gm_value4 : 0)+(gm_target5==122 ? gm_value5 : 0)+(gm_target6==122 ? gm_value6 : 0)+(gm_target7==122 ? gm_value7 : 0)+(gm_target8==122 ? gm_value8 : 0);
+gm_sum122=(gm_target1==122 ? gm_value1 : 0)+(gm_target2==122 ? gm_value2 : 0)+(gm_target3==122 ? gm_value3 : 0)+(gm_target4==122 ? gm_value4 : 0)+(gm_target5==122 ? gm_value5 : 0)+(gm_target6==122 ? gm_value6 : 0)+(gm_target7==122 ? gm_value7 : 0)+(gm_target8==122 ? gm_value8 : 0)+(gm_target9==122 ? gm_value9 : 0)+(gm_target10==122 ? gm_value10 : 0)+(gm_target11==122 ? gm_value11 : 0)+(gm_target12==122 ? gm_value12 : 0)+(gm_target13==122 ? gm_value13 : 0)+(gm_target14==122 ? gm_value14 : 0)+(gm_target15==122 ? gm_value15 : 0)+(gm_target16==122 ? gm_value16 : 0);
 sx_b_spectral_time=bx_b_spectral_time;
-if (gm_sum122!=0) { sx_b_spectral_time=clamp(bx_b_spectral_time*exp(5.9914645471079817*gm_sum122),5,2000); }
+if (gm_sum122!=0) { sx_b_spectral_time=clamp(bx_b_spectral_time*exp(5.9914645471079817*clamp(gm_sum122,-1,1)),5,2000); }
 bx_b_spectral_scan=h_sx_b_spectral_scan+controlAlpha*(clamp(ec_safe(x_b_spectral_scan,100000000),0,15)-h_sx_b_spectral_scan);
-gm_sum123=(gm_target1==123 ? gm_value1 : 0)+(gm_target2==123 ? gm_value2 : 0)+(gm_target3==123 ? gm_value3 : 0)+(gm_target4==123 ? gm_value4 : 0)+(gm_target5==123 ? gm_value5 : 0)+(gm_target6==123 ? gm_value6 : 0)+(gm_target7==123 ? gm_value7 : 0)+(gm_target8==123 ? gm_value8 : 0);
+gm_sum123=(gm_target1==123 ? gm_value1 : 0)+(gm_target2==123 ? gm_value2 : 0)+(gm_target3==123 ? gm_value3 : 0)+(gm_target4==123 ? gm_value4 : 0)+(gm_target5==123 ? gm_value5 : 0)+(gm_target6==123 ? gm_value6 : 0)+(gm_target7==123 ? gm_value7 : 0)+(gm_target8==123 ? gm_value8 : 0)+(gm_target9==123 ? gm_value9 : 0)+(gm_target10==123 ? gm_value10 : 0)+(gm_target11==123 ? gm_value11 : 0)+(gm_target12==123 ? gm_value12 : 0)+(gm_target13==123 ? gm_value13 : 0)+(gm_target14==123 ? gm_value14 : 0)+(gm_target15==123 ? gm_value15 : 0)+(gm_target16==123 ? gm_value16 : 0);
 sx_b_spectral_scan=bx_b_spectral_scan;
 if (gm_sum123!=0) { sx_b_spectral_scan=clamp(bx_b_spectral_scan+15*gm_sum123,0,15); }
 bx_b_spectral_tilt=h_sx_b_spectral_tilt+controlAlpha*(clamp(ec_safe(x_b_spectral_tilt,100000000),-2,2)-h_sx_b_spectral_tilt);
-gm_sum124=(gm_target1==124 ? gm_value1 : 0)+(gm_target2==124 ? gm_value2 : 0)+(gm_target3==124 ? gm_value3 : 0)+(gm_target4==124 ? gm_value4 : 0)+(gm_target5==124 ? gm_value5 : 0)+(gm_target6==124 ? gm_value6 : 0)+(gm_target7==124 ? gm_value7 : 0)+(gm_target8==124 ? gm_value8 : 0);
+gm_sum124=(gm_target1==124 ? gm_value1 : 0)+(gm_target2==124 ? gm_value2 : 0)+(gm_target3==124 ? gm_value3 : 0)+(gm_target4==124 ? gm_value4 : 0)+(gm_target5==124 ? gm_value5 : 0)+(gm_target6==124 ? gm_value6 : 0)+(gm_target7==124 ? gm_value7 : 0)+(gm_target8==124 ? gm_value8 : 0)+(gm_target9==124 ? gm_value9 : 0)+(gm_target10==124 ? gm_value10 : 0)+(gm_target11==124 ? gm_value11 : 0)+(gm_target12==124 ? gm_value12 : 0)+(gm_target13==124 ? gm_value13 : 0)+(gm_target14==124 ? gm_value14 : 0)+(gm_target15==124 ? gm_value15 : 0)+(gm_target16==124 ? gm_value16 : 0);
 sx_b_spectral_tilt=bx_b_spectral_tilt;
 if (gm_sum124!=0) { sx_b_spectral_tilt=clamp(bx_b_spectral_tilt+4*gm_sum124,-2,2); }
 bx_b_spectral_blur=h_sx_b_spectral_blur+controlAlpha*(clamp(ec_safe(x_b_spectral_blur,100000000),0,1)-h_sx_b_spectral_blur);
-gm_sum125=(gm_target1==125 ? gm_value1 : 0)+(gm_target2==125 ? gm_value2 : 0)+(gm_target3==125 ? gm_value3 : 0)+(gm_target4==125 ? gm_value4 : 0)+(gm_target5==125 ? gm_value5 : 0)+(gm_target6==125 ? gm_value6 : 0)+(gm_target7==125 ? gm_value7 : 0)+(gm_target8==125 ? gm_value8 : 0);
+gm_sum125=(gm_target1==125 ? gm_value1 : 0)+(gm_target2==125 ? gm_value2 : 0)+(gm_target3==125 ? gm_value3 : 0)+(gm_target4==125 ? gm_value4 : 0)+(gm_target5==125 ? gm_value5 : 0)+(gm_target6==125 ? gm_value6 : 0)+(gm_target7==125 ? gm_value7 : 0)+(gm_target8==125 ? gm_value8 : 0)+(gm_target9==125 ? gm_value9 : 0)+(gm_target10==125 ? gm_value10 : 0)+(gm_target11==125 ? gm_value11 : 0)+(gm_target12==125 ? gm_value12 : 0)+(gm_target13==125 ? gm_value13 : 0)+(gm_target14==125 ? gm_value14 : 0)+(gm_target15==125 ? gm_value15 : 0)+(gm_target16==125 ? gm_value16 : 0);
 sx_b_spectral_blur=bx_b_spectral_blur;
 if (gm_sum125!=0) { sx_b_spectral_blur=clamp(bx_b_spectral_blur+1*gm_sum125,0,1); }
 bx_b_grain_position=h_sx_b_grain_position+controlAlpha*(clamp(ec_safe(x_b_grain_position,100000000),0,1)-h_sx_b_grain_position);
-gm_sum126=(gm_target1==126 ? gm_value1 : 0)+(gm_target2==126 ? gm_value2 : 0)+(gm_target3==126 ? gm_value3 : 0)+(gm_target4==126 ? gm_value4 : 0)+(gm_target5==126 ? gm_value5 : 0)+(gm_target6==126 ? gm_value6 : 0)+(gm_target7==126 ? gm_value7 : 0)+(gm_target8==126 ? gm_value8 : 0);
+gm_sum126=(gm_target1==126 ? gm_value1 : 0)+(gm_target2==126 ? gm_value2 : 0)+(gm_target3==126 ? gm_value3 : 0)+(gm_target4==126 ? gm_value4 : 0)+(gm_target5==126 ? gm_value5 : 0)+(gm_target6==126 ? gm_value6 : 0)+(gm_target7==126 ? gm_value7 : 0)+(gm_target8==126 ? gm_value8 : 0)+(gm_target9==126 ? gm_value9 : 0)+(gm_target10==126 ? gm_value10 : 0)+(gm_target11==126 ? gm_value11 : 0)+(gm_target12==126 ? gm_value12 : 0)+(gm_target13==126 ? gm_value13 : 0)+(gm_target14==126 ? gm_value14 : 0)+(gm_target15==126 ? gm_value15 : 0)+(gm_target16==126 ? gm_value16 : 0);
 sx_b_grain_position=bx_b_grain_position;
 if (gm_sum126!=0) { sx_b_grain_position=clamp(bx_b_grain_position+1*gm_sum126,0,1); }
 bx_b_grain_ms=h_sx_b_grain_ms+controlAlpha*(clamp(ec_safe(x_b_grain_ms,100000000),5,1000)-h_sx_b_grain_ms);
-gm_sum127=(gm_target1==127 ? gm_value1 : 0)+(gm_target2==127 ? gm_value2 : 0)+(gm_target3==127 ? gm_value3 : 0)+(gm_target4==127 ? gm_value4 : 0)+(gm_target5==127 ? gm_value5 : 0)+(gm_target6==127 ? gm_value6 : 0)+(gm_target7==127 ? gm_value7 : 0)+(gm_target8==127 ? gm_value8 : 0);
+gm_sum127=(gm_target1==127 ? gm_value1 : 0)+(gm_target2==127 ? gm_value2 : 0)+(gm_target3==127 ? gm_value3 : 0)+(gm_target4==127 ? gm_value4 : 0)+(gm_target5==127 ? gm_value5 : 0)+(gm_target6==127 ? gm_value6 : 0)+(gm_target7==127 ? gm_value7 : 0)+(gm_target8==127 ? gm_value8 : 0)+(gm_target9==127 ? gm_value9 : 0)+(gm_target10==127 ? gm_value10 : 0)+(gm_target11==127 ? gm_value11 : 0)+(gm_target12==127 ? gm_value12 : 0)+(gm_target13==127 ? gm_value13 : 0)+(gm_target14==127 ? gm_value14 : 0)+(gm_target15==127 ? gm_value15 : 0)+(gm_target16==127 ? gm_value16 : 0);
 sx_b_grain_ms=bx_b_grain_ms;
-if (gm_sum127!=0) { sx_b_grain_ms=clamp(bx_b_grain_ms*exp(5.2983173665480363*gm_sum127),5,1000); }
+if (gm_sum127!=0) { sx_b_grain_ms=clamp(bx_b_grain_ms*exp(5.2983173665480363*clamp(gm_sum127,-1,1)),5,1000); }
 bx_b_grain_density=h_sx_b_grain_density+controlAlpha*(clamp(ec_safe(x_b_grain_density,100000000),0.25,100)-h_sx_b_grain_density);
-gm_sum128=(gm_target1==128 ? gm_value1 : 0)+(gm_target2==128 ? gm_value2 : 0)+(gm_target3==128 ? gm_value3 : 0)+(gm_target4==128 ? gm_value4 : 0)+(gm_target5==128 ? gm_value5 : 0)+(gm_target6==128 ? gm_value6 : 0)+(gm_target7==128 ? gm_value7 : 0)+(gm_target8==128 ? gm_value8 : 0);
+gm_sum128=(gm_target1==128 ? gm_value1 : 0)+(gm_target2==128 ? gm_value2 : 0)+(gm_target3==128 ? gm_value3 : 0)+(gm_target4==128 ? gm_value4 : 0)+(gm_target5==128 ? gm_value5 : 0)+(gm_target6==128 ? gm_value6 : 0)+(gm_target7==128 ? gm_value7 : 0)+(gm_target8==128 ? gm_value8 : 0)+(gm_target9==128 ? gm_value9 : 0)+(gm_target10==128 ? gm_value10 : 0)+(gm_target11==128 ? gm_value11 : 0)+(gm_target12==128 ? gm_value12 : 0)+(gm_target13==128 ? gm_value13 : 0)+(gm_target14==128 ? gm_value14 : 0)+(gm_target15==128 ? gm_value15 : 0)+(gm_target16==128 ? gm_value16 : 0);
 sx_b_grain_density=bx_b_grain_density;
-if (gm_sum128!=0) { sx_b_grain_density=clamp(bx_b_grain_density*exp(5.9914645471079817*gm_sum128),0.25,100); }
+if (gm_sum128!=0) { sx_b_grain_density=clamp(bx_b_grain_density*exp(5.9914645471079817*clamp(gm_sum128,-1,1)),0.25,100); }
 bx_b_grain_pitch=h_sx_b_grain_pitch+controlAlpha*(clamp(ec_safe(x_b_grain_pitch,100000000),-36,36)-h_sx_b_grain_pitch);
-gm_sum129=(gm_target1==129 ? gm_value1 : 0)+(gm_target2==129 ? gm_value2 : 0)+(gm_target3==129 ? gm_value3 : 0)+(gm_target4==129 ? gm_value4 : 0)+(gm_target5==129 ? gm_value5 : 0)+(gm_target6==129 ? gm_value6 : 0)+(gm_target7==129 ? gm_value7 : 0)+(gm_target8==129 ? gm_value8 : 0);
+gm_sum129=(gm_target1==129 ? gm_value1 : 0)+(gm_target2==129 ? gm_value2 : 0)+(gm_target3==129 ? gm_value3 : 0)+(gm_target4==129 ? gm_value4 : 0)+(gm_target5==129 ? gm_value5 : 0)+(gm_target6==129 ? gm_value6 : 0)+(gm_target7==129 ? gm_value7 : 0)+(gm_target8==129 ? gm_value8 : 0)+(gm_target9==129 ? gm_value9 : 0)+(gm_target10==129 ? gm_value10 : 0)+(gm_target11==129 ? gm_value11 : 0)+(gm_target12==129 ? gm_value12 : 0)+(gm_target13==129 ? gm_value13 : 0)+(gm_target14==129 ? gm_value14 : 0)+(gm_target15==129 ? gm_value15 : 0)+(gm_target16==129 ? gm_value16 : 0);
 sx_b_grain_pitch=bx_b_grain_pitch;
 if (gm_sum129!=0) { sx_b_grain_pitch=clamp(bx_b_grain_pitch+72*gm_sum129,-36,36); }
 bx_b_grain_jitter=h_sx_b_grain_jitter+controlAlpha*(clamp(ec_safe(x_b_grain_jitter,100000000),0,1)-h_sx_b_grain_jitter);
-gm_sum130=(gm_target1==130 ? gm_value1 : 0)+(gm_target2==130 ? gm_value2 : 0)+(gm_target3==130 ? gm_value3 : 0)+(gm_target4==130 ? gm_value4 : 0)+(gm_target5==130 ? gm_value5 : 0)+(gm_target6==130 ? gm_value6 : 0)+(gm_target7==130 ? gm_value7 : 0)+(gm_target8==130 ? gm_value8 : 0);
+gm_sum130=(gm_target1==130 ? gm_value1 : 0)+(gm_target2==130 ? gm_value2 : 0)+(gm_target3==130 ? gm_value3 : 0)+(gm_target4==130 ? gm_value4 : 0)+(gm_target5==130 ? gm_value5 : 0)+(gm_target6==130 ? gm_value6 : 0)+(gm_target7==130 ? gm_value7 : 0)+(gm_target8==130 ? gm_value8 : 0)+(gm_target9==130 ? gm_value9 : 0)+(gm_target10==130 ? gm_value10 : 0)+(gm_target11==130 ? gm_value11 : 0)+(gm_target12==130 ? gm_value12 : 0)+(gm_target13==130 ? gm_value13 : 0)+(gm_target14==130 ? gm_value14 : 0)+(gm_target15==130 ? gm_value15 : 0)+(gm_target16==130 ? gm_value16 : 0);
 sx_b_grain_jitter=bx_b_grain_jitter;
 if (gm_sum130!=0) { sx_b_grain_jitter=clamp(bx_b_grain_jitter+1*gm_sum130,0,1); }
 bx_b_grain_pitchrand=h_sx_b_grain_pitchrand+controlAlpha*(clamp(ec_safe(x_b_grain_pitchrand,100000000),0,24)-h_sx_b_grain_pitchrand);
-gm_sum131=(gm_target1==131 ? gm_value1 : 0)+(gm_target2==131 ? gm_value2 : 0)+(gm_target3==131 ? gm_value3 : 0)+(gm_target4==131 ? gm_value4 : 0)+(gm_target5==131 ? gm_value5 : 0)+(gm_target6==131 ? gm_value6 : 0)+(gm_target7==131 ? gm_value7 : 0)+(gm_target8==131 ? gm_value8 : 0);
+gm_sum131=(gm_target1==131 ? gm_value1 : 0)+(gm_target2==131 ? gm_value2 : 0)+(gm_target3==131 ? gm_value3 : 0)+(gm_target4==131 ? gm_value4 : 0)+(gm_target5==131 ? gm_value5 : 0)+(gm_target6==131 ? gm_value6 : 0)+(gm_target7==131 ? gm_value7 : 0)+(gm_target8==131 ? gm_value8 : 0)+(gm_target9==131 ? gm_value9 : 0)+(gm_target10==131 ? gm_value10 : 0)+(gm_target11==131 ? gm_value11 : 0)+(gm_target12==131 ? gm_value12 : 0)+(gm_target13==131 ? gm_value13 : 0)+(gm_target14==131 ? gm_value14 : 0)+(gm_target15==131 ? gm_value15 : 0)+(gm_target16==131 ? gm_value16 : 0);
 sx_b_grain_pitchrand=bx_b_grain_pitchrand;
 if (gm_sum131!=0) { sx_b_grain_pitchrand=clamp(bx_b_grain_pitchrand+24*gm_sum131,0,24); }
 bx_b_grain_width=h_sx_b_grain_width+controlAlpha*(clamp(ec_safe(x_b_grain_width,100000000),0,1)-h_sx_b_grain_width);
-gm_sum132=(gm_target1==132 ? gm_value1 : 0)+(gm_target2==132 ? gm_value2 : 0)+(gm_target3==132 ? gm_value3 : 0)+(gm_target4==132 ? gm_value4 : 0)+(gm_target5==132 ? gm_value5 : 0)+(gm_target6==132 ? gm_value6 : 0)+(gm_target7==132 ? gm_value7 : 0)+(gm_target8==132 ? gm_value8 : 0);
+gm_sum132=(gm_target1==132 ? gm_value1 : 0)+(gm_target2==132 ? gm_value2 : 0)+(gm_target3==132 ? gm_value3 : 0)+(gm_target4==132 ? gm_value4 : 0)+(gm_target5==132 ? gm_value5 : 0)+(gm_target6==132 ? gm_value6 : 0)+(gm_target7==132 ? gm_value7 : 0)+(gm_target8==132 ? gm_value8 : 0)+(gm_target9==132 ? gm_value9 : 0)+(gm_target10==132 ? gm_value10 : 0)+(gm_target11==132 ? gm_value11 : 0)+(gm_target12==132 ? gm_value12 : 0)+(gm_target13==132 ? gm_value13 : 0)+(gm_target14==132 ? gm_value14 : 0)+(gm_target15==132 ? gm_value15 : 0)+(gm_target16==132 ? gm_value16 : 0);
 sx_b_grain_width=bx_b_grain_width;
 if (gm_sum132!=0) { sx_b_grain_width=clamp(bx_b_grain_width+1*gm_sum132,0,1); }
 
@@ -1667,3 +1749,11 @@ h_gm_amount5=gm_amount5;
 h_gm_amount6=gm_amount6;
 h_gm_amount7=gm_amount7;
 h_gm_amount8=gm_amount8;
+h_gm_amount9=gm_amount9;
+h_gm_amount10=gm_amount10;
+h_gm_amount11=gm_amount11;
+h_gm_amount12=gm_amount12;
+h_gm_amount13=gm_amount13;
+h_gm_amount14=gm_amount14;
+h_gm_amount15=gm_amount15;
+h_gm_amount16=gm_amount16;

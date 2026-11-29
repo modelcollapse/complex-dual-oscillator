@@ -1,0 +1,113 @@
+{
+  "version": "0.11.0",
+  "native_evidence": {
+    "report": "../../../verification_native_lfo_expansion.json",
+    "sha256": "d813fc8f026646f53c60863a8c40304c2eb807f52938532de15e5134df6882ef",
+    "automated_checks_passed": 56,
+    "mouse_checks_passed": 0,
+    "native_checks_total": 56,
+    "visual_checks_are_separate_from_automated_count": true,
+    "observed_visual_checks_passed": 2
+  },
+  "runtime_sha256": {
+    "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
+    "save_bundle_store.cjs": "0a1b09af6a6b15c49a59cddfc88def5025242688b459181850527b6142b32579",
+    "monitor_core.genexpr": "ccdf428b308d5e24144b5cfadb41bb35ca7a3e8dc62d23ac16f329f9e72360e4",
+    "recording_counter.genexpr": "bd72bfb3cd64d121eaeea4c1e34a4f5463a39ea32773ad94df3d5212d55c7d2b",
+    "monitor_strip.js": "e49a81affd9dc53943a185540e5f3684a93b28f1667d14983505cd06af218899",
+    "recording_counter.gendsp": "e779dc696f0035193a96fc3fb11e678ff8e24dad5126415976315d3fb660cdab",
+    "flux_settings.js": "0306da055ec0ad6392043b642028564ceb931fa25a412f3ef290079945d5788f",
+    "Expanded_Performance.maxpat": "dfbe5eb6bef30a9d6091126419b744a67c22e357fbc9f015c5f32c35c76c3b21",
+    "legacy_trigger.gendsp": "3bd96a691b9ce3d1723e1c669ed98a01ee1fbeeecc598397a4e99521bdd5fff7",
+    "Monitor.maxpat": "9a03d68e258b608c5dbbf7f7d1077a3e3d9dd522f8a73907be709fb01adfc410",
+    "frame_audition.js": "da8e3fbbf15eb96d994e50d72d11ccd302a1cfb50c944ea7f4f808449a2c4bcb",
+    "performance_ui.js": "a35e593914ae60527aec8c0c088f57cd4e281ee335dbf865635a279fb3eb1d94",
+    "Speech_Phrases.maxpat": "25c3aabe6dfea1fe91760a5a6bd52813d31a850712a8d106b0e3579c8bdee08d",
+    "global_lfo.genexpr": "4c0aeea607d4c3f9eb969ec064582ad6a48b8041f28f13c26ade522fc7ac7a63",
+    "save_bundle_node.js": "f519948315c1da25661143ad84cb74ab9ab55ee46196413b9c50cb16578174ff",
+    "flux_input.gendsp": "3828a91f54c1f68e10f793372c7e2d732caea940244b56b2247ae8f31ecbc99f",
+    "legacy_trigger.genexpr": "cc9c7188c828c36c402a0f47889f0c84e2c39b5f2af80fcccad19744b16d09b9",
+    "monitor.js": "1bc90d9009c4f253a3064c9c111ab8e577058fb5fb5a1fd12675bf5e9a75af9c",
+    "workspace_recovery.js": "485a6359f92849f16c7185d62c5d4fefd6d5259aacf9c7deaab6630cfcbe3e1c",
+    "global_motion_ui.js": "990563e9cf5a7608817f1ee7e11ada9f32488105ca9ec98dd56819269c021233",
+    "monitor_core.gendsp": "cb693990aadba3b2030f2bdd9d80b30aa12492c8d6ef1b7d7dc333a8dfd9aa73",
+    "Monitor_Strip.maxpat": "0caa782e3671697c154d448b27818d39e4b805c859e83fef90945a16c24d8852",
+    "oscillator_presets.js": "c0cf74aae28665f5f20c88a9a086517ba2aa15fd685c9c63a2ff1edebb92dc67",
+    "global_motion_badge.js": "8dca951b94f31a4576414936e275c6beb718a83dffd38b1c412f749dd37ecd57",
+    "global_motion_indicators.js": "b95a7609a2dbe3bd82860ef1c7eda3ab5fafbb34d5ca21a2a4f06841833e2c8d",
+    "flux_input.genexpr": "ec2351a838bf17029d237401fb827d73d5c5913c46ef94a71e9b00cd09f084b0",
+    "global_lfo.gendsp": "209fa6175caef0761f74bf4dff5924d49e70bc552d1960d1496e39231d8480da",
+    "expanded_ui.js": "11bd5167aab209a9d8d2cdeabe3473a66640b3dea931e5ac39c291ddbb2eca09",
+    "complex_voice.maxpat": "dd03a466eae0a34843436f462a0f27cc4803d8fc9d07a328bb110e9b1eff1ee1",
+    "global_motion_range.js": "78b0910876010988963f43da4362e7be394e37ff23e04efee308a282cb7801cf",
+    "speech_catalog.js": "2d72690a544995d3b4576902a7fcdad61f056132012b66caf855f28a8ff812a9",
+    "Complex_Dual_Oscillator.maxpat": "b45baba0081f622507ee6b4bb5f108154152850ab5b8aca275917a67ea36e23a",
+    "expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
+    "wave_bank_thumbnails.js": "763ad98b005853e71184f366d7a354468e2f09330c8b1f51dadde25f283af6c0",
+    "global_motion_meter.js": "3ac667f752fdddbb260914f949b1788702fce4fa895e33b052491061dc95a8b3",
+    "FLUX_ES8.maxpat": "d83be053002970d5c773834afff8501d5b8ae80970383cc7a3eac9bfe16baec8",
+    "coupled_core.genexpr": "be73ae2358e11625f4115edc1e04f1845405f5b4e7c49590ad932d2c30199934",
+    "Expanded_Oscillators_v061.maxpat": "ccc3ae3dd0c2b9010eb900d08649661773afcf0ad3d3d6fc69651fdf5cb1101a",
+    "speech_phrase_ui.js": "f8e5d89ee1c0edbe02fbb4abe4ae0ba52fef6d060d75134ffd1181892519299e",
+    "workspace_paths.cjs": "744d94e6dd799e239552e87e128adc8ca22f1ee0dbb4f6b667dd11fe76ec37ad",
+    "coupled_core.gendsp": "28acb90cec17d21f422d27f753b96b11cd605b8eb2ae51383fbd91d38dc0fb0d",
+    "expanded_core_v061.gendsp": "2c3c0d872c6376c6b28ff5f3e05cf86821518e40eebb93918d29cd32b0b06810",
+    "Global_Motion.maxpat": "b65107415731a35557d5bf507cfad9a12716693e44a7ba6fdaf765c9ad30475a"
+  },
+  "screenshots": [
+    {
+      "path": "20-global-lfos-1-2.jpg",
+      "format": "JPEG",
+      "image_modified": false,
+      "bytes": 427292,
+      "sha256": "c657360276eb3c982f077d05f8124cccc355bdb5b4c0f5016f37f86ef4f0126f",
+      "width": 2376,
+      "height": 1992,
+      "state": {
+        "playing": false,
+        "dsp_on": true,
+        "lfo_bank": 0,
+        "route_page": 0,
+        "source_rates_hz": [
+          0.11,
+          0.07
+        ],
+        "active_route_rows": [
+          1,
+          5
+        ],
+        "hidden_active_route_rows": [
+          9,
+          16
+        ]
+      }
+    },
+    {
+      "path": "21-global-lfos-3-4.jpg",
+      "format": "JPEG",
+      "image_modified": false,
+      "bytes": 428032,
+      "sha256": "458b82220ab0f262885fd13ed2c9e31abc2fcdf6e6ec29b92f9941b32522b889",
+      "width": 2376,
+      "height": 1992,
+      "state": {
+        "playing": false,
+        "dsp_on": true,
+        "lfo_bank": 1,
+        "route_page": 1,
+        "source_rates_hz": [
+          0.043,
+          0.019
+        ],
+        "active_route_rows": [
+          9,
+          16
+        ],
+        "hidden_active_route_rows": [
+          1,
+          5
+        ]
+      }
+    }
+  ]
+}

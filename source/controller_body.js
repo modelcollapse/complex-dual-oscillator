@@ -114,7 +114,7 @@ function expandedVoiceSelection(key) {
 
 function motionMayMove(key) {
     if (uiValue('gm_bypass') !== 0) return false;
-    for (var i=1;i<=8;i++) {
+    for (var i=1;i<=globalRouteCount;i++) {
         var stem='gm_route'+i+'_', target=globalTargets[Math.round(uiValue(stem+'target'))];
         if (target && target.key===key && uiValue(stem+'enabled')!==0 && uiValue(stem+'amount')!==0) return true;
     }
@@ -1575,6 +1575,7 @@ function sanitizeLegacy(name, value) {
     if (/^gm_route[1-8]_target$/.test(name) && typeof value === 'number' && isFinite(value)) {
         value = Math.min(legacyGlobalTargetMax, value);
     }
+    if (/^gm_route[1-8]_source$/.test(name) && typeof value === 'number' && isFinite(value)) value = Math.min(4, value);
     return sanitize(name, value);
 }
 
@@ -1652,6 +1653,19 @@ function importVersion6(values) {
     return validate(result);
 }
 
+function importVersion7(values) {
+    if (!values || typeof values!=='object' || values instanceof Array) throw new Error('Version 7 parameters are required');
+    var result=clone(base);
+    for (var i=0;i<v7Parameters.length;i++) {
+        var key=v7Parameters[i],value=values[key];
+        if (!own(values,key)) throw new Error('Missing version 7 parameter: '+key);
+        // Version 7 already includes all 138 destinations, but only four sources.
+        if (/^gm_route[1-8]_source$/.test(key) && typeof value==='number' && isFinite(value)) value=Math.min(4,value);
+        result[key]=sanitize(key,value);
+    }
+    return validate(result);
+}
+
 function decodePreset(data, filename) {
     if (!data || typeof data !== 'object' || !data.parameters) throw new Error('Choose a Complex Dual Oscillator sound JSON file');
     if (own(data, 'engine_models') && data.engine_models !== 16) throw new Error('This sound expects a different Plaits model set');
@@ -1663,8 +1677,9 @@ function decodePreset(data, filename) {
     var v4 = data.format === 'dual-oscillator/4';
     var v5 = data.format === 'dual-oscillator/5';
     var v6 = data.format === 'dual-oscillator/6';
-    if (!old && !v3 && !v4 && !v5 && !v6 && data.format !== 'dual-oscillator/7') throw new Error('Unsupported sound format');
-    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : v5 ? importVersion5 : v6 ? importVersion6 : validate;
+    var v7 = data.format === 'dual-oscillator/7';
+    if (!old && !v3 && !v4 && !v5 && !v6 && !v7 && data.format !== 'dual-oscillator/8') throw new Error('Unsupported sound format');
+    var reader = old ? importVersion2 : v3 ? importVersion3 : v4 ? importVersion4 : v5 ? importVersion5 : v6 ? importVersion6 : v7 ? importVersion7 : validate;
     var values = reader(data.parameters);
     if (!old && filename && (data.materials || data.scene_materials_a || data.scene_materials_b)) {
         var gm = materialsManager(true);
@@ -1781,7 +1796,7 @@ function workspace_prepare(sessionId,replyBus,recoveryRoot) {
 function workspace_document() {
     var g=materialsManager(false);
     if(g&&g.busy)throw new Error('Wait for the material edit or recording to finish');
-    var data={format:'dual-oscillator/7',version:'0.10.0',engine_models:16,parameters:validate(capture()),
+    var data={format:'dual-oscillator/8',version:'0.11.0',engine_models:16,parameters:validate(capture()),
               scene_a:sceneA?validate(sceneA):null,scene_b:sceneB?validate(sceneB):null,
               materials:g?validateMaterials(JSON.parse(g.snapshot())):null,
               scene_materials_a:sceneMaterialsA?validateMaterials(sceneMaterialsA):null,

@@ -1309,7 +1309,7 @@
     ],
     "gm_route1_source": [
       1,
-      4,
+      6,
       1
     ],
     "gm_route1_target": [
@@ -1324,7 +1324,7 @@
     ],
     "gm_route2_source": [
       1,
-      4,
+      6,
       1
     ],
     "gm_route2_target": [
@@ -1339,7 +1339,7 @@
     ],
     "gm_route3_source": [
       1,
-      4,
+      6,
       1
     ],
     "gm_route3_target": [
@@ -1354,7 +1354,7 @@
     ],
     "gm_route4_source": [
       1,
-      4,
+      6,
       1
     ],
     "gm_route4_target": [
@@ -1369,7 +1369,7 @@
     ],
     "gm_route5_source": [
       1,
-      4,
+      6,
       2
     ],
     "gm_route5_target": [
@@ -1384,7 +1384,7 @@
     ],
     "gm_route6_source": [
       1,
-      4,
+      6,
       2
     ],
     "gm_route6_target": [
@@ -1399,7 +1399,7 @@
     ],
     "gm_route7_source": [
       1,
-      4,
+      6,
       2
     ],
     "gm_route7_target": [
@@ -1414,7 +1414,7 @@
     ],
     "gm_route8_source": [
       1,
-      4,
+      6,
       2
     ],
     "gm_route8_target": [
@@ -1463,6 +1463,166 @@
       1
     ],
     "gm_route8_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route9_source": [
+      1,
+      6,
+      5
+    ],
+    "gm_route9_target": [
+      0,
+      138,
+      0
+    ],
+    "gm_route9_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route9_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route10_source": [
+      1,
+      6,
+      5
+    ],
+    "gm_route10_target": [
+      0,
+      138,
+      0
+    ],
+    "gm_route10_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route10_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route11_source": [
+      1,
+      6,
+      5
+    ],
+    "gm_route11_target": [
+      0,
+      138,
+      0
+    ],
+    "gm_route11_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route11_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route12_source": [
+      1,
+      6,
+      5
+    ],
+    "gm_route12_target": [
+      0,
+      138,
+      0
+    ],
+    "gm_route12_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route12_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route13_source": [
+      1,
+      6,
+      6
+    ],
+    "gm_route13_target": [
+      0,
+      138,
+      0
+    ],
+    "gm_route13_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route13_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route14_source": [
+      1,
+      6,
+      6
+    ],
+    "gm_route14_target": [
+      0,
+      138,
+      0
+    ],
+    "gm_route14_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route14_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route15_source": [
+      1,
+      6,
+      6
+    ],
+    "gm_route15_target": [
+      0,
+      138,
+      0
+    ],
+    "gm_route15_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route15_enabled": [
+      0,
+      1,
+      1
+    ],
+    "gm_route16_source": [
+      1,
+      6,
+      6
+    ],
+    "gm_route16_target": [
+      0,
+      138,
+      0
+    ],
+    "gm_route16_amount": [
+      -1,
+      1,
+      0
+    ],
+    "gm_route16_enabled": [
       0,
       1,
       1
@@ -1516,7 +1676,9 @@
     "global_lfo1",
     "global_lfo2",
     "global_env1",
-    "global_env2"
+    "global_env2",
+    "global_lfo3",
+    "global_lfo4"
   ],
   "outputs": [
     "stereo_L",

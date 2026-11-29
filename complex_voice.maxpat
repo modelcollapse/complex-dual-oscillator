@@ -334,7 +334,7 @@
             150.0,
             22.0
           ],
-          "text": "shared envelope 1"
+          "text": "shared Envelope 1"
         }
       },
       {
@@ -367,7 +367,73 @@
             150.0,
             22.0
           ],
-          "text": "shared envelope 2"
+          "text": "shared Envelope 2"
+        }
+      },
+      {
+        "box": {
+          "id": "in11",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            1590.0,
+            85.0,
+            70.0,
+            22.0
+          ],
+          "text": "in~ 11",
+          "outlettype": [
+            "signal"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "c-in11",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1590.0,
+            115.0,
+            150.0,
+            22.0
+          ],
+          "text": "shared LFO 3"
+        }
+      },
+      {
+        "box": {
+          "id": "in12",
+          "maxclass": "newobj",
+          "numinlets": 0,
+          "numoutlets": 1,
+          "patching_rect": [
+            1745.0,
+            85.0,
+            70.0,
+            22.0
+          ],
+          "text": "in~ 12",
+          "outlettype": [
+            "signal"
+          ]
+        }
+      },
+      {
+        "box": {
+          "id": "c-in12",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [
+            1745.0,
+            115.0,
+            150.0,
+            22.0
+          ],
+          "text": "shared LFO 4"
         }
       },
       {
@@ -392,7 +458,7 @@
         "box": {
           "id": "core",
           "maxclass": "newobj",
-          "numinlets": 10,
+          "numinlets": 12,
           "numoutlets": 7,
           "patching_rect": [
             40.0,
@@ -741,6 +807,30 @@
           "destination": [
             "core",
             9
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in11",
+            0
+          ],
+          "destination": [
+            "core",
+            10
+          ]
+        }
+      },
+      {
+        "patchline": {
+          "source": [
+            "in12",
+            0
+          ],
+          "destination": [
+            "core",
+            11
           ]
         }
       },

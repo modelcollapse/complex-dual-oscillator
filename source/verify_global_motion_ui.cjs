@@ -5,6 +5,7 @@ const root=path.resolve(__dirname,'..');
 const patch=JSON.parse(fs.readFileSync(path.join(root,'Global_Motion.maxpat'),'utf8')).patcher;
 const script=fs.readFileSync(path.join(root,'global_motion_ui.js'),'utf8');
 const spec=JSON.parse(fs.readFileSync(path.join(root,'source/global_motion_spec.json'),'utf8'));
+const sourceIds=spec.sources.slice().sort((a,b)=>(a.kind!=='lfo')-(b.kind!=='lfo')||a.index-b.index).map(s=>s.id);
 const checks=[];
 function check(name,body){body();checks.push({name,passed:true});}
 function harness(initialize=true){
@@ -21,12 +22,12 @@ function harness(initialize=true){
 const idFor=key=>spec.targets.find(t=>t.key===key).id;
 const overlap=(a,b)=>{const [x,y,w,h]=a.presentation_rect,[xx,yy,ww,hh]=b.presentation_rect;return x<xx+ww-1e-7&&xx<x+w-1e-7&&y<yy+hh-1e-7&&yy<y+h-1e-7;};
 
-check('All 54 saved controls proxy to parent without optimistic writes and reflect silently',()=>{
- const h=harness();h.c.filter_engine(0);assert.equal(Object.keys(spec.schema).length,54);
+check('All 98 saved controls proxy to parent without optimistic writes and reflect silently',()=>{
+ const h=harness();h.c.filter_engine(0);assert.equal(Object.keys(spec.schema).length,98);
  assert.deepEqual(h.calls[0],['motion-test-global-motion-edit','query']);
  for(const [key,[lo,hi,integer]] of Object.entries(spec.schema)){
   const before=h.c.state[key],value=integer?Math.round((lo+hi)/2):(lo+hi)/2;
-  const shown=/_source$/.test(key)?value-1:/_amount$/.test(key)?value*100:value;
+  const shown=/_source$/.test(key)?sourceIds.indexOf(value):/_amount$/.test(key)?value*100:value;
   h.c.param(key,shown);assert.equal(h.c.state[key],before,key+' wrote optimistic state');
   assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit',key,value]);
   const n=h.calls.length;h.c.reflect(key,value);assert.equal(h.c.state[key],value);assert.equal(h.named['ui_'+key].value,shown);assert.equal(h.calls.length,n);
@@ -34,21 +35,64 @@ check('All 54 saved controls proxy to parent without optimistic writes and refle
  const n=h.calls.length;h.c.param('missing',1);h.c.param('gm_tempo',NaN);h.c.param('gm_tempo',Infinity);h.c.reflect('gm_tempo',Infinity);h.c.reflect('gm_route1_source',1.5);h.c.reflect('gm_tempo',400);
  assert.equal(h.calls.length,n);assert.equal(h.c.state.gm_tempo,160);
 });
-check('Percent amounts and source menu indices roundtrip independently on all eight routes',()=>{
+check('Percent amounts and source menu indices roundtrip independently on all sixteen routes',()=>{
  const h=harness();
- for(let i=1;i<=8;i++){
-  const prefix='gm_route'+i+'_';const normalized=(i-4.5)/4;
+ for(let i=1;i<=spec.route_count;i++){
+  const prefix='gm_route'+i+'_';const normalized=(i-8.5)/8;
   h.c.param(prefix+'amount',normalized*100);assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit',prefix+'amount',normalized]);
   h.c.reflect(prefix+'amount',normalized);assert.equal(h.named['ui_'+prefix+'amount'].value,normalized*100);
-  h.c.param(prefix+'source',i%4);assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit',prefix+'source',i%4+1]);
-  h.c.reflect(prefix+'source',i%4+1);assert.equal(h.named['ui_'+prefix+'source'].value,i%4);
+  h.c.param(prefix+'source',i%sourceIds.length);assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit',prefix+'source',sourceIds[i%sourceIds.length]]);
+  h.c.reflect(prefix+'source',sourceIds[i%sourceIds.length]);assert.equal(h.named['ui_'+prefix+'source'].value,i%sourceIds.length);
  }
- for(let i=1;i<=8;i++)assert.equal(h.c.state['gm_route'+i+'_amount'],(i-4.5)/4);
+ for(let i=1;i<=spec.route_count;i++)assert.equal(h.c.state['gm_route'+i+'_amount'],(i-8.5)/8);
 });
 check('Already accepted values survive delayed initialization and trigger an authoritative query',()=>{
  const h=harness(false);h.c.reflect('gm_lfo1_sync',1);h.c.reflect('gm_tempo',88);h.c.reflect('gm_route8_source',1);h.c.reflect('gm_route8_amount',-.65);h.c.init();
  assert.equal(h.c.state.gm_tempo,88);assert.equal(h.named.ui_gm_route8_amount.value,-65);assert.equal(h.named.ui_gm_route8_source.value,0);
  assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit','query']);
+});
+check('Natural source menus keep the frozen envelope IDs and expose all four LFOs on every route',()=>{
+ const h=harness(),c=h.c;
+ assert.equal(spec.lfo_count,4);assert.equal(spec.route_count,16);assert.deepEqual(sourceIds,[1,2,5,6,3,4]);
+ for(let row=1;row<=16;row++)assert.deepEqual(h.named['ui_gm_route'+row+'_source'].items.filter(x=>x!==','),['LFO 1','LFO 2','LFO 3','LFO 4','Envelope 1','Envelope 2']);
+ for(let row=1;row<=16;row++)for(const [menuIndex,id] of sourceIds.entries()){
+  c.param('gm_route'+row+'_source',menuIndex);assert.deepEqual(h.calls.at(-1),['motion-test-global-motion-edit','gm_route'+row+'_source',id]);
+  c.reflect('gm_route'+row+'_source',id);assert.equal(h.named['ui_gm_route'+row+'_source'].value,menuIndex);
+  assert.equal(c.sourceForId(id).label,['LFO 1','LFO 2','LFO 3','LFO 4','Envelope 1','Envelope 2'][menuIndex]);
+ }
+ const before=JSON.stringify(c.state),calls=h.calls.length;
+ for(const bad of [-1,.5,6,99,NaN])c.param('gm_route16_source',bad);
+ assert.equal(JSON.stringify(c.state),before);assert.equal(h.calls.length,calls);
+});
+check('LFO and route pages only change visibility while hidden assignments retain live status',()=>{
+ const h=harness(),c=h.c;c.context('engine',0);
+ c.reflect('gm_route16_source',6);c.reflect('gm_route16_target',idFor('pitch'));c.reflect('gm_route16_amount',.25);
+ c.reflect('gm_lfo4_rate',.33);c.meter(6,-.4,.75);
+ assert(h.named.ui_gm_lfo4_rate.hidden);assert(h.named.ui_gm_route16_source.hidden);
+ assert(c.routeContext(16).active);assert(h.named.route_status_16.value.includes('LFO 4'));
+ assert(h.named.motion_lfo_bank_status.value.includes('LFO 3–4: 1 active'));
+ assert(h.named.motion_route_page_status.value.includes('9–16: 1 active / 1 assigned'));
+ const before=JSON.stringify(c.state),calls=h.calls.length;
+ for(const [bank,page] of [[1,1],[0,1],[1,0],[0,0]]){
+  c.lfo_bank(bank);c.route_page(page);assert.equal(c.lfoBank,bank);assert.equal(c.routePage,page);
+  for(let n=1;n<=4;n++)assert.equal(!!h.named['ui_gm_lfo'+n+'_rate'].hidden,Math.floor((n-1)/2)!==bank);
+  for(let n=1;n<=16;n++)assert.equal(!!h.named['ui_gm_route'+n+'_source'].hidden,Math.floor((n-1)/8)!==page);
+ }
+ for(const bad of [-1,.5,2,99,NaN]){c.lfo_bank(bad);c.route_page(bad);}
+ assert.equal(c.lfoBank,0);assert.equal(c.routePage,0);
+ assert.equal(JSON.stringify(c.state),before);assert.equal(h.calls.length,calls);assert.equal(c.meters[6].value,-.4);
+ c.focus_target('pitch');assert.equal(c.routePage,1);assert.equal(c.lfoBank,1);assert(!h.named.ui_gm_route16_source.hidden);assert(!h.named.ui_gm_lfo4_rate.hidden);
+ assert.equal(JSON.stringify(c.state),before);assert.equal(h.calls.length,calls);
+});
+check('Each hidden LFO independently enables tempo and reflects its own free rate and division',()=>{
+ const h=harness(),c=h.c,disabled=k=>h.named['ui_'+k].ignoreclick===1;
+ for(let n=1;n<=4;n++){
+  c.reflect('gm_lfo'+n+'_sync',1);c.reflect('gm_lfo'+n+'_division',5);c.reflect('gm_tempo',90);
+  assert(disabled('gm_lfo'+n+'_rate'));assert(!disabled('gm_lfo'+n+'_division'));assert(!disabled('gm_tempo'));
+  assert(h.named['lfo_status_'+n].value.includes('3.000 Hz'));
+  c.reflect('gm_lfo'+n+'_sync',0);assert(!disabled('gm_lfo'+n+'_rate'));assert(disabled('gm_lfo'+n+'_division'));assert(disabled('gm_tempo'));
+ }
+ for(const id of [5,6]){c.meter(id,-.8,.9);assert.deepEqual(h.named['motion_meter_'+id].messages.at(-1),['meter',-.8,.9,0]);}
 });
 check('Free rate and tempo division availability follows each LFO independently',()=>{
  const h=harness(),disabled=k=>h.named['ui_'+k].ignoreclick===1;
@@ -212,7 +256,7 @@ check('Search and engine filters map visible choices back to stable IDs and pres
  assert.equal(c.state.gm_route1_target,saved); // Parent acceptance is still required.
  const n=h.calls.length;c.param('gm_route1_target',999);c.param('gm_route1_target',.5);assert.equal(h.calls.length,n);
  c.clear_search();c.filter_engine(0);
- for(const engine of [0,1,2])for(let row=1;row<=8;row++)for(const target of spec.targets){
+ for(const engine of [0,1,2])for(let row=1;row<=spec.route_count;row++)for(const target of spec.targets){
   c.context('engine',engine);c.reflect('gm_route'+row+'_target',target.id);
   assert.equal(c.visibleTargets[row][h.named['ui_gm_route'+row+'_target'].value],target.id);
  }
@@ -232,7 +276,7 @@ check('Actual meter reflection clamps malformed ranges without editing saved sta
  const h=harness(),before=JSON.stringify(h.c.state),n=h.calls.length;
  h.c.meter(1,.37,.62);assert.equal(h.c.meters[1].value,.37);assert.deepEqual(h.named.motion_meter_1.messages.at(-1),['meter',.37,.62,0]);
  h.c.meter(2,-5,2);assert.deepEqual(h.named.motion_meter_2.messages.at(-1),['meter',-1,1,0]);
- const count=h.named.motion_meter_1.messages.length;h.c.meter(1,NaN,0);h.c.meter(1,0,Infinity);h.c.meter(5,0,0);assert.equal(h.named.motion_meter_1.messages.length,count);
+ const count=h.named.motion_meter_1.messages.length;h.c.meter(1,NaN,0);h.c.meter(1,0,Infinity);h.c.meter(99,0,0);assert.equal(h.named.motion_meter_1.messages.length,count);
  h.c.meter(3,.8,.8);assert.deepEqual(h.named.motion_meter_3.messages.at(-1),['meter',.8,.8,1]);h.c.meter(4,-.4,2);assert.deepEqual(h.named.motion_meter_4.messages.at(-1),['meter',0,1,1]);assert.equal(JSON.stringify(h.c.state),before);assert.equal(h.calls.length,n);
 });
 check('Local transport uses parent requests and accurately reflects update cancellation',()=>{
@@ -254,10 +298,14 @@ check('Shared Source Editor navigation and context queries leave sound, routing,
  assert.equal(h.calls.length,sends);assert.equal(h.boxes.reduce((n,b)=>n+b.messages.length,0),messages);
 });
 check('The complete workspace has no foreground overlaps and stays within its window',()=>{
- const h=harness(),shown=h.boxes.filter(b=>b.presentation&&!b.hidden&&b.maxclass!=='panel');
+ const h=harness();
  assert.deepEqual(patch.rect,[0,0,1120,900]);assert.equal(patch.enablehscroll,0);assert.equal(patch.enablevscroll,0);
- for(const b of shown){const [x,y,w,hh]=b.presentation_rect;assert(x>=0&&y>=0&&x+w<=1120&&y+hh<=900,b.varname||b.id);}
- for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++)assert(!overlap(shown[i],shown[j]),(shown[i].varname||shown[i].id)+' overlaps '+(shown[j].varname||shown[j].id));
+ for(let bank=0;bank<2;bank++)for(let page=0;page<2;page++){
+  h.c.lfo_bank(bank);h.c.route_page(page);
+  const shown=h.boxes.filter(b=>b.presentation&&!b.hidden&&b.maxclass!=='panel');
+  for(const b of shown){const [x,y,w,hh]=b.presentation_rect;assert(x>=0&&y>=0&&x+w<=1120&&y+hh<=900,b.varname||b.id);}
+  for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++)assert(!overlap(shown[i],shown[j]),(shown[i].varname||shown[i].id)+' overlaps '+(shown[j].varname||shown[j].id));
+ }
 });
 check('Every proxy and accepted-state bus is connected with one host inlet and no synthesis objects',()=>{
  const boxes=patch.boxes.map(e=>e.box),lines=patch.lines.map(e=>e.patchline),named=n=>boxes.find(b=>b.varname===n);
@@ -269,6 +317,14 @@ check('Every proxy and accepted-state bus is connected with one host inlet and n
   const proxy=named('ui_'+key),pre=boxes.find(b=>b.text==='prepend param '+key);assert(proxy&&pre,key);assert(connected(proxy,pre)&&connected(pre,ui),key);
  }
  for(const [name,bus] of [['accepted_motion_state','r #1-global-motion-state'],['accepted_transport_state','r #1-expanded-editor-command']]){assert.equal(named(name).text,bus);assert(connected(named(name),ui));}
+ for(const [stem,command] of [['motion_lfo_bank_','lfo_bank'],['motion_route_page_','route_page']])for(let page=0;page<2;page++){
+  const button=named(stem+page),message=boxes.find(b=>b.maxclass==='message'&&b.text===command+' '+page);
+  assert(button&&message);assert(connected(button,message)&&connected(message,ui));assert(!Object.hasOwn(spec.schema,stem+page));
+ }
+ const groups=harness().c.motionPageGroups,names=[...groups.lfos.flat(),...groups.routes.flat()];
+ assert.equal(new Set(names).size,names.length,'No page object belongs to conflicting groups');
+ for(let n=1;n<=4;n++)assert(groups.lfos[Math.floor((n-1)/2)].includes('ui_gm_lfo'+n+'_rate'));
+ for(let n=1;n<=16;n++)assert(groups.routes[Math.floor((n-1)/8)].includes('ui_gm_route'+n+'_source'));
  assert(!boxes.some(b=>b.maxclass==='newobj'&&/(?:^|\s)(?:gen~|poly~|buffer~|record~|adc~|dac~|cycle~|groove~)(?:\s|$)/.test(b.text)));
  assert(!/new Task|setTimeout|setInterval/.test(script));
 });

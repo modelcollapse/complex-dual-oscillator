@@ -18,7 +18,7 @@ def button(label,command,x,y,w,name):
     q=p.msg(command);p.wire(b,q);p.wire(q,ui);return b
 
 p.label('SPEECH PHRASES',24,16,690,34,24,ACCENT)
-p.label('Build phrases from the 92 Plaits words · up to 16 words · v0.10.0',24,54,720,20,11,MUTED)
+p.label('Build phrases from the 92 Plaits words · up to 16 words · v0.11.0',24,54,720,20,11,MUTED)
 p.panel(20,88,740,92)
 p.label('TARGET',36,100,120,16,10,MUTED)
 side=p.menu('phrase_side',['Plaits A','Plaits B'],36,123,120);send(side,'target')

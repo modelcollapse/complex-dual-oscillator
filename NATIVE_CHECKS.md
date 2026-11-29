@@ -1,20 +1,69 @@
-# Native Max checks — 0.10.0
+# Native Max checks — 0.11.0
 
-The current focused native plan requires **214 assertions across 114 cases**, including 96 Speech word captures: all 92 built-in identities distributed across A/B, plus four endpoint repeats. A run qualifies only after every planned case completes with matching runtime, catalog, suite and fixture hashes. The [canonical report](verification_native_speech_browser.json) records actual execution and status; [verification_native_ux.json](verification_native_ux.json) is its byte-identical compatibility alias. [Current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46215775246) and the required **42-suite** [offline report](verification_release.json) are separate evidence.
+Version 0.11.0 passed **56 native assertions across 43 cases**, with **44 signal captures**, for the four-LFO/16-route expansion. The [canonical report](verification_native_lfo_expansion.json) records the completed cases and runtime/suite/fixture hashes; [verification_native_ux.json](verification_native_ux.json) must match it byte for byte. The complete **43-suite** [offline report](verification_release.json) passed with no blocked suites. [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
+
+The native run retains its original 150-source map and the pinned, passing [native-time offline report](verification_release_before_packaging_policy_fix.json). After native execution, only the packaging validator was corrected to check inactive route 16's declared source default of 6 (LFO 4), rather than a guessed 1; runtime and native harness bytes stayed unchanged. The full 43-suite gate passed again against the current map, whose only difference is `source/package_release.py`. The report's `packaging_policy_lineage` binds both reports and the raw native result without relabeling the original provenance.
 
 ## Current focused scope
+
+The isolated fixture captures the production global generator and engine signal paths with speaker routes muted. It observes native widget callbacks for LFO banks, route pages and source-menu IDs. These callbacks exercise actual Max controls; they do not establish a full-app physical mouse-click pass. Read each case's measured signals and acceptance details rather than inferring execution from a listed feature.
+
+| Executed area | Cases | Assertions |
+|---|---:|---:|
+| Stopped startup | 1 | 1 |
+| Independent Free Hz sources | 4 | 8 |
+| Tempo-synchronized sources | 4 | 4 |
+| Seven waveform shapes on all four LFOs | 7 | 7 |
+| Shared-trigger restart/free phase and all-source slew | 2 | 2 |
+| Retained envelope source IDs and release | 2 | 2 |
+| All 16 isolated route-to-pitch comparisons | 16 | 16 |
+| Bypass and stacked amounts | 1 | 2 |
+| Three engine audio/effective-level paths | 3 | 6 |
+| Actual save-worker/scene roundtrip and format-7 migration | 1 | 3 |
+| Native paging and source menus | 1 | 3 |
+| Cleanup and DSP-state restoration | 1 | 2 |
+| **Complete executed plan** | **43** | **56** |
+
+Two original native JPEGs were visually reviewed separately from the 56 automated assertions. Both show playback stopped with DSP on. [manifest_v011.json](media/images/screenshots/manifest_v011.json) binds the image bytes, observed state, runtime hashes and native report.
+
+| Capture | Observed state |
+|---|---|
+| [20 LFO 1–2 / routes 1–8](media/images/screenshots/20-global-lfos-1-2.jpg) | Sine 0.11 Hz / Triangle 0.07 Hz; route 1 A Position 20%, route 5 B Pan 10%. |
+| [21 LFO 3–4 / routes 9–16](media/images/screenshots/21-global-lfos-3-4.jpg) | Ramp up 0.043 Hz / Smooth random 0.019 Hz; route 9 A Level 10%, route 16 B Position 15%. |
+
+Both captures show two active assignments in each bank/page summary and visible envelope cards. Free clocks leave Division controls inactive, and Drone leaves envelope Release inactive. Two physical CUA tab clicks selected the second LFO bank and route page; that observed switching is separate from the unattended assertions and does not establish a whole-app physical mouse test.
+
+## Manual acceptance checks — 0.11.0
+
+The checks below describe additional acceptance work. Listing them does not mean the current fixture executed every interaction or combination.
+
+1. Open the complete `Complex_Dual_Oscillator.maxpat` package. Confirm version 0.11.0 and no fresh missing-object or compilation errors. A fresh session starts in Expanded/factory 11/Drone with PLAY off, AUTO PLAY on and master −18 dB.
+2. Open GLOBAL MOTION and edit all four sources through **LFO 1–2 / LFO 3–4**. Check each shape, Free Hz, Tempo sync/division, trigger restart and slew. A hidden LFO must keep affecting its assigned routes; changing the bank must not change parameters, transport or sound history.
+3. Use **ROUTES 1–8 / ROUTES 9–16**. Assign LFO 3/4 and both envelopes on the second page, with different signed amounts. Check activity summaries, independent ON switches, global bypass, search/filter retention and stacked modulation. Clicking an assigned dial's badge must reveal a matching route page and source bank.
+4. Confirm LFO 1–4 meters are bipolar and envelope meters are unipolar. Meters reflect audio-engine snapshots and remain static while DSP is off. Saved base knobs remain editable; modulation does not create sound Undo entries.
+5. Save/reload the current sound and both scenes with LFO 3/4 and routes 9–16 populated. Import a format-7 sound with LFO/envelope routes and scene material; confirm all old values and source meanings remain intact and new routes are Off. Save/recover an isolated workspace with audio and unfinished wave/partial/phrase drafts, retaining stopped playback.
+6. Repeat engine/method changes and retained Speech, phrase, recording/material, Auto Play and MIDI/HOLD checks in [TESTING.md](TESTING.md). Clear-word phrase preparation must also disable target Voice/Word motion assigned on routes 9–16.
+7. Check active DSP CPU/audio stability at the sample rate and vector size intended for use. A stopped Max process RAM snapshot is not an active DSP benchmark. Test optional FLUX/ES-8 calibration only with the actual hardware.
+
+The numerical/mock gate does not execute Max or its externals. Native results establish only their recorded conditions, not every voice/range combination, speech intelligibility, physical inputs, Windows execution, perceptual quality, latency, underruns, real-time CPU deadlines or a user's concurrent production session. Report OS, Max version, sample rate/vector size and a repeatable sequence for failures.
+
+## Historical native record — 0.10.0
+
+Version 0.10.0 passed **214 native assertions across 114 cases**, including 96 Speech word captures: all 92 built-in identities distributed across A/B, plus four endpoint repeats. Its [retained native report](verification_native_speech_browser_v010.json), [0.10.0 CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46215775246) and [42-suite offline report](https://github.com/modelcollapse/complex-dual-oscillator/blob/v0.10.0/verification_release.json) retain their original version and runtime hashes. These results do not cover the changed 0.11.0 runtime.
+
+### Scope of the historical 0.10.0 fixture
 
 The fixture drives the actual native Bank/Word widgets through their callbacks, waits for accepted selections and control settling, and auditions through the production Speech path. Each word capture compares signal features with a separate instance of the same bundled external configured for the expected word and another for the adjacent wrong word. The expected reference must win by the fixed margin, with finite nonzero actual/reference audio. This is signal-identity evidence at the recorded settings, not a human intelligibility or pronunciation review.
 
 The plan also covers the six Drone/Keys/Pulse × Legacy/Word-controls mappings, four LPG activity cases, simultaneous Global Motion values and word/vowel availability, saved LPG values, format-6 migration, a two-bank phrase, Stop during a loop, Stop before the first settled phrase HIT, safe unsupported text, stopped startup, actual menu/LPG callback routes and restoration of the original global DSP state with a fresh reply. Read the report's per-case details for the executed conditions and results. The 96 captures are not all 92 words on both sides, nor every Speed/Character/Prosody/pitch setting.
 
-The private fixture has an isolated bus namespace/workspace directory and two zero-gain speaker routes. It uses transformed runtime copies, not byte-identical fixture files; provenance binds those copies to the delivered originals. Two fixture-only reference externals are comparison instruments, not new production engines. The current unattended suite observes native widget callbacks but does **not** establish a full-app physical mouse-click pass. Screenshot observations are separate from automated audio/control assertions.
+The private fixture has an isolated bus namespace/workspace directory and two zero-gain speaker routes. It uses transformed runtime copies, not byte-identical fixture files; provenance binds those copies to the delivered originals. Two fixture-only reference externals are comparison instruments, not new production engines. The historical unattended suite observes native widget callbacks but does **not** establish a full-app physical mouse-click pass. Screenshot observations are separate from automated audio/control assertions.
 
 The screenshot set is [17 Word browser](media/images/screenshots/17-speech-word-browser.jpg), [18 Speech phrases](media/images/screenshots/18-speech-phrases.jpg) and [19 Speech Global Motion](media/images/screenshots/19-speech-global-motion.jpg). [manifest_v010.json](media/images/screenshots/manifest_v010.json) binds original bytes, visible states, runtime hashes and the native report. Screenshots locate controls; they do not establish audibility, input behavior or CPU deadlines.
 
-## Manual acceptance checks — 0.10.0
+### Manual acceptance checks — historical 0.10.0
 
-These requirements extend beyond the focused native assertions; listing them does not mean they were executed in the current fixture.
+These requirements extend beyond the focused native assertions; listing them does not mean they were executed in the historical fixture.
 
 1. Extract the full package and open `Complex_Dual_Oscillator.maxpat`. Confirm 0.10.0, no fresh missing-object/compilation errors, Expanded/factory 11/Drone, PLAY off, AUTO PLAY on and master −18 dB.
 2. Select Plaits Speech on A and B. Exercise all five Bank/Word menus, Prev/Next wrap, nearby HIT and PLAY/STOP MIX. Confirm the source/mix context and actual button interaction. With AUTO PLAY off, menu changes must stay silent; an explicit HIT remains available.
@@ -28,7 +77,7 @@ The numerical/mock gate does not execute Max or the externals. Native captures d
 
 ## Historical native record — 0.9.1
 
-The 0.9.1 selection/Auto Play run passed **210 unattended assertions across 73 cases**. Its [native report](verification_native_autoplay_v091.json) and [compatibility copy](verification_native_ux_v091.json) retain that version and runtime hashes. Six independent mouse-state checks were derived separately from 17 recorded native callbacks. The raw capture's ordered protocol failed because of repeated cycles and a final PLAY-on state; the [raw report](verification_native_mouse_capture_v091.json), [provenance](verification_native_mouse_capture_provenance_v091.json) and [derived checks](verification_native_mouse_state_checks_v091.json) preserve that distinction. None of those artifacts is current 0.10.0 execution.
+The 0.9.1 selection/Auto Play run passed **210 unattended assertions across 73 cases**. Its [native report](verification_native_autoplay_v091.json) and [compatibility copy](verification_native_ux_v091.json) retain that version and runtime hashes. Six independent mouse-state checks were derived separately from 17 recorded native callbacks. The raw capture's ordered protocol failed because of repeated cycles and a final PLAY-on state; the [raw report](verification_native_mouse_capture_v091.json), [provenance](verification_native_mouse_capture_provenance_v091.json) and [derived checks](verification_native_mouse_state_checks_v091.json) preserve that distinction. None of those artifacts is current 0.11.0 execution.
 
 The [0.9.1 selection screenshot](media/images/screenshots/16-auto-play-selection.jpg), [manifest](media/images/screenshots/manifest_v091.json), [38-suite offline report](https://github.com/modelcollapse/complex-dual-oscillator/blob/v0.9.1/verification_release.json) and [CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46209490559) are historical. Its 28-group deterministic Auto Play suite remains part of current offline regression coverage.
 
@@ -36,7 +85,7 @@ The [0.9.1 selection screenshot](media/images/screenshots/16-auto-play-selection
 
 ## Historical native record — 0.9.0
 
-Version 0.9.0 passed **847 automated native checks, including 258 A/B/play-mode voice cases and all 30 factory sounds**. Its [native report](verification_native_voices_v090.json), [CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717) and [37-suite offline report](https://github.com/modelcollapse/complex-dual-oscillator/blob/v0.9.0/verification_release.json) cover that version. They are historical results, not current 0.10.0 execution.
+Version 0.9.0 passed **847 automated native checks, including 258 A/B/play-mode voice cases and all 30 factory sounds**. Its [native report](verification_native_voices_v090.json), [CI run](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46173947717) and [37-suite offline report](https://github.com/modelcollapse/complex-dual-oscillator/blob/v0.9.0/verification_release.json) cover that version. They are historical results, not current 0.11.0 execution.
 
 ### Scope of the historical 0.9.0 native fixture
 

@@ -35,6 +35,18 @@ Param gm_env2_attack(2000, min=1, max=20000);
 Param gm_env2_decay(4000, min=1, max=20000);
 Param gm_env2_sustain(0.3, min=0, max=1);
 Param gm_env2_release(3000, min=1, max=30000);
+Param gm_lfo3_wave(0, min=0, max=6);
+Param gm_lfo3_rate(0.043, min=0.01, max=40);
+Param gm_lfo3_sync(0, min=0, max=1);
+Param gm_lfo3_division(4, min=0, max=8);
+Param gm_lfo3_retrigger(0, min=0, max=1);
+Param gm_lfo3_slew(0, min=0, max=2000);
+Param gm_lfo4_wave(0, min=0, max=6);
+Param gm_lfo4_rate(0.019, min=0.01, max=40);
+Param gm_lfo4_sync(0, min=0, max=1);
+Param gm_lfo4_division(4, min=0, max=8);
+Param gm_lfo4_retrigger(0, min=0, max=1);
+Param gm_lfo4_slew(0, min=0, max=2000);
 History h_gm_trigger(0);
 History h_gm_gate(0);
 History h_gm_init(0);
@@ -43,15 +55,25 @@ History h_gm_rate1(0.11);
 History h_gm_cycle1(0);
 History h_gm_hold1(0);
 History h_gm_slew1(0);
-History h_gm_env1_state(0);
-History h_gm_env1_level(0);
-History h_gm_env1_position(0);
-History h_gm_env1_start(0);
 History h_gm_phase2(0);
 History h_gm_rate2(0.07);
 History h_gm_cycle2(0);
 History h_gm_hold2(0);
 History h_gm_slew2(0);
+History h_gm_phase3(0);
+History h_gm_rate3(0.043);
+History h_gm_cycle3(0);
+History h_gm_hold3(0);
+History h_gm_slew3(0);
+History h_gm_phase4(0);
+History h_gm_rate4(0.019);
+History h_gm_cycle4(0);
+History h_gm_hold4(0);
+History h_gm_slew4(0);
+History h_gm_env1_state(0);
+History h_gm_env1_level(0);
+History h_gm_env1_position(0);
+History h_gm_env1_start(0);
 History h_gm_env2_state(0);
 History h_gm_env2_level(0);
 History h_gm_env2_position(0);
@@ -92,33 +114,6 @@ gm_wrap1=gm_next_phase1 < gm_phase1;
 gm_next_cycle1=gm_wrap1 ? gm_phase((gm_cycle1+1)/1048576)*1048576 : gm_cycle1;
 gm_next_hold1=gm_wrap1 ? gm_random(gm_next_cycle1,1) : gm_hold1;
 
-gm_env1_state=h_gm_env1_state;
-gm_env1_level=h_gm_env1_level;
-gm_env1_position=h_gm_env1_position;
-gm_env1_start=h_gm_env1_start;
-if (gm_rise || gm_gate_rise) {
-    gm_env1_state=1;gm_env1_start=gm_env1_level;gm_env1_position=0;
-}
-if (!gm_gate && gm_env1_state!=0 && gm_env1_state!=4) {
-    gm_env1_state=4;gm_env1_start=gm_env1_level;gm_env1_position=0;
-}
-if (gm_env1_state==1) {
-    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_attack,1000000),1,20000)));
-    gm_env1_level=gm_env1_start+(1-gm_env1_start)*gm_env1_position;
-    if (gm_env1_position>=1) { gm_env1_state=2;gm_env1_start=1;gm_env1_position=0; }
-} else if (gm_env1_state==2) {
-    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_decay,1000000),1,20000)));
-    gm_env1_level=gm_env1_start+(clamp(gm_safe(gm_env1_sustain,1000000),0,1)-gm_env1_start)*gm_env1_position;
-    if (gm_env1_position>=1) { gm_env1_state=3;gm_env1_position=0; }
-} else if (gm_env1_state==3) {
-    gm_env1_level=clamp(gm_safe(gm_env1_sustain,1000000),0,1);
-} else if (gm_env1_state==4) {
-    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_release,1000000),1,30000)));
-    gm_env1_level=gm_env1_start*(1-gm_env1_position);
-    if (gm_env1_position>=1) { gm_env1_state=0;gm_env1_level=0;gm_env1_position=0; }
-} else { gm_env1_level=0; }
-gm_env1_level=clamp(gm_env1_level,0,1);
-
 gm_wave2=floor(clamp(gm_safe(gm_lfo2_wave,1000000),0,6)+.5);
 gm_division2=floor(clamp(gm_safe(gm_lfo2_division,1000000),0,8)+.5);
 gm_beats2=(gm_division2==0 ? 16 : (gm_division2==1 ? 8 : (gm_division2==2 ? 4 : (gm_division2==3 ? 2 : (gm_division2==4 ? 1 : (gm_division2==5 ? 0.5 : (gm_division2==6 ? 0.25 : (gm_division2==7 ? 0.3333333333333333 : 0.16666666666666666))))))));
@@ -147,6 +142,89 @@ gm_wrap2=gm_next_phase2 < gm_phase2;
 gm_next_cycle2=gm_wrap2 ? gm_phase((gm_cycle2+1)/1048576)*1048576 : gm_cycle2;
 gm_next_hold2=gm_wrap2 ? gm_random(gm_next_cycle2,2) : gm_hold2;
 
+gm_wave3=floor(clamp(gm_safe(gm_lfo3_wave,1000000),0,6)+.5);
+gm_division3=floor(clamp(gm_safe(gm_lfo3_division,1000000),0,8)+.5);
+gm_beats3=(gm_division3==0 ? 16 : (gm_division3==1 ? 8 : (gm_division3==2 ? 4 : (gm_division3==3 ? 2 : (gm_division3==4 ? 1 : (gm_division3==5 ? 0.5 : (gm_division3==6 ? 0.25 : (gm_division3==7 ? 0.3333333333333333 : 0.16666666666666666))))))));
+gm_want_rate3=gm_lfo3_sync>=.5 ? gm_tempo_value/(60*gm_beats3) : clamp(gm_safe(gm_lfo3_rate,1000000),.01,40);
+gm_rate3=h_gm_rate3+gm_alpha*(gm_want_rate3-h_gm_rate3);
+gm_reset3=!h_gm_init || (gm_rise && gm_lfo3_retrigger>=.5);
+gm_phase3=gm_reset3 ? 0 : h_gm_phase3;
+gm_cycle3=gm_reset3 ? 0 : h_gm_cycle3;
+gm_hold3=gm_reset3 ? gm_random(0,3) : h_gm_hold3;
+gm_output3=sin(6.283185307179586*gm_phase3);
+if (gm_wave3==1) { gm_output3=1-4*abs(gm_phase3-.5); }
+else if (gm_wave3==2) { gm_output3=2*gm_phase3-1; }
+else if (gm_wave3==3) { gm_output3=1-2*gm_phase3; }
+else if (gm_wave3==4) { gm_output3=gm_phase3<.5 ? 1 : -1; }
+else if (gm_wave3==5) { gm_output3=gm_hold3; }
+else if (gm_wave3==6) {
+    gm_blend3=gm_phase3*gm_phase3*(3-2*gm_phase3);
+    gm_future3=gm_random(gm_phase((gm_cycle3+1)/1048576)*1048576,3);
+    gm_output3=gm_hold3+(gm_future3-gm_hold3)*gm_blend3;
+}
+gm_slew_ms3=clamp(gm_safe(gm_lfo3_slew,1000000),0,2000);
+gm_slew_alpha3=gm_slew_ms3>0 ? 1-exp(-1000/(samplerate*max(gm_slew_ms3,.000001))) : 1;
+gm_smoothed3=!h_gm_init || gm_slew_ms3<=0 ? gm_output3 : h_gm_slew3+gm_slew_alpha3*(gm_output3-h_gm_slew3);
+gm_next_phase3=gm_phase(gm_phase3+gm_rate3/samplerate);
+gm_wrap3=gm_next_phase3 < gm_phase3;
+gm_next_cycle3=gm_wrap3 ? gm_phase((gm_cycle3+1)/1048576)*1048576 : gm_cycle3;
+gm_next_hold3=gm_wrap3 ? gm_random(gm_next_cycle3,3) : gm_hold3;
+
+gm_wave4=floor(clamp(gm_safe(gm_lfo4_wave,1000000),0,6)+.5);
+gm_division4=floor(clamp(gm_safe(gm_lfo4_division,1000000),0,8)+.5);
+gm_beats4=(gm_division4==0 ? 16 : (gm_division4==1 ? 8 : (gm_division4==2 ? 4 : (gm_division4==3 ? 2 : (gm_division4==4 ? 1 : (gm_division4==5 ? 0.5 : (gm_division4==6 ? 0.25 : (gm_division4==7 ? 0.3333333333333333 : 0.16666666666666666))))))));
+gm_want_rate4=gm_lfo4_sync>=.5 ? gm_tempo_value/(60*gm_beats4) : clamp(gm_safe(gm_lfo4_rate,1000000),.01,40);
+gm_rate4=h_gm_rate4+gm_alpha*(gm_want_rate4-h_gm_rate4);
+gm_reset4=!h_gm_init || (gm_rise && gm_lfo4_retrigger>=.5);
+gm_phase4=gm_reset4 ? 0 : h_gm_phase4;
+gm_cycle4=gm_reset4 ? 0 : h_gm_cycle4;
+gm_hold4=gm_reset4 ? gm_random(0,4) : h_gm_hold4;
+gm_output4=sin(6.283185307179586*gm_phase4);
+if (gm_wave4==1) { gm_output4=1-4*abs(gm_phase4-.5); }
+else if (gm_wave4==2) { gm_output4=2*gm_phase4-1; }
+else if (gm_wave4==3) { gm_output4=1-2*gm_phase4; }
+else if (gm_wave4==4) { gm_output4=gm_phase4<.5 ? 1 : -1; }
+else if (gm_wave4==5) { gm_output4=gm_hold4; }
+else if (gm_wave4==6) {
+    gm_blend4=gm_phase4*gm_phase4*(3-2*gm_phase4);
+    gm_future4=gm_random(gm_phase((gm_cycle4+1)/1048576)*1048576,4);
+    gm_output4=gm_hold4+(gm_future4-gm_hold4)*gm_blend4;
+}
+gm_slew_ms4=clamp(gm_safe(gm_lfo4_slew,1000000),0,2000);
+gm_slew_alpha4=gm_slew_ms4>0 ? 1-exp(-1000/(samplerate*max(gm_slew_ms4,.000001))) : 1;
+gm_smoothed4=!h_gm_init || gm_slew_ms4<=0 ? gm_output4 : h_gm_slew4+gm_slew_alpha4*(gm_output4-h_gm_slew4);
+gm_next_phase4=gm_phase(gm_phase4+gm_rate4/samplerate);
+gm_wrap4=gm_next_phase4 < gm_phase4;
+gm_next_cycle4=gm_wrap4 ? gm_phase((gm_cycle4+1)/1048576)*1048576 : gm_cycle4;
+gm_next_hold4=gm_wrap4 ? gm_random(gm_next_cycle4,4) : gm_hold4;
+
+gm_env1_state=h_gm_env1_state;
+gm_env1_level=h_gm_env1_level;
+gm_env1_position=h_gm_env1_position;
+gm_env1_start=h_gm_env1_start;
+if (gm_rise || gm_gate_rise) {
+    gm_env1_state=1;gm_env1_start=gm_env1_level;gm_env1_position=0;
+}
+if (!gm_gate && gm_env1_state!=0 && gm_env1_state!=4) {
+    gm_env1_state=4;gm_env1_start=gm_env1_level;gm_env1_position=0;
+}
+if (gm_env1_state==1) {
+    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_attack,1000000),1,20000)));
+    gm_env1_level=gm_env1_start+(1-gm_env1_start)*gm_env1_position;
+    if (gm_env1_position>=1) { gm_env1_state=2;gm_env1_start=1;gm_env1_position=0; }
+} else if (gm_env1_state==2) {
+    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_decay,1000000),1,20000)));
+    gm_env1_level=gm_env1_start+(clamp(gm_safe(gm_env1_sustain,1000000),0,1)-gm_env1_start)*gm_env1_position;
+    if (gm_env1_position>=1) { gm_env1_state=3;gm_env1_position=0; }
+} else if (gm_env1_state==3) {
+    gm_env1_level=clamp(gm_safe(gm_env1_sustain,1000000),0,1);
+} else if (gm_env1_state==4) {
+    gm_env1_position=min(1,gm_env1_position+1000/(samplerate*clamp(gm_safe(gm_env1_release,1000000),1,30000)));
+    gm_env1_level=gm_env1_start*(1-gm_env1_position);
+    if (gm_env1_position>=1) { gm_env1_state=0;gm_env1_level=0;gm_env1_position=0; }
+} else { gm_env1_level=0; }
+gm_env1_level=clamp(gm_env1_level,0,1);
+
 gm_env2_state=h_gm_env2_state;
 gm_env2_level=h_gm_env2_level;
 gm_env2_position=h_gm_env2_position;
@@ -173,13 +251,17 @@ if (gm_env2_state==1) {
     if (gm_env2_position>=1) { gm_env2_state=0;gm_env2_level=0;gm_env2_position=0; }
 } else { gm_env2_level=0; }
 gm_env2_level=clamp(gm_env2_level,0,1);
-
 out1=clamp(gm_smoothed1,-1,1);
 out2=clamp(gm_smoothed2,-1,1);
 out3=gm_phase1;
 out4=gm_phase2;
 out5=gm_env1_level;
 out6=gm_env2_level;
+out7=clamp(gm_smoothed3,-1,1);
+out8=gm_phase3;
+out9=clamp(gm_smoothed4,-1,1);
+out10=gm_phase4;
+
 // STATE COMMITS: all history reads precede these writes.
 h_gm_trigger=gm_trigger;h_gm_gate=gm_gate;h_gm_init=1;
 h_gm_phase1=gm_next_phase1;
@@ -187,15 +269,25 @@ h_gm_rate1=gm_rate1;
 h_gm_cycle1=gm_next_cycle1;
 h_gm_hold1=gm_next_hold1;
 h_gm_slew1=gm_smoothed1;
-h_gm_env1_state=gm_env1_state;
-h_gm_env1_level=gm_env1_level;
-h_gm_env1_position=gm_env1_position;
-h_gm_env1_start=gm_env1_start;
 h_gm_phase2=gm_next_phase2;
 h_gm_rate2=gm_rate2;
 h_gm_cycle2=gm_next_cycle2;
 h_gm_hold2=gm_next_hold2;
 h_gm_slew2=gm_smoothed2;
+h_gm_phase3=gm_next_phase3;
+h_gm_rate3=gm_rate3;
+h_gm_cycle3=gm_next_cycle3;
+h_gm_hold3=gm_next_hold3;
+h_gm_slew3=gm_smoothed3;
+h_gm_phase4=gm_next_phase4;
+h_gm_rate4=gm_rate4;
+h_gm_cycle4=gm_next_cycle4;
+h_gm_hold4=gm_next_hold4;
+h_gm_slew4=gm_smoothed4;
+h_gm_env1_state=gm_env1_state;
+h_gm_env1_level=gm_env1_level;
+h_gm_env1_position=gm_env1_position;
+h_gm_env1_start=gm_env1_start;
 h_gm_env2_state=gm_env2_state;
 h_gm_env2_level=gm_env2_level;
 h_gm_env2_position=gm_env2_position;

@@ -1,4 +1,12 @@
-# Changes in v0.10.0
+# Changes in v0.11.0
+
+- Expanded shared Global Motion from two to four LFOs and from eight to 16 independent routing rows. Every LFO retains seven shapes, Free Hz/Tempo sync, division, shared-trigger restart and slew; the existing local LFOs and two global envelopes are retained.
+- Kept the Global Motion window at 1120×900 with LFO 1–2 / 3–4 banks and Routes 1–8 / 9–16 pages. Hidden assignments remain active, summaries show route activity, and a knob's assignment shortcut reveals a matching route page and source bank. Paging is a view change, not a saved sound edit or Undo step.
+- Extended actual source meters and read-only range indicators to all four bipolar LFOs and both unipolar envelopes. Each route still has its own signed amount and bypass; the 138 destination IDs are unchanged.
+- Added format `dual-oscillator/8` with 326 parameters: the frozen 282 format-7 values plus 12 LFO settings and 32 extra-route settings. Formats 1–7 import old current/scene values, source meanings and material state; new routes start Off. Original source IDs 1/2 remain LFO 1/2, 3/4 remain Envelope 1/2, and 5/6 select the added LFO 3/4.
+- Verified the LFO expansion with 43 passing offline suites and 56 passing native assertions across 43 cases, including 44 signal captures. Two separately observed native screenshots in `manifest_v011.json` show both banks/pages. The reports disclose the isolated post-native packaging-validator correction; runtime and native harness bytes remained unchanged. The 0.10.0 Speech, 0.9.1 selection/mouse and 0.9.0 every-voice reports retain their historical scope.
+
+# Changes in v0.10.0 — historical
 
 - Exposed the existing 92 Speech words in five named Bank/Word menus on A/B, with nearby Prev/Next, duration-aware HIT and shared PLAY/STOP MIX. Keys/Word controls selects whole words; Drone chooses a named frame-scan target. Base/live labels explain modulation without moving the saved menu selection.
 - Added PHRASE for up to 16 fixed-vocabulary words/pauses, extra Gap and Loop. PREPARE CLEAR WORDS explicitly selects Keys/Word controls, a sustaining shared amp and target Voice/Word motion off in one undoable edit. Unsupported text remains an unfinished draft without partly applying it. Existing recorded/imported audio remains available for custom speech; arbitrary text-to-speech is outside this release.
@@ -7,7 +15,7 @@
 - Settled accepted bank/word selections before triggering and retained longer-word gate estimates. Stop, Panic and superseding sound/material/MIDI/HOLD/HIT operations cancel pending auditions and phrase steps while retaining sound history. Ordinary cancellation preserves MIDI/HOLD ownership; PANIC clears held notes and HOLD.
 - Phrase Apply, preparation and target/settings changes now wait during an active sound update. Rejected edits preserve exact unfinished text, dirty state, pending factory/load values and Undo history.
 - Added sound format `dual-oscillator/7` with 282 parameters: the frozen previous 260, two LPG colour values and 20 phrase settings. Formats 1–6 migrate with original meanings and safe defaults. Workspace checkpoints also retain unfinished phrase text.
-- Added compiled-catalog, browser, phrase and native-fixture contract regression coverage. The release requires 42 offline suites; the focused native plan requires 214 assertions across 114 cases with 96 word captures. Reports and [current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46215775246) record actual execution and source bindings. Earlier 0.9.1 selection/mouse and 0.9.0 every-voice evidence remains historical.
+- Added compiled-catalog, browser, phrase and native-fixture contract regression coverage. The release requires 42 offline suites; the focused native plan requires 214 assertions across 114 cases with 96 word captures. Reports and [0.10.0 CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46215775246) record actual execution and source bindings. Earlier 0.9.1 selection/mouse and 0.9.0 every-voice evidence remains historical.
 
 # Changes in v0.9.1 — historical
 

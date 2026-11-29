@@ -7,20 +7,20 @@
   "patches": [
     {
       "file": "Complex_Dual_Oscillator.maxpat",
-      "boxes": 3304,
-      "connections": 4653,
-      "named_objects": 551
+      "boxes": 4858,
+      "connections": 6987,
+      "named_objects": 595
     },
     {
       "file": "complex_voice.maxpat",
-      "boxes": 37,
-      "connections": 18,
+      "boxes": 41,
+      "connections": 20,
       "named_objects": 0
     },
     {
       "file": "coupled_core.gendsp",
-      "boxes": 35,
-      "connections": 17,
+      "boxes": 39,
+      "connections": 19,
       "named_objects": 0
     },
     {
@@ -30,9 +30,9 @@
       "named_objects": 0
     }
   ],
-  "core_signal_inputs": 10,
+  "core_signal_inputs": 12,
   "core_signal_outputs": 7,
-  "core_parameters": 78,
+  "core_parameters": 110,
   "documented_oversampling_factor": 4,
   "connected_parameter_routes_checked": true,
   "controller_gate_trigger_velocity_routes_checked": true,

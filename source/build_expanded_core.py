@@ -105,7 +105,9 @@ def schema():
                     'partialA':[32,4],'partialB':[32,4],
                     'sourceA':[0,1],'sourceB':[0,1],
                     'spectralA':[512,1],'spectralB':[512,1]},
-         'inputs':['frequency_hz','trigger','gesture1','gesture2','audioA','audioB','global_lfo1','global_lfo2','global_env1','global_env2'],
+         'inputs':['frequency_hz','trigger','gesture1','gesture2','audioA','audioB'] + [
+             'global_'+('env' if source['kind']=='envelope' else 'lfo')+str(source['index'])
+             for source in gm.SOURCES],
          'outputs':['stereo_L','stereo_R','source_A','source_B','carrier_A','carrier_B']}
     out['modulation_map']={
         '0':{'position':'Unused','column':'Unused','shape':'Pulse width (Pulse waveform)'},
@@ -511,8 +513,9 @@ def build(spec):
     src=code(spec)
     (ROOT/'expanded_core_v061.genexpr').write_text(src)
     p=Patch()
-    ins=[p.obj('in '+str(i+1),ins=0,types=[''],rect=[20+i*110,20,70,22]) for i in range(10)]
-    cb=p.box('codebox',[20,80,960,560],ins=10,outs=6,types=['']*6,code=src,fontname='Menlo',fontsize=11)
+    input_count=6+len(gm.SOURCES)
+    ins=[p.obj('in '+str(i+1),ins=0,types=[''],rect=[20+i*110,20,70,22]) for i in range(input_count)]
+    cb=p.box('codebox',[20,80,960,560],ins=input_count,outs=6,types=['']*6,code=src,fontname='Menlo',fontsize=11)
     outs=[p.obj('out '+str(i+1),outs=0,rect=[20+i*110,680,70,22]) for i in range(6)]
     for i,o in enumerate(ins): p.wire(o,cb,di=i)
     for i,o in enumerate(outs):p.wire(cb,o,so=i)

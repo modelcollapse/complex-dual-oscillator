@@ -18,7 +18,7 @@
       "-fsanitize=undefined,float-cast-overflow",
       "-fno-sanitize-recover=all"
     ],
-    "histories_checked": 136,
+    "histories_checked": 144,
     "data_arrays_checked": 30
   },
   "checks": [
@@ -152,7 +152,7 @@
     "largest_phase": 0.9999999999999999
   },
   "invalid_numeric_buffer_indices": 0,
-  "wall_seconds": 29.915,
+  "wall_seconds": 32.123,
   "performance_note": "Wall time includes compilation, material generation and Python checks. It is not a Max CPU, realtime deadline, latency or audio-underrun benchmark.",
   "native_max_executed": false,
   "memory_scope": "UBSan and finite-index checks cover the translated reference. Outputs/traces are checked at every sample; all History/Data cells are checked after each render call. No claim about native Max/Gen memory behavior.",
@@ -165,10 +165,10 @@
     "real-time CPU/underruns"
   ],
   "source_sha256": {
-    "expanded_core_v061.genexpr": "700b9b16a123b88b63567f6a5afcb2c34cf37362d9d6c8d12837fdc2553c2284",
-    "source/expanded_schema.json": "06a78d69a4924bfc15d6ccd5983ed6cc5228d0394b2d48bd2ee3ea41e79a4a11",
+    "expanded_core_v061.genexpr": "88e636eff5377b25bc088e64c249d79b5dd06bba32060b0569a00869a605f3ef",
+    "source/expanded_schema.json": "0e9adf0038a6b0307e834f0a7d828f2f1f9a6a6951d3446a51dd7eaed0591aed",
     "oscillator_materials_v061.js": "eea29ca8cd4633971749855e003f46acc6c1530a755dc08aa1584b86b04eb388",
-    "source/verify_expanded_dsp.py": "70b263d6cca1acc54a62c391154b100f175df4ad3cbbeea587b9bb7a9b8d14b2",
+    "source/verify_expanded_dsp.py": "0364f410b0aaee4f496f333105fa633fbee82ac0797ee811e18bc67493cef61f",
     "source/stress_dsp.py": "abc57b24df491878d6495a42fe81b0cb8bbdf2356e26f01463d49e1c8b839baa"
   }
 }

@@ -74,7 +74,7 @@ function checkpoint(manual,after){
  var value=current();if(!value){if(manual)setStatus('Wait for the current sound or material update before saving a workspace.');return false;}
  if(!ready){if(!preparing)prepare();if(manual)setStatus('Preparing the recovery directory; press Save Workspace again when ready.');return false;}
  var request=++sequence;
- var extra={format:'dual-oscillator-workspace/1',version:'0.10.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
+ var extra={format:'dual-oscillator-workspace/1',version:'0.11.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
  var text=JSON.stringify(extra);if(text.length>MAX_EXTRAS_CHARS){setStatus('Workspace drafts exceed the recovery size limit. Current sound remains unchanged.');return false;}
  var c=controller(),path=sessionPath+'/autosave-'+(nextSlot?'b':'a')+'.json';
  inFlight={request:request,path:path,signature:value.signature,dataSignature:value.dataSignature,savedAt:extra.savedAt,after:after};armed=true;
@@ -179,7 +179,7 @@ function flush_on_close(){
   if(!inFlight){dirty=true;return checkpoint(false,null);}
   // A final close snapshot must not race an earlier autosave at the same path.
   var other=inFlight.path.indexOf('/autosave-a.json')>=0?'b':'a',request=++sequence;
-  var extra={format:'dual-oscillator-workspace/1',version:'0.10.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
+  var extra={format:'dual-oscillator-workspace/1',version:'0.11.0',savedAt:stamp(),revision:request,drafts:value.drafts,selection:value.selection,speechPhrase:value.speechPhrase};
   controller().workspace_save_to(sessionPath+'/autosave-'+other+'.json',JSON.stringify(extra),replyBus,request);
   return true;
  }catch(e){return false;}

@@ -59,14 +59,15 @@ def clean_code(text: str) -> str:
 def graph_helpers(patcher: dict):
     boxes = {e['box']['id']: e['box'] for e in patcher['boxes']}
     lines = [e['patchline'] for e in patcher['lines']]
+    cords = {(e['source'][0],e['source'][1],e['destination'][0],e['destination'][1]) for e in lines}
+    by_text = {}
+    for box in boxes.values():by_text.setdefault(box.get('text'),[]).append(box)
 
     def direct(source, destination, outlet=0, inlet=0):
-        return any(e['source'] == [source, outlet] and
-                   e['destination'] == [destination, inlet] for e in lines)
+        return (source,outlet,destination,inlet) in cords
 
     def following(source, text, outlet=0, inlet=0):
-        return [b for b in boxes.values() if b.get('text') == text and
-                direct(source, b['id'], outlet, inlet)]
+        return [b for b in by_text.get(text,[]) if direct(source,b['id'],outlet,inlet)]
 
     def chain(source, texts, outlet=0):
         candidates = [source]
@@ -159,6 +160,10 @@ class SignalGraph:
 
 
 def audit(root: Path) -> dict:
+    motion=json.loads((root/'source/global_motion_spec.json').read_text())
+    motion_sources=sorted(motion['sources'],key=lambda source:source['id'])
+    core_inputs=6+len(motion_sources)
+    motion_outputs=1+max(max(source['value_output'],source['phase_output']) for source in motion_sources)
     paths = [root/'Complex_Dual_Oscillator.maxpat', root/'complex_voice.maxpat', root/'coupled_core.gendsp',
              root/'legacy_trigger.gendsp']
     for path in paths:
@@ -176,10 +181,10 @@ def audit(root: Path) -> dict:
     assert re.search(r'(?<!@)\bup\s+4\b', poly['text']), 'Use documented positional up 4'
     assert '@up' not in poly['text'], '@up is not a documented poly~ attribute'
     assert re.search(r'(?:@?args)\s+#0\s*$', poly['text']), 'Instance argument must be last'
-    assert poly['numinlets'] == 10 and poly['numoutlets'] == 7
+    assert poly['numinlets'] == core_inputs and poly['numoutlets'] == 7
     sender = next(b for b in main_boxes if b.get('text') == 's #0-core-params')
     assert any(b.get('text') == 'r #1-core-params' for b in voice_boxes)
-    for i in range(1,11):
+    for i in range(1,core_inputs+1):
         assert any(b.get('text') == f'in~ {i}' for b in voice_boxes), f'Missing voice input {i}'
     for i in range(1,8):
         assert any(b.get('text') == f'out~ {i}' for b in voice_boxes), f'Missing voice output {i}'
@@ -201,8 +206,8 @@ def audit(root: Path) -> dict:
     stripped = clean_code(code)
     inputs = sorted(set(map(int, re.findall(r'\bin([0-9]+)\b', stripped))))
     outputs = sorted(set(map(int, re.findall(r'\bout([0-9]+)\b', stripped))))
-    assert inputs == list(range(1,11)) and outputs == list(range(1,8))
-    assert codeboxes[0]['numinlets'] == 10 and codeboxes[0]['numoutlets'] == 7
+    assert inputs == list(range(1,core_inputs+1)) and outputs == list(range(1,8))
+    assert codeboxes[0]['numinlets'] == core_inputs and codeboxes[0]['numoutlets'] == 7
     params = re.findall(r'\bParam\s+([A-Za-z_]\w*)\s*\(', stripped)
     assert len(params) == len(set(params)), 'Duplicate Gen parameter declarations'
     named = {b['varname']: b for b in main_boxes if b.get('varname')}
@@ -245,12 +250,10 @@ def audit(root: Path) -> dict:
     assert signal.signal_input(poly['id'], 4) == cv[4]
     assert signal.signal_input(poly['id'], 5) == cv[5]
     shared_lfo=named['global_lfo']
-    assert shared_lfo['text']=='gen~ global_lfo' and shared_lfo['numinlets']==2 and shared_lfo['numoutlets']==6
-    shared_motion=signal.bridge_outputs(shared_lfo['id'],6)
-    assert signal.signal_input(poly['id'],6)==shared_motion[0]
-    assert signal.signal_input(poly['id'],7)==shared_motion[1]
-    assert signal.signal_input(poly['id'],8)==shared_motion[4]
-    assert signal.signal_input(poly['id'],9)==shared_motion[5]
+    assert shared_lfo['text']=='gen~ global_lfo' and shared_lfo['numinlets']==2 and shared_lfo['numoutlets']==motion_outputs
+    shared_motion=signal.bridge_outputs(shared_lfo['id'],motion_outputs)
+    for index,source in enumerate(motion_sources):
+        assert signal.signal_input(poly['id'],6+index)==shared_motion[source['value_output']]
     manual_hz = chain(named['note']['id'], ['mtof', 'pack 0. 5', 'line~ 130.81278265'])
     converted_cv = following(cv[0][0], 'mtof~')
     assert len(manual_hz) == len(converted_cv) == 1
@@ -295,8 +298,8 @@ def audit(root: Path) -> dict:
     gen_instance = next(b for b in voice_boxes if b.get('text') == 'gen~ coupled_core')
     receiver = next(b for b in voice_boxes if b.get('text') == 'r #1-core-params')
     assert voice_direct(receiver['id'], gen_instance['id'])
-    assert gen_instance['numinlets'] == 10 and gen_instance['numoutlets'] == 7
-    for i in range(10):
+    assert gen_instance['numinlets'] == core_inputs and gen_instance['numoutlets'] == 7
+    for i in range(core_inputs):
         inlet = next(b for b in voice_boxes if b.get('text') == f'in~ {i+1}')
         assert voice_direct(inlet['id'], gen_instance['id'], inlet=i)
     for i in range(7):
@@ -382,7 +385,7 @@ def audit(root: Path) -> dict:
         'gen_compiler_executed': False,
         'audio_device_tested': False,
         'patches': details,
-        'core_signal_inputs': 10,
+        'core_signal_inputs': core_inputs,
         'core_signal_outputs': 7,
         'core_parameters': len(params),
         'documented_oversampling_factor': 4,

@@ -38,8 +38,9 @@ RUNTIME_PARAMETERS = [
     ('cv_target1', 0, 16, 0, True), ('cv_target2', 0, 16, 0, True),
 ] + gm.route_parameters()
 INPUT_NAMES = ['frequency_hz', 'gate', 'retrigger', 'velocity',
-               'gesture_1_with_depth', 'gesture_2_with_depth',
-               'global_lfo1', 'global_lfo2', 'global_env1', 'global_env2']
+               'gesture_1_with_depth', 'gesture_2_with_depth'] + [
+                   'global_' + ('env' if source['kind']=='envelope' else 'lfo') + str(source['index'])
+                   for source in gm.SOURCES]
 TRACES = [
     'phase_a', 'phase_b', 'phase2_a', 'phase2_b', 'inc_a', 'inc_b',
     'freq_a', 'freq_b', 'nominal_a', 'nominal_b', 'effective_index',
@@ -477,7 +478,8 @@ def write_all():
     code = build_code()
     (ROOT / 'coupled_core.genexpr').write_text(code)
     gen = base_patcher([0.0, 0.0, 1050.0, 700.0], 'dsp.gen')
-    labels = ['base Hz', 'key gate', 'retrigger', 'velocity', 'gesture 1', 'gesture 2', 'shared LFO 1', 'shared LFO 2', 'shared envelope 1', 'shared envelope 2']
+    labels = ['base Hz', 'key gate', 'retrigger', 'velocity', 'gesture 1', 'gesture 2'] + [
+        'shared '+source['label'] for source in gm.SOURCES]
     for i, label in enumerate(labels, 1):
         box(gen, f'in{i}', f'in {i}', 40 + (i - 1) * 155, 40, 60, 0, 1)
         box(gen, f'c-in{i}', label, 40 + (i - 1) * 155, 70, 150, 1, 0, cls='comment')

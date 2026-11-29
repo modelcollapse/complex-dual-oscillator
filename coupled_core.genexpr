@@ -115,28 +115,28 @@ Param pulse_rate(2, min=0.1, max=8);
 Param cv_target1(0, min=0, max=16);
 Param cv_target2(0, min=0, max=16);
 Param gm_bypass(0, min=0, max=1);
-Param gm_route1_source(1, min=1, max=4);
+Param gm_route1_source(1, min=1, max=6);
 Param gm_route1_target(0, min=0, max=138);
 Param gm_route1_amount(0, min=-1, max=1);
-Param gm_route2_source(1, min=1, max=4);
+Param gm_route2_source(1, min=1, max=6);
 Param gm_route2_target(0, min=0, max=138);
 Param gm_route2_amount(0, min=-1, max=1);
-Param gm_route3_source(1, min=1, max=4);
+Param gm_route3_source(1, min=1, max=6);
 Param gm_route3_target(0, min=0, max=138);
 Param gm_route3_amount(0, min=-1, max=1);
-Param gm_route4_source(1, min=1, max=4);
+Param gm_route4_source(1, min=1, max=6);
 Param gm_route4_target(0, min=0, max=138);
 Param gm_route4_amount(0, min=-1, max=1);
-Param gm_route5_source(2, min=1, max=4);
+Param gm_route5_source(2, min=1, max=6);
 Param gm_route5_target(0, min=0, max=138);
 Param gm_route5_amount(0, min=-1, max=1);
-Param gm_route6_source(2, min=1, max=4);
+Param gm_route6_source(2, min=1, max=6);
 Param gm_route6_target(0, min=0, max=138);
 Param gm_route6_amount(0, min=-1, max=1);
-Param gm_route7_source(2, min=1, max=4);
+Param gm_route7_source(2, min=1, max=6);
 Param gm_route7_target(0, min=0, max=138);
 Param gm_route7_amount(0, min=-1, max=1);
-Param gm_route8_source(2, min=1, max=4);
+Param gm_route8_source(2, min=1, max=6);
 Param gm_route8_target(0, min=0, max=138);
 Param gm_route8_amount(0, min=-1, max=1);
 Param gm_route1_enabled(1, min=0, max=1);
@@ -147,6 +147,38 @@ Param gm_route5_enabled(1, min=0, max=1);
 Param gm_route6_enabled(1, min=0, max=1);
 Param gm_route7_enabled(1, min=0, max=1);
 Param gm_route8_enabled(1, min=0, max=1);
+Param gm_route9_source(5, min=1, max=6);
+Param gm_route9_target(0, min=0, max=138);
+Param gm_route9_amount(0, min=-1, max=1);
+Param gm_route9_enabled(1, min=0, max=1);
+Param gm_route10_source(5, min=1, max=6);
+Param gm_route10_target(0, min=0, max=138);
+Param gm_route10_amount(0, min=-1, max=1);
+Param gm_route10_enabled(1, min=0, max=1);
+Param gm_route11_source(5, min=1, max=6);
+Param gm_route11_target(0, min=0, max=138);
+Param gm_route11_amount(0, min=-1, max=1);
+Param gm_route11_enabled(1, min=0, max=1);
+Param gm_route12_source(5, min=1, max=6);
+Param gm_route12_target(0, min=0, max=138);
+Param gm_route12_amount(0, min=-1, max=1);
+Param gm_route12_enabled(1, min=0, max=1);
+Param gm_route13_source(6, min=1, max=6);
+Param gm_route13_target(0, min=0, max=138);
+Param gm_route13_amount(0, min=-1, max=1);
+Param gm_route13_enabled(1, min=0, max=1);
+Param gm_route14_source(6, min=1, max=6);
+Param gm_route14_target(0, min=0, max=138);
+Param gm_route14_amount(0, min=-1, max=1);
+Param gm_route14_enabled(1, min=0, max=1);
+Param gm_route15_source(6, min=1, max=6);
+Param gm_route15_target(0, min=0, max=138);
+Param gm_route15_amount(0, min=-1, max=1);
+Param gm_route15_enabled(1, min=0, max=1);
+Param gm_route16_source(6, min=1, max=6);
+Param gm_route16_target(0, min=0, max=138);
+Param gm_route16_amount(0, min=-1, max=1);
+Param gm_route16_enabled(1, min=0, max=1);
 
 // State; all commits are at the end of the sample body.
 History h_initialized(0);
@@ -252,6 +284,14 @@ History h_gm_amount5(0);
 History h_gm_amount6(0);
 History h_gm_amount7(0);
 History h_gm_amount8(0);
+History h_gm_amount9(0);
+History h_gm_amount10(0);
+History h_gm_amount11(0);
+History h_gm_amount12(0);
+History h_gm_amount13(0);
+History h_gm_amount14(0);
+History h_gm_amount15(0);
+History h_gm_amount16(0);
 
 // Five millisecond one-pole smoothing for continuous controls and selector
 // crossfades; one millisecond pitch/velocity/gesture smoothing. Time constants are
@@ -262,160 +302,202 @@ gm_signal1=clamp(gm_safe(in7,1000000),-1,1);
 gm_signal2=clamp(gm_safe(in8,1000000),-1,1);
 gm_signal3=clamp(gm_safe(in9,1000000),0,1);
 gm_signal4=clamp(gm_safe(in10,1000000),0,1);
-gm_source1=floor(clamp(gm_safe(gm_route1_source,1000000),1,4)+.5);
+gm_signal5=clamp(gm_safe(in11,1000000),-1,1);
+gm_signal6=clamp(gm_safe(in12,1000000),-1,1);
+gm_source1=floor(clamp(gm_safe(gm_route1_source,1000000),1,6)+.5);
 gm_target1=floor(clamp(gm_safe(gm_route1_target,1000000),0,138)+.5);
 gm_want_amount1=gm_bypass<.5 && gm_route1_enabled>=.5 ? clamp(gm_safe(gm_route1_amount,1000000),-1,1) : 0;
 gm_amount1=h_gm_amount1+smooth_coefficient*(gm_want_amount1-h_gm_amount1);
-gm_value1=(gm_source1==1 ? gm_signal1 : gm_source1==2 ? gm_signal2 : gm_source1==3 ? gm_signal3 : gm_signal4)*gm_amount1;
-gm_source2=floor(clamp(gm_safe(gm_route2_source,1000000),1,4)+.5);
+gm_value1=(gm_source1==1 ? gm_signal1 : (gm_source1==2 ? gm_signal2 : (gm_source1==3 ? gm_signal3 : (gm_source1==4 ? gm_signal4 : (gm_source1==5 ? gm_signal5 : gm_signal6)))))*gm_amount1;
+gm_source2=floor(clamp(gm_safe(gm_route2_source,1000000),1,6)+.5);
 gm_target2=floor(clamp(gm_safe(gm_route2_target,1000000),0,138)+.5);
 gm_want_amount2=gm_bypass<.5 && gm_route2_enabled>=.5 ? clamp(gm_safe(gm_route2_amount,1000000),-1,1) : 0;
 gm_amount2=h_gm_amount2+smooth_coefficient*(gm_want_amount2-h_gm_amount2);
-gm_value2=(gm_source2==1 ? gm_signal1 : gm_source2==2 ? gm_signal2 : gm_source2==3 ? gm_signal3 : gm_signal4)*gm_amount2;
-gm_source3=floor(clamp(gm_safe(gm_route3_source,1000000),1,4)+.5);
+gm_value2=(gm_source2==1 ? gm_signal1 : (gm_source2==2 ? gm_signal2 : (gm_source2==3 ? gm_signal3 : (gm_source2==4 ? gm_signal4 : (gm_source2==5 ? gm_signal5 : gm_signal6)))))*gm_amount2;
+gm_source3=floor(clamp(gm_safe(gm_route3_source,1000000),1,6)+.5);
 gm_target3=floor(clamp(gm_safe(gm_route3_target,1000000),0,138)+.5);
 gm_want_amount3=gm_bypass<.5 && gm_route3_enabled>=.5 ? clamp(gm_safe(gm_route3_amount,1000000),-1,1) : 0;
 gm_amount3=h_gm_amount3+smooth_coefficient*(gm_want_amount3-h_gm_amount3);
-gm_value3=(gm_source3==1 ? gm_signal1 : gm_source3==2 ? gm_signal2 : gm_source3==3 ? gm_signal3 : gm_signal4)*gm_amount3;
-gm_source4=floor(clamp(gm_safe(gm_route4_source,1000000),1,4)+.5);
+gm_value3=(gm_source3==1 ? gm_signal1 : (gm_source3==2 ? gm_signal2 : (gm_source3==3 ? gm_signal3 : (gm_source3==4 ? gm_signal4 : (gm_source3==5 ? gm_signal5 : gm_signal6)))))*gm_amount3;
+gm_source4=floor(clamp(gm_safe(gm_route4_source,1000000),1,6)+.5);
 gm_target4=floor(clamp(gm_safe(gm_route4_target,1000000),0,138)+.5);
 gm_want_amount4=gm_bypass<.5 && gm_route4_enabled>=.5 ? clamp(gm_safe(gm_route4_amount,1000000),-1,1) : 0;
 gm_amount4=h_gm_amount4+smooth_coefficient*(gm_want_amount4-h_gm_amount4);
-gm_value4=(gm_source4==1 ? gm_signal1 : gm_source4==2 ? gm_signal2 : gm_source4==3 ? gm_signal3 : gm_signal4)*gm_amount4;
-gm_source5=floor(clamp(gm_safe(gm_route5_source,1000000),1,4)+.5);
+gm_value4=(gm_source4==1 ? gm_signal1 : (gm_source4==2 ? gm_signal2 : (gm_source4==3 ? gm_signal3 : (gm_source4==4 ? gm_signal4 : (gm_source4==5 ? gm_signal5 : gm_signal6)))))*gm_amount4;
+gm_source5=floor(clamp(gm_safe(gm_route5_source,1000000),1,6)+.5);
 gm_target5=floor(clamp(gm_safe(gm_route5_target,1000000),0,138)+.5);
 gm_want_amount5=gm_bypass<.5 && gm_route5_enabled>=.5 ? clamp(gm_safe(gm_route5_amount,1000000),-1,1) : 0;
 gm_amount5=h_gm_amount5+smooth_coefficient*(gm_want_amount5-h_gm_amount5);
-gm_value5=(gm_source5==1 ? gm_signal1 : gm_source5==2 ? gm_signal2 : gm_source5==3 ? gm_signal3 : gm_signal4)*gm_amount5;
-gm_source6=floor(clamp(gm_safe(gm_route6_source,1000000),1,4)+.5);
+gm_value5=(gm_source5==1 ? gm_signal1 : (gm_source5==2 ? gm_signal2 : (gm_source5==3 ? gm_signal3 : (gm_source5==4 ? gm_signal4 : (gm_source5==5 ? gm_signal5 : gm_signal6)))))*gm_amount5;
+gm_source6=floor(clamp(gm_safe(gm_route6_source,1000000),1,6)+.5);
 gm_target6=floor(clamp(gm_safe(gm_route6_target,1000000),0,138)+.5);
 gm_want_amount6=gm_bypass<.5 && gm_route6_enabled>=.5 ? clamp(gm_safe(gm_route6_amount,1000000),-1,1) : 0;
 gm_amount6=h_gm_amount6+smooth_coefficient*(gm_want_amount6-h_gm_amount6);
-gm_value6=(gm_source6==1 ? gm_signal1 : gm_source6==2 ? gm_signal2 : gm_source6==3 ? gm_signal3 : gm_signal4)*gm_amount6;
-gm_source7=floor(clamp(gm_safe(gm_route7_source,1000000),1,4)+.5);
+gm_value6=(gm_source6==1 ? gm_signal1 : (gm_source6==2 ? gm_signal2 : (gm_source6==3 ? gm_signal3 : (gm_source6==4 ? gm_signal4 : (gm_source6==5 ? gm_signal5 : gm_signal6)))))*gm_amount6;
+gm_source7=floor(clamp(gm_safe(gm_route7_source,1000000),1,6)+.5);
 gm_target7=floor(clamp(gm_safe(gm_route7_target,1000000),0,138)+.5);
 gm_want_amount7=gm_bypass<.5 && gm_route7_enabled>=.5 ? clamp(gm_safe(gm_route7_amount,1000000),-1,1) : 0;
 gm_amount7=h_gm_amount7+smooth_coefficient*(gm_want_amount7-h_gm_amount7);
-gm_value7=(gm_source7==1 ? gm_signal1 : gm_source7==2 ? gm_signal2 : gm_source7==3 ? gm_signal3 : gm_signal4)*gm_amount7;
-gm_source8=floor(clamp(gm_safe(gm_route8_source,1000000),1,4)+.5);
+gm_value7=(gm_source7==1 ? gm_signal1 : (gm_source7==2 ? gm_signal2 : (gm_source7==3 ? gm_signal3 : (gm_source7==4 ? gm_signal4 : (gm_source7==5 ? gm_signal5 : gm_signal6)))))*gm_amount7;
+gm_source8=floor(clamp(gm_safe(gm_route8_source,1000000),1,6)+.5);
 gm_target8=floor(clamp(gm_safe(gm_route8_target,1000000),0,138)+.5);
 gm_want_amount8=gm_bypass<.5 && gm_route8_enabled>=.5 ? clamp(gm_safe(gm_route8_amount,1000000),-1,1) : 0;
 gm_amount8=h_gm_amount8+smooth_coefficient*(gm_want_amount8-h_gm_amount8);
-gm_value8=(gm_source8==1 ? gm_signal1 : gm_source8==2 ? gm_signal2 : gm_source8==3 ? gm_signal3 : gm_signal4)*gm_amount8;
+gm_value8=(gm_source8==1 ? gm_signal1 : (gm_source8==2 ? gm_signal2 : (gm_source8==3 ? gm_signal3 : (gm_source8==4 ? gm_signal4 : (gm_source8==5 ? gm_signal5 : gm_signal6)))))*gm_amount8;
+gm_source9=floor(clamp(gm_safe(gm_route9_source,1000000),1,6)+.5);
+gm_target9=floor(clamp(gm_safe(gm_route9_target,1000000),0,138)+.5);
+gm_want_amount9=gm_bypass<.5 && gm_route9_enabled>=.5 ? clamp(gm_safe(gm_route9_amount,1000000),-1,1) : 0;
+gm_amount9=h_gm_amount9+smooth_coefficient*(gm_want_amount9-h_gm_amount9);
+gm_value9=(gm_source9==1 ? gm_signal1 : (gm_source9==2 ? gm_signal2 : (gm_source9==3 ? gm_signal3 : (gm_source9==4 ? gm_signal4 : (gm_source9==5 ? gm_signal5 : gm_signal6)))))*gm_amount9;
+gm_source10=floor(clamp(gm_safe(gm_route10_source,1000000),1,6)+.5);
+gm_target10=floor(clamp(gm_safe(gm_route10_target,1000000),0,138)+.5);
+gm_want_amount10=gm_bypass<.5 && gm_route10_enabled>=.5 ? clamp(gm_safe(gm_route10_amount,1000000),-1,1) : 0;
+gm_amount10=h_gm_amount10+smooth_coefficient*(gm_want_amount10-h_gm_amount10);
+gm_value10=(gm_source10==1 ? gm_signal1 : (gm_source10==2 ? gm_signal2 : (gm_source10==3 ? gm_signal3 : (gm_source10==4 ? gm_signal4 : (gm_source10==5 ? gm_signal5 : gm_signal6)))))*gm_amount10;
+gm_source11=floor(clamp(gm_safe(gm_route11_source,1000000),1,6)+.5);
+gm_target11=floor(clamp(gm_safe(gm_route11_target,1000000),0,138)+.5);
+gm_want_amount11=gm_bypass<.5 && gm_route11_enabled>=.5 ? clamp(gm_safe(gm_route11_amount,1000000),-1,1) : 0;
+gm_amount11=h_gm_amount11+smooth_coefficient*(gm_want_amount11-h_gm_amount11);
+gm_value11=(gm_source11==1 ? gm_signal1 : (gm_source11==2 ? gm_signal2 : (gm_source11==3 ? gm_signal3 : (gm_source11==4 ? gm_signal4 : (gm_source11==5 ? gm_signal5 : gm_signal6)))))*gm_amount11;
+gm_source12=floor(clamp(gm_safe(gm_route12_source,1000000),1,6)+.5);
+gm_target12=floor(clamp(gm_safe(gm_route12_target,1000000),0,138)+.5);
+gm_want_amount12=gm_bypass<.5 && gm_route12_enabled>=.5 ? clamp(gm_safe(gm_route12_amount,1000000),-1,1) : 0;
+gm_amount12=h_gm_amount12+smooth_coefficient*(gm_want_amount12-h_gm_amount12);
+gm_value12=(gm_source12==1 ? gm_signal1 : (gm_source12==2 ? gm_signal2 : (gm_source12==3 ? gm_signal3 : (gm_source12==4 ? gm_signal4 : (gm_source12==5 ? gm_signal5 : gm_signal6)))))*gm_amount12;
+gm_source13=floor(clamp(gm_safe(gm_route13_source,1000000),1,6)+.5);
+gm_target13=floor(clamp(gm_safe(gm_route13_target,1000000),0,138)+.5);
+gm_want_amount13=gm_bypass<.5 && gm_route13_enabled>=.5 ? clamp(gm_safe(gm_route13_amount,1000000),-1,1) : 0;
+gm_amount13=h_gm_amount13+smooth_coefficient*(gm_want_amount13-h_gm_amount13);
+gm_value13=(gm_source13==1 ? gm_signal1 : (gm_source13==2 ? gm_signal2 : (gm_source13==3 ? gm_signal3 : (gm_source13==4 ? gm_signal4 : (gm_source13==5 ? gm_signal5 : gm_signal6)))))*gm_amount13;
+gm_source14=floor(clamp(gm_safe(gm_route14_source,1000000),1,6)+.5);
+gm_target14=floor(clamp(gm_safe(gm_route14_target,1000000),0,138)+.5);
+gm_want_amount14=gm_bypass<.5 && gm_route14_enabled>=.5 ? clamp(gm_safe(gm_route14_amount,1000000),-1,1) : 0;
+gm_amount14=h_gm_amount14+smooth_coefficient*(gm_want_amount14-h_gm_amount14);
+gm_value14=(gm_source14==1 ? gm_signal1 : (gm_source14==2 ? gm_signal2 : (gm_source14==3 ? gm_signal3 : (gm_source14==4 ? gm_signal4 : (gm_source14==5 ? gm_signal5 : gm_signal6)))))*gm_amount14;
+gm_source15=floor(clamp(gm_safe(gm_route15_source,1000000),1,6)+.5);
+gm_target15=floor(clamp(gm_safe(gm_route15_target,1000000),0,138)+.5);
+gm_want_amount15=gm_bypass<.5 && gm_route15_enabled>=.5 ? clamp(gm_safe(gm_route15_amount,1000000),-1,1) : 0;
+gm_amount15=h_gm_amount15+smooth_coefficient*(gm_want_amount15-h_gm_amount15);
+gm_value15=(gm_source15==1 ? gm_signal1 : (gm_source15==2 ? gm_signal2 : (gm_source15==3 ? gm_signal3 : (gm_source15==4 ? gm_signal4 : (gm_source15==5 ? gm_signal5 : gm_signal6)))))*gm_amount15;
+gm_source16=floor(clamp(gm_safe(gm_route16_source,1000000),1,6)+.5);
+gm_target16=floor(clamp(gm_safe(gm_route16_target,1000000),0,138)+.5);
+gm_want_amount16=gm_bypass<.5 && gm_route16_enabled>=.5 ? clamp(gm_safe(gm_route16_amount,1000000),-1,1) : 0;
+gm_amount16=h_gm_amount16+smooth_coefficient*(gm_want_amount16-h_gm_amount16);
+gm_value16=(gm_source16==1 ? gm_signal1 : (gm_source16==2 ? gm_signal2 : (gm_source16==3 ? gm_signal3 : (gm_source16==4 ? gm_signal4 : (gm_source16==5 ? gm_signal5 : gm_signal6)))))*gm_amount16;
 b_c_pw_a = h_s_c_pw_a + (clamp(c_pw_a, 0.05, 0.95) - h_s_c_pw_a) * smooth_coefficient;
-gm_sum2=(gm_target1==2 ? gm_value1 : 0)+(gm_target2==2 ? gm_value2 : 0)+(gm_target3==2 ? gm_value3 : 0)+(gm_target4==2 ? gm_value4 : 0)+(gm_target5==2 ? gm_value5 : 0)+(gm_target6==2 ? gm_value6 : 0)+(gm_target7==2 ? gm_value7 : 0)+(gm_target8==2 ? gm_value8 : 0);
+gm_sum2=(gm_target1==2 ? gm_value1 : 0)+(gm_target2==2 ? gm_value2 : 0)+(gm_target3==2 ? gm_value3 : 0)+(gm_target4==2 ? gm_value4 : 0)+(gm_target5==2 ? gm_value5 : 0)+(gm_target6==2 ? gm_value6 : 0)+(gm_target7==2 ? gm_value7 : 0)+(gm_target8==2 ? gm_value8 : 0)+(gm_target9==2 ? gm_value9 : 0)+(gm_target10==2 ? gm_value10 : 0)+(gm_target11==2 ? gm_value11 : 0)+(gm_target12==2 ? gm_value12 : 0)+(gm_target13==2 ? gm_value13 : 0)+(gm_target14==2 ? gm_value14 : 0)+(gm_target15==2 ? gm_value15 : 0)+(gm_target16==2 ? gm_value16 : 0);
 s_c_pw_a=b_c_pw_a;
 if (gm_sum2!=0) { s_c_pw_a=clamp(b_c_pw_a+0.89999999999999991*gm_sum2,0.05,0.95); }
 b_c_pw_b = h_s_c_pw_b + (clamp(c_pw_b, 0.05, 0.95) - h_s_c_pw_b) * smooth_coefficient;
-gm_sum3=(gm_target1==3 ? gm_value1 : 0)+(gm_target2==3 ? gm_value2 : 0)+(gm_target3==3 ? gm_value3 : 0)+(gm_target4==3 ? gm_value4 : 0)+(gm_target5==3 ? gm_value5 : 0)+(gm_target6==3 ? gm_value6 : 0)+(gm_target7==3 ? gm_value7 : 0)+(gm_target8==3 ? gm_value8 : 0);
+gm_sum3=(gm_target1==3 ? gm_value1 : 0)+(gm_target2==3 ? gm_value2 : 0)+(gm_target3==3 ? gm_value3 : 0)+(gm_target4==3 ? gm_value4 : 0)+(gm_target5==3 ? gm_value5 : 0)+(gm_target6==3 ? gm_value6 : 0)+(gm_target7==3 ? gm_value7 : 0)+(gm_target8==3 ? gm_value8 : 0)+(gm_target9==3 ? gm_value9 : 0)+(gm_target10==3 ? gm_value10 : 0)+(gm_target11==3 ? gm_value11 : 0)+(gm_target12==3 ? gm_value12 : 0)+(gm_target13==3 ? gm_value13 : 0)+(gm_target14==3 ? gm_value14 : 0)+(gm_target15==3 ? gm_value15 : 0)+(gm_target16==3 ? gm_value16 : 0);
 s_c_pw_b=b_c_pw_b;
 if (gm_sum3!=0) { s_c_pw_b=clamp(b_c_pw_b+0.89999999999999991*gm_sum3,0.05,0.95); }
 b_c_fold_a = h_s_c_fold_a + (clamp(c_fold_a, 0, 4) - h_s_c_fold_a) * smooth_coefficient;
-gm_sum4=(gm_target1==4 ? gm_value1 : 0)+(gm_target2==4 ? gm_value2 : 0)+(gm_target3==4 ? gm_value3 : 0)+(gm_target4==4 ? gm_value4 : 0)+(gm_target5==4 ? gm_value5 : 0)+(gm_target6==4 ? gm_value6 : 0)+(gm_target7==4 ? gm_value7 : 0)+(gm_target8==4 ? gm_value8 : 0);
+gm_sum4=(gm_target1==4 ? gm_value1 : 0)+(gm_target2==4 ? gm_value2 : 0)+(gm_target3==4 ? gm_value3 : 0)+(gm_target4==4 ? gm_value4 : 0)+(gm_target5==4 ? gm_value5 : 0)+(gm_target6==4 ? gm_value6 : 0)+(gm_target7==4 ? gm_value7 : 0)+(gm_target8==4 ? gm_value8 : 0)+(gm_target9==4 ? gm_value9 : 0)+(gm_target10==4 ? gm_value10 : 0)+(gm_target11==4 ? gm_value11 : 0)+(gm_target12==4 ? gm_value12 : 0)+(gm_target13==4 ? gm_value13 : 0)+(gm_target14==4 ? gm_value14 : 0)+(gm_target15==4 ? gm_value15 : 0)+(gm_target16==4 ? gm_value16 : 0);
 s_c_fold_a=b_c_fold_a;
 if (gm_sum4!=0) { s_c_fold_a=clamp(b_c_fold_a+4*gm_sum4,0.0,4.0); }
 b_c_fold_b = h_s_c_fold_b + (clamp(c_fold_b, 0, 4) - h_s_c_fold_b) * smooth_coefficient;
-gm_sum5=(gm_target1==5 ? gm_value1 : 0)+(gm_target2==5 ? gm_value2 : 0)+(gm_target3==5 ? gm_value3 : 0)+(gm_target4==5 ? gm_value4 : 0)+(gm_target5==5 ? gm_value5 : 0)+(gm_target6==5 ? gm_value6 : 0)+(gm_target7==5 ? gm_value7 : 0)+(gm_target8==5 ? gm_value8 : 0);
+gm_sum5=(gm_target1==5 ? gm_value1 : 0)+(gm_target2==5 ? gm_value2 : 0)+(gm_target3==5 ? gm_value3 : 0)+(gm_target4==5 ? gm_value4 : 0)+(gm_target5==5 ? gm_value5 : 0)+(gm_target6==5 ? gm_value6 : 0)+(gm_target7==5 ? gm_value7 : 0)+(gm_target8==5 ? gm_value8 : 0)+(gm_target9==5 ? gm_value9 : 0)+(gm_target10==5 ? gm_value10 : 0)+(gm_target11==5 ? gm_value11 : 0)+(gm_target12==5 ? gm_value12 : 0)+(gm_target13==5 ? gm_value13 : 0)+(gm_target14==5 ? gm_value14 : 0)+(gm_target15==5 ? gm_value15 : 0)+(gm_target16==5 ? gm_value16 : 0);
 s_c_fold_b=b_c_fold_b;
 if (gm_sum5!=0) { s_c_fold_b=clamp(b_c_fold_b+4*gm_sum5,0.0,4.0); }
 b_c_bias_a = h_s_c_bias_a + (clamp(c_bias_a, -0.8, 0.8) - h_s_c_bias_a) * smooth_coefficient;
-gm_sum6=(gm_target1==6 ? gm_value1 : 0)+(gm_target2==6 ? gm_value2 : 0)+(gm_target3==6 ? gm_value3 : 0)+(gm_target4==6 ? gm_value4 : 0)+(gm_target5==6 ? gm_value5 : 0)+(gm_target6==6 ? gm_value6 : 0)+(gm_target7==6 ? gm_value7 : 0)+(gm_target8==6 ? gm_value8 : 0);
+gm_sum6=(gm_target1==6 ? gm_value1 : 0)+(gm_target2==6 ? gm_value2 : 0)+(gm_target3==6 ? gm_value3 : 0)+(gm_target4==6 ? gm_value4 : 0)+(gm_target5==6 ? gm_value5 : 0)+(gm_target6==6 ? gm_value6 : 0)+(gm_target7==6 ? gm_value7 : 0)+(gm_target8==6 ? gm_value8 : 0)+(gm_target9==6 ? gm_value9 : 0)+(gm_target10==6 ? gm_value10 : 0)+(gm_target11==6 ? gm_value11 : 0)+(gm_target12==6 ? gm_value12 : 0)+(gm_target13==6 ? gm_value13 : 0)+(gm_target14==6 ? gm_value14 : 0)+(gm_target15==6 ? gm_value15 : 0)+(gm_target16==6 ? gm_value16 : 0);
 s_c_bias_a=b_c_bias_a;
 if (gm_sum6!=0) { s_c_bias_a=clamp(b_c_bias_a+1.6000000000000001*gm_sum6,-0.8,0.8); }
 b_c_bias_b = h_s_c_bias_b + (clamp(c_bias_b, -0.8, 0.8) - h_s_c_bias_b) * smooth_coefficient;
-gm_sum7=(gm_target1==7 ? gm_value1 : 0)+(gm_target2==7 ? gm_value2 : 0)+(gm_target3==7 ? gm_value3 : 0)+(gm_target4==7 ? gm_value4 : 0)+(gm_target5==7 ? gm_value5 : 0)+(gm_target6==7 ? gm_value6 : 0)+(gm_target7==7 ? gm_value7 : 0)+(gm_target8==7 ? gm_value8 : 0);
+gm_sum7=(gm_target1==7 ? gm_value1 : 0)+(gm_target2==7 ? gm_value2 : 0)+(gm_target3==7 ? gm_value3 : 0)+(gm_target4==7 ? gm_value4 : 0)+(gm_target5==7 ? gm_value5 : 0)+(gm_target6==7 ? gm_value6 : 0)+(gm_target7==7 ? gm_value7 : 0)+(gm_target8==7 ? gm_value8 : 0)+(gm_target9==7 ? gm_value9 : 0)+(gm_target10==7 ? gm_value10 : 0)+(gm_target11==7 ? gm_value11 : 0)+(gm_target12==7 ? gm_value12 : 0)+(gm_target13==7 ? gm_value13 : 0)+(gm_target14==7 ? gm_value14 : 0)+(gm_target15==7 ? gm_value15 : 0)+(gm_target16==7 ? gm_value16 : 0);
 s_c_bias_b=b_c_bias_b;
 if (gm_sum7!=0) { s_c_bias_b=clamp(b_c_bias_b+1.6000000000000001*gm_sum7,-0.8,0.8); }
 b_c_sub_a = h_s_c_sub_a + (clamp(c_sub_a, 0, 1) - h_s_c_sub_a) * smooth_coefficient;
-gm_sum8=(gm_target1==8 ? gm_value1 : 0)+(gm_target2==8 ? gm_value2 : 0)+(gm_target3==8 ? gm_value3 : 0)+(gm_target4==8 ? gm_value4 : 0)+(gm_target5==8 ? gm_value5 : 0)+(gm_target6==8 ? gm_value6 : 0)+(gm_target7==8 ? gm_value7 : 0)+(gm_target8==8 ? gm_value8 : 0);
+gm_sum8=(gm_target1==8 ? gm_value1 : 0)+(gm_target2==8 ? gm_value2 : 0)+(gm_target3==8 ? gm_value3 : 0)+(gm_target4==8 ? gm_value4 : 0)+(gm_target5==8 ? gm_value5 : 0)+(gm_target6==8 ? gm_value6 : 0)+(gm_target7==8 ? gm_value7 : 0)+(gm_target8==8 ? gm_value8 : 0)+(gm_target9==8 ? gm_value9 : 0)+(gm_target10==8 ? gm_value10 : 0)+(gm_target11==8 ? gm_value11 : 0)+(gm_target12==8 ? gm_value12 : 0)+(gm_target13==8 ? gm_value13 : 0)+(gm_target14==8 ? gm_value14 : 0)+(gm_target15==8 ? gm_value15 : 0)+(gm_target16==8 ? gm_value16 : 0);
 s_c_sub_a=b_c_sub_a;
 if (gm_sum8!=0) { s_c_sub_a=clamp(b_c_sub_a+1*gm_sum8,0.0,1.0); }
 b_c_sub_b = h_s_c_sub_b + (clamp(c_sub_b, 0, 1) - h_s_c_sub_b) * smooth_coefficient;
-gm_sum9=(gm_target1==9 ? gm_value1 : 0)+(gm_target2==9 ? gm_value2 : 0)+(gm_target3==9 ? gm_value3 : 0)+(gm_target4==9 ? gm_value4 : 0)+(gm_target5==9 ? gm_value5 : 0)+(gm_target6==9 ? gm_value6 : 0)+(gm_target7==9 ? gm_value7 : 0)+(gm_target8==9 ? gm_value8 : 0);
+gm_sum9=(gm_target1==9 ? gm_value1 : 0)+(gm_target2==9 ? gm_value2 : 0)+(gm_target3==9 ? gm_value3 : 0)+(gm_target4==9 ? gm_value4 : 0)+(gm_target5==9 ? gm_value5 : 0)+(gm_target6==9 ? gm_value6 : 0)+(gm_target7==9 ? gm_value7 : 0)+(gm_target8==9 ? gm_value8 : 0)+(gm_target9==9 ? gm_value9 : 0)+(gm_target10==9 ? gm_value10 : 0)+(gm_target11==9 ? gm_value11 : 0)+(gm_target12==9 ? gm_value12 : 0)+(gm_target13==9 ? gm_value13 : 0)+(gm_target14==9 ? gm_value14 : 0)+(gm_target15==9 ? gm_value15 : 0)+(gm_target16==9 ? gm_value16 : 0);
 s_c_sub_b=b_c_sub_b;
 if (gm_sum9!=0) { s_c_sub_b=clamp(b_c_sub_b+1*gm_sum9,0.0,1.0); }
 b_c_level_a = h_s_c_level_a + (clamp(c_level_a, 0, 1) - h_s_c_level_a) * smooth_coefficient;
-gm_sum10=(gm_target1==10 ? gm_value1 : 0)+(gm_target2==10 ? gm_value2 : 0)+(gm_target3==10 ? gm_value3 : 0)+(gm_target4==10 ? gm_value4 : 0)+(gm_target5==10 ? gm_value5 : 0)+(gm_target6==10 ? gm_value6 : 0)+(gm_target7==10 ? gm_value7 : 0)+(gm_target8==10 ? gm_value8 : 0);
+gm_sum10=(gm_target1==10 ? gm_value1 : 0)+(gm_target2==10 ? gm_value2 : 0)+(gm_target3==10 ? gm_value3 : 0)+(gm_target4==10 ? gm_value4 : 0)+(gm_target5==10 ? gm_value5 : 0)+(gm_target6==10 ? gm_value6 : 0)+(gm_target7==10 ? gm_value7 : 0)+(gm_target8==10 ? gm_value8 : 0)+(gm_target9==10 ? gm_value9 : 0)+(gm_target10==10 ? gm_value10 : 0)+(gm_target11==10 ? gm_value11 : 0)+(gm_target12==10 ? gm_value12 : 0)+(gm_target13==10 ? gm_value13 : 0)+(gm_target14==10 ? gm_value14 : 0)+(gm_target15==10 ? gm_value15 : 0)+(gm_target16==10 ? gm_value16 : 0);
 s_c_level_a=b_c_level_a;
 if (gm_sum10!=0) { s_c_level_a=clamp(b_c_level_a+1*gm_sum10,0.0,1.0); }
 b_c_level_b = h_s_c_level_b + (clamp(c_level_b, 0, 1) - h_s_c_level_b) * smooth_coefficient;
-gm_sum11=(gm_target1==11 ? gm_value1 : 0)+(gm_target2==11 ? gm_value2 : 0)+(gm_target3==11 ? gm_value3 : 0)+(gm_target4==11 ? gm_value4 : 0)+(gm_target5==11 ? gm_value5 : 0)+(gm_target6==11 ? gm_value6 : 0)+(gm_target7==11 ? gm_value7 : 0)+(gm_target8==11 ? gm_value8 : 0);
+gm_sum11=(gm_target1==11 ? gm_value1 : 0)+(gm_target2==11 ? gm_value2 : 0)+(gm_target3==11 ? gm_value3 : 0)+(gm_target4==11 ? gm_value4 : 0)+(gm_target5==11 ? gm_value5 : 0)+(gm_target6==11 ? gm_value6 : 0)+(gm_target7==11 ? gm_value7 : 0)+(gm_target8==11 ? gm_value8 : 0)+(gm_target9==11 ? gm_value9 : 0)+(gm_target10==11 ? gm_value10 : 0)+(gm_target11==11 ? gm_value11 : 0)+(gm_target12==11 ? gm_value12 : 0)+(gm_target13==11 ? gm_value13 : 0)+(gm_target14==11 ? gm_value14 : 0)+(gm_target15==11 ? gm_value15 : 0)+(gm_target16==11 ? gm_value16 : 0);
 s_c_level_b=b_c_level_b;
 if (gm_sum11!=0) { s_c_level_b=clamp(b_c_level_b+1*gm_sum11,0.0,1.0); }
 b_c_ratio = h_s_c_ratio + (clamp(c_ratio, 0.125, 8) - h_s_c_ratio) * smooth_coefficient;
-gm_sum12=(gm_target1==12 ? gm_value1 : 0)+(gm_target2==12 ? gm_value2 : 0)+(gm_target3==12 ? gm_value3 : 0)+(gm_target4==12 ? gm_value4 : 0)+(gm_target5==12 ? gm_value5 : 0)+(gm_target6==12 ? gm_value6 : 0)+(gm_target7==12 ? gm_value7 : 0)+(gm_target8==12 ? gm_value8 : 0);
+gm_sum12=(gm_target1==12 ? gm_value1 : 0)+(gm_target2==12 ? gm_value2 : 0)+(gm_target3==12 ? gm_value3 : 0)+(gm_target4==12 ? gm_value4 : 0)+(gm_target5==12 ? gm_value5 : 0)+(gm_target6==12 ? gm_value6 : 0)+(gm_target7==12 ? gm_value7 : 0)+(gm_target8==12 ? gm_value8 : 0)+(gm_target9==12 ? gm_value9 : 0)+(gm_target10==12 ? gm_value10 : 0)+(gm_target11==12 ? gm_value11 : 0)+(gm_target12==12 ? gm_value12 : 0)+(gm_target13==12 ? gm_value13 : 0)+(gm_target14==12 ? gm_value14 : 0)+(gm_target15==12 ? gm_value15 : 0)+(gm_target16==12 ? gm_value16 : 0);
 s_c_ratio=b_c_ratio;
-if (gm_sum12!=0) { s_c_ratio=clamp(b_c_ratio*exp(4.1588830833596715*gm_sum12),0.125,8.0); }
+if (gm_sum12!=0) { s_c_ratio=clamp(b_c_ratio*exp(4.1588830833596715*clamp(gm_sum12,-1,1)),0.125,8.0); }
 b_c_detune = h_s_c_detune + (clamp(c_detune, -50, 50) - h_s_c_detune) * smooth_coefficient;
-gm_sum13=(gm_target1==13 ? gm_value1 : 0)+(gm_target2==13 ? gm_value2 : 0)+(gm_target3==13 ? gm_value3 : 0)+(gm_target4==13 ? gm_value4 : 0)+(gm_target5==13 ? gm_value5 : 0)+(gm_target6==13 ? gm_value6 : 0)+(gm_target7==13 ? gm_value7 : 0)+(gm_target8==13 ? gm_value8 : 0);
+gm_sum13=(gm_target1==13 ? gm_value1 : 0)+(gm_target2==13 ? gm_value2 : 0)+(gm_target3==13 ? gm_value3 : 0)+(gm_target4==13 ? gm_value4 : 0)+(gm_target5==13 ? gm_value5 : 0)+(gm_target6==13 ? gm_value6 : 0)+(gm_target7==13 ? gm_value7 : 0)+(gm_target8==13 ? gm_value8 : 0)+(gm_target9==13 ? gm_value9 : 0)+(gm_target10==13 ? gm_value10 : 0)+(gm_target11==13 ? gm_value11 : 0)+(gm_target12==13 ? gm_value12 : 0)+(gm_target13==13 ? gm_value13 : 0)+(gm_target14==13 ? gm_value14 : 0)+(gm_target15==13 ? gm_value15 : 0)+(gm_target16==13 ? gm_value16 : 0);
 s_c_detune=b_c_detune;
 if (gm_sum13!=0) { s_c_detune=clamp(b_c_detune+100*gm_sum13,-50.0,50.0); }
 b_c_fm_ab = h_s_c_fm_ab + (clamp(c_fm_ab, 0, 4) - h_s_c_fm_ab) * smooth_coefficient;
-gm_sum14=(gm_target1==14 ? gm_value1 : 0)+(gm_target2==14 ? gm_value2 : 0)+(gm_target3==14 ? gm_value3 : 0)+(gm_target4==14 ? gm_value4 : 0)+(gm_target5==14 ? gm_value5 : 0)+(gm_target6==14 ? gm_value6 : 0)+(gm_target7==14 ? gm_value7 : 0)+(gm_target8==14 ? gm_value8 : 0);
+gm_sum14=(gm_target1==14 ? gm_value1 : 0)+(gm_target2==14 ? gm_value2 : 0)+(gm_target3==14 ? gm_value3 : 0)+(gm_target4==14 ? gm_value4 : 0)+(gm_target5==14 ? gm_value5 : 0)+(gm_target6==14 ? gm_value6 : 0)+(gm_target7==14 ? gm_value7 : 0)+(gm_target8==14 ? gm_value8 : 0)+(gm_target9==14 ? gm_value9 : 0)+(gm_target10==14 ? gm_value10 : 0)+(gm_target11==14 ? gm_value11 : 0)+(gm_target12==14 ? gm_value12 : 0)+(gm_target13==14 ? gm_value13 : 0)+(gm_target14==14 ? gm_value14 : 0)+(gm_target15==14 ? gm_value15 : 0)+(gm_target16==14 ? gm_value16 : 0);
 s_c_fm_ab=b_c_fm_ab;
 if (gm_sum14!=0) { s_c_fm_ab=clamp(b_c_fm_ab+4*gm_sum14,0.0,4.0); }
 b_c_fm_ba = h_s_c_fm_ba + (clamp(c_fm_ba, 0, 4) - h_s_c_fm_ba) * smooth_coefficient;
-gm_sum15=(gm_target1==15 ? gm_value1 : 0)+(gm_target2==15 ? gm_value2 : 0)+(gm_target3==15 ? gm_value3 : 0)+(gm_target4==15 ? gm_value4 : 0)+(gm_target5==15 ? gm_value5 : 0)+(gm_target6==15 ? gm_value6 : 0)+(gm_target7==15 ? gm_value7 : 0)+(gm_target8==15 ? gm_value8 : 0);
+gm_sum15=(gm_target1==15 ? gm_value1 : 0)+(gm_target2==15 ? gm_value2 : 0)+(gm_target3==15 ? gm_value3 : 0)+(gm_target4==15 ? gm_value4 : 0)+(gm_target5==15 ? gm_value5 : 0)+(gm_target6==15 ? gm_value6 : 0)+(gm_target7==15 ? gm_value7 : 0)+(gm_target8==15 ? gm_value8 : 0)+(gm_target9==15 ? gm_value9 : 0)+(gm_target10==15 ? gm_value10 : 0)+(gm_target11==15 ? gm_value11 : 0)+(gm_target12==15 ? gm_value12 : 0)+(gm_target13==15 ? gm_value13 : 0)+(gm_target14==15 ? gm_value14 : 0)+(gm_target15==15 ? gm_value15 : 0)+(gm_target16==15 ? gm_value16 : 0);
 s_c_fm_ba=b_c_fm_ba;
 if (gm_sum15!=0) { s_c_fm_ba=clamp(b_c_fm_ba+4*gm_sum15,0.0,4.0); }
 b_c_pm_ab = h_s_c_pm_ab + (clamp(c_pm_ab, 0, 1) - h_s_c_pm_ab) * smooth_coefficient;
-gm_sum16=(gm_target1==16 ? gm_value1 : 0)+(gm_target2==16 ? gm_value2 : 0)+(gm_target3==16 ? gm_value3 : 0)+(gm_target4==16 ? gm_value4 : 0)+(gm_target5==16 ? gm_value5 : 0)+(gm_target6==16 ? gm_value6 : 0)+(gm_target7==16 ? gm_value7 : 0)+(gm_target8==16 ? gm_value8 : 0);
+gm_sum16=(gm_target1==16 ? gm_value1 : 0)+(gm_target2==16 ? gm_value2 : 0)+(gm_target3==16 ? gm_value3 : 0)+(gm_target4==16 ? gm_value4 : 0)+(gm_target5==16 ? gm_value5 : 0)+(gm_target6==16 ? gm_value6 : 0)+(gm_target7==16 ? gm_value7 : 0)+(gm_target8==16 ? gm_value8 : 0)+(gm_target9==16 ? gm_value9 : 0)+(gm_target10==16 ? gm_value10 : 0)+(gm_target11==16 ? gm_value11 : 0)+(gm_target12==16 ? gm_value12 : 0)+(gm_target13==16 ? gm_value13 : 0)+(gm_target14==16 ? gm_value14 : 0)+(gm_target15==16 ? gm_value15 : 0)+(gm_target16==16 ? gm_value16 : 0);
 s_c_pm_ab=b_c_pm_ab;
 if (gm_sum16!=0) { s_c_pm_ab=clamp(b_c_pm_ab+1*gm_sum16,0.0,1.0); }
 b_c_pm_ba = h_s_c_pm_ba + (clamp(c_pm_ba, 0, 1) - h_s_c_pm_ba) * smooth_coefficient;
-gm_sum17=(gm_target1==17 ? gm_value1 : 0)+(gm_target2==17 ? gm_value2 : 0)+(gm_target3==17 ? gm_value3 : 0)+(gm_target4==17 ? gm_value4 : 0)+(gm_target5==17 ? gm_value5 : 0)+(gm_target6==17 ? gm_value6 : 0)+(gm_target7==17 ? gm_value7 : 0)+(gm_target8==17 ? gm_value8 : 0);
+gm_sum17=(gm_target1==17 ? gm_value1 : 0)+(gm_target2==17 ? gm_value2 : 0)+(gm_target3==17 ? gm_value3 : 0)+(gm_target4==17 ? gm_value4 : 0)+(gm_target5==17 ? gm_value5 : 0)+(gm_target6==17 ? gm_value6 : 0)+(gm_target7==17 ? gm_value7 : 0)+(gm_target8==17 ? gm_value8 : 0)+(gm_target9==17 ? gm_value9 : 0)+(gm_target10==17 ? gm_value10 : 0)+(gm_target11==17 ? gm_value11 : 0)+(gm_target12==17 ? gm_value12 : 0)+(gm_target13==17 ? gm_value13 : 0)+(gm_target14==17 ? gm_value14 : 0)+(gm_target15==17 ? gm_value15 : 0)+(gm_target16==17 ? gm_value16 : 0);
 s_c_pm_ba=b_c_pm_ba;
 if (gm_sum17!=0) { s_c_pm_ba=clamp(b_c_pm_ba+1*gm_sum17,0.0,1.0); }
 b_c_feedback = h_s_c_feedback + (clamp(c_feedback, 0, 1) - h_s_c_feedback) * smooth_coefficient;
-gm_sum18=(gm_target1==18 ? gm_value1 : 0)+(gm_target2==18 ? gm_value2 : 0)+(gm_target3==18 ? gm_value3 : 0)+(gm_target4==18 ? gm_value4 : 0)+(gm_target5==18 ? gm_value5 : 0)+(gm_target6==18 ? gm_value6 : 0)+(gm_target7==18 ? gm_value7 : 0)+(gm_target8==18 ? gm_value8 : 0);
+gm_sum18=(gm_target1==18 ? gm_value1 : 0)+(gm_target2==18 ? gm_value2 : 0)+(gm_target3==18 ? gm_value3 : 0)+(gm_target4==18 ? gm_value4 : 0)+(gm_target5==18 ? gm_value5 : 0)+(gm_target6==18 ? gm_value6 : 0)+(gm_target7==18 ? gm_value7 : 0)+(gm_target8==18 ? gm_value8 : 0)+(gm_target9==18 ? gm_value9 : 0)+(gm_target10==18 ? gm_value10 : 0)+(gm_target11==18 ? gm_value11 : 0)+(gm_target12==18 ? gm_value12 : 0)+(gm_target13==18 ? gm_value13 : 0)+(gm_target14==18 ? gm_value14 : 0)+(gm_target15==18 ? gm_value15 : 0)+(gm_target16==18 ? gm_value16 : 0);
 s_c_feedback=b_c_feedback;
 if (gm_sum18!=0) { s_c_feedback=clamp(b_c_feedback+1*gm_sum18,0.0,1.0); }
 b_c_index = h_s_c_index + (clamp(c_index, 0, 1) - h_s_c_index) * smooth_coefficient;
-gm_sum19=(gm_target1==19 ? gm_value1 : 0)+(gm_target2==19 ? gm_value2 : 0)+(gm_target3==19 ? gm_value3 : 0)+(gm_target4==19 ? gm_value4 : 0)+(gm_target5==19 ? gm_value5 : 0)+(gm_target6==19 ? gm_value6 : 0)+(gm_target7==19 ? gm_value7 : 0)+(gm_target8==19 ? gm_value8 : 0);
+gm_sum19=(gm_target1==19 ? gm_value1 : 0)+(gm_target2==19 ? gm_value2 : 0)+(gm_target3==19 ? gm_value3 : 0)+(gm_target4==19 ? gm_value4 : 0)+(gm_target5==19 ? gm_value5 : 0)+(gm_target6==19 ? gm_value6 : 0)+(gm_target7==19 ? gm_value7 : 0)+(gm_target8==19 ? gm_value8 : 0)+(gm_target9==19 ? gm_value9 : 0)+(gm_target10==19 ? gm_value10 : 0)+(gm_target11==19 ? gm_value11 : 0)+(gm_target12==19 ? gm_value12 : 0)+(gm_target13==19 ? gm_value13 : 0)+(gm_target14==19 ? gm_value14 : 0)+(gm_target15==19 ? gm_value15 : 0)+(gm_target16==19 ? gm_value16 : 0);
 s_c_index=b_c_index;
 if (gm_sum19!=0) { s_c_index=clamp(b_c_index+1*gm_sum19,0.0,1.0); }
 b_c_stereo = h_s_c_stereo + (clamp(c_stereo, 0, 1) - h_s_c_stereo) * smooth_coefficient;
-gm_sum20=(gm_target1==20 ? gm_value1 : 0)+(gm_target2==20 ? gm_value2 : 0)+(gm_target3==20 ? gm_value3 : 0)+(gm_target4==20 ? gm_value4 : 0)+(gm_target5==20 ? gm_value5 : 0)+(gm_target6==20 ? gm_value6 : 0)+(gm_target7==20 ? gm_value7 : 0)+(gm_target8==20 ? gm_value8 : 0);
+gm_sum20=(gm_target1==20 ? gm_value1 : 0)+(gm_target2==20 ? gm_value2 : 0)+(gm_target3==20 ? gm_value3 : 0)+(gm_target4==20 ? gm_value4 : 0)+(gm_target5==20 ? gm_value5 : 0)+(gm_target6==20 ? gm_value6 : 0)+(gm_target7==20 ? gm_value7 : 0)+(gm_target8==20 ? gm_value8 : 0)+(gm_target9==20 ? gm_value9 : 0)+(gm_target10==20 ? gm_value10 : 0)+(gm_target11==20 ? gm_value11 : 0)+(gm_target12==20 ? gm_value12 : 0)+(gm_target13==20 ? gm_value13 : 0)+(gm_target14==20 ? gm_value14 : 0)+(gm_target15==20 ? gm_value15 : 0)+(gm_target16==20 ? gm_value16 : 0);
 s_c_stereo=b_c_stereo;
 if (gm_sum20!=0) { s_c_stereo=clamp(b_c_stereo+1*gm_sum20,0.0,1.0); }
 b_c_attack = h_s_c_attack + (clamp(c_attack, 1, 2000) - h_s_c_attack) * smooth_coefficient;
-gm_sum21=(gm_target1==21 ? gm_value1 : 0)+(gm_target2==21 ? gm_value2 : 0)+(gm_target3==21 ? gm_value3 : 0)+(gm_target4==21 ? gm_value4 : 0)+(gm_target5==21 ? gm_value5 : 0)+(gm_target6==21 ? gm_value6 : 0)+(gm_target7==21 ? gm_value7 : 0)+(gm_target8==21 ? gm_value8 : 0);
+gm_sum21=(gm_target1==21 ? gm_value1 : 0)+(gm_target2==21 ? gm_value2 : 0)+(gm_target3==21 ? gm_value3 : 0)+(gm_target4==21 ? gm_value4 : 0)+(gm_target5==21 ? gm_value5 : 0)+(gm_target6==21 ? gm_value6 : 0)+(gm_target7==21 ? gm_value7 : 0)+(gm_target8==21 ? gm_value8 : 0)+(gm_target9==21 ? gm_value9 : 0)+(gm_target10==21 ? gm_value10 : 0)+(gm_target11==21 ? gm_value11 : 0)+(gm_target12==21 ? gm_value12 : 0)+(gm_target13==21 ? gm_value13 : 0)+(gm_target14==21 ? gm_value14 : 0)+(gm_target15==21 ? gm_value15 : 0)+(gm_target16==21 ? gm_value16 : 0);
 s_c_attack=b_c_attack;
-if (gm_sum21!=0) { s_c_attack=clamp(b_c_attack*exp(7.6009024595420822*gm_sum21),1.0,2000.0); }
+if (gm_sum21!=0) { s_c_attack=clamp(b_c_attack*exp(7.6009024595420822*clamp(gm_sum21,-1,1)),1.0,2000.0); }
 b_c_decay = h_s_c_decay + (clamp(c_decay, 5, 5000) - h_s_c_decay) * smooth_coefficient;
-gm_sum22=(gm_target1==22 ? gm_value1 : 0)+(gm_target2==22 ? gm_value2 : 0)+(gm_target3==22 ? gm_value3 : 0)+(gm_target4==22 ? gm_value4 : 0)+(gm_target5==22 ? gm_value5 : 0)+(gm_target6==22 ? gm_value6 : 0)+(gm_target7==22 ? gm_value7 : 0)+(gm_target8==22 ? gm_value8 : 0);
+gm_sum22=(gm_target1==22 ? gm_value1 : 0)+(gm_target2==22 ? gm_value2 : 0)+(gm_target3==22 ? gm_value3 : 0)+(gm_target4==22 ? gm_value4 : 0)+(gm_target5==22 ? gm_value5 : 0)+(gm_target6==22 ? gm_value6 : 0)+(gm_target7==22 ? gm_value7 : 0)+(gm_target8==22 ? gm_value8 : 0)+(gm_target9==22 ? gm_value9 : 0)+(gm_target10==22 ? gm_value10 : 0)+(gm_target11==22 ? gm_value11 : 0)+(gm_target12==22 ? gm_value12 : 0)+(gm_target13==22 ? gm_value13 : 0)+(gm_target14==22 ? gm_value14 : 0)+(gm_target15==22 ? gm_value15 : 0)+(gm_target16==22 ? gm_value16 : 0);
 s_c_decay=b_c_decay;
-if (gm_sum22!=0) { s_c_decay=clamp(b_c_decay*exp(6.9077552789821368*gm_sum22),5.0,5000.0); }
+if (gm_sum22!=0) { s_c_decay=clamp(b_c_decay*exp(6.9077552789821368*clamp(gm_sum22,-1,1)),5.0,5000.0); }
 b_c_sustain = h_s_c_sustain + (clamp(c_sustain, 0, 1) - h_s_c_sustain) * smooth_coefficient;
-gm_sum23=(gm_target1==23 ? gm_value1 : 0)+(gm_target2==23 ? gm_value2 : 0)+(gm_target3==23 ? gm_value3 : 0)+(gm_target4==23 ? gm_value4 : 0)+(gm_target5==23 ? gm_value5 : 0)+(gm_target6==23 ? gm_value6 : 0)+(gm_target7==23 ? gm_value7 : 0)+(gm_target8==23 ? gm_value8 : 0);
+gm_sum23=(gm_target1==23 ? gm_value1 : 0)+(gm_target2==23 ? gm_value2 : 0)+(gm_target3==23 ? gm_value3 : 0)+(gm_target4==23 ? gm_value4 : 0)+(gm_target5==23 ? gm_value5 : 0)+(gm_target6==23 ? gm_value6 : 0)+(gm_target7==23 ? gm_value7 : 0)+(gm_target8==23 ? gm_value8 : 0)+(gm_target9==23 ? gm_value9 : 0)+(gm_target10==23 ? gm_value10 : 0)+(gm_target11==23 ? gm_value11 : 0)+(gm_target12==23 ? gm_value12 : 0)+(gm_target13==23 ? gm_value13 : 0)+(gm_target14==23 ? gm_value14 : 0)+(gm_target15==23 ? gm_value15 : 0)+(gm_target16==23 ? gm_value16 : 0);
 s_c_sustain=b_c_sustain;
 if (gm_sum23!=0) { s_c_sustain=clamp(b_c_sustain+1*gm_sum23,0.0,1.0); }
 b_c_release = h_s_c_release + (clamp(c_release, 5, 8000) - h_s_c_release) * smooth_coefficient;
-gm_sum24=(gm_target1==24 ? gm_value1 : 0)+(gm_target2==24 ? gm_value2 : 0)+(gm_target3==24 ? gm_value3 : 0)+(gm_target4==24 ? gm_value4 : 0)+(gm_target5==24 ? gm_value5 : 0)+(gm_target6==24 ? gm_value6 : 0)+(gm_target7==24 ? gm_value7 : 0)+(gm_target8==24 ? gm_value8 : 0);
+gm_sum24=(gm_target1==24 ? gm_value1 : 0)+(gm_target2==24 ? gm_value2 : 0)+(gm_target3==24 ? gm_value3 : 0)+(gm_target4==24 ? gm_value4 : 0)+(gm_target5==24 ? gm_value5 : 0)+(gm_target6==24 ? gm_value6 : 0)+(gm_target7==24 ? gm_value7 : 0)+(gm_target8==24 ? gm_value8 : 0)+(gm_target9==24 ? gm_value9 : 0)+(gm_target10==24 ? gm_value10 : 0)+(gm_target11==24 ? gm_value11 : 0)+(gm_target12==24 ? gm_value12 : 0)+(gm_target13==24 ? gm_value13 : 0)+(gm_target14==24 ? gm_value14 : 0)+(gm_target15==24 ? gm_value15 : 0)+(gm_target16==24 ? gm_value16 : 0);
 s_c_release=b_c_release;
-if (gm_sum24!=0) { s_c_release=clamp(b_c_release*exp(7.3777589082278725*gm_sum24),5.0,8000.0); }
+if (gm_sum24!=0) { s_c_release=clamp(b_c_release*exp(7.3777589082278725*clamp(gm_sum24,-1,1)),5.0,8000.0); }
 b_c_mattack = h_s_c_mattack + (clamp(c_mattack, 1, 2000) - h_s_c_mattack) * smooth_coefficient;
-gm_sum25=(gm_target1==25 ? gm_value1 : 0)+(gm_target2==25 ? gm_value2 : 0)+(gm_target3==25 ? gm_value3 : 0)+(gm_target4==25 ? gm_value4 : 0)+(gm_target5==25 ? gm_value5 : 0)+(gm_target6==25 ? gm_value6 : 0)+(gm_target7==25 ? gm_value7 : 0)+(gm_target8==25 ? gm_value8 : 0);
+gm_sum25=(gm_target1==25 ? gm_value1 : 0)+(gm_target2==25 ? gm_value2 : 0)+(gm_target3==25 ? gm_value3 : 0)+(gm_target4==25 ? gm_value4 : 0)+(gm_target5==25 ? gm_value5 : 0)+(gm_target6==25 ? gm_value6 : 0)+(gm_target7==25 ? gm_value7 : 0)+(gm_target8==25 ? gm_value8 : 0)+(gm_target9==25 ? gm_value9 : 0)+(gm_target10==25 ? gm_value10 : 0)+(gm_target11==25 ? gm_value11 : 0)+(gm_target12==25 ? gm_value12 : 0)+(gm_target13==25 ? gm_value13 : 0)+(gm_target14==25 ? gm_value14 : 0)+(gm_target15==25 ? gm_value15 : 0)+(gm_target16==25 ? gm_value16 : 0);
 s_c_mattack=b_c_mattack;
-if (gm_sum25!=0) { s_c_mattack=clamp(b_c_mattack*exp(7.6009024595420822*gm_sum25),1.0,2000.0); }
+if (gm_sum25!=0) { s_c_mattack=clamp(b_c_mattack*exp(7.6009024595420822*clamp(gm_sum25,-1,1)),1.0,2000.0); }
 b_c_mdecay = h_s_c_mdecay + (clamp(c_mdecay, 5, 5000) - h_s_c_mdecay) * smooth_coefficient;
-gm_sum26=(gm_target1==26 ? gm_value1 : 0)+(gm_target2==26 ? gm_value2 : 0)+(gm_target3==26 ? gm_value3 : 0)+(gm_target4==26 ? gm_value4 : 0)+(gm_target5==26 ? gm_value5 : 0)+(gm_target6==26 ? gm_value6 : 0)+(gm_target7==26 ? gm_value7 : 0)+(gm_target8==26 ? gm_value8 : 0);
+gm_sum26=(gm_target1==26 ? gm_value1 : 0)+(gm_target2==26 ? gm_value2 : 0)+(gm_target3==26 ? gm_value3 : 0)+(gm_target4==26 ? gm_value4 : 0)+(gm_target5==26 ? gm_value5 : 0)+(gm_target6==26 ? gm_value6 : 0)+(gm_target7==26 ? gm_value7 : 0)+(gm_target8==26 ? gm_value8 : 0)+(gm_target9==26 ? gm_value9 : 0)+(gm_target10==26 ? gm_value10 : 0)+(gm_target11==26 ? gm_value11 : 0)+(gm_target12==26 ? gm_value12 : 0)+(gm_target13==26 ? gm_value13 : 0)+(gm_target14==26 ? gm_value14 : 0)+(gm_target15==26 ? gm_value15 : 0)+(gm_target16==26 ? gm_value16 : 0);
 s_c_mdecay=b_c_mdecay;
-if (gm_sum26!=0) { s_c_mdecay=clamp(b_c_mdecay*exp(6.9077552789821368*gm_sum26),5.0,5000.0); }
+if (gm_sum26!=0) { s_c_mdecay=clamp(b_c_mdecay*exp(6.9077552789821368*clamp(gm_sum26,-1,1)),5.0,5000.0); }
 b_c_msustain = h_s_c_msustain + (clamp(c_msustain, 0, 1) - h_s_c_msustain) * smooth_coefficient;
-gm_sum27=(gm_target1==27 ? gm_value1 : 0)+(gm_target2==27 ? gm_value2 : 0)+(gm_target3==27 ? gm_value3 : 0)+(gm_target4==27 ? gm_value4 : 0)+(gm_target5==27 ? gm_value5 : 0)+(gm_target6==27 ? gm_value6 : 0)+(gm_target7==27 ? gm_value7 : 0)+(gm_target8==27 ? gm_value8 : 0);
+gm_sum27=(gm_target1==27 ? gm_value1 : 0)+(gm_target2==27 ? gm_value2 : 0)+(gm_target3==27 ? gm_value3 : 0)+(gm_target4==27 ? gm_value4 : 0)+(gm_target5==27 ? gm_value5 : 0)+(gm_target6==27 ? gm_value6 : 0)+(gm_target7==27 ? gm_value7 : 0)+(gm_target8==27 ? gm_value8 : 0)+(gm_target9==27 ? gm_value9 : 0)+(gm_target10==27 ? gm_value10 : 0)+(gm_target11==27 ? gm_value11 : 0)+(gm_target12==27 ? gm_value12 : 0)+(gm_target13==27 ? gm_value13 : 0)+(gm_target14==27 ? gm_value14 : 0)+(gm_target15==27 ? gm_value15 : 0)+(gm_target16==27 ? gm_value16 : 0);
 s_c_msustain=b_c_msustain;
 if (gm_sum27!=0) { s_c_msustain=clamp(b_c_msustain+1*gm_sum27,0.0,1.0); }
 b_c_mrelease = h_s_c_mrelease + (clamp(c_mrelease, 5, 8000) - h_s_c_mrelease) * smooth_coefficient;
-gm_sum28=(gm_target1==28 ? gm_value1 : 0)+(gm_target2==28 ? gm_value2 : 0)+(gm_target3==28 ? gm_value3 : 0)+(gm_target4==28 ? gm_value4 : 0)+(gm_target5==28 ? gm_value5 : 0)+(gm_target6==28 ? gm_value6 : 0)+(gm_target7==28 ? gm_value7 : 0)+(gm_target8==28 ? gm_value8 : 0);
+gm_sum28=(gm_target1==28 ? gm_value1 : 0)+(gm_target2==28 ? gm_value2 : 0)+(gm_target3==28 ? gm_value3 : 0)+(gm_target4==28 ? gm_value4 : 0)+(gm_target5==28 ? gm_value5 : 0)+(gm_target6==28 ? gm_value6 : 0)+(gm_target7==28 ? gm_value7 : 0)+(gm_target8==28 ? gm_value8 : 0)+(gm_target9==28 ? gm_value9 : 0)+(gm_target10==28 ? gm_value10 : 0)+(gm_target11==28 ? gm_value11 : 0)+(gm_target12==28 ? gm_value12 : 0)+(gm_target13==28 ? gm_value13 : 0)+(gm_target14==28 ? gm_value14 : 0)+(gm_target15==28 ? gm_value15 : 0)+(gm_target16==28 ? gm_value16 : 0);
 s_c_mrelease=b_c_mrelease;
-if (gm_sum28!=0) { s_c_mrelease=clamp(b_c_mrelease*exp(7.3777589082278725*gm_sum28),5.0,8000.0); }
+if (gm_sum28!=0) { s_c_mrelease=clamp(b_c_mrelease*exp(7.3777589082278725*clamp(gm_sum28,-1,1)),5.0,8000.0); }
 b_c_env_fm = h_s_c_env_fm + (clamp(c_env_fm, -1, 1) - h_s_c_env_fm) * smooth_coefficient;
-gm_sum29=(gm_target1==29 ? gm_value1 : 0)+(gm_target2==29 ? gm_value2 : 0)+(gm_target3==29 ? gm_value3 : 0)+(gm_target4==29 ? gm_value4 : 0)+(gm_target5==29 ? gm_value5 : 0)+(gm_target6==29 ? gm_value6 : 0)+(gm_target7==29 ? gm_value7 : 0)+(gm_target8==29 ? gm_value8 : 0);
+gm_sum29=(gm_target1==29 ? gm_value1 : 0)+(gm_target2==29 ? gm_value2 : 0)+(gm_target3==29 ? gm_value3 : 0)+(gm_target4==29 ? gm_value4 : 0)+(gm_target5==29 ? gm_value5 : 0)+(gm_target6==29 ? gm_value6 : 0)+(gm_target7==29 ? gm_value7 : 0)+(gm_target8==29 ? gm_value8 : 0)+(gm_target9==29 ? gm_value9 : 0)+(gm_target10==29 ? gm_value10 : 0)+(gm_target11==29 ? gm_value11 : 0)+(gm_target12==29 ? gm_value12 : 0)+(gm_target13==29 ? gm_value13 : 0)+(gm_target14==29 ? gm_value14 : 0)+(gm_target15==29 ? gm_value15 : 0)+(gm_target16==29 ? gm_value16 : 0);
 s_c_env_fm=b_c_env_fm;
 if (gm_sum29!=0) { s_c_env_fm=clamp(b_c_env_fm+2*gm_sum29,-1.0,1.0); }
 b_c_env_fold = h_s_c_env_fold + (clamp(c_env_fold, -4, 4) - h_s_c_env_fold) * smooth_coefficient;
-gm_sum30=(gm_target1==30 ? gm_value1 : 0)+(gm_target2==30 ? gm_value2 : 0)+(gm_target3==30 ? gm_value3 : 0)+(gm_target4==30 ? gm_value4 : 0)+(gm_target5==30 ? gm_value5 : 0)+(gm_target6==30 ? gm_value6 : 0)+(gm_target7==30 ? gm_value7 : 0)+(gm_target8==30 ? gm_value8 : 0);
+gm_sum30=(gm_target1==30 ? gm_value1 : 0)+(gm_target2==30 ? gm_value2 : 0)+(gm_target3==30 ? gm_value3 : 0)+(gm_target4==30 ? gm_value4 : 0)+(gm_target5==30 ? gm_value5 : 0)+(gm_target6==30 ? gm_value6 : 0)+(gm_target7==30 ? gm_value7 : 0)+(gm_target8==30 ? gm_value8 : 0)+(gm_target9==30 ? gm_value9 : 0)+(gm_target10==30 ? gm_value10 : 0)+(gm_target11==30 ? gm_value11 : 0)+(gm_target12==30 ? gm_value12 : 0)+(gm_target13==30 ? gm_value13 : 0)+(gm_target14==30 ? gm_value14 : 0)+(gm_target15==30 ? gm_value15 : 0)+(gm_target16==30 ? gm_value16 : 0);
 s_c_env_fold=b_c_env_fold;
 if (gm_sum30!=0) { s_c_env_fold=clamp(b_c_env_fold+8*gm_sum30,-4.0,4.0); }
 b_c_lfo1_rate = h_s_c_lfo1_rate + (clamp(c_lfo1_rate, 0.01, 20) - h_s_c_lfo1_rate) * smooth_coefficient;
@@ -440,21 +522,21 @@ d_mode = floor(clamp(mode, 0, 2) + 0.5);
 d_cv_target1 = floor(clamp(cv_target1, 0, 16) + 0.5);
 d_cv_target2 = floor(clamp(cv_target2, 0, 16) + 0.5);
 d_gm_bypass = floor(clamp(gm_bypass, 0, 1) + 0.5);
-d_gm_route1_source = floor(clamp(gm_route1_source, 1, 4) + 0.5);
+d_gm_route1_source = floor(clamp(gm_route1_source, 1, 6) + 0.5);
 d_gm_route1_target = floor(clamp(gm_route1_target, 0, 138) + 0.5);
-d_gm_route2_source = floor(clamp(gm_route2_source, 1, 4) + 0.5);
+d_gm_route2_source = floor(clamp(gm_route2_source, 1, 6) + 0.5);
 d_gm_route2_target = floor(clamp(gm_route2_target, 0, 138) + 0.5);
-d_gm_route3_source = floor(clamp(gm_route3_source, 1, 4) + 0.5);
+d_gm_route3_source = floor(clamp(gm_route3_source, 1, 6) + 0.5);
 d_gm_route3_target = floor(clamp(gm_route3_target, 0, 138) + 0.5);
-d_gm_route4_source = floor(clamp(gm_route4_source, 1, 4) + 0.5);
+d_gm_route4_source = floor(clamp(gm_route4_source, 1, 6) + 0.5);
 d_gm_route4_target = floor(clamp(gm_route4_target, 0, 138) + 0.5);
-d_gm_route5_source = floor(clamp(gm_route5_source, 1, 4) + 0.5);
+d_gm_route5_source = floor(clamp(gm_route5_source, 1, 6) + 0.5);
 d_gm_route5_target = floor(clamp(gm_route5_target, 0, 138) + 0.5);
-d_gm_route6_source = floor(clamp(gm_route6_source, 1, 4) + 0.5);
+d_gm_route6_source = floor(clamp(gm_route6_source, 1, 6) + 0.5);
 d_gm_route6_target = floor(clamp(gm_route6_target, 0, 138) + 0.5);
-d_gm_route7_source = floor(clamp(gm_route7_source, 1, 4) + 0.5);
+d_gm_route7_source = floor(clamp(gm_route7_source, 1, 6) + 0.5);
 d_gm_route7_target = floor(clamp(gm_route7_target, 0, 138) + 0.5);
-d_gm_route8_source = floor(clamp(gm_route8_source, 1, 4) + 0.5);
+d_gm_route8_source = floor(clamp(gm_route8_source, 1, 6) + 0.5);
 d_gm_route8_target = floor(clamp(gm_route8_target, 0, 138) + 0.5);
 d_gm_route1_enabled = floor(clamp(gm_route1_enabled, 0, 1) + 0.5);
 d_gm_route2_enabled = floor(clamp(gm_route2_enabled, 0, 1) + 0.5);
@@ -464,6 +546,30 @@ d_gm_route5_enabled = floor(clamp(gm_route5_enabled, 0, 1) + 0.5);
 d_gm_route6_enabled = floor(clamp(gm_route6_enabled, 0, 1) + 0.5);
 d_gm_route7_enabled = floor(clamp(gm_route7_enabled, 0, 1) + 0.5);
 d_gm_route8_enabled = floor(clamp(gm_route8_enabled, 0, 1) + 0.5);
+d_gm_route9_source = floor(clamp(gm_route9_source, 1, 6) + 0.5);
+d_gm_route9_target = floor(clamp(gm_route9_target, 0, 138) + 0.5);
+d_gm_route9_enabled = floor(clamp(gm_route9_enabled, 0, 1) + 0.5);
+d_gm_route10_source = floor(clamp(gm_route10_source, 1, 6) + 0.5);
+d_gm_route10_target = floor(clamp(gm_route10_target, 0, 138) + 0.5);
+d_gm_route10_enabled = floor(clamp(gm_route10_enabled, 0, 1) + 0.5);
+d_gm_route11_source = floor(clamp(gm_route11_source, 1, 6) + 0.5);
+d_gm_route11_target = floor(clamp(gm_route11_target, 0, 138) + 0.5);
+d_gm_route11_enabled = floor(clamp(gm_route11_enabled, 0, 1) + 0.5);
+d_gm_route12_source = floor(clamp(gm_route12_source, 1, 6) + 0.5);
+d_gm_route12_target = floor(clamp(gm_route12_target, 0, 138) + 0.5);
+d_gm_route12_enabled = floor(clamp(gm_route12_enabled, 0, 1) + 0.5);
+d_gm_route13_source = floor(clamp(gm_route13_source, 1, 6) + 0.5);
+d_gm_route13_target = floor(clamp(gm_route13_target, 0, 138) + 0.5);
+d_gm_route13_enabled = floor(clamp(gm_route13_enabled, 0, 1) + 0.5);
+d_gm_route14_source = floor(clamp(gm_route14_source, 1, 6) + 0.5);
+d_gm_route14_target = floor(clamp(gm_route14_target, 0, 138) + 0.5);
+d_gm_route14_enabled = floor(clamp(gm_route14_enabled, 0, 1) + 0.5);
+d_gm_route15_source = floor(clamp(gm_route15_source, 1, 6) + 0.5);
+d_gm_route15_target = floor(clamp(gm_route15_target, 0, 138) + 0.5);
+d_gm_route15_enabled = floor(clamp(gm_route15_enabled, 0, 1) + 0.5);
+d_gm_route16_source = floor(clamp(gm_route16_source, 1, 6) + 0.5);
+d_gm_route16_target = floor(clamp(gm_route16_target, 0, 138) + 0.5);
+d_gm_route16_enabled = floor(clamp(gm_route16_enabled, 0, 1) + 0.5);
 w_c_wave_a_0 = h_w_c_wave_a_0 + ((d_c_wave_a == 0) - h_w_c_wave_a_0) * smooth_coefficient;
 w_c_wave_a_1 = h_w_c_wave_a_1 + ((d_c_wave_a == 1) - h_w_c_wave_a_1) * smooth_coefficient;
 w_c_wave_a_2 = h_w_c_wave_a_2 + ((d_c_wave_a == 2) - h_w_c_wave_a_2) * smooth_coefficient;
@@ -866,3 +972,11 @@ h_gm_amount5=gm_amount5;
 h_gm_amount6=gm_amount6;
 h_gm_amount7=gm_amount7;
 h_gm_amount8=gm_amount8;
+h_gm_amount9=gm_amount9;
+h_gm_amount10=gm_amount10;
+h_gm_amount11=gm_amount11;
+h_gm_amount12=gm_amount12;
+h_gm_amount13=gm_amount13;
+h_gm_amount14=gm_amount14;
+h_gm_amount15=gm_amount15;
+h_gm_amount16=gm_amount16;

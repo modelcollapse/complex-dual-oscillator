@@ -1,25 +1,44 @@
 # Complex Dual Oscillator
 
-Browse Speech's **92 named words**, audition them beside the controls, or build a phrase of up to **16 words**. This Max/MSP instrument combines Coupled, Plaits / Warps and nine Expanded A/B synthesis methods, with shared amplitude controls, a tuner and stereo meters. The FLUX/ES-8 connection is optional.
+Shape sounds with **four shared LFOs and 16 independent routes**. Browse Speech's **92 named words**, audition them beside the controls, or build a phrase of up to **16 words**. This Max/MSP instrument combines Coupled, Plaits / Warps and nine Expanded A/B synthesis methods, with shared amplitude controls, a tuner and stereo meters. The FLUX/ES-8 connection is optional.
 
-**Version 0.10.0** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.10.0/Complex_Dual_Oscillator_v0_10_0.zip) · [Speech guide](source/SPEECH_BROWSER_GUIDE.md) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
+**Version 0.11.0** · [Download the complete ZIP](https://github.com/modelcollapse/complex-dual-oscillator/releases/download/v0.11.0/Complex_Dual_Oscillator_v0_11_0.zip) · [LFO guide](source/GLOBAL_LFO_GUIDE.md) · [Speech guide](source/SPEECH_BROWSER_GUIDE.md) · [Native checks](NATIVE_CHECKS.md) · [Build and testing](TESTING.md) · [Changes](CHANGELOG.md)
 
 Extract the complete package and open **Complex_Dual_Oscillator.maxpat**. Desktop Max with Gen is required. Computer audio and Manual/MIDI work without ES-8 or a breakout box.
 
-This release passed **42 offline suites** and **214 native assertions across 114 cases**, including 96 word captures. Read the matching reports for actual execution and status. [Scope, reports and limits](NATIVE_CHECKS.md) · [Current CI](https://github.com/modelcollapse/complex-dual-oscillator/actions/runs/46215775246).
+Version 0.11.0 passed **43 offline suites** and **56 native assertions across 43 cases**, with **44 signal captures** for the LFO expansion. Two native screenshot observations are recorded separately. The reports retain their runtime hashes and the disclosed packaging-only validation lineage. [Scope, reports and limits](NATIVE_CHECKS.md) · [CI workflow](https://github.com/modelcollapse/complex-dual-oscillator/actions/workflows/verify.yml).
 
-## What changed in 0.10.0
+## What changed in 0.11.0
+
+- Expanded Global Motion to **four independent LFOs** and **16 routes**. Each LFO has seven shapes, its own Free Hz or Tempo sync setting, trigger restart and slew. The existing engine-specific LFOs and two global envelopes remain available.
+- Added **LFO 1–2 / LFO 3–4** banks and **ROUTES 1–8 / ROUTES 9–16** pages within the same window. Hidden pages keep their assignments; summaries show active and assigned route counts. A knob's assignment badge reveals its matching route page and LFO bank.
+- Kept a separate signed amount and bypass on every route across the existing **138 destinations**. One LFO can move several destinations, and several sources can affect one destination.
+- Added sound format **`dual-oscillator/8` with 326 parameters**. All 282 format-7 values remain part of the contract; 44 added settings cover the two LFOs and eight extra routes. Formats 1–7 preserve current sound and scene values, old source IDs, and inactive defaults for new routes.
+
+## Global Motion interface — 0.11.0
+
+Two original native JPEGs show the paged Global Motion workspace with playback stopped and DSP on. The [0.11 manifest](media/images/screenshots/manifest_v011.json) binds image bytes, observed states and runtime hashes. These two visual observations are separate from the 56 automated assertions.
+
+![Global Motion LFO 1–2 and routes 1–8](media/images/screenshots/20-global-lfos-1-2.jpg)
+
+*LFO 1 Sine at 0.11 Hz and LFO 2 Triangle at 0.07 Hz; route 1 moves A Position at 20%, and route 5 moves B Pan at 10%. Both bank/page summaries retain two active assignments. Envelope cards remain visible; tempo Division and Drone Release controls are dimmed in this context.*
+
+![Global Motion LFO 3–4 and routes 9–16](media/images/screenshots/21-global-lfos-3-4.jpg)
+
+*LFO 3 Ramp up at 0.043 Hz and LFO 4 Smooth random at 0.019 Hz; route 9 moves A Level at 10%, and route 16 moves B Position at 15%. Two native tab clicks selected this bank and route page. This verifies those view switches, not a whole-app mouse test.*
+
+## Earlier changes — 0.10.0
 
 - **Bank / Word menus** expose five built-in Speech banks: colours, numbers, letters, phonetic alphabet and synthesis terms. Nearby **Prev / Next / HIT / PLAY MIX** keep selection and audition together. Keys with Word controls speaks a whole word; Drone picks a named scan target. The menus show base settings and explain when modulation moves the live target.
 - **PHRASE** opens a fixed-vocabulary phrase editor. Type or insert up to 16 built-in words, apply them, optionally **PREPARE CLEAR WORDS**, then **PLAY PHRASE**. Preparation selects Keys and Word controls, sustains the common amplitude envelope, and turns off Voice/Word motion for the selected source in one undoable edit. Gap is extra spacing after each word; duration and control settling also affect the pace. Unsupported text stays an unfinished draft. Arbitrary text-to-speech is outside this release; recorded/imported audio remains available for your own spoken words.
 - Added independent A/B **LPG colour 0–1** where the native LPG is active. Global Motion now has **138 destinations**, including A/B Speech Speed, Prosody and LPG colour. Prosody reads **0 flat, +1 natural recorded contour, −1 inverted contour**.
-- **SAVE SOUND** now writes format **`dual-oscillator/7` with 282 parameters**. Formats 1–6 retain their earlier meanings and receive safe LPG/phrase defaults. Workspace recovery also keeps unfinished phrase text alongside wave/partial drafts.
+- Introduced **SAVE SOUND** format **`dual-oscillator/7` with 282 parameters**. Formats 1–6 retain their earlier meanings and receive safe LPG/phrase defaults. Workspace recovery also keeps unfinished phrase text alongside wave/partial drafts.
 
 AUTO PLAY remains enabled at the start of each session. A changed factory, engine or oscillator choice auditions after acceptance; turn it off for silent selection. Turning it on alone does not play. Startup, saved-sound loading from stopped playback, and workspace recovery stay stopped. Stop, Panic and newer sound/material operations cancel pending starts and phrase words. Local speech audition uses the current **A+B / Warps mix**; it does not solo the selected oscillator.
 
-## Speech interface — 0.10.0
+## Historical Speech interface — 0.10.0
 
-The release screenshot set records the word browser, phrase editor and Speech destinations in Global Motion. Its [manifest](media/images/screenshots/manifest_v010.json) binds image bytes, visible states and tested runtime hashes. Screenshot observations are separate from audio assertions.
+The historical 0.10.0 screenshot set records the word browser, phrase editor and Speech destinations in Global Motion. Its [manifest](media/images/screenshots/manifest_v010.json) binds image bytes, visible states and tested runtime hashes. Screenshot observations are separate from audio assertions.
 
 ![Speech named bank and word browser](media/images/screenshots/17-speech-word-browser.jpg)
 
@@ -203,7 +222,7 @@ The patch opens directly to Expanded, using starting sound 11 (Wavetable A / Cla
 | Edit source material | The contextual button on A or B opens that source’s waves, partials or audio workspace directly. |
 | Hear or recover material edits | Local Apply, Apply & Listen, Play/Stop, Audition Frame, Revert and material Undo/Redo sit beside the editor. Save Workspace / Recover Workspace retains unfinished edits across sessions. |
 | Recover a sound-control change | UNDO SOUND and REDO near the factory menu affect numeric sound controls. |
-| Coordinate movement | GLOBAL MOTION opens two shared LFOs, two assignable envelopes and eight destination routes from every engine. |
+| Coordinate movement | GLOBAL MOTION opens four shared LFOs, two assignable envelopes and 16 destination routes from every engine. |
 | Edit Core modulation | CORE MOTION appears when Coupled is selected. Loading another engine reveals that engine’s controls. |
 
 The source editors retain their detailed pages, but opening them no longer requires a separate performance window. Editor navigation selects A/B and its workspace without changing engine, method, PLAY or recording state. Existing sound parameters and material formats remain compatible.
@@ -273,18 +292,18 @@ These are base-setting/status readouts, not measurements of every audio-rate mod
 
 ## Shared Global Motion
 
-Click **GLOBAL MOTION** from the main screen. The panel has **two shared LFOs**, **two assignable envelopes**, and **eight routing rows**. Any source can move several controls on A and B, with an independent amount on each row.
+Click **GLOBAL MOTION** from the main screen. The panel has **four shared LFOs**, **two assignable envelopes**, and **16 routing rows**. Any source can move several controls on A and B, with an independent amount on each row. Switch **LFO 1–2 / LFO 3–4** to edit a source bank and **ROUTES 1–8 / ROUTES 9–16** to view a route page. These view changes leave hidden sources and routes working. See the [LFO guide](source/GLOBAL_LFO_GUIDE.md) for setup examples.
 
 1. Choose a waveform: **Sine, Triangle, Ramp up, Ramp down, Square, Sample & hold**, or **Smooth random**. Increase **Slew ms** to soften changes in any waveform; zero preserves its original shape.
-2. Choose **Free Hz** and set Rate, or **Tempo sync** and set a Division. The saved **Tempo BPM** controls both synchronized LFOs. Divisions are 4 bars, 2 bars, 1 bar, 1/2, 1/4, 1/8, 1/16, 1/8 triplet and 1/16 triplet; a bar is four beats.
+2. Choose **Free Hz** and set Rate, or **Tempo sync** and set a Division. The saved **Tempo BPM** controls every synchronized LFO. Divisions are 4 bars, 2 bars, 1 bar, 1/2, 1/4, 1/8, 1/16, 1/8 triplet and 1/16 triplet; a bar is four beats.
 3. Keep **Free running** for continuous motion, or choose **On note / HIT / Pulse** to restart that LFO on the shared trigger.
-4. In a route, select **LFO 1, LFO 2, Envelope 1**, or **Envelope 2**, a Destination, and its **Amount %**. Negative amounts reverse the source. Zero amount or Off destination makes that row silent. Several rows may address one destination; their contributions add before bounds are applied.
+4. In a route, select **LFO 1–4, Envelope 1**, or **Envelope 2**, a Destination, and its **Amount %**. Negative amounts reverse the source. Zero amount or Off destination makes that row silent. Several rows may address one destination; their contributions add before bounds are applied.
 
 Each envelope has **Attack ms, Decay ms, Sustain 0–1**, and **Release ms**. It follows the shared note gate and restarts on note / HIT / Pulse events. Keys/MIDI follows held notes; Pulse repeats the envelope automatically. Drone holds the gate and settles at Sustain, so use Pulse or HIT for repeated articulation. The envelopes output 0–1 and affect a sound only through assigned routes. For example, route Envelope 1 to Wavetable A Position with a positive amount for an upward scan, or to Shared Pitch with a negative amount for a pitch drop.
 
 Type a destination name into **Search destinations**. **Current engine + shared** narrows the menus to that engine and shared controls; choose **All engines** when planning another engine's routes. Filtering keeps an existing selection visible and preserves its saved destination. **CLEAR** clears the search. The route status explains when a destination needs a different source method or setting.
 
-Uncheck a route's **ON** box to bypass it while retaining its source, destination and amount. **Bypass all motion** suspends all eight global routes; select **Motion active** to restore them. Assigned knobs show a range ring and a small badge. Click the badge to open Global Motion with matching destinations visible. The ring shows the assigned range while the knob continues to edit its base value.
+Uncheck a route's **ON** box to bypass it while retaining its source, destination and amount. **Bypass all motion** suspends all 16 global routes; select **Motion active** to restore them. Assigned knobs show a range ring and a small badge. Click the badge to open Global Motion with a matching route page and its LFO bank visible. The ring shows the assigned range while the knob continues to edit its base value.
 
 The 138 destinations include shared pitch and amplitude-envelope controls, Coupled timbre, Plaits/Warps controls, and Expanded source/interaction controls. The six additions are A/B Speech Speed, Speech Prosody and LPG colour; their status follows the actual word-bank and LPG context. Routes follow the selected engine and method. A route targeting another engine or an unavailable method remains saved and shows why it is inactive. Ordinary sound controls keep their base values and remain editable; the LFO does not write animated values into them or into Undo history.
 
@@ -409,7 +428,7 @@ These presets are parameter starting points; their listening quality requires au
 
 ## Save sounds and scenes
 
-**SAVE SOUND** uses format `dual-oscillator/7`, storing 282 sound parameters (the previous 260, two LPG colour values and 20 phrase settings) plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Current and scene-only source audio is collected into immutable 32-bit float WAV files beside the preset. The JSON commits last; an interrupted or failed save preserves the previous saved sound. Keep the JSON and its WAV sidecars together when moving a sound. Saving uses the Node for Max runtime included with desktop Max; no package installation is needed.
+**SAVE SOUND** uses format `dual-oscillator/8`, storing 326 sound parameters (the frozen previous 282 plus 12 LFO settings and 32 extra-route settings) plus the current material and captured scene materials. Cycles, partial banks and stored spectral amplitudes are embedded in the JSON. Current and scene-only source audio is collected into immutable 32-bit float WAV files beside the preset. The JSON commits last; an interrupted or failed save preserves the previous saved sound. Keep the JSON and its WAV sidecars together when moving a sound. Saving uses the Node for Max runtime included with desktop Max; no package installation is needed.
 
 Only applied material and applied phrase settings are saved or captured into scenes. Unfinished wave/partial/phrase drafts and Undo/Redo histories are excluded from sound presets. Use **SAVE WORKSPACE** in the source editor to preserve the current applied sound, captured scenes and their audio, every unfinished wave/partial edit, unfinished phrase text, and editor selection together.
 
@@ -417,7 +436,7 @@ Workspace changes are saved automatically after edits settle. Its footer reports
 
 Click **RECOVER WORKSPACE** to restore that earlier workspace. Recovery first preserves the current workspace, then restores the previous applied sound and drafts with playback stopped. It also restores the selected editor, frame/partial, master level and display choices. Recovery is manual and does not restore Undo/Redo history. Hardware calibration and audio-input routing remain separate settings.
 
-Versions 1–6 import with their original parameter meanings. Format 6 retains its frozen 260-field contract and existing Speech choices. Formats 1–6 acquire A/B LPG colour 0.5 and default phrase settings; the original 132 modulation destination IDs remain stable. Formats 1–3 acquire disabled global routes; version 3 still requires all 196 original controls. Version 4 retains all 231 original controls and routes; the added enabled switches default on, master bypass defaults off, and slew defaults to zero. New envelopes remain inaudible until assigned. Formats 1–5 acquire **Legacy / scan** Speech routing, zero Speed/Prosody, Carrier A, Modulator B and the explicit vocoder pre-gain default. The same migration applies to captured scenes and workspace checkpoints. Phrase text is a workspace draft; only applied phrase slots belong to sound presets. Hardware calibration and analysis/recording input choices remain separate settings; the new Warps modulator choice is part of the sound. SAVE SOUND does not save PLAY, master volume or monitoring choices.
+Versions 1–7 import with their original parameter meanings. Format 7 retains its frozen 282-field contract; the two new LFOs receive defaults and routes 9–16 start Off with zero amounts in the current sound and both scenes. Saved source IDs remain 1/2 for LFO 1/2 and 3/4 for Envelope 1/2; the new LFO 3/4 use IDs 5/6, and all 138 destination IDs stay unchanged. Format 6 retains its frozen 260-field contract and existing Speech choices. Formats 1–6 acquire A/B LPG colour 0.5 and default phrase settings; the original 132 modulation destination IDs remain stable. Formats 1–3 acquire disabled global routes; version 3 still requires all 196 original controls. Version 4 retains all 231 original controls and routes; the added enabled switches default on, master bypass defaults off, and slew defaults to zero. New envelopes remain inaudible until assigned. Formats 1–5 acquire **Legacy / scan** Speech routing, zero Speed/Prosody, Carrier A, Modulator B and the explicit vocoder pre-gain default. The same migration applies to captured scenes and workspace checkpoints. Phrase text is a workspace draft; only applied phrase slots belong to sound presets. Hardware calibration and analysis/recording input choices remain separate settings; the new Warps modulator choice is part of the sound. SAVE SOUND does not save PLAY, master volume or monitoring choices.
 
 Scene morphing interpolates numeric controls with appropriate logarithmic scaling where specified. Discrete methods switch at the midpoint. When scene materials differ, their midpoint replacement stops playback and leaves it stopped; press Play after completion. Host material restores, initialization and recording do not inherit an editor's Apply & Listen request. The numeric state commits only after its corresponding material restore succeeds. Invalid or missing source files are reported.
 

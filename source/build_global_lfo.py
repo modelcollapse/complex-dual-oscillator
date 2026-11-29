@@ -5,6 +5,9 @@ import json
 from global_motion_codegen import FUNCTIONS, SPEC
 
 ROOT = Path(__file__).resolve().parents[1]
+LFO_INDICES = [source['index'] for source in SPEC['sources'] if source['kind'] == 'lfo']
+ENV_INDICES = [source['index'] for source in SPEC['sources'] if source['kind'] == 'envelope']
+OUTPUT_COUNT = 1 + max(max(source['value_output'], source['phase_output']) for source in SPEC['sources'])
 
 
 def envelope(index):
@@ -55,13 +58,15 @@ gm_random(cycle, seed) {
         if not key.startswith('gm_route') and key != 'gm_bypass':
             chunks.append(f'Param {key}({SPEC["defaults"][key]}, min={lo}, max={hi});\n')
     chunks.append('History h_gm_trigger(0);\nHistory h_gm_gate(0);\nHistory h_gm_init(0);\n')
-    for index in (1, 2):
+    for index in LFO_INDICES:
         chunks.append(f'''History h_gm_phase{index}(0);
 History h_gm_rate{index}({SPEC['defaults'][f'gm_lfo{index}_rate']});
 History h_gm_cycle{index}(0);
 History h_gm_hold{index}(0);
 History h_gm_slew{index}(0);
-History h_gm_env{index}_state(0);
+''')
+    for index in ENV_INDICES:
+        chunks.append(f'''History h_gm_env{index}_state(0);
 History h_gm_env{index}_level(0);
 History h_gm_env{index}_position(0);
 History h_gm_env{index}_start(0);
@@ -74,7 +79,7 @@ gm_gate_rise=gm_gate && !h_gm_gate;
 gm_tempo_value=clamp(gm_safe(gm_tempo,1000000),20,300);
 gm_alpha=1-exp(-1/(samplerate*.005));
 ''')
-    for index in (1, 2):
+    for index in LFO_INDICES:
         prefix = f'gm_lfo{index}'
         beats = str(SPEC['divisions'][-1]['beats'])
         for division in reversed(range(len(SPEC['divisions']) - 1)):
@@ -108,24 +113,31 @@ gm_wrap{index}=gm_next_phase{index} < gm_phase{index};
 gm_next_cycle{index}=gm_wrap{index} ? gm_phase((gm_cycle{index}+1)/1048576)*1048576 : gm_cycle{index};
 gm_next_hold{index}=gm_wrap{index} ? gm_random(gm_next_cycle{index},{index}) : gm_hold{index};
 ''')
+    for index in ENV_INDICES:
         chunks.append(envelope(index))
+    assignments = {}
+    for source in SPEC['sources']:
+        index = source['index']
+        if source['kind'] == 'lfo':
+            assignments[source['value_output']] = f'clamp(gm_smoothed{index},-1,1)'
+            assignments[source['phase_output']] = f'gm_phase{index}'
+        else:
+            assignments[source['value_output']] = f'gm_env{index}_level'
+    assert set(assignments) == set(range(OUTPUT_COUNT)), 'Every declared signal outlet must have exactly one assignment.'
+    chunks.extend(f'out{outlet+1}={assignments[outlet]};\n' for outlet in range(OUTPUT_COUNT))
     chunks.append('''
-out1=clamp(gm_smoothed1,-1,1);
-out2=clamp(gm_smoothed2,-1,1);
-out3=gm_phase1;
-out4=gm_phase2;
-out5=gm_env1_level;
-out6=gm_env2_level;
 // STATE COMMITS: all history reads precede these writes.
 h_gm_trigger=gm_trigger;h_gm_gate=gm_gate;h_gm_init=1;
 ''')
-    for index in (1, 2):
+    for index in LFO_INDICES:
         chunks.append(f'''h_gm_phase{index}=gm_next_phase{index};
 h_gm_rate{index}=gm_rate{index};
 h_gm_cycle{index}=gm_next_cycle{index};
 h_gm_hold{index}=gm_next_hold{index};
 h_gm_slew{index}=gm_smoothed{index};
-h_gm_env{index}_state=gm_env{index}_state;
+''')
+    for index in ENV_INDICES:
+        chunks.append(f'''h_gm_env{index}_state=gm_env{index}_state;
 h_gm_env{index}_level=gm_env{index}_level;
 h_gm_env{index}_position=gm_env{index}_position;
 h_gm_env{index}_start=gm_env{index}_start;
@@ -139,17 +151,17 @@ def build():
     (ROOT / 'global_lfo.genexpr').write_text(src)
     patch = Patch()
     inlets = [patch.obj('in '+str(i+1), ins=0, rect=[20+i*180, 20, 70, 22]) for i in range(2)]
-    box = patch.box('codebox', [20, 80, 900, 600], ins=2, outs=6,
-                    types=['']*6, code=src, fontname='Menlo', fontsize=11)
+    box = patch.box('codebox', [20, 80, 900, 600], ins=2, outs=OUTPUT_COUNT,
+                    types=['']*OUTPUT_COUNT, code=src, fontname='Menlo', fontsize=11)
     for i, inlet in enumerate(inlets):
         patch.wire(inlet, box, di=i)
-    for index in range(6):
+    for index in range(OUTPUT_COUNT):
         outlet = patch.obj('out '+str(index+1), outs=0, rect=[20+index*155, 720, 70, 22])
         patch.wire(box, outlet, so=index)
     result = {'patcher': {'fileversion': 1, 'appversion': {'major': 8, 'minor': 6, 'revision': 5, 'architecture': 'x64', 'modernui': 1},
                            'classnamespace': 'dsp.gen', 'rect': [0, 0, 1000, 780], 'boxes': patch.boxes, 'lines': patch.lines}}
     (ROOT / 'global_lfo.gendsp').write_text(json.dumps(result, indent=2)+'\n')
-    print(json.dumps({'global_lfos': 2, 'global_envelopes': 2, 'waveforms': len(SPEC['waveforms']), 'inputs': 2, 'outputs': 6}))
+    print(json.dumps({'global_lfos': len(LFO_INDICES), 'global_envelopes': len(ENV_INDICES), 'waveforms': len(SPEC['waveforms']), 'inputs': 2, 'outputs': OUTPUT_COUNT}))
 
 
 if __name__ == '__main__':

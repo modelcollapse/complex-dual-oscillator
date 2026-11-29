@@ -11,6 +11,10 @@
       "passed": true
     },
     {
+      "name": "All six stable source IDs contribute with correct polarity across sixteen routes",
+      "passed": true
+    },
+    {
       "name": "Logarithmic modulation retains its law while ranges align to the native dial coordinates",
       "passed": true
     },
@@ -28,6 +32,10 @@
     },
     {
       "name": "Graphics clear to transparent, have no timers, and badges only reveal assigned routes",
+      "passed": true
+    },
+    {
+      "name": "All six source colors draw within the existing ring and tiny assignment badge",
       "passed": true
     },
     {

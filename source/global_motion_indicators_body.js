@@ -3,13 +3,14 @@ var host=this,parentId=String(jsarguments[1]),state={},contexts={engine:2},sampl
 function own(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
 function obj(name){try{return host.patcher.getnamed(name);}catch(ignored){return null;}}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function sourceForId(id){for(var i=0;i<motionSpec.sources.length;i++)if(motionSpec.sources[i].id===id)return motionSpec.sources[i];return null;}
 function targetForKey(key){for(var i=1;i<motionSpec.targets.length;i++)if(motionSpec.targets[i].key===key)return motionSpec.targets[i];return null;}
 function init(){for(var k in motionSpec.defaults)if(own(motionSpec.defaults,k)&&!own(state,k))state[k]=motionSpec.defaults[k];refresh();}
 function register(key,target,lo,hi,exponent){key=String(key);target=String(target);if(!targetForKey(target))return;exponent=Number(exponent);widgets[key]={target:target,low:Number(lo),high:Number(hi),exponent:isFinite(exponent)&&exponent>0?exponent:1,baseKey:key};refreshOne(key);}
 function focus_target(){} // The shared accepted-state bus also carries route-reveal requests.
 function reflect(key,value){key=String(key);value=Number(value);if(!own(motionSpec.schema,key)||!isFinite(value))return;var b=motionSpec.schema[key];if(value<b[0]||value>b[1]||(b[2]&&value!==Math.round(value)))return;state[key]=value;refresh();}
 function context(key,value){value=Number(value);if(!isFinite(value))return;contexts[String(key)]=value;refresh();}
-function meter(index,value,phase){index=Number(index);value=Number(value);if(index!==Math.round(index)||index<1||index>4||!isFinite(value))return;samples[index]=clamp(value,index>=3?0:-1,1);refresh();}
+function meter(index,value,phase){index=Number(index);value=Number(value);var source=sourceForId(index);if(index!==Math.round(index)||!source||!isFinite(value))return;samples[index]=clamp(value,source.kind==='envelope'?0:-1,1);refresh();}
 function isActive(t){
  return !motionTargetState(t).inactive;
 }
@@ -22,18 +23,20 @@ function normalized(t,value,widget){
 }
 function shifted(t,base,offset){return clamp(t.scale==='log'?base*Math.exp(Math.log(t.high/t.low)*offset):base+t.span*offset,t.low,t.high);}
 function rangeFor(t,widget){
- var sums=[0,0,0,0],mask=0,assigned=0,active=Number(state.gm_bypass||0)===0&&isActive(t);
+ var sums={},mask=0,assigned=0,active=Number(state.gm_bypass||0)===0&&isActive(t);
+ for(var s=0;s<motionSpec.sources.length;s++)sums[motionSpec.sources[s].id]=0;
  for(var i=1;i<=motionSpec.route_count;i++){
   var p='gm_route'+i+'_';if(Math.round(state[p+'target']||0)!==t.id)continue;
   assigned++;var source=Math.round(state[p+'source']||1);mask|=1<<(source-1);
-  if(active&&Number(state[p+'enabled'])!==0)sums[source-1]+=Number(state[p+'amount']||0);
+  if(active&&Number(state[p+'enabled'])!==0)sums[source]+=Number(state[p+'amount']||0);
  }
  var low=0,high=0,current=0,activeMask=0;
- for(var j=0;j<4;j++){
-  if(sums[j])activeMask|=1<<j;
-  if(j<2){low-=Math.abs(sums[j]);high+=Math.abs(sums[j]);}
-  else{low+=Math.min(0,sums[j]);high+=Math.max(0,sums[j]);}
-  current+=sums[j]*Number(samples[j+1]||0);
+ for(var j=0;j<motionSpec.sources.length;j++){
+  var metadata=motionSpec.sources[j],sum=sums[metadata.id];
+  if(sum)activeMask|=1<<(metadata.id-1);
+  if(metadata.kind==='lfo'){low-=Math.abs(sum);high+=Math.abs(sum);}
+  else{low+=Math.min(0,sum);high+=Math.max(0,sum);}
+  current+=sum*Number(samples[metadata.id]||0);
  }
  var base=Number(contexts[t.key]);if(!isFinite(base))base=t.low;
  if(t.key==='pitch'){
